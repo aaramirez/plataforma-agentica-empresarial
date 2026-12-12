@@ -1,0 +1,565 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Identidad corporativa · Plataforma agéntica empresarial · Plataforma agéntica empresarial</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="La plataforma interna que lleva la IA a todos los empleados con seguridad: identidad, puerta a los modelos, credenciales por persona, skills, herramientas y agentes como código, administración con agentes de autonomía gobernada, recuperación independiente, observabilidad, FinOps y el ciclo que evalúa y mejora el comportamiento de cada agente.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="identidad">
+<header class="topbar"><a class="brand" href="index.html">Plataforma <b>agéntica</b> empresarial</a><span class="eyebrow">Curso visual e interactivo · Datos e inteligencia artificial</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 04 DE 25</span><h1>Identidad corporativa, SSO y el ciclo de vida del empleado</h1><p class="lede">Antes de que un empleado reciba un modelo, una herramienta o un agente, la plataforma tiene que saber quién es. Este capítulo sigue el inicio de sesión único con OpenID Connect, lee un token por dentro, convierte grupos corporativos en capacidades y recorre dos días de la vida de un empleado: el alta de Adrián Cuéllar y la baja de Horacio Benítez.</p><p class="descargas"><a href="04-identidad.md" download>Descargar en Markdown (.md)</a><a href="curso-completo.md" download>El curso completo (.md)</a></p></header>
+<section><h2>El proveedor de identidad: Entra ID existente o Keycloak como ejemplos</h2><div class="prose"><p>En el capítulo 1 viste el primer hito de la plataforma: un empleado entra, recibe modelos, trabaja y deja auditoría. Todo eso depende de una palabra, «entra». Cuando Adrián Cuéllar, desarrollador de backend del grupo piloto, abre su terminal y escribe <code>empresa-ai login</code>, la plataforma necesita responder tres preguntas antes de hacer cualquier otra cosa: quién es, a qué grupos pertenece y si su cuenta sigue activa. Esa entrada es el <b>inicio de sesión único</b> (<i>single sign-on</i>, SSO): la persona se autentica una vez con su identidad corporativa y los demás sistemas confían en esa prueba, sin pedirle otra contraseña.</p></div><div class="analogia"><b>Imagínalo así</b><p>Piensa en la recepción de un edificio de oficinas. Quien llega muestra su cédula una sola vez, el guardia la compara con la lista de empleados y le entrega un carné con foto y fecha de vencimiento. Después, cada puerta del edificio (el ascensor, el piso de finanzas, la sala de servidores) no vuelve a pedir la cédula: mira el carné y consulta si el dueño tiene permiso para esa puerta. Si el empleado renuncia, recepción desactiva su ficha. Los carnés ya entregados siguen funcionando hasta que vencen, por eso tienen fecha corta.</p></div><div class="prose"><p>Esa recepción tiene nombre técnico: <b>proveedor de identidad</b> (<i>identity provider</i>, IdP), el sistema que guarda las personas de la empresa, verifica sus credenciales y entrega las pruebas de identidad que usan los demás sistemas. La mayoría de las empresas ya tiene uno. Si la empresa usa Microsoft 365, el proveedor es <b>Entra ID</b> (el servicio de directorio de Microsoft, antes llamado Azure Active Directory). Si no tiene uno o prefiere código abierto, existe <b>Keycloak</b>, un proyecto de gestión de identidad y acceso con licencia Apache 2.0, que se instala por cuenta propia. Otras alternativas del mercado son authentik, Okta o Google Workspace. Son ejemplos, no recomendaciones.</p><p>La regla del capítulo 3 aplica aquí sin excepciones: <b>se reutiliza el proveedor que ya existe</b>. Un empleado no debe tener una cuenta nueva solo para la IA, porque entonces las altas y bajas dejarían de coincidir con las de recursos humanos y aparecerían cuentas huérfanas, las que siguen activas cuando su dueño ya se fue. En este curso la empresa ficticia usa Keycloak, con el reino (<i>realm</i>, la unidad de usuarios y configuración) <code>empresa</code>, que vive en <code>https://sso.empresa.ejemplo/realms/empresa</code>. Los nombres de las piezas cambian de un producto a otro, la forma de trabajar es la misma.</p><p>El proveedor de identidad cumple tres tareas, y conviene no mezclarlas:</p><ol class="steps"><li><span><b>Autenticar</b> (<i>authentication</i>): comprobar que la persona es quien dice ser, con contraseña y un segundo factor (<i>multi-factor authentication</i>, MFA).</span></li><li><span><b>Describir</b>: entregar datos de la persona (identificador, correo, grupos) en un formato que otros sistemas puedan comprobar.</span></li><li><span><b>Gobernar el ciclo de vida</b>: crear, cambiar y deshabilitar cuentas, de forma que un cambio llegue a todos los sistemas conectados.</span></li></ol><p>Lo que el proveedor <b>no</b> hace es decidir qué modelo puede usar Adrián ni cuánto puede gastar: eso lo decide cada puerta de la plataforma, a partir de lo que el proveedor afirma. Esa separación (el IdP dice quién es; la plataforma decide qué puede hacer) es la regla de este capítulo.</p></div></section>
+<section><h2>OAuth 2.0 y OpenID Connect en un diagrama de flujo</h2><div class="prose"><p>Hay dos estándares con nombres parecidos que resuelven problemas distintos.</p><p><b>OAuth 2.0</b> (<i>Open Authorization</i>, autorización abierta; especificado en la <a href="https://www.rfc-editor.org/rfc/rfc6749" target="_blank" rel="noopener">RFC 6749</a>; una RFC, <i>Request for Comments</i>, es uno de los documentos que definen los estándares de Internet) resuelve la <b>autorización delegada</b>: permitir que una aplicación actúe en nombre de una persona sin conocer su contraseña. Su resultado es un <b>token de acceso</b> (<i>access token</i>), una credencial con alcance y vencimiento. <b>OpenID Connect</b> (OIDC) es una capa sobre OAuth 2.0 que resuelve la <b>autenticación</b>: además del token de acceso, entrega un <b>token de identidad</b> (<i>ID token</i>) que dice quién se autenticó, cuándo y cómo. Dicho corto: OAuth responde «¿qué puede hacer esta aplicación?» y OIDC responde «¿quién es esta persona?».</p><p>El recorrido que usan los clientes de línea de comandos y de escritorio es el <b>flujo de código de autorización con PKCE</b> (<i>authorization code flow with Proof Key for Code Exchange</i>, pronunciado «pixi»). El nombre suena denso, pero la idea cabe en una frase: el cliente nunca ve la contraseña y recibe primero un código de un solo uso que solo puede cambiar por tokens quien lo pidió.</p></div><figure class="fig fig-flujo" id="04-diagrama-1"><div class="lienzo"><svg viewBox="0 0 800 520" style="min-width:700px" role="img" aria-label="Flujo de inicio de sesión con OpenID Connect y código de autorización con PKCE: el empleado ejecuta el comando de inicio de sesión, el cliente lo envía al proveedor de identidad, el empleado se autentica, el proveedor devuelve un código, el cliente lo cambia por los tokens, y la puerta MCP valida firma, emisor, audiencia y expiración antes de responder; la puerta de modelos recibe en cambio la clave virtual que el cliente obtiene tras el login">
+<defs><marker id="d41-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-red)"/></marker><marker id="d41-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-tra)"/></marker><marker id="d41-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-enl)"/></marker><marker id="d41-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-apl)"/></marker><marker id="d41-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-fis)"/></marker><marker id="d41-casa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--d-casa)"/></marker><marker id="d41-oper" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--d-oper)"/></marker><marker id="d41-inet" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--d-inet)"/></marker><marker id="d41-sis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--d-sis)"/></marker><marker id="d41-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<rect x="5" y="12" width="160" height="52" rx="10" class="d-casa"/>
+<text x="85.0" y="34.0" class="t t-b k-casa" text-anchor="middle">Empleado</text>
+<text x="85.0" y="51.0" class="t t-s" text-anchor="middle">navegador</text>
+<line x1="85" y1="64" x2="85" y2="496" class="vida"/>
+<rect x="170" y="12" width="160" height="52" rx="10" class="c-red"/>
+<text x="250.0" y="34.0" class="t t-b k-red" text-anchor="middle">Cliente</text>
+<text x="250.0" y="51.0" class="t t-s" text-anchor="middle">empresa-ai</text>
+<line x1="250" y1="64" x2="250" y2="496" class="vida"/>
+<rect x="335" y="12" width="160" height="52" rx="10" class="d-sis"/>
+<text x="415.0" y="34.0" class="t t-b k-sis" text-anchor="middle">Proveedor de identidad</text>
+<text x="415.0" y="51.0" class="t t-s" text-anchor="middle">Keycloak o Entra ID</text>
+<line x1="415" y1="64" x2="415" y2="496" class="vida"/>
+<rect x="500" y="12" width="160" height="52" rx="10" class="c-tra"/>
+<text x="580.0" y="34.0" class="t t-b k-tra" text-anchor="middle">Puerta MCP</text>
+<text x="580.0" y="51.0" class="t t-s" text-anchor="middle">mcp.empresa.ejemplo</text>
+<line x1="580" y1="64" x2="580" y2="496" class="vida"/>
+<line x1="85" y1="100" x2="250" y2="100" class="ln" style="stroke:var(--d-casa);stroke-width:2" marker-end="url(#d41-casa)"/>
+<text x="167.5" y="93" class="t t-s k-casa" text-anchor="middle">① empresa-ai login</text>
+<line x1="250" y1="140" x2="415" y2="140" class="ln" style="stroke:var(--c-red);stroke-width:2" marker-end="url(#d41-red)"/>
+<text x="332.5" y="133" class="t t-s k-red" text-anchor="middle">② /auth + challenge + state</text>
+<line x1="415" y1="180" x2="85" y2="180" class="ln" style="stroke:var(--d-sis);stroke-width:2" marker-end="url(#d41-sis)"/>
+<text x="250.0" y="173" class="t t-s k-sis" text-anchor="middle">③ pide usuario y MFA</text>
+<line x1="85" y1="206" x2="415" y2="206" class="ln" style="stroke:var(--d-casa);stroke-width:2" marker-end="url(#d41-casa)"/>
+<text x="250.0" y="199" class="t t-s k-casa" text-anchor="middle"> credenciales</text>
+<line x1="415" y1="250" x2="250" y2="250" class="ln" style="stroke:var(--d-sis);stroke-width:2" marker-end="url(#d41-sis)"/>
+<text x="332.5" y="243" class="t t-s k-sis" text-anchor="middle">④ code + state (redirección)</text>
+<line x1="250" y1="290" x2="415" y2="290" class="ln" style="stroke:var(--c-red);stroke-width:2" marker-end="url(#d41-red)"/>
+<text x="332.5" y="283" class="t t-s k-red" text-anchor="middle">⑤ POST /token: code + verifier</text>
+<line x1="415" y1="330" x2="250" y2="330" class="ln" style="stroke:var(--d-sis);stroke-width:2" marker-end="url(#d41-sis)"/>
+<text x="332.5" y="323" class="t t-s k-sis" text-anchor="middle">⑥ id_token, access, refresh</text>
+<line x1="250" y1="380" x2="580" y2="380" class="ln" style="stroke:var(--c-red);stroke-width:2" marker-end="url(#d41-red)"/>
+<text x="415.0" y="373" class="t t-s k-red" text-anchor="middle">⑦ tools/call + access token (aud mcp-gateway)</text>
+<line x1="580" y1="420" x2="415" y2="420" class="ln ln-d" style="stroke:var(--c-tra);stroke-width:2" marker-end="url(#d41-tra)"/>
+<text x="497.5" y="413" class="t t-s k-tra" text-anchor="middle">⑧ JWKS (en caché)</text>
+<line x1="580" y1="462" x2="250" y2="462" class="ln" style="stroke:var(--c-tra);stroke-width:2" marker-end="url(#d41-tra)"/>
+<text x="415.0" y="455" class="t t-s k-tra" text-anchor="middle">⑨ valida y responde</text>
+<rect x="680" y="84" width="112" height="270" rx="10" class="d-sis"/>
+<text x="736" y="130" class="t t-s k-sis" text-anchor="middle">Inicio de</text>
+<text x="736" y="145" class="t t-s k-sis" text-anchor="middle">sesión</text>
+<text x="736" y="160" class="t t-s k-sis" text-anchor="middle">(OIDC)</text>
+<text x="736" y="175" class="t t-s k-sis" text-anchor="middle"></text>
+<text x="736" y="190" class="t t-s k-sis" text-anchor="middle">se hace una</text>
+<text x="736" y="205" class="t t-s k-sis" text-anchor="middle">vez y dura</text>
+<text x="736" y="220" class="t t-s k-sis" text-anchor="middle">minutos u</text>
+<text x="736" y="235" class="t t-s k-sis" text-anchor="middle">horas</text>
+<rect x="680" y="366" width="112" height="112" rx="10" class="c-tra"/>
+<text x="736" y="400" class="t t-s k-tra" text-anchor="middle">Uso (puerta MCP)</text>
+<text x="736" y="414" class="t t-s k-tra" text-anchor="middle">cada petición</text>
+<text x="736" y="428" class="t t-s k-tra" text-anchor="middle">valida el token</text>
+<text x="736" y="442" class="t t-s k-tra" text-anchor="middle">sin llamar al</text>
+<text x="736" y="456" class="t t-s k-tra" text-anchor="middle">proveedor</text>
+</svg></div><figcaption><b>Inicio de sesión con OpenID Connect, paso a paso.</b> Cuatro participantes de izquierda a derecha: el empleado, el cliente (<code>empresa-ai</code> u OpenCode), el proveedor de identidad y la puerta MCP. Los pasos ① a ⑥ son el inicio de sesión: el cliente manda al empleado al proveedor (②), el empleado se autentica allí (③), el proveedor devuelve un código de un solo uso (④) y el cliente lo cambia por tokens (⑤⑥). Los pasos ⑦ a ⑨ son el uso: cada llamada a la puerta MCP lleva el token de acceso y la puerta lo valida sola, con las claves públicas que guardó en caché (⑧). La puerta de modelos no recibe este token: recibe la clave virtual que el cliente obtiene después del login (capítulo 5). El tiempo corre hacia abajo.</figcaption></figure><div class="prose"><p>Mira qué viaja por cada canal. En ② el cliente envía tres datos nuevos: un <b>verificador</b> (<i>code verifier</i>), un número aleatorio que se queda guardado en el cliente; su <b>desafío</b> (<i>code challenge</i>), el hash del verificador; y un <b>estado</b> (<i>state</i>), otro valor aleatorio que identifica este intento. En ④ el proveedor devuelve el código y el mismo estado por el navegador, un canal que puede ser observado. En ⑤ el cliente presenta el código <b>y el verificador</b> por una conexión directa; el proveedor calcula el hash del verificador y lo compara con el desafío de ②. Un atacante que roba el código en el paso ④ no puede cambiarlo por tokens, porque no conoce el verificador. Y si alguien intenta inyectar un código ajeno, el estado no coincide y el cliente lo descarta.</p><p>Los endpoints de Keycloak para este flujo siguen un patrón fijo, que cualquier proveedor compatible publica en su <b>documento de descubrimiento</b> (<i>discovery document</i>), un JSON en <code>/.well-known/openid-configuration</code>:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">https://sso.empresa.ejemplo/realms/empresa/.well-known/openid-configuration</span>
+<span class="ln">  authorization_endpoint -&gt; .../protocol/openid-connect/auth</span>
+<span class="ln">  token_endpoint         -&gt; .../protocol/openid-connect/token</span>
+<span class="ln">  jwks_uri               -&gt; .../protocol/openid-connect/certs</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div><div class="lab" id="04-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>El flujo de OpenID Connect en cámara lenta</h3></div><p class="hint">Avanza paso a paso por los nueve mensajes del inicio de sesión y mira qué comprueba cada parte. Después elige algo que sale mal (una URL de retorno falsa, un código robado, un token de otro servicio) y mira en qué paso se detiene el flujo y qué control lo detuvo.</p><style>
+[id="04-lab-1"] .c4l1-svg{width:100%;height:auto;display:block;background:var(--card);border:1px solid var(--line);border-radius:8px}
+[id="04-lab-1"] .c4l1-p rect{fill:var(--card);stroke:var(--line);stroke-width:1.4;transition:fill .2s,stroke .2s}
+[id="04-lab-1"] .c4l1-p.on rect{stroke-width:3}
+[id="04-lab-1"] .c4l1-p text{fill:var(--ink);font:700 12px var(--f-display)}
+[id="04-lab-1"] .c4l1-p text.s{font:500 10px var(--f-display);fill:var(--muted)}
+[id="04-lab-1"] .c4l1-v{stroke:var(--line);stroke-width:1.4;stroke-dasharray:3 5}
+[id="04-lab-1"] .c4l1-qu{display:inline-block;font:700 .72rem var(--f-display);letter-spacing:.08em;text-transform:uppercase;padding:2px 8px;border-radius:4px;color:var(--card);background:var(--accent)}
+[id="04-lab-1"] .c4l1-chk{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:4px;font:500 .86rem var(--f-display)}
+[id="04-lab-1"] .c4l1-chk li{padding:4px 8px;border-radius:6px;background:var(--paper)}
+[id="04-lab-1"] .c4l1-chk li.ok{border-left:4px solid var(--good)}
+[id="04-lab-1"] .c4l1-chk li.mal{border-left:4px solid var(--warm);background:var(--warm-soft);color:var(--warm);font-weight:700}
+[id="04-lab-1"] .c4l1-log{margin:0;padding:10px 12px 10px 34px;background:var(--paper);border-radius:8px;font:500 .78rem/1.5 var(--f-mono);color:var(--muted);max-height:170px;overflow:auto;min-height:44px}
+[id="04-lab-1"] .c4l1-log li:last-child{color:var(--ink);font-weight:700}
+[id="04-lab-1"] .c4l1-log li.mal{color:var(--warm)}
+[id="04-lab-1"] .c4l1-msg code{overflow-wrap:anywhere;font-size:.82em}
+@media (prefers-reduced-motion: reduce){[id="04-lab-1"] .c4l1-p rect{transition:none}}
+</style>
+<div class="opciones">
+  <label>Qué sale mal en este recorrido
+    <select id="c4l1-fallo">
+      <option value="nada">Nada: el flujo correcto</option>
+      <option value="redirect">La aplicación usa una URL de retorno no registrada</option>
+      <option value="state">Alguien inyecta un código ajeno (el state no coincide)</option>
+      <option value="verifier">Un atacante robó el código pero no tiene el verificador</option>
+      <option value="firma">El token trae una firma de una clave que el emisor no publica</option>
+      <option value="aud">El token es para otro servicio (audiencia equivocada)</option>
+      <option value="exp">El token ya venció</option>
+    </select></label>
+</div>
+<div class="btns">
+  <button type="button" id="c4l1-atras">◀ Atrás</button>
+  <button type="button" id="c4l1-sig" class="primary">Siguiente ▶</button>
+  <button type="button" id="c4l1-reini">Reiniciar</button>
+</div>
+<div class="split">
+  <svg class="c4l1-svg" id="c4l1-svg" viewBox="0 0 400 250" role="img" aria-label="Cuatro participantes: empleado, cliente, proveedor de identidad y puerta MCP; una flecha marca el mensaje del paso actual">
+    <defs><marker id="c4l1-fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker></defs>
+    <g id="c4l1-nodos"></g>
+    <line id="c4l1-flecha" x1="0" y1="0" x2="0" y2="0" style="stroke:var(--accent);stroke-width:3" marker-end="url(#c4l1-fl)" visibility="hidden"/>
+    <text id="c4l1-rot" x="200" y="236" text-anchor="middle" style="fill:var(--muted);font:600 11px var(--f-display)"></text>
+  </svg>
+  <div>
+    <div class="readout texto" id="c4l1-out" aria-live="polite"></div>
+    <ul class="c4l1-chk" id="c4l1-chk"></ul>
+  </div>
+</div>
+<ol class="c4l1-log" id="c4l1-log" aria-label="Registro del recorrido"></ol></div></section>
+<section><h2>El token de identidad: emisor, audiencia, expiración y por qué se valida cada uno</h2><div class="prose"><p>El token que el proveedor entrega es un <b>JWT</b> (<i>JSON Web Token</i>, <a href="https://www.rfc-editor.org/rfc/rfc7519" target="_blank" rel="noopener">RFC 7519</a>, se pronuncia «jot» en inglés): tres partes codificadas en Base64URL (una forma de escribir bytes como texto seguro para direcciones web) y separadas por puntos. La primera es la <b>cabecera</b>, que dice con qué algoritmo y con qué clave se firmó: <code>RS256</code> firma con un par de claves, una privada que solo tiene el emisor y una pública que cualquiera puede usar para verificar, y <code>HS256</code> firma con una sola clave compartida, la de juguete de la práctica. La segunda es el <b>cuerpo</b>, una lista de afirmaciones (<i>claims</i>) sobre la persona. La tercera es la <b>firma</b>, que el emisor calcula con su clave privada sobre las dos primeras.</p></div><figure class="fig fig-esquema" id="04-diagrama-2"><div class="lienzo"><svg viewBox="0 0 800 420" style="min-width:700px" role="img" aria-label="Anatomía de un token JWT: tres partes separadas por puntos (cabecera, cuerpo con los campos iss, sub, aud, exp y grupos, y firma) y las comprobaciones que hace quien lo recibe: emisor, audiencia y vigencia sobre el cuerpo, y firma contra las claves públicas del emisor">
+<defs><marker id="d42-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-red)"/></marker><marker id="d42-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-tra)"/></marker><marker id="d42-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-enl)"/></marker><marker id="d42-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-apl)"/></marker><marker id="d42-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-fis)"/></marker><marker id="d42-casa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--d-casa)"/></marker><marker id="d42-oper" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--d-oper)"/></marker><marker id="d42-inet" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--d-inet)"/></marker><marker id="d42-sis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--d-sis)"/></marker><marker id="d42-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<rect x="10" y="14" width="170" height="44" rx="10" class="c-fis"/>
+<text x="95" y="41" class="t t-s t-mono k-fis" text-anchor="middle">eyJhbGciOiJSUzI1NiJ9</text>
+<text x="185" y="44" class="t t-b" text-anchor="middle">.</text>
+<rect x="190" y="14" width="400" height="44" rx="10" class="c-red"/>
+<text x="390" y="41" class="t t-s t-mono k-red" text-anchor="middle">eyJpc3MiOiJodHRwczovL3Nzby5lbXByZXNhLi4u</text>
+<text x="595" y="44" class="t t-b" text-anchor="middle">.</text>
+<rect x="600" y="14" width="190" height="44" rx="10" class="c-enl"/>
+<text x="695" y="41" class="t t-s t-mono k-enl" text-anchor="middle">k3Xv9Qm…firma</text>
+<text x="95" y="80" class="t t-b k-fis" text-anchor="middle">1. Cabecera</text>
+<text x="390" y="80" class="t t-b k-red" text-anchor="middle">2. Cuerpo (los claims)</text>
+<text x="695" y="80" class="t t-b k-enl" text-anchor="middle">3. Firma</text>
+<rect x="10" y="92" width="170" height="150" rx="8" class="caja"/>
+<text x="20" y="114" class="t t-s t-mono" text-anchor="start">"alg": "RS256"</text>
+<text x="20" y="132" class="t t-s t-mono" text-anchor="start">"kid": "k-2026-12"</text>
+<text x="20" y="150" class="t t-s t-mono" text-anchor="start">"typ": "JWT"</text>
+<text x="20" y="176" class="t t-s t-m" text-anchor="start">alg: cómo se firmó;</text>
+<text x="20" y="191" class="t t-s t-m" text-anchor="start">kid: cuál clave del</text>
+<text x="20" y="206" class="t t-s t-m" text-anchor="start">JWKS verifica</text>
+<rect x="190" y="92" width="400" height="150" rx="8" class="caja"/>
+<text x="200" y="114" class="t t-s t-mono" text-anchor="start">"iss": "https://sso.empresa.ejemplo/realms/empresa"</text>
+<text x="200" y="135" class="t t-s t-mono" text-anchor="start">"sub": "f1c2…acue"</text>
+<text x="200" y="156" class="t t-s t-mono" text-anchor="start">"aud": "mcp-gateway"</text>
+<text x="200" y="177" class="t t-s t-mono" text-anchor="start">"exp": 1797105061</text>
+<text x="200" y="198" class="t t-s t-mono" text-anchor="start">"preferred_username": "acuellar"</text>
+<text x="200" y="219" class="t t-s t-mono" text-anchor="start">"groups": ["grp-ai-piloto"]</text>
+<rect x="600" y="92" width="190" height="150" rx="8" class="caja"/>
+<text x="610" y="114" class="t t-s" text-anchor="start">El emisor firma</text>
+<text x="610" y="129" class="t t-s" text-anchor="start">cabecera.cuerpo con</text>
+<text x="610" y="144" class="t t-s" text-anchor="start">su clave privada.</text>
+<text x="610" y="159" class="t t-s" text-anchor="start"></text>
+<text x="610" y="174" class="t t-s" text-anchor="start">Si alguien cambia</text>
+<text x="610" y="189" class="t t-s" text-anchor="start">un solo carácter,</text>
+<text x="610" y="204" class="t t-s" text-anchor="start">la firma ya no</text>
+<text x="610" y="219" class="t t-s" text-anchor="start">coincide.</text>
+<line x1="260" y1="242" x2="260" y2="296" class="ln" style="stroke:var(--c-red);stroke-width:1.6" marker-end="url(#d42-red)"/>
+<line x1="390" y1="242" x2="390" y2="296" class="ln" style="stroke:var(--c-red);stroke-width:1.6" marker-end="url(#d42-red)"/>
+<line x1="520" y1="242" x2="520" y2="296" class="ln" style="stroke:var(--c-red);stroke-width:1.6" marker-end="url(#d42-red)"/>
+<line x1="695" y1="242" x2="695" y2="296" class="ln" style="stroke:var(--c-enl);stroke-width:1.6" marker-end="url(#d42-enl)"/>
+<rect x="190" y="300" width="124" height="62" rx="10" class="c-red"/>
+<text x="252.0" y="327.0" class="t t-b k-red" text-anchor="middle">Emisor</text>
+<text x="252.0" y="344.0" class="t t-s" text-anchor="middle">iss = nuestro SSO</text>
+<rect x="328" y="300" width="124" height="62" rx="10" class="c-red"/>
+<text x="390.0" y="327.0" class="t t-b k-red" text-anchor="middle">Audiencia</text>
+<text x="390.0" y="344.0" class="t t-s" text-anchor="middle">aud = este servicio</text>
+<rect x="466" y="300" width="124" height="62" rx="10" class="c-red"/>
+<text x="528.0" y="327.0" class="t t-b k-red" text-anchor="middle">Vigencia</text>
+<text x="528.0" y="344.0" class="t t-s" text-anchor="middle">exp en el futuro</text>
+<rect x="600" y="300" width="190" height="62" rx="10" class="c-enl"/>
+<text x="695.0" y="327.0" class="t t-b k-enl" text-anchor="middle">Firma</text>
+<text x="695.0" y="344.0" class="t t-s" text-anchor="middle">con la clave pública del JWKS</text>
+<rect x="10" y="300" width="170" height="62" rx="10" class="caja" style="stroke-dasharray:6 5;stroke-width:1.6"/>
+<text x="95.0" y="327.0" class="t t-b" text-anchor="middle">Algoritmo</text>
+<text x="95.0" y="344.0" class="t t-s" text-anchor="middle">solo los aceptados (RS256)</text>
+<line x1="95" y1="242" x2="95" y2="296" class="ln ln-d" style="stroke:var(--muted);stroke-width:1.6" marker-end="url(#d42-muted)"/>
+<text x="400" y="396" class="t t-s t-m" text-anchor="middle">Si falla cualquiera de las cuatro comprobaciones, la petición se rechaza.</text>
+</svg></div><figcaption><b>Un JWT por dentro.</b> Arriba, el token completo como lo ve la red: tres bloques separados por puntos. Debajo de cada uno, lo que contiene: la cabecera con el algoritmo <code>RS256</code> y el identificador de la clave (<code>kid</code>); el cuerpo con los campos que importan a la plataforma (<code>iss</code>, <code>sub</code>, <code>aud</code>, <code>exp</code>, <code>preferred_username</code>, <code>groups</code>); y la firma. En la fila de abajo, las cuatro comprobaciones que hace quien recibe el token, cada una con el dato que mira y las flechas que salen de la parte del token que la alimenta.</figcaption></figure><div class="prose"><p>Un detalle que sorprende al principio: <b>un JWT no está cifrado</b>. Cualquiera que lo tenga puede leer su cuerpo, porque Base64URL es una codificación, no un secreto. Lo que lo protege es la firma, que impide <b>alterarlo</b> sin que se note. Por eso no se pone en un JWT nada que deba ser confidencial.</p><p>Los campos del cuerpo que la plataforma necesita:</p><div class="tbl"><table><thead><tr><th>Campo</th><th>Qué significa</th><th>Ejemplo</th></tr></thead><tbody><tr><td><code>iss</code> (<i>issuer</i>, emisor)</td><td>Quién firmó el token</td><td><code>https://sso.empresa.ejemplo/realms/empresa</code></td></tr><tr><td><code>sub</code> (<i>subject</i>, sujeto)</td><td>Identificador estable de la persona; no cambia aunque cambie su correo</td><td><code>f1c2…acue</code></td></tr><tr><td><code>aud</code> (<i>audience</i>, audiencia)</td><td>Para quién se emitió el token</td><td><code>mcp-gateway</code></td></tr><tr><td><code>exp</code> (<i>expiration</i>, expiración)</td><td>Instante en que deja de valer, en segundos desde 1970</td><td><code>1797105061</code></td></tr><tr><td><code>iat</code> (<i>issued at</i>)</td><td>Instante en que se emitió</td><td><code>1797104761</code></td></tr><tr><td><code>preferred_username</code></td><td>Usuario corporativo, para mostrar y para auditar</td><td><code>acuellar</code></td></tr><tr><td><code>groups</code></td><td>Grupos corporativos a los que pertenece</td><td><code>["grp-ai-piloto"]</code></td></tr></tbody></table></div><p>Quien recibe un token (la puerta MCP, la de administración o cualquier servicio que lo acepte) hace cuatro comprobaciones, y ninguna es opcional:</p><ol class="steps"><li><span><b>La firma.</b> Se verifica con la clave pública del emisor, que se descarga del <code>jwks_uri</code> (<i>JSON Web Key Set</i>, el conjunto de claves públicas) y se guarda en caché. El <code>kid</code> de la cabecera dice cuál de ellas usar. Una buena práctica es fijar de antemano los algoritmos aceptados (por ejemplo, solo <code>RS256</code>): hubo ataques históricos contra bibliotecas que aceptaban lo que el propio token declarara, incluso «ninguna firma».</span></li><li><span><b>El emisor.</b> <code>iss</code> debe ser exactamente el proveedor esperado. Un token válido de otro proveedor, quizá de un entorno de pruebas o de otro cliente, no entra.</span></li><li><span><b>La audiencia.</b> <code>aud</code> debe nombrar al servicio que lo recibe. Esta comprobación evita la confusión más común: un token emitido para la puerta MCP de negocio no debe servir en la puerta MCP de administración. El capítulo 6 muestra qué pasa cuando un servicio reenvía tokens a audiencias que no corresponden.</span></li><li><span><b>La expiración.</b> <code>exp</code> debe estar en el futuro. Los tokens de acceso duran minutos, a propósito: si alguien roba uno, vale poco tiempo.</span></li></ol><p>Como la validación es local, <b>no hay llamada al proveedor en cada petición</b>: eso hace al sistema rápido y le permite seguir funcionando si el proveedor tarda un poco. Tiene un costo que el resto del capítulo no pierde de vista: un token ya emitido sigue siendo válido hasta que vence, aunque la persona ya no trabaje en la empresa.</p><p>También conviene distinguir los tres tokens que entrega el paso ⑥. El <b>token de identidad</b> (<i>ID token</i>) es para el cliente: le dice quién se autenticó, y no se envía a las APIs. El <b>token de acceso</b> (<i>access token</i>) es el que se presenta a la puerta MCP, con su audiencia (<code>mcp-gateway</code>). La puerta de modelos no recibe ese token: recibe la <b>clave virtual</b> que el cliente obtiene después del login (capítulo 5). El <b>token de refresco</b> (<i>refresh token</i>) vive más tiempo y permite pedir nuevos tokens de acceso sin volver a pedir contraseña; se guarda con más cuidado (en el llavero del sistema operativo, no en un archivo de texto) y es lo primero que el proveedor invalida cuando una persona se da de baja. Los cuatro tipos de credencial de la plataforma, que incluyen estos, los ordena el capítulo 6.</p></div></section>
+<section><h2>Grupos y roles: de un grupo corporativo a los modelos, skills y agentes que recibe la persona</h2><div class="prose"><p>Un token dice que Adrián es <code>acuellar</code> y que pertenece a <code>grp-ai-piloto</code>. La plataforma convierte ese grupo en capacidades. Hacerlo con <b>grupos</b> y no persona por persona es lo que permite escalar de 8 desarrolladores a 800 empleados sin escribir una regla por empleado.</p></div><figure class="fig fig-comparacion" id="04-diagrama-3"><div class="lienzo"><svg viewBox="0 0 800 400" style="min-width:700px" role="img" aria-label="Tabla de grupos corporativos y lo que recibe cada uno: grp-ai-piloto recibe los tres modelos, skills de código y 50 dólares al mes; grp-atencion recibe enterprise-fast, el agente de atención y 15 dólares; grp-tecnicos, enterprise-fast, el agente de técnicos y 10 dólares; grp-finanzas, enterprise-fast y enterprise-reasoning, el agente de finanzas y 30 dólares; grp-plataforma-admin los tres modelos, los agentes administrativos y 100 dólares">
+<defs><marker id="d43-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-red)"/></marker><marker id="d43-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-tra)"/></marker><marker id="d43-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-enl)"/></marker><marker id="d43-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-apl)"/></marker><marker id="d43-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-fis)"/></marker><marker id="d43-casa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--d-casa)"/></marker><marker id="d43-oper" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--d-oper)"/></marker><marker id="d43-inet" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--d-inet)"/></marker><marker id="d43-sis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--d-sis)"/></marker><marker id="d43-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<rect x="20" y="12" width="760" height="40" rx="10" class="d-sis"/>
+<text x="400.0" y="37.0" class="t t-b k-sis" text-anchor="middle">Token de identidad: "groups": ["grp-atencion"]</text>
+<line x1="400" y1="52" x2="400" y2="76" class="ln" style="stroke:var(--d-sis);stroke-width:2" marker-end="url(#d43-sis)"/>
+<rect x="20" y="80" width="170" height="32" rx="10" class="c-red"/>
+<text x="105.0" y="101.0" class="t t-b k-red" text-anchor="middle">Grupo</text>
+<rect x="198" y="80" width="190" height="32" rx="10" class="c-tra"/>
+<text x="293.0" y="101.0" class="t t-b k-tra" text-anchor="middle">Modelos (alias)</text>
+<rect x="396" y="80" width="236" height="32" rx="10" class="c-enl"/>
+<text x="514.0" y="101.0" class="t t-b k-enl" text-anchor="middle">Skills y agentes</text>
+<rect x="640" y="80" width="140" height="32" rx="10" class="c-fis"/>
+<text x="710.0" y="101.0" class="t t-b k-fis" text-anchor="middle">Presupuesto</text>
+<rect x="20" y="122" width="170" height="40" rx="6" class="caja"/>
+<text x="105.0" y="147.0" class="t t-s t-mono" text-anchor="middle">grp-ai-piloto</text>
+<rect x="198" y="122" width="190" height="40" rx="6" class="caja"/>
+<text x="293.0" y="147.0" class="t t-s" text-anchor="middle">los tres</text>
+<rect x="396" y="122" width="236" height="40" rx="6" class="caja"/>
+<text x="514.0" y="147.0" class="t t-s" text-anchor="middle">skills de código + agente de código</text>
+<rect x="640" y="122" width="140" height="40" rx="6" class="caja"/>
+<text x="710.0" y="147.0" class="t t-s" text-anchor="middle">50 USD / mes</text>
+<rect x="20" y="172" width="170" height="40" rx="6" class="caja"/>
+<text x="105.0" y="197.0" class="t t-s t-mono" text-anchor="middle">grp-atencion</text>
+<rect x="198" y="172" width="190" height="40" rx="6" class="caja"/>
+<text x="293.0" y="197.0" class="t t-s" text-anchor="middle">enterprise-fast</text>
+<rect x="396" y="172" width="236" height="40" rx="6" class="caja"/>
+<text x="514.0" y="197.0" class="t t-s" text-anchor="middle">agente-atencion</text>
+<rect x="640" y="172" width="140" height="40" rx="6" class="caja"/>
+<text x="710.0" y="197.0" class="t t-s" text-anchor="middle">15 USD / mes</text>
+<rect x="20" y="222" width="170" height="40" rx="6" class="caja"/>
+<text x="105.0" y="247.0" class="t t-s t-mono" text-anchor="middle">grp-tecnicos</text>
+<rect x="198" y="222" width="190" height="40" rx="6" class="caja"/>
+<text x="293.0" y="247.0" class="t t-s" text-anchor="middle">enterprise-fast</text>
+<rect x="396" y="222" width="236" height="40" rx="6" class="caja"/>
+<text x="514.0" y="247.0" class="t t-s" text-anchor="middle">agente-tecnicos</text>
+<rect x="640" y="222" width="140" height="40" rx="6" class="caja"/>
+<text x="710.0" y="247.0" class="t t-s" text-anchor="middle">10 USD / mes</text>
+<rect x="20" y="272" width="170" height="40" rx="6" class="caja"/>
+<text x="105.0" y="297.0" class="t t-s t-mono" text-anchor="middle">grp-finanzas</text>
+<rect x="198" y="272" width="190" height="40" rx="6" class="caja"/>
+<text x="293.0" y="297.0" class="t t-s" text-anchor="middle">fast + reasoning</text>
+<rect x="396" y="272" width="236" height="40" rx="6" class="caja"/>
+<text x="514.0" y="297.0" class="t t-s" text-anchor="middle">agente-finanzas</text>
+<rect x="640" y="272" width="140" height="40" rx="6" class="caja"/>
+<text x="710.0" y="297.0" class="t t-s" text-anchor="middle">30 USD / mes</text>
+<rect x="20" y="322" width="170" height="40" rx="6" class="caja"/>
+<text x="105.0" y="347.0" class="t t-s t-mono" text-anchor="middle">grp-plataforma-admin</text>
+<rect x="198" y="322" width="190" height="40" rx="6" class="caja"/>
+<text x="293.0" y="347.0" class="t t-s" text-anchor="middle">los tres</text>
+<rect x="396" y="322" width="236" height="40" rx="6" class="caja"/>
+<text x="514.0" y="347.0" class="t t-s" text-anchor="middle">agentes administrativos</text>
+<rect x="640" y="322" width="140" height="40" rx="6" class="caja"/>
+<text x="710.0" y="347.0" class="t t-s" text-anchor="middle">100 USD / mes</text>
+<text x="400" y="388" class="t t-s t-m" text-anchor="middle">Un grupo, una fila: cambiar de grupo cambia todo lo de la fila, sin tocar a la persona.</text>
+</svg></div><figcaption><b>De grupo a capacidades.</b> Arriba, el campo <code>groups</code> del token de una persona de atención. Debajo, una fila por cada grupo de la empresa ficticia y, en columnas, lo que ese grupo recibe: modelos (alias), skills y agentes, y presupuesto mensual por persona. La plataforma lee la fila del grupo y aplica sus valores; ninguna regla menciona a una persona por su nombre.</figcaption></figure><div class="prose"><p>La asignación vive en un archivo versionado en el repositorio de la plataforma (el capítulo 8 muestra dónde), no en pantallas de configuración que nadie revisa. Una versión mínima:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln"># policies/access/groups.yaml: formato corporativo propuesto, no un estándar</span>
+<span class="ln">grupos:</span>
+<span class="ln">  grp-ai-piloto:</span>
+<span class="ln">    modelos: [enterprise-fast, enterprise-code, enterprise-reasoning]</span>
+<span class="ln">    presupuesto: policies/budgets/grp-ai-piloto.yml</span>
+<span class="ln">    agentes: [agente-codigo]</span>
+<span class="ln">  grp-atencion:</span>
+<span class="ln">    modelos: [enterprise-fast]</span>
+<span class="ln">    presupuesto: policies/budgets/grp-atencion.yml</span>
+<span class="ln">    agentes: [agente-atencion]</span>
+<span class="ln">  grp-finanzas:</span>
+<span class="ln">    modelos: [enterprise-fast, enterprise-reasoning]</span>
+<span class="ln">    presupuesto: policies/budgets/grp-finanzas.yml</span>
+<span class="ln">    agentes: [agente-finanzas]</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>El monto no se repite aquí: vive en un solo archivo por grupo (el del capítulo 1 es <code>policies/budgets/grp-ai-piloto.yml</code>, con las claves <code>presupuesto_mensual_usd</code> y <code>alerta_al_porcentaje</code>), y este archivo apunta a él. Es una versión mínima: faltan <code>grp-tecnicos</code> y <code>grp-plataforma-admin</code>, que siguen el mismo patrón.</p><p>Algunas decisiones de diseño que valen la pena escribir antes de que alguien pregunte:</p><ul><li><b>Grupos del directorio, no grupos de la plataforma.</b> El grupo <code>grp-ai-piloto</code> lo mantiene quien ya mantiene los grupos de la empresa. Así, cuando un jefe de área aprueba una solicitud, el cambio se hace en un solo lugar.</li><li><b>Qué pasa con quien está en dos grupos.</b> Hay que elegir una regla y documentarla. Una opción razonable: la persona recibe la unión de los modelos y el presupuesto del grupo que más le da, nunca la suma. Sin regla, la persona descubre un día que gasta el doble.</li><li><b>El límite del tamaño del token.</b> Entra ID, por ejemplo, entrega los grupos por su identificador (un GUID, <i>Globally Unique Identifier</i>, un identificador único, y no el nombre) y, cuando una persona pertenece a más de 200, no los incluye en el JWT: en su lugar avisa con un indicador de exceso (<i>group overage</i>) y hay que consultarlos por la API de Microsoft Graph. Dos defensas: filtrar para que el token lleve solo los grupos asignados a la aplicación, o usar <b>roles de aplicación</b> (<i>app roles</i>) que el token trae ya resueltos. Por eso conviene que los grupos de IA sean pocos y que la tabla de la plataforma traduzca los identificadores a nombres como <code>grp-ai-piloto</code>.</li><li><b>Roles y grupos no son lo mismo.</b> Un grupo agrupa personas (<code>grp-atencion</code>). Un <b>rol</b> (<i>role</i>) agrupa permisos (<code>modelos:usar</code>, <code>skills:publicar</code>). Un grupo recibe uno o más roles; así, cambiar lo que puede hacer «atención» es una edición, no cien.</li></ul><p>En este curso, además, los agentes tienen identidades propias y no pertenecen a grupos de personas: lo veremos con los agentes administrativos en el capítulo 13.</p></div></section>
+<section><h2>Alta de empleado (onboarding): lo que se crea y en qué orden</h2><div class="prose"><p>El alta de un empleado es el primer proceso de la plataforma que se vuelve skill operativo (capítulo 14), y es el mejor ejemplo de por qué el orden importa. Esta es la secuencia para Adrián, el empleado del primer hito:</p><ol class="steps"><li><span><b>Solicitud aprobada.</b> Su jefe aprueba el acceso al piloto. Queda una solicitud con nombre, grupo y fecha: es la evidencia de por qué existe la cuenta.</span></li><li><span><b>Identidad y grupo.</b> Recursos humanos o el equipo de plataforma habilitan a <code>acuellar</code> en el directorio y lo agregan a <code>grp-ai-piloto</code>. Con un directorio grande esto se automatiza con <b>SCIM</b> (<i>System for Cross-domain Identity Management</i>, <a href="https://www.rfc-editor.org/rfc/rfc7644" target="_blank" rel="noopener">RFC 7644</a>), un estándar para que el directorio avise a otros sistemas que una persona se creó, cambió o se fue.</span></li><li><span><b>Primer inicio de sesión.</b> Adrián ejecuta <code>empresa-ai login</code>: el flujo del diagrama 1, con segundo factor.</span></li><li><span><b>Clave virtual y presupuesto.</b> Con el token validado, <code>empresa-ai</code> le pide a la plataforma una clave virtual individual para <code>acuellar</code>, que se crea en la puerta de modelos con los modelos y el presupuesto de su grupo (50 USD al mes). Desde ahí, la puerta de modelos recibe esa clave y no el JWT; el JWT sirve para entrar y para la puerta MCP. La clave es el tema del capítulo 5; aquí solo importa que se crea <b>después</b> de comprobar la identidad, nunca antes.</span></li><li><span><b>Cliente sincronizado.</b> <code>empresa-ai sync</code> deja listo su cliente: configuración, skills asignados y conexión a la puerta MCP (capítulo 7).</span></li><li><span><b>Evento de auditoría.</b> Cada paso anterior deja un registro: quién lo pidió, quién lo ejecutó, cuándo y con qué resultado.</span></li></ol><p>Hay dos maneras de crear la clave del paso 4. En el <b>aprovisionamiento por solicitud</b>, un administrador la crea al hacer el alta. En el <b>aprovisionamiento al primer inicio de sesión</b> (<i>just-in-time</i>), la plataforma la crea sola la primera vez que un token válido de un miembro del grupo llega. La segunda es más cómoda y deja menos cuentas sin usar, pero tiene una consecuencia que aparece en la baja: <b>si la identidad sigue habilitada, la clave se vuelve a crear</b>.</p></div></section>
+<section><h2>Baja de empleado (offboarding): identidad, claves virtuales, conexiones, sesiones y lo que sigue válido hasta expirar</h2><div class="prose"><p>La baja es donde una plataforma de IA se prueba de verdad. Horacio Benítez, contratista de sistemas del grupo piloto, termina su contrato un viernes. ¿Qué tiene que dejar de funcionar, y cuándo?</p></div><figure class="fig fig-esquema" id="04-diagrama-4"><div class="lienzo"><svg viewBox="0 0 800 330" style="min-width:700px" role="img" aria-label="Dos carriles: el alta de un empleado en cinco pasos (solicitud aprobada, identidad y grupo, primer inicio de sesión, clave virtual con presupuesto, cliente sincronizado) y la baja en cinco pasos en el orden que corta primero lo que emite credenciales nuevas (deshabilitar identidad, cerrar sesiones, revocar claves virtuales, borrar conexiones del broker, quitar grupos y conservar auditoría)">
+<defs><marker id="d44-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-red)"/></marker><marker id="d44-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-tra)"/></marker><marker id="d44-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-enl)"/></marker><marker id="d44-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-apl)"/></marker><marker id="d44-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-fis)"/></marker><marker id="d44-casa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--d-casa)"/></marker><marker id="d44-oper" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--d-oper)"/></marker><marker id="d44-inet" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--d-inet)"/></marker><marker id="d44-sis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--d-sis)"/></marker><marker id="d44-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<text x="10" y="24" class="t t-xs t-b k-enl" text-anchor="start">ALTA (onboarding): de la solicitud al primer día de trabajo</text>
+<rect x="10" y="36" width="140" height="70" rx="10" class="d-casa"/>
+<text x="80.0" y="67.0" class="t t-b k-casa" text-anchor="middle">Solicitud</text>
+<text x="80.0" y="84.0" class="t t-s" text-anchor="middle">aprobada por el jefe</text>
+<line x1="150" y1="71" x2="170" y2="71" class="ln" style="stroke:var(--muted);stroke-width:2" marker-end="url(#d44-muted)"/>
+<circle cx="24" cy="46" r="10" class="d-casa"/>
+<text x="24" y="50" class="t t-s t-b k-casa" text-anchor="middle">1</text>
+<rect x="170" y="36" width="140" height="70" rx="10" class="d-sis"/>
+<text x="240.0" y="67.0" class="t t-b k-sis" text-anchor="middle">Identidad</text>
+<text x="240.0" y="84.0" class="t t-s" text-anchor="middle">usuario + grupo</text>
+<line x1="310" y1="71" x2="330" y2="71" class="ln" style="stroke:var(--muted);stroke-width:2" marker-end="url(#d44-muted)"/>
+<circle cx="184" cy="46" r="10" class="d-sis"/>
+<text x="184" y="50" class="t t-s t-b k-sis" text-anchor="middle">2</text>
+<rect x="330" y="36" width="140" height="70" rx="10" class="c-red"/>
+<text x="400.0" y="67.0" class="t t-b k-red" text-anchor="middle">Primer login</text>
+<text x="400.0" y="84.0" class="t t-s" text-anchor="middle">OIDC + MFA</text>
+<line x1="470" y1="71" x2="490" y2="71" class="ln" style="stroke:var(--muted);stroke-width:2" marker-end="url(#d44-muted)"/>
+<circle cx="344" cy="46" r="10" class="c-red"/>
+<text x="344" y="50" class="t t-s t-b k-red" text-anchor="middle">3</text>
+<rect x="490" y="36" width="140" height="70" rx="10" class="c-tra"/>
+<text x="560.0" y="67.0" class="t t-b k-tra" text-anchor="middle">Clave virtual</text>
+<text x="560.0" y="84.0" class="t t-s" text-anchor="middle">equipo + presupuesto</text>
+<line x1="630" y1="71" x2="650" y2="71" class="ln" style="stroke:var(--muted);stroke-width:2" marker-end="url(#d44-muted)"/>
+<circle cx="504" cy="46" r="10" class="c-tra"/>
+<text x="504" y="50" class="t t-s t-b k-tra" text-anchor="middle">4</text>
+<rect x="650" y="36" width="140" height="70" rx="10" class="c-enl"/>
+<text x="720.0" y="67.0" class="t t-b k-enl" text-anchor="middle">Cliente listo</text>
+<text x="720.0" y="84.0" class="t t-s" text-anchor="middle">empresa-ai sync</text>
+<circle cx="664" cy="46" r="10" class="c-enl"/>
+<text x="664" y="50" class="t t-s t-b k-enl" text-anchor="middle">5</text>
+<rect x="10" y="196" width="140" height="70" rx="10" class="d-sis"/>
+<text x="80.0" y="227.0" class="t t-b k-sis" text-anchor="middle">Deshabilitar</text>
+<text x="80.0" y="244.0" class="t t-s" text-anchor="middle">la identidad</text>
+<line x1="150" y1="231" x2="170" y2="231" class="ln" style="stroke:var(--muted);stroke-width:2" marker-end="url(#d44-muted)"/>
+<circle cx="24" cy="206" r="10" class="d-sis"/>
+<text x="24" y="210" class="t t-s t-b k-sis" text-anchor="middle">1</text>
+<rect x="170" y="196" width="140" height="70" rx="10" class="d-sis"/>
+<text x="240.0" y="227.0" class="t t-b k-sis" text-anchor="middle">Cerrar sesiones</text>
+<text x="240.0" y="244.0" class="t t-s" text-anchor="middle">refresh tokens</text>
+<line x1="310" y1="231" x2="330" y2="231" class="ln" style="stroke:var(--muted);stroke-width:2" marker-end="url(#d44-muted)"/>
+<circle cx="184" cy="206" r="10" class="d-sis"/>
+<text x="184" y="210" class="t t-s t-b k-sis" text-anchor="middle">2</text>
+<rect x="330" y="196" width="140" height="70" rx="10" class="c-tra"/>
+<text x="400.0" y="227.0" class="t t-b k-tra" text-anchor="middle">Revocar claves</text>
+<text x="400.0" y="244.0" class="t t-s" text-anchor="middle">virtuales de modelos</text>
+<line x1="470" y1="231" x2="490" y2="231" class="ln" style="stroke:var(--muted);stroke-width:2" marker-end="url(#d44-muted)"/>
+<circle cx="344" cy="206" r="10" class="c-tra"/>
+<text x="344" y="210" class="t t-s t-b k-tra" text-anchor="middle">3</text>
+<rect x="490" y="196" width="140" height="70" rx="10" class="c-fis"/>
+<text x="560.0" y="227.0" class="t t-b k-fis" text-anchor="middle">Borrar conexiones</text>
+<text x="560.0" y="244.0" class="t t-s" text-anchor="middle">del broker</text>
+<line x1="630" y1="231" x2="650" y2="231" class="ln" style="stroke:var(--muted);stroke-width:2" marker-end="url(#d44-muted)"/>
+<circle cx="504" cy="206" r="10" class="c-fis"/>
+<text x="504" y="210" class="t t-s t-b k-fis" text-anchor="middle">4</text>
+<rect x="650" y="196" width="140" height="70" rx="10" class="d-inet"/>
+<text x="720.0" y="227.0" class="t t-b k-inet" text-anchor="middle">Quitar grupos</text>
+<text x="720.0" y="244.0" class="t t-s" text-anchor="middle">y conservar auditoría</text>
+<circle cx="664" cy="206" r="10" class="d-inet"/>
+<text x="664" y="210" class="t t-s t-b k-inet" text-anchor="middle">5</text>
+<text x="10" y="184" class="t t-xs t-b k-sis" text-anchor="start">BAJA (offboarding): primero lo que emite credenciales nuevas, después lo que ya existe</text>
+<rect x="10" y="118" width="780" height="40" rx="8" class="caja" style="stroke-dasharray:6 5;stroke-width:1.6"/>
+<text x="400" y="143" class="t t-s" text-anchor="middle">Cada paso escribe un evento de auditoría: quién lo pidió, quién lo hizo, cuándo y con qué resultado</text>
+<rect x="10" y="276" width="780" height="40" rx="8" class="caja" style="stroke-dasharray:6 5;stroke-width:1.6"/>
+<text x="400" y="301" class="t t-s" text-anchor="middle">No se revoca a mano: el token de acceso ya emitido (vence en minutos) y el skill ya copiado</text>
+</svg></div><figcaption><b>Alta y baja en dos carriles.</b> El carril de arriba es el alta, de la solicitud al cliente listo, en cinco pasos. El de abajo es la baja, con el orden que recomienda el capítulo: primero se corta lo que <b>emite</b> credenciales nuevas (la identidad), después lo que ya existe (sesiones, claves virtuales, conexiones) y al final se limpian los grupos. Las dos franjas punteadas recuerdan que cada paso se audita y qué cosas no se pueden revocar a mano.</figcaption></figure><div class="prose"><p>Lo que hay que apagar, en orden:</p><ol class="steps"><li><span><b>Deshabilitar la identidad</b> en el proveedor. Es lo primero porque corta la fuente: sin identidad no hay inicios de sesión nuevos, ni tokens nuevos, ni claves virtuales reaprovisionadas.</span></li><li><span><b>Cerrar sesiones y revocar los tokens de refresco.</b> Así nadie puede renovar un token de acceso con el que Horacio ya tenía.</span></li><li><span><b>Revocar las claves virtuales</b> de la puerta de modelos. Si se hace antes del paso 1 y la identidad seguía habilitada, el aprovisionamiento automático emite una clave nueva que nadie vigila. El orden del laboratorio de abajo lo muestra.</span></li><li><span><b>Borrar las conexiones del broker</b>, las autorizaciones delegadas que Horacio dio a herramientas externas (el capítulo 6). Si no se revocan en el proveedor externo, su token de refresco puede seguir siendo válido por semanas.</span></li><li><span><b>Quitar los grupos</b> y <b>conservar la auditoría</b>, según la retención definida. Quitar los grupos es higiene: por sí solo no corta ningún acceso, pero deja limpios los reportes de uso y cuotas.</span></li></ol><p>Y quedan dos cosas que ninguna lista puede apagar:</p><ul><li><b>Los tokens de acceso ya emitidos</b> siguen siendo válidos hasta su <code>exp</code>, porque la puerta MCP los valida sin llamar al proveedor: hasta 5 minutos en el ejemplo. La clave virtual no tiene ese problema: se revoca y la puerta de modelos la rechaza al instante. Por eso los tokens duran minutos. Si el negocio exige corte inmediato, hay que renunciar a parte de la validación local (por ejemplo, consultar al proveedor con <b>introspección de token</b>, <i>token introspection</i>) para las operaciones más sensibles. Es un balance entre velocidad y rapidez de revocación, y lo decide Irene Castaño, de seguridad, con el SLO de revocación (<i>Service Level Objective</i>, la meta de confiabilidad; capítulo 19).</li><li><b>Lo que Horacio ya copió.</b> Un skill instalado en su portátil, o un archivo exportado, no se recoge desde el servidor. El capítulo 9 lo trata con calma: lo sensible va en servicios remotos, no en skills locales.</li></ul></div><div class="lab" id="04-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Baja de un empleado: qué acceso sigue vivo y por cuánto tiempo</h3></div><p class="hint">Reordena los pasos de la baja de Horacio, quita los que quieras y elige cuánto tiempo después miras el resultado. Prueba el «orden apresurado»: revoca la clave primero y mira por qué sigue viva a los 30 días.</p><style>
+[id="04-lab-2"] .c4l2-pasos{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+[id="04-lab-2"] .c4l2-pasos li{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);font:500 .88rem var(--f-display)}
+[id="04-lab-2"] .c4l2-pasos li.off{opacity:.5}
+[id="04-lab-2"] .c4l2-pasos .n{font:700 .8rem var(--f-mono);color:var(--accent);min-width:1.4em}
+[id="04-lab-2"] .c4l2-pasos small{display:block;color:var(--muted);font-weight:500}
+[id="04-lab-2"] .c4l2-mv button{padding:2px 8px;min-width:34px}
+[id="04-lab-2"] .c4l2-t{width:100%;border-collapse:collapse;font:500 .84rem var(--f-display)}
+[id="04-lab-2"] .c4l2-t th,[id="04-lab-2"] .c4l2-t td{padding:5px 6px;border-bottom:1px solid var(--line);text-align:center}
+[id="04-lab-2"] .c4l2-t th:first-child,[id="04-lab-2"] .c4l2-t td:first-child{text-align:left}
+[id="04-lab-2"] .c4l2-t td.v{color:var(--warm);font-weight:700;background:var(--warm-soft)}
+[id="04-lab-2"] .c4l2-t td.m{color:var(--good);background:var(--good-soft)}
+[id="04-lab-2"] .c4l2-t th button{padding:2px 6px;font-size:.78rem}
+[id="04-lab-2"] .c4l2-t td.sel{outline:2px solid var(--accent);outline-offset:-2px}
+[id="04-lab-2"] .c4l2-t .sub{display:block;color:var(--muted);font-weight:500;font-size:.76rem}
+[id="04-lab-2"] .c4l2-scroll{overflow-x:auto}
+</style>
+<ol class="c4l2-pasos" id="c4l2-pasos"></ol>
+<div class="btns">
+  <button type="button" id="c4l2-rec">Orden recomendado</button>
+  <button type="button" id="c4l2-mal">Un orden apresurado</button>
+</div>
+<div class="c4l2-scroll"><table class="c4l2-t" id="c4l2-t" aria-label="Accesos que siguen vivos según el tiempo transcurrido"></table></div>
+<div class="readout texto" id="c4l2-out" aria-live="polite"></div></div><div class="caso"><b>Un caso real</b><p>Cuando un operador FTTH (fibra hasta el hogar, <i>Fiber To The Home</i>) de la región revisa las cuentas de servicio de sus sistemas internos, un hallazgo habitual son credenciales creadas a mano para «una prueba rápida» y guardadas en scripts, fuera del flujo de bajas de recursos humanos: siguen activas mucho después de que su dueño cambió de área o se fue. No hace falta un ataque para que sea un problema, porque nadie sabe de quién es ni qué puede hacer. La corrección es una regla más que una herramienta: ninguna credencial existe sin un dueño humano registrado, y la baja de una persona revoca todo lo que figura a su nombre. Es la razón por la que en esta plataforma las claves son individuales y nacen de una identidad.</p></div><div class="ml"><b>En la práctica</b><p><b>La baja de un viernes.</b> Irene Castaño recibe el aviso de que el contrato de Horacio termina hoy. Abre el skill <code>employee-offboarding</code> (capítulo 14) y el agente de seguridad le muestra la lista del laboratorio, con una columna que le interesa más que las demás: «sigue vivo hasta». Ella confirma el orden, aprueba el paso de mayor impacto (borrar las conexiones) y revisa que el registro de auditoría muestre los cinco pasos con su hora. Su clave virtual ya se revocó al instante; su token de acceso expira solo, cinco minutos después. Lo que ella anota en el acta no es «todo revocado», sino «todo lo revocable, revocado; lo copiado, fuera de alcance, y por eso el skill de arquitectura no contiene nada sensible».</p></div></section>
+<section><h2>Práctica: decodificar un JWT de ejemplo y leer sus campos</h2><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Fabrica un JWT, léelo por dentro y rómpelo de cuatro maneras</h3></div><p>Vas a correr un programa de Python sin bibliotecas externas que fabrica un token de ejemplo firmado con HS256 (una clave compartida de juguete: en producción la firma es RS256, con clave pública), lo lee sin verificar y después lo verifica con las cuatro comprobaciones de la sección. No usa red ni claves reales, y el token nunca sale de tu computadora. Necesitas Python 3.8 o más reciente. Guarda este programa como <code>jwt_lectura.py</code>:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">"""Fabrica y lee un JWT de ejemplo con la biblioteca estándar de Python (sin red, sin claves reales).</span>
+<span class="ln"></span>
+<span class="ln">Uso: python jwt_lectura.py</span>
+<span class="ln">"""</span>
+<span class="ln">import base64</span>
+<span class="ln">import hashlib</span>
+<span class="ln">import hmac</span>
+<span class="ln">import json</span>
+<span class="ln">import sys</span>
+<span class="ln">import time</span>
+<span class="ln"></span>
+<span class="ln">sys.stdout.reconfigure(encoding="utf-8")   # para que Windows muestre bien las tildes</span>
+<span class="ln"></span>
+<span class="ln">SECRETO = b"clave-de-juguete-solo-para-esta-practica"   # en producción la firma es RS256 con clave pública</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def b64(datos: bytes) -&gt; str:</span>
+<span class="ln">    return base64.urlsafe_b64encode(datos).rstrip(b"=").decode()</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def deb64(texto: str) -&gt; bytes:</span>
+<span class="ln">    return base64.urlsafe_b64decode(texto + "=" * (-len(texto) % 4))</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def fabricar(claims: dict) -&gt; str:</span>
+<span class="ln">    cabecera = {"alg": "HS256", "typ": "JWT"}</span>
+<span class="ln">    cuerpo = b64(json.dumps(cabecera).encode()) + "." + b64(json.dumps(claims).encode())</span>
+<span class="ln">    firma = hmac.new(SECRETO, cuerpo.encode(), hashlib.sha256).digest()</span>
+<span class="ln">    return cuerpo + "." + b64(firma)</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def verificar(token: str, emisor: str, audiencia: str) -&gt; dict:</span>
+<span class="ln">    cabecera_b64, cuerpo_b64, firma_b64 = token.split(".")</span>
+<span class="ln">    esperada = hmac.new(SECRETO, f"{cabecera_b64}.{cuerpo_b64}".encode(), hashlib.sha256).digest()</span>
+<span class="ln">    if not hmac.compare_digest(esperada, deb64(firma_b64)):</span>
+<span class="ln">        raise ValueError("firma inválida: el token fue alterado")</span>
+<span class="ln">    claims = json.loads(deb64(cuerpo_b64))</span>
+<span class="ln">    if claims["iss"] != emisor:</span>
+<span class="ln">        raise ValueError(f"emisor inesperado: {claims['iss']}")</span>
+<span class="ln">    if claims["aud"] != audiencia:</span>
+<span class="ln">        raise ValueError(f"audiencia equivocada: el token es para «{claims['aud']}», no para «{audiencia}»")</span>
+<span class="ln">    if claims["exp"] &lt;= time.time():</span>
+<span class="ln">        raise ValueError("token vencido")</span>
+<span class="ln">    return claims</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">ahora = int(time.time())</span>
+<span class="ln">claims = {</span>
+<span class="ln">    "iss": "https://sso.empresa.ejemplo/realms/empresa",</span>
+<span class="ln">    "sub": "f1c2a7d4-0000-4000-8000-00000000acue",</span>
+<span class="ln">    "aud": "mcp-gateway",</span>
+<span class="ln">    "preferred_username": "acuellar",</span>
+<span class="ln">    "email": "acuellar@empresa.ejemplo",</span>
+<span class="ln">    "groups": ["grp-ai-piloto"],</span>
+<span class="ln">    "iat": ahora,</span>
+<span class="ln">    "exp": ahora + 300,</span>
+<span class="ln">}</span>
+<span class="ln">token = fabricar(claims)</span>
+<span class="ln">print("TOKEN:", token, "\n")</span>
+<span class="ln"></span>
+<span class="ln"># 1. Leer sin verificar: cualquiera puede hacerlo, el contenido NO está cifrado</span>
+<span class="ln">cab_b64, cuerpo_b64, _ = token.split(".")</span>
+<span class="ln">print("Cabecera:", json.loads(deb64(cab_b64)))</span>
+<span class="ln">print("Cuerpo:  ", json.dumps(json.loads(deb64(cuerpo_b64)), indent=2, ensure_ascii=False))</span>
+<span class="ln"></span>
+<span class="ln"># 2. Verificar de verdad: firma, emisor, audiencia y expiración</span>
+<span class="ln">EMISOR = "https://sso.empresa.ejemplo/realms/empresa"</span>
+<span class="ln">print("\nCaso 1, token correcto:", verificar(token, EMISOR, "mcp-gateway")["preferred_username"], "entra")</span>
+<span class="ln">casos = {</span>
+<span class="ln">    "Caso 2, audiencia equivocada (otro servicio)": lambda: verificar(token, EMISOR, "admin-mcp-gateway"),</span>
+<span class="ln">    "Caso 3, emisor falso": lambda: verificar(fabricar({**claims, "iss": "https://sso.falso.ejemplo/realms/empresa"}), EMISOR, "mcp-gateway"),</span>
+<span class="ln">    "Caso 4, vencido": lambda: verificar(fabricar({**claims, "exp": ahora - 10}), EMISOR, "mcp-gateway"),</span>
+<span class="ln">}</span>
+<span class="ln">partes = token.split(".")</span>
+<span class="ln">alterado = {**claims, "groups": ["grp-plataforma-admin"]}                      # el atacante se ascendió</span>
+<span class="ln">partes[1] = b64(json.dumps(alterado).encode())</span>
+<span class="ln">casos["Caso 5, cuerpo alterado (se ascendió a admin)"] = lambda: verificar(".".join(partes), EMISOR, "mcp-gateway")</span>
+<span class="ln">for nombre, intento in casos.items():</span>
+<span class="ln">    try:</span>
+<span class="ln">        intento()</span>
+<span class="ln">        print(nombre, "-&gt; ENTRÓ (esto sería un fallo grave)")</span>
+<span class="ln">    except ValueError as error:</span>
+<span class="ln">        print(nombre, "-&gt; rechazado:", error)</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 83 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Córrelo:</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python jwt_lectura.py</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 jwt_lectura.py</code><button type="button" class="copiar">Copiar</button></div></div></div><p>Después, copia la línea <code>TOKEN:</code> completa y decodifica solo su segunda parte, sin ningún programa, para comprobar que no está cifrada:</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python -c "import base64,sys; p=sys.argv[1].split('.')[1]; print(base64.urlsafe_b64decode(p+'='*(-len(p)%4)).decode())" PEGA_AQUI_EL_TOKEN</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 -c "import base64,sys; p=sys.argv[1].split('.')[1]; print(base64.urlsafe_b64decode(p+'='*(-len(p)%4)).decode())" PEGA_AQUI_EL_TOKEN</code><button type="button" class="copiar">Copiar</button></div></div></div><p><b>Qué observar:</b> el cuerpo se lee completo sin ninguna clave: un JWT firmado no es un JWT secreto. El caso 1 entra; los casos 2, 3 y 4 caen cada uno por una comprobación distinta (audiencia, emisor, expiración); y el caso 5, donde «Adrián» se ascendió a <code>grp-plataforma-admin</code> editando el cuerpo, cae por la firma, porque el cuerpo ya no coincide con ella. Para ver el vencimiento de verdad, cambia <code>ahora + 300</code> por <code>ahora + 5</code> y agrega <code>time.sleep(6)</code> justo antes del comentario <code># 2. Verificar de verdad</code>: el programa se detendrá en el caso 1 con el error «token vencido» sin tocar nada más. En producción, <code>fabricar</code> no existe en la puerta: solo <code>verificar</code>, con la clave pública del emisor.</p></div></section>
+<section><h2>El principio</h2><div class="prose"><p><b>Toda acción en la plataforma empieza con una identidad individual verificada.</b> Sin esa identidad no hay clave virtual, ni conexión a una herramienta, ni auditoría que diga quién hizo qué. El proveedor dice quién es la persona, los grupos dicen qué recibe, y cada puerta decide por su cuenta si la credencial que le presentan es válida: el token en la puerta MCP, la clave virtual en la de modelos. En el capítulo 5 sigue la puerta que recibe esa identidad y la convierte en modelos, cuotas y costos.</p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>¿Cuál es la diferencia entre OAuth 2.0 y OpenID Connect?</summary><p>OAuth 2.0 resuelve la autorización delegada: da a una aplicación un token de acceso con alcance. OpenID Connect agrega la autenticación: un token de identidad que dice quién se autenticó. OAuth responde qué puede hacer la aplicación; OIDC, quién es la persona.</p></details><details><summary>¿Para qué sirven el verificador y el desafío de PKCE?</summary><p>Para que quien robe el código de autorización en el navegador no pueda cambiarlo por tokens: el proveedor exige el verificador, que solo conoce el cliente que inició el flujo, y comprueba que su hash coincide con el desafío enviado al principio.</p></details><details><summary>Un token válido llega a la puerta MCP de negocio, pero fue emitido para otro servicio, como la puerta de administración. ¿Qué comprobación lo rechaza y por qué importa?</summary><p>La de la audiencia (<code>aud</code>). Importa porque, sin ella, un servicio podría reutilizar los tokens emitidos para otro y ampliar su alcance sin que nadie lo haya autorizado.</p></details><details><summary>¿Por qué un JWT firmado se puede leer sin ninguna clave, y por qué eso no es un problema?</summary><p>Porque la firma garantiza integridad (nadie lo alteró), no confidencialidad. No es un problema mientras no se coloquen en el cuerpo datos que deban ser secretos.</p></details><details><summary>En la baja de un empleado, ¿por qué se deshabilita la identidad antes de revocar la clave virtual?</summary><p>Porque, con aprovisionamiento al primer inicio de sesión, una identidad habilitada puede obtener una clave virtual nueva después de que se revocó la anterior, y esa clave nadie la vigila.</p></details><details><summary>Un token de acceso dura 5 minutos. ¿Qué acceso del empleado dado de baja sigue vivo hasta cinco minutos después, aunque la identidad ya esté deshabilitada?</summary><p>El del token de acceso ya emitido, porque la puerta MCP lo valida localmente sin consultar al proveedor; la clave virtual, en cambio, ya se revocó al instante. Para cortarlo antes habría que consultar al proveedor en cada petición (introspección), con el costo en velocidad.</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es el «flujo implícito» de OAuth y por qué se dejó de recomendar en favor del código con PKCE?<small>Pista: busca «OAuth 2.0 Security Best Current Practice implicit grant».</small></li><li>¿Qué diferencia hay entre OpenID Connect y SAML 2.0, y por qué muchas empresas todavía usan los dos?<small>Pista: busca «OIDC vs SAML».</small></li><li>¿Qué diferencia hay entre firmar un JWT con una clave compartida (HS256) y con un par de claves (RS256), y por qué un servicio que solo valida debería tener únicamente la clave pública?<small>Pista: busca «JWT HS256 vs RS256 which to use».</small></li><li>¿Qué es la rotación de claves de firma (<code>kid</code>) y cómo se cambian las claves del proveedor sin romper a los clientes?<small>Pista: busca «JWKS key rotation».</small></li><li>¿Qué operaciones y endpoints define SCIM 2.0 para crear, modificar y deshabilitar usuarios y grupos?<small>Pista: busca «SCIM 2.0 <a href="https://www.rfc-editor.org/rfc/rfc7644" target="_blank" rel="noopener">RFC 7644</a> provisioning».</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://openid.net/specs/openid-connect-core-1_0.html" target="_blank" rel="noopener">OpenID Connect Core 1.0 <small>la especificación de OIDC, en inglés</small></a><a class="vid" href="https://www.rfc-editor.org/rfc/rfc7519" target="_blank" rel="noopener">RFC 7519: JSON Web Token <small>la definición del JWT, con sus campos registrados, en inglés</small></a><a class="vid" href="https://www.rfc-editor.org/rfc/rfc7636" target="_blank" rel="noopener">RFC 7636: PKCE <small>el mecanismo del verificador y el desafío, en inglés</small></a><a class="vid" href="https://www.keycloak.org/" target="_blank" rel="noopener">Keycloak <small>documentación del proveedor de identidad de código abierto usado como ejemplo, en inglés</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const $=s=>document.querySelector(s);
+  const P={emp:{x:50,n:'Empleado',s:'navegador',c:'--d-casa',f:'--d-casa-s'},cli:{x:150,n:'Cliente',s:'empresa-ai',c:'--c-red',f:'--c-red-s'},idp:{x:250,n:'Identidad',s:'Keycloak',c:'--d-sis',f:'--d-sis-s'},gw:{x:350,n:'Puerta',s:'MCP',c:'--c-tra',f:'--c-tra-s'}};
+  const g=$('#c4l1-nodos'),ns='http://www.w3.org/2000/svg';
+  Object.values(P).forEach(v=>{
+    const e=document.createElementNS(ns,'g');e.setAttribute('class','c4l1-p');
+    e.innerHTML=`<line class="c4l1-v" x1="${v.x}" y1="52" x2="${v.x}" y2="215"/><rect x="${v.x-42}" y="6" width="84" height="44" rx="8" style="stroke:var(${v.c});fill:var(${v.f})"/><text x="${v.x}" y="25" text-anchor="middle">${v.n}</text><text class="s" x="${v.x}" y="40" text-anchor="middle">${v.s}</text>`;
+    g.appendChild(e);v.el=e;
+  });
+  const S=[
+    {de:'emp',a:'cli',t:'Empieza el inicio de sesión',m:'El empleado ejecuta <code>empresa-ai login</code>. El cliente inventa un <b>code_verifier</b> secreto, calcula su <b>code_challenge</b> (el hash SHA-256) y un <b>state</b> al azar.',c:[['El verificador nunca sale del cliente en este paso',1]]},
+    {de:'cli',a:'idp',t:'Abre la página de autenticación',m:'El cliente abre el navegador en <code>/auth?response_type=code&amp;client_id=empresa-ai&amp;redirect_uri=http://127.0.0.1:8123/cb&amp;scope=openid&amp;state=…&amp;code_challenge=…&amp;code_challenge_method=S256</code>.',c:[['El proveedor comprueba que <b>redirect_uri</b> esté registrada para este cliente','redirect']]},
+    {de:'idp',a:'emp',t:'El empleado se autentica',m:'El proveedor muestra su pantalla: usuario, contraseña y segundo factor. La contraseña viaja al proveedor, nunca al cliente ni a la puerta.',c:[['Usuario, contraseña y MFA correctos',1]]},
+    {de:'idp',a:'cli',t:'Redirige con un código de un solo uso',m:'El navegador vuelve a <code>http://127.0.0.1:8123/cb?code=…&amp;state=…</code>. El <b>code</b> vive menos de un minuto y sirve una sola vez; no es un token.',c:[['El código viaja por el navegador: puede ser robado',1]]},
+    {de:'cli',a:'idp',t:'Cambia el código por tokens',m:'Primero el cliente compara el <b>state</b> recibido con el que envió. Después hace <code>POST /token</code> con el code y el <b>code_verifier</b>, por un canal directo.',c:[['El state recibido es igual al enviado','state']]},
+    {de:'idp',a:'cli',t:'Entrega los tokens',m:'El proveedor calcula SHA-256 del verificador y lo compara con el challenge del paso 2. Si coincide, entrega <b>id_token</b>, <b>access_token</b> y <b>refresh_token</b>.',c:[['SHA-256(verifier) es igual al challenge','verifier'],['El código no estaba usado ni vencido',1]]},
+    {de:'cli',a:'gw',t:'Llama a la puerta MCP con el access token',m:'<code>Authorization: Bearer eyJ…</code> en cada llamada a <code>https://mcp.empresa.ejemplo/mcp</code>. La puerta de modelos, en cambio, recibe la clave virtual del cliente.',c:[['Es el único dato que la puerta recibe del cliente',1]]},
+    {de:'gw',a:'idp',t:'Obtiene las claves públicas',m:'La puerta descarga (y guarda en caché) el JWKS del proveedor: las claves públicas que verifican sus firmas. No llama al proveedor en cada petición.',c:[['El JWKS sale de la dirección del emisor configurado',1]]},
+    {de:'gw',a:'cli',t:'Valida el token y responde',m:'La puerta valida el token localmente y, si todo está bien, atiende la petición.',c:[['Firma válida con una clave del JWKS','firma'],['<b>iss</b> es nuestro Keycloak',1],['<b>aud</b> es esta puerta','aud'],['<b>exp</b> todavía no pasó','exp']]}
+  ];
+  const MSG={redirect:'El proveedor responde «Invalid parameter: redirect_uri» y no muestra el login. Evita que un código de acceso se entregue a una dirección ajena.',state:'El cliente descarta la respuesta: alguien intentó inyectar un código que este inicio de sesión no pidió (ataque CSRF).',verifier:'El proveedor responde invalid_grant. Con el código robado el atacante no puede pedir tokens: le falta el verificador, que nunca salió del cliente.',firma:'La puerta responde 401: la firma no se verifica con ninguna clave del JWKS. Un token fabricado por un tercero no entra.',aud:'La puerta responde 401: el token es válido pero fue emitido para otro servicio. Aceptarlo permitiría reutilizar tokens entre sistemas.',exp:'La puerta responde 401: el token venció. El cliente debe usar el refresh token o pedir un inicio de sesión nuevo.'};
+  const QUE={cli:'cliente',idp:'proveedor',gw:'puerta',emp:'empleado'};
+  let i=0;
+  function fallo(){return $('#c4l1-fallo').value;}
+  function falla(k){return fallo()!=='nada'&&S[k].c.some(c=>c[1]===fallo());}
+  function limite(){for(let k=0;k<S.length;k++)if(falla(k))return k;return S.length-1;}
+  function pintar(){
+    const k=Math.min(i,limite()),s=S[k],rot=$('#c4l1-rot');
+    Object.values(P).forEach(v=>v.el.classList.remove('on'));
+    P[s.de].el.classList.add('on');P[s.a].el.classList.add('on');
+    const fl=$('#c4l1-flecha'),y=70+k*16.5;
+    fl.setAttribute('x1',P[s.de].x);fl.setAttribute('x2',P[s.a].x+(P[s.a].x>P[s.de].x?-4:4));fl.setAttribute('y1',y);fl.setAttribute('y2',y);fl.setAttribute('visibility','visible');
+    rot.textContent='Paso '+(k+1)+' de '+S.length;
+    const mal=falla(k);
+    $('#c4l1-out').innerHTML=`<span class="c4l1-qu">${s.t}</span><p class="c4l1-msg" style="margin:8px 0 0">${s.m}</p>`+(mal?`<p class="warn" style="margin:8px 0 0">${MSG[fallo()]}</p><p style="margin:4px 0 0"><b>El flujo se detiene aquí.</b> Ninguna credencial llegó a usarse.</p>`:'');
+    $('#c4l1-chk').innerHTML=s.c.map(c=>{const bad=mal&&c[1]===fallo();return `<li class="${bad?'mal':'ok'}">${bad?'✗':'✓'} ${c[0]}</li>`;}).join('');
+    const log=$('#c4l1-log');log.innerHTML='';
+    for(let j=0;j<=k;j++){const li=document.createElement('li');const m=falla(j);if(m)li.className='mal';li.textContent=(QUE[S[j].de])+' → '+(QUE[S[j].a])+' · '+S[j].t+(m?' · RECHAZADO':'');log.appendChild(li);}
+    $('#c4l1-atras').disabled=k===0;
+    $('#c4l1-sig').disabled=k>=limite();
+    i=k;
+  }
+  $('#c4l1-sig').onclick=()=>{i++;pintar();};
+  $('#c4l1-atras').onclick=()=>{i=Math.max(0,i-1);pintar();};
+  $('#c4l1-reini').onclick=()=>{i=0;pintar();};
+  $('#c4l1-fallo').onchange=()=>{i=0;pintar();};
+  pintar();
+})();
+</script>
+<script>
+(function(){
+  const $=s=>document.querySelector(s);
+  const PASOS={
+    id:{n:'Deshabilitar la identidad',s:'Keycloak: usuario deshabilitado'},
+    ses:{n:'Cerrar sesiones',s:'Keycloak: sesiones y refresh tokens'},
+    key:{n:'Revocar claves virtuales',s:'LiteLLM: clave de modelos de Horacio'},
+    con:{n:'Borrar conexiones',s:'Broker: revoca el acceso delegado'},
+    grp:{n:'Quitar de los grupos',s:'Directorio: grp-ai-piloto'}
+  };
+  let orden=['id','ses','key','con','grp'],activo={id:1,ses:1,key:1,con:1,grp:1};
+  const TIEMPOS=[[1,'1 min'],[5,'5 min'],[30,'30 min'],[120,'2 h'],[1440,'1 día'],[43200,'30 días']];
+  let col=2;
+  // Cada acceso devuelve el minuto en que muere (Infinity si nadie lo corta) y una nota.
+  function muerte(k,pos){
+    const m=x=>pos(x)==null?null:pos(x)+1;
+    const idm=m('id'),sesm=m('ses'),keym=m('key'),conm=m('con');
+    switch(k){
+      case 'login':return {d:idm==null?Infinity:idm,nota:idm==null?'La identidad sigue habilitada: puede iniciar sesión de nuevo':''};
+      case 'refresh':{const c=[idm,sesm].filter(x=>x!=null);return {d:c.length?Math.min(...c):Infinity,nota:c.length?'':'Nadie cerró sus sesiones ni deshabilitó la identidad'};}
+      case 'access':return {d:5,nota:'Vence solo, hasta 5 min: ningún paso lo corta antes. La clave virtual, en cambio, se revoca al instante'};
+      case 'key':
+        if(keym==null)return {d:Infinity,nota:'Nadie revocó la clave virtual'};
+        if(idm==null||idm>keym)return {d:Infinity,nota:'Se revocó la clave antes de cerrar la identidad: el aprovisionamiento automático emite otra al iniciar sesión, y esa nadie la revoca'};
+        return {d:keym,nota:''};
+      case 'con':return {d:conm==null?Infinity:conm,nota:conm==null?'El refresh token del proveedor sigue válido hasta que el proveedor lo venza':''};
+      case 'grp':return {d:pos('grp')==null?Infinity:pos('grp')+1,nota:'Higiene del directorio: por sí sola esta pertenencia no da acceso, pero ensucia cuotas y reportes'};
+      case 'copia':return {d:Infinity,nota:'Un skill o archivo ya copiado en el portátil no se puede recoger: lo sensible debe vivir en servicios remotos'};
+    }
+  }
+  const ACC=[['login','Iniciar sesión de nuevo (SSO)'],['refresh','Sesión y refresh token'],['access','Token de acceso ya emitido (puerta MCP)'],['key','Clave virtual de modelos'],['con','Conexión a una herramienta externa'],['grp','Pertenencia a grupos'],['copia','Skills y archivos copiados en el portátil']];
+  function pintarPasos(){
+    const ol=$('#c4l2-pasos');ol.innerHTML='';
+    orden.forEach((k,i)=>{
+      const li=document.createElement('li');if(!activo[k])li.className='off';
+      li.innerHTML=`<span class="n">${activo[k]?orden.slice(0,i).filter(x=>activo[x]).length+1:'—'}</span><label style="display:grid;grid-template-columns:auto 1fr;gap:8px;align-items:center"><input type="checkbox" ${activo[k]?'checked':''} data-k="${k}" aria-label="Ejecutar: ${PASOS[k].n}"><span>${PASOS[k].n}<small>${PASOS[k].s}</small></span></label><span class="c4l2-mv"><button type="button" data-up="${i}" aria-label="Subir ${PASOS[k].n}">▲</button> <button type="button" data-dn="${i}" aria-label="Bajar ${PASOS[k].n}">▼</button></span>`;
+      ol.appendChild(li);
+    });
+  }
+  function pos(k){if(!activo[k])return null;return orden.filter(x=>activo[x]).indexOf(k);}
+  function pintarTabla(){
+    let h='<tr><th>Acceso de Horacio</th>'+TIEMPOS.map((t,j)=>`<th><button type="button" data-c="${j}" aria-pressed="${j===col}">${t[1]}</button></th>`).join('')+'</tr>';
+    ACC.forEach(([k,n])=>{
+      const r=muerte(k,pos);
+      h+=`<tr><td>${n}<span class="sub">${r.d===Infinity?'sigue vivo':'se corta en el minuto '+r.d}</span></td>`+TIEMPOS.map((t,j)=>{const vivo=t[0]<r.d;return `<td class="${vivo?'v':'m'}${j===col?' sel':''}">${vivo?'VIVO':'cortado'}</td>`;}).join('')+'</tr>';
+    });
+    $('#c4l2-t').innerHTML=h;
+    const T=TIEMPOS[col][0];
+    const vivos=ACC.filter(([k])=>T<muerte(k,pos).d&&k!=='grp');
+    const notas=ACC.filter(([k])=>T<muerte(k,pos).d).map(([k,n])=>`<li><b>${n}.</b> ${muerte(k,pos).nota||'Todavía no se alcanzó a cortar.'}</li>`).join('');
+    $('#c4l2-out').innerHTML=`<p class="big">A los ${TIEMPOS[col][1]}, ${vivos.length===0?'no queda ningún acceso vivo.':vivos.length+(vivos.length===1?' acceso sigue':' accesos siguen')+' vivo'+(vivos.length===1?'':'s')+'.'}</p>`+(notas?`<ul style="margin:6px 0 0;padding-left:18px">${notas}</ul>`:'')+`<p style="margin:8px 0 0">La auditoría de Horacio se conserva siempre, según la retención definida. Nunca es un paso de la lista.</p>`;
+  }
+  function todo(){pintarPasos();pintarTabla();}
+  $('#c4l2-pasos').addEventListener('click',e=>{
+    const b=e.target.closest('button');if(!b)return;
+    if(b.dataset.up!=null){const i=+b.dataset.up;if(i>0){[orden[i-1],orden[i]]=[orden[i],orden[i-1]];}}
+    if(b.dataset.dn!=null){const i=+b.dataset.dn;if(i<orden.length-1){[orden[i+1],orden[i]]=[orden[i],orden[i+1]];}}
+    todo();
+  });
+  $('#c4l2-pasos').addEventListener('change',e=>{const k=e.target.dataset.k;if(k){activo[k]=e.target.checked?1:0;todo();}});
+  $('#c4l2-t').addEventListener('click',e=>{const b=e.target.closest('button[data-c]');if(b){col=+b.dataset.c;pintarTabla();}});
+  $('#c4l2-rec').onclick=()=>{orden=['id','ses','key','con','grp'];activo={id:1,ses:1,key:1,con:1,grp:1};todo();};
+  $('#c4l2-mal').onclick=()=>{orden=['key','grp','id'];activo={id:1,ses:0,key:1,con:0,grp:1};orden=orden.concat(['ses','con']);todo();};
+  todo();
+})();
+</script>
+</body>
+</html>

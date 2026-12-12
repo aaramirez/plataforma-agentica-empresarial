@@ -1,0 +1,526 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Modelo operativo · Plataforma agéntica empresarial · Plataforma agéntica empresarial</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="La plataforma interna que lleva la IA a todos los empleados con seguridad: identidad, puerta a los modelos, credenciales por persona, skills, herramientas y agentes como código, administración con agentes de autonomía gobernada, recuperación independiente, observabilidad, FinOps y el ciclo que evalúa y mejora el comportamiento de cada agente.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="modelo-operativo">
+<header class="topbar"><a class="brand" href="index.html">Plataforma <b>agéntica</b> empresarial</a><span class="eyebrow">Curso visual e interactivo · Datos e inteligencia artificial</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 25 DE 25</span><h1>Modelo operativo, métricas y la lista de aceptación</h1><p class="lede">Una plataforma técnicamente completa todavía no está lista: falta saber quién responde por cada pieza, qué se mide, con qué marcos se compara y cuándo se puede decir que terminó. Este capítulo cierra el curso con las personas, las métricas, la lista de aceptación y un recorrido final por la plataforma completa de la empresa ficticia.</p><p class="descargas"><a href="25-modelo-operativo.md" download>Descargar en Markdown (.md)</a><a href="curso-completo.md" download>El curso completo (.md)</a></p></header>
+<section><h2>El equipo central y los responsables federados: dueño de skill, dueño de agente, dueño de datos y referentes de IA</h2><div class="prose"><p>Una plataforma que nadie opera se degrada: las claves vencen, los skills envejecen y los agentes derivan. El <b>modelo operativo</b> (<i>operating model</i>) responde la pregunta que ningún diagrama de arquitectura contesta: quién hace qué, quién decide y quién responde cuando algo sale mal. El curso propone dos círculos.</p><p>El <b>equipo central</b> es pequeño y mantiene la plataforma como producto:</p><ul><li><b>Dueño de la plataforma</b> (<i>Platform Owner</i>): fija prioridades, decide el paso de fase y responde ante la dirección. En el ejemplo, Valeria Quintero.</li><li><b>Ingeniero de plataforma</b> (<i>Platform Engineer</i>): construye y opera la puerta de modelos, el registro y el GitOps (cambios como código en Git que se aplican desde ahí). Rubén Aldana.</li><li><b>Seguridad y gobierno</b> (<i>Security</i> y <i>Governance</i>): escribe las políticas, aprueba los cambios críticos. Irene Castaño.</li><li><b>FinOps</b> (<i>Financial Operations</i>, la gestión del costo en la nube): mide el costo, revisa presupuestos y anomalías. Matías Ochoa.</li></ul><p>Alrededor hay <b>responsables federados</b>, personas de las áreas que aportan lo que solo ellas saben:</p><ul><li><b>Dueño de skill</b> (<i>Skill Maintainer</i>): mantiene un skill, su versión y sus evaluaciones. El skill <code>architecture-review</code> lo mantiene quien más revisa arquitectura, no el equipo central.</li><li><b>Dueño de agente</b> (<i>Agent Owner</i>): responde por el comportamiento de un agente de negocio: su manifiesto, su tarjeta y sus cambios.</li><li><b>Dueño de datos</b> (<i>Data Owner</i>): decide quién puede leer un conjunto de conocimiento y de qué clasificación es.</li><li><b>Referentes de IA</b> (<i>AI champions</i>): personas de cada área que ayudan a sus compañeros a usar la plataforma y llevan al equipo central lo que no funciona. Celia Bastidas es la del centro de atención.</li></ul><p>Una misma persona puede asumir varios roles, sobre todo al empezar: en una empresa de 800 empleados, Rubén puede ser ingeniero de plataforma y dueño de skills a la vez. Lo que no puede pasar es que un rol quede vacío. Qué casos de uso elegir y cómo se acompaña a las personas en el cambio es el tema de <a href="https://aaramirez.github.io/adopcion-de-ia/temario.html" target="_blank" rel="noopener">IA en la empresa</a>; aquí se define solo la estructura que sostiene la plataforma.</p></div><div class="analogia"><b>Imagínalo así</b><p>Piensa en un edificio de oficinas. La administración (el equipo central) mantiene el ascensor, la electricidad y la seguridad de la entrada. Cada piso tiene su responsable (los federados) que decide cómo se usa su espacio, y un delegado que recibe las quejas de sus vecinos (el referente de IA). Cuando se funde una luz de un pasillo, se sabe a quién llamar; cuando alguien deja la puerta abierta, hay quien responde. Un edificio sin responsables claros funciona hasta el primer problema.</p></div><figure class="fig fig-arquitectura" id="25-diagrama-1"><div class="lienzo"><svg viewBox="0 0 860 460" style="min-width:720px" role="img" aria-label="El equipo central (dueña de la plataforma, ingeniero de plataforma, seguridad y gobierno, FinOps) al centro, con cuatro áreas alrededor: atención, técnicos, finanzas y desarrollo; cada área tiene su dueño de agente, dueño de skill, dueño de datos y referente de IA; los estándares y controles van del centro a las áreas y las contribuciones y problemas, de las áreas al centro">
+<defs><marker id="c25d1-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker><marker id="c25d1-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-red"/></marker><marker id="c25d1-t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-tra"/></marker><marker id="c25d1-e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-enl"/></marker><marker id="c25d1-f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-fis"/></marker><marker id="c25d1-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-apl"/></marker></defs>
+<rect x="280" y="120" width="300" height="140" rx="18" class="c-red"/>
+<text x="430" y="148" class="t t-xs t-b k-red" text-anchor="middle">EQUIPO CENTRAL</text>
+<text x="430" y="174" class="t t-s" text-anchor="middle">Dueña de la plataforma</text>
+<text x="430" y="194" class="t t-s" text-anchor="middle">Ingeniero de plataforma</text>
+<text x="430" y="214" class="t t-s" text-anchor="middle">Seguridad y gobierno</text>
+<text x="430" y="234" class="t t-s" text-anchor="middle">FinOps</text>
+<rect x="20" y="20" width="200" height="124" rx="14" class="d-casa"/>
+<text x="120" y="42" class="t t-xs t-b k-casa" text-anchor="middle">ATENCIÓN</text>
+<text x="120" y="66" class="t t-s" text-anchor="middle">Dueño de agente</text>
+<text x="120" y="84" class="t t-s" text-anchor="middle">Dueño de skill</text>
+<text x="120" y="102" class="t t-s" text-anchor="middle">Dueño de datos</text>
+<text x="120" y="120" class="t t-s" text-anchor="middle">Referente de IA</text>
+<rect x="640" y="20" width="200" height="124" rx="14" class="d-casa"/>
+<text x="740" y="42" class="t t-xs t-b k-casa" text-anchor="middle">TÉCNICOS</text>
+<text x="740" y="66" class="t t-s" text-anchor="middle">Dueño de agente</text>
+<text x="740" y="84" class="t t-s" text-anchor="middle">Dueño de skill</text>
+<text x="740" y="102" class="t t-s" text-anchor="middle">Dueño de datos</text>
+<text x="740" y="120" class="t t-s" text-anchor="middle">Referente de IA</text>
+<rect x="20" y="256" width="200" height="124" rx="14" class="d-casa"/>
+<text x="120" y="278" class="t t-xs t-b k-casa" text-anchor="middle">FINANZAS</text>
+<text x="120" y="302" class="t t-s" text-anchor="middle">Dueño de agente</text>
+<text x="120" y="320" class="t t-s" text-anchor="middle">Dueño de skill</text>
+<text x="120" y="338" class="t t-s" text-anchor="middle">Dueño de datos</text>
+<text x="120" y="356" class="t t-s" text-anchor="middle">Referente de IA</text>
+<rect x="640" y="256" width="200" height="124" rx="14" class="d-casa"/>
+<text x="740" y="278" class="t t-xs t-b k-casa" text-anchor="middle">DESARROLLO</text>
+<text x="740" y="302" class="t t-s" text-anchor="middle">Dueño de agente</text>
+<text x="740" y="320" class="t t-s" text-anchor="middle">Dueño de skill</text>
+<text x="740" y="338" class="t t-s" text-anchor="middle">Dueño de datos</text>
+<text x="740" y="356" class="t t-s" text-anchor="middle">Referente de IA</text>
+<path d="M280 150L220 82" class="ln" marker-end="url(#c25d1-m)" style="stroke-width:1.6;stroke-dasharray:4 4"/>
+<path d="M580 150L640 82" class="ln" marker-end="url(#c25d1-m)" style="stroke-width:1.6;stroke-dasharray:4 4"/>
+<path d="M280 230L220 318" class="ln" marker-end="url(#c25d1-m)" style="stroke-width:1.6;stroke-dasharray:4 4"/>
+<path d="M580 230L640 318" class="ln" marker-end="url(#c25d1-m)" style="stroke-width:1.6;stroke-dasharray:4 4"/>
+<text x="430" y="30" class="t t-s t-m" text-anchor="middle">estándares y controles hacia las áreas</text>
+<text x="430" y="394" class="t t-s t-m" text-anchor="middle">contribuciones y problemas hacia el centro</text>
+<rect x="20" y="408" width="820" height="36" rx="8" class="caja" style="stroke-dasharray:6 4"/>
+<text x="430" y="431" class="t t-s" text-anchor="middle">Una persona puede tener varios roles. Ningún rol queda vacío: cada responsabilidad tiene un dueño humano.</text>
+
+</svg></div><figcaption><b>Equipo central y responsables federados.</b> En el centro, un círculo con el equipo central (dueña de la plataforma, ingeniero de plataforma, seguridad y gobierno, FinOps). Alrededor, cuatro áreas: atención, técnicos, finanzas y desarrollo. Cada una tiene su dueño de agente, su dueño de datos, su dueño de skill y su referente de IA, unidos al centro por líneas de dos sentidos: estándares y controles hacia las áreas, contribuciones y problemas hacia el centro. Una franja inferior indica que una persona puede tener varios roles pero ningún rol queda vacío.</figcaption></figure></section>
+<section><h2>Cada responsabilidad con un dueño humano: los agentes no sustituyen la rendición de cuentas</h2><div class="prose"><p>Aquí está el principio más importante de este capítulo. Los agentes, incluidos los administrativos de los capítulos 13 a 15, <b>apoyan</b> la operación: observan, proponen, ejecutan lo autorizado. No son responsables de nada, porque no pueden serlo: no responden ante una auditoría, no firman un cambio, no pierden su empleo. Por eso <b>cada responsabilidad tiene un propietario humano</b>, y los cuatro agentes administrativos tienen cada uno una dueña o un dueño de carne y hueso: <code>platform-manager</code> y <code>capability-manager</code>, Rubén; <code>security-manager</code>, Irene; <code>finops-manager</code>, Matías.</p><p>La regla se verifica con una pregunta simple para cualquier capacidad de la plataforma: «Si esto falla un sábado a las tres de la mañana, ¿a qué <b>persona</b> se llama?». Si la respuesta es «al agente», no hay dueño. Si es «al equipo» sin un nombre, tampoco: un equipo sin responsable concreto suele significar que nadie actúa. Un registro de capacidades con su dueño humano, su métrica, su evaluación y su camino de vuelta es lo que convierte la lista de aceptación en algo comprobable. Esa estructura aparece en el repositorio, en los registros del capítulo 8, y la práctica de la última sección la revisa con código.</p></div><div class="lab" id="25-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Matriz de responsabilidades: asigna dueños a cada capacidad y mira qué queda sin dueño humano</h3></div><p class="hint">Asigna un rol a cada una de diez capacidades de la plataforma. El laboratorio marca en rojo las que quedan sin dueño humano (porque pusiste un agente o a nadie), avisa cuando el rol elegido no es el habitual y cuando un mismo rol acumula demasiadas capacidades.</p><style>
+[id="25-lab-1"] .c25a-t{display:grid;gap:6px}
+[id="25-lab-1"] .c25a-f{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 12px;align-items:center;border:1px solid var(--line);border-radius:9px;padding:7px 10px;background:var(--card)}
+[id="25-lab-1"] .c25a-f.mal{border-color:var(--warm);background:var(--warm-soft)}
+[id="25-lab-1"] .c25a-f.ok{border-color:var(--good)}
+[id="25-lab-1"] .c25a-f label{font:600 .88rem/1.3 var(--f-display)}
+[id="25-lab-1"] .c25a-f select{width:100%;min-width:0;font:500 .85rem var(--f-display);padding:5px;border-radius:6px;border:1px solid var(--line);background:var(--paper);color:var(--ink)}
+[id="25-lab-1"] .c25a-f small{grid-column:1/-1;color:var(--muted);font-size:.8rem}
+@media(max-width:520px){[id="25-lab-1"] .c25a-f{grid-template-columns:1fr}}
+</style>
+<div class="c25a-t" id="c25a-t"></div>
+<div class="btns"><button type="button" id="c25a-hab">Poner los dueños habituales</button><button type="button" id="c25a-lim">Vaciar</button></div>
+<div class="readout" id="c25a-out" aria-live="polite"></div></div><div class="prose"><p>Hay tres casos típicos donde la responsabilidad se pierde:</p><ul><li><b>El agente como dueño.</b> Se anota «finops-manager» como dueño de los presupuestos. El agente los analiza, pero quien responde por ellos es Matías.</li><li><b>El dueño que se fue.</b> La persona que mantenía un skill cambió de área. Sin un proceso de relevo, el skill queda huérfano. La baja y los cambios de rol ya disparan revisión de accesos (capítulo 4); también deben disparar revisión de propiedad.</li><li><b>El comité.</b> «Lo decide el comité de IA» sin un nombre que firme. Un comité puede aconsejar; alguien decide.</li></ul></div></section>
+<section><h2>El ciclo de vida: propuesta, desarrollo, evaluación, aprobación, producción, monitoreo y mejora o retiro</h2><div class="prose"><p>Cada capacidad de la plataforma (un skill, una herramienta, un agente, una fuente de conocimiento) pasa por siete etapas, y en cada una queda registro de sus dependencias, sus versiones, su dueño y las personas a las que afecta:</p><ol class="steps"><li><span><b>Propuesta:</b> alguien describe qué necesita y para quién. Se abre una entrada en el registro de casos de uso.</span></li><li><span><b>Desarrollo:</b> se construye en un repositorio, con revisión.</span></li><li><span><b>Evaluación:</b> se pasa por las evaluaciones del capítulo 20 y, si es un agente, por la tarjeta del capítulo 22.</span></li><li><span><b>Aprobación:</b> el dueño y quien corresponda por riesgo la autorizan (capítulo 15).</span></li><li><span><b>Producción:</b> se publica por el flujo GitOps, con versión y camino de vuelta.</span></li><li><span><b>Monitoreo:</b> se mide con las métricas de la siguiente sección.</span></li><li><span><b>Mejora o retiro:</b> si se puede mejorar, vuelve al ciclo de aprendizaje del capítulo 23; si ya no se usa o es un riesgo, se retira.</span></li></ol><p>El retiro es una etapa de pleno derecho, no un olvido. Un skill que nadie usa sigue ocupando espacio y, peor, sigue pudiendo ser instalado. Retirarlo significa avisar a quienes lo usan, marcar su versión como obsoleta, y que el registro refleje que ya no existe.</p><p>El ejemplo de <code>react-development</code> muestra la etapa 7: con 1.250 ejecuciones, 72 % de éxito y 28 % de intervención humana, la mejora <code>IMP-0042</code> produjo la versión 1.1.0, que en piloto llegó a 91 %. Recorrió evaluación y aprobación otra vez, como cualquier cambio.</p></div><figure class="fig fig-flujo" id="25-diagrama-2"><div class="lienzo"><svg viewBox="0 0 880 388" style="min-width:760px" role="img" aria-label="El ciclo de vida de una capacidad en siete estaciones: propuesta, desarrollo, evaluación, aprobación, producción, monitoreo y mejora o retiro; la mejora regresa al desarrollo y el retiro termina con aviso y versión obsoleta; ejemplo: react-development de la versión 1.0.0 a la 1.1.0">
+<defs><marker id="c25d2-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker><marker id="c25d2-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-red"/></marker><marker id="c25d2-t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-tra"/></marker><marker id="c25d2-e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-enl"/></marker><marker id="c25d2-f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-fis"/></marker><marker id="c25d2-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-apl"/></marker></defs>
+<rect x="20" y="40" width="190" height="66" rx="10" class="c-red"/>
+<text x="115" y="68" class="t t-b k-red" text-anchor="middle">1 Propuesta</text>
+<text x="115" y="89" class="t t-s" text-anchor="middle">caso de uso</text>
+<rect x="230" y="40" width="190" height="66" rx="10" class="c-red"/>
+<text x="325" y="68" class="t t-b k-red" text-anchor="middle">2 Desarrollo</text>
+<text x="325" y="89" class="t t-s" text-anchor="middle">repositorio y revisión</text>
+<rect x="440" y="40" width="190" height="66" rx="10" class="c-tra"/>
+<text x="535" y="68" class="t t-b k-tra" text-anchor="middle">3 Evaluación</text>
+<text x="535" y="89" class="t t-s" text-anchor="middle">evaluaciones y tarjeta</text>
+<rect x="650" y="40" width="190" height="66" rx="10" class="c-tra"/>
+<text x="745" y="68" class="t t-b k-tra" text-anchor="middle">4 Aprobación</text>
+<text x="745" y="89" class="t t-s" text-anchor="middle">dueño y riesgo</text>
+<rect x="650" y="200" width="190" height="66" rx="10" class="c-enl"/>
+<text x="745" y="228" class="t t-b k-enl" text-anchor="middle">5 Producción</text>
+<text x="745" y="249" class="t t-s" text-anchor="middle">GitOps, con versión</text>
+<rect x="440" y="200" width="190" height="66" rx="10" class="c-enl"/>
+<text x="535" y="228" class="t t-b k-enl" text-anchor="middle">6 Monitoreo</text>
+<text x="535" y="249" class="t t-s" text-anchor="middle">métricas por dimensión</text>
+<rect x="230" y="200" width="190" height="66" rx="10" class="c-fis"/>
+<text x="325" y="228" class="t t-b k-fis" text-anchor="middle">7 Mejora o retiro</text>
+<text x="325" y="249" class="t t-s" text-anchor="middle">ciclo de aprendizaje</text>
+<path d="M210 73H228" class="ln" marker-end="url(#c25d2-m)" style="stroke-width:2"/>
+<path d="M420 73H438" class="ln" marker-end="url(#c25d2-m)" style="stroke-width:2"/>
+<path d="M630 73H648" class="ln" marker-end="url(#c25d2-m)" style="stroke-width:2"/>
+<path d="M745 106V198" class="ln" marker-end="url(#c25d2-m)" style="stroke-width:2"/>
+<path d="M648 233H632" class="ln" marker-end="url(#c25d2-m)" style="stroke-width:2"/>
+<path d="M438 233H422" class="ln" marker-end="url(#c25d2-m)" style="stroke-width:2"/>
+<path d="M335 200V108" class="ln s-fis" marker-end="url(#c25d2-f)" style="stroke-width:2;stroke-dasharray:5 4"/>
+<text x="345" y="160" class="t t-s t-b k-fis" text-anchor="start">mejora: vuelve a desarrollo</text>
+<path d="M335 266V300" class="ln" marker-end="url(#c25d2-m)" style="stroke-width:2"/>
+<rect x="190" y="302" width="290" height="40" rx="8" class="caja" style="stroke-dasharray:6 4"/>
+<text x="335" y="327" class="t t-s" text-anchor="middle">retiro: se avisa y se marca obsoleto</text>
+<rect x="20" y="200" width="190" height="66" rx="10" class="d-sis"/>
+<text x="115" y="226" class="t t-s t-b k-sis" text-anchor="middle">Ejemplo de una vuelta</text>
+<text x="115" y="245" class="t t-s" text-anchor="middle">react-development 1.0.0 a 1.1.0</text>
+<text x="20" y="372" class="t t-s t-m" text-anchor="start">En cada estación queda registro de dependencias, versiones, dueño y personas afectadas.</text>
+
+</svg></div><figcaption><b>El ciclo de vida de una capacidad.</b> Siete estaciones dibujadas en una pista cerrada: propuesta, desarrollo, evaluación, aprobación, producción, monitoreo y mejora o retiro. La flecha de «mejora» regresa a desarrollo (con la evaluación en el camino) y la de «retiro» sale de la pista hacia una caja final. Cada estación muestra quién la firma (dueño del skill o del agente, seguridad, plataforma) y qué registro se actualiza. La pieza <code>react-development</code> 1.0.0 a 1.1.0 se marca como ejemplo de una vuelta completa.</figcaption></figure></section>
+<section><h2>El mercado federado: las áreas aportan, la plataforma pone estándares y controles</h2><div class="prose"><p>Una plataforma central no puede escribir todos los skills y agentes que cada área necesita: no conoce el detalle del trabajo de los técnicos en la calle ni de la conciliación de finanzas. El modelo del curso es un <b>mercado federado</b> (<i>federated marketplace</i>): los departamentos aportan conocimiento especializado en forma de skills, herramientas y agentes, y la plataforma central pone los estándares y los controles.</p><p>La división es clara:</p><div class="tbl"><table><thead><tr><th>Quién</th><th>Aporta</th><th>Se queda con</th></tr></thead><tbody><tr><td>Las áreas (federados)</td><td>El conocimiento del oficio: qué procedimiento, qué datos, qué criterio de calidad</td><td>La propiedad del skill o del agente y la responsabilidad de mantenerlo</td></tr><tr><td>La plataforma central</td><td>El formato, la firma, las evaluaciones, la publicación, las puertas y las políticas</td><td>La obligación de que todo lo publicado pase por los mismos controles</td></tr></tbody></table></div><p>Un analista de finanzas que escribe un skill para conciliar cuentas lo propone, y ese skill recorre el mismo camino que <code>architecture-review</code>: evaluación, aprobación, firma, publicación. Nadie se salta la cadena por ser de un área importante. Esto es lo que permite que la plataforma escale: el centro no es un cuello de botella para el contenido, pero sí es el único punto de control para la seguridad. La empresa ya tiene un mecanismo parecido en el software de código abierto: cualquiera aporta, pero hay mantenedores y reglas de integración.</p></div></section>
+<section><h2>Métricas por dimensión: acceso, skills, herramientas, agentes, gobierno, conocimiento, automatización y administración</h2><div class="prose"><p>Lo que no se mide no se puede mejorar ni defender ante la dirección. Las métricas del curso se organizan en ocho dimensiones, que coinciden con las capas de la plataforma, más una novena, transversal, que mira a las personas y al negocio:</p><div class="tbl"><table><thead><tr><th>Dimensión</th><th>Métricas de ejemplo</th></tr></thead><tbody><tr><td>Acceso</td><td>Usuarios activos, costo por empleado y por tarea, disponibilidad</td></tr><tr><td>Skills</td><td>Reutilización, versiones adoptadas, tiempo de incorporación de una persona</td></tr><tr><td>Herramientas</td><td>Éxito de las llamadas, tiempo ahorrado, denegaciones correctas</td></tr><tr><td>Agentes</td><td>Tareas completadas, calidad, intervención humana</td></tr><tr><td>Gobierno</td><td>Regresiones, incidentes, cumplimiento, tiempo de revocación</td></tr><tr><td>Conocimiento</td><td>Relevancia, exactitud, cobertura y aislamiento por ACL (<i>access control list</i>, lista de control de acceso)</td></tr><tr><td>Automatización</td><td>Horas recuperadas, duplicaciones, fallos y reversiones</td></tr><tr><td>Administración</td><td>Tiempo medio de recuperación (MTTR, <i>Mean Time To Recovery</i>), cambios exitosos, escalamientos, costo operativo</td></tr><tr><td>Adopción y valor</td><td>Adopción, satisfacción y fricciones de las personas; productividad, calidad, tiempo recuperado y retorno</td></tr></tbody></table></div><p>Esta tabla se corresponde con los dominios del ciclo de mejora continua del capítulo 21: infraestructura y modelos se reparten entre acceso y administración; agentes, skills, herramientas y conocimiento coinciden con su dimensión; seguridad es la dimensión de gobierno; y personas y negocio forman «adopción y valor». Automatización es la dimensión que el capítulo 21 mide dentro de infraestructura y agentes. Lo que cambia es el ángulo: el capítulo 21 decide qué mejorar y éste da las métricas con las que se defiende ante la dirección.</p><p>Dos precisiones evitan los errores habituales:</p><ul><li><b>Costo total.</b> No es solo la factura del modelo. El costo total es <b>modelos + infraestructura + licencias + mantenimiento + personal + almacenamiento y red</b> (capítulo 18). Con los presupuestos del ejemplo, el tope mensual de modelos del grupo piloto es de 8 × 50 = 400 USD, pero ése es el tope del consumo, no del costo de la plataforma.</li><li><b>Valor no es ahorro.</b> El valor potencial se calcula como horas recuperadas por el costo laboral, pero <b>no equivale necesariamente a un ahorro efectivo</b>: si un desarrollador recupera cuatro horas al mes y las dedica a otra tarea, la empresa no gasta menos; gana capacidad. Decir «ahorramos tanto dinero» sin que el presupuesto haya bajado es una afirmación que un director financiero desmonta en una pregunta.</li></ul><p>Se mide por empleado, departamento, proyecto, modelo, agente, skill y flujo de trabajo, y se compara siempre con la línea base de la fase 0.</p></div><figure class="fig fig-esquema" id="25-diagrama-3"><div class="lienzo"><svg viewBox="0 0 860 420" style="min-width:720px" role="img" aria-label="Ocho dimensiones de métricas con tres indicadores cada una: acceso, skills, herramientas, agentes, gobierno, conocimiento, automatización y administración; el costo total incluye modelos, infraestructura, licencias, mantenimiento, personal, almacenamiento y red, y las horas recuperadas no equivalen a dinero ahorrado; una franja inferior agrega la novena dimensión, adopción y valor">
+<defs><marker id="c25d3-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker><marker id="c25d3-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-red"/></marker><marker id="c25d3-t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-tra"/></marker><marker id="c25d3-e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-enl"/></marker><marker id="c25d3-f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-fis"/></marker><marker id="c25d3-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-apl"/></marker></defs>
+<rect x="20" y="14" width="820" height="40" rx="8" class="caja" style="stroke-dasharray:6 4"/>
+<text x="430" y="33" class="t t-s t-b" text-anchor="middle">Costo total = modelos + infraestructura + licencias + mantenimiento + personal + almacenamiento y red.</text>
+<text x="430" y="48" class="t t-s" text-anchor="middle">Horas recuperadas no es dinero ahorrado.</text>
+<rect x="20" y="70" width="196" height="136" rx="10" class="c-red"/>
+<text x="118" y="96" class="t t-b k-red" text-anchor="middle">Acceso</text>
+<text x="34" y="126" class="t t-s" text-anchor="start">• usuarios activos</text>
+<text x="34" y="146" class="t t-s" text-anchor="start">• costo por empleado</text>
+<text x="34" y="166" class="t t-s" text-anchor="start">• disponibilidad</text>
+<text x="118" y="194" class="t t-xs t-m" text-anchor="middle">le importa a: usuarios y finanzas</text>
+<rect x="228" y="70" width="196" height="136" rx="10" class="c-tra"/>
+<text x="326" y="96" class="t t-b k-tra" text-anchor="middle">Skills</text>
+<text x="242" y="126" class="t t-s" text-anchor="start">• reutilización</text>
+<text x="242" y="146" class="t t-s" text-anchor="start">• versiones adoptadas</text>
+<text x="242" y="166" class="t t-s" text-anchor="start">• tiempo de incorporación</text>
+<text x="326" y="194" class="t t-xs t-m" text-anchor="middle">le importa a: dueños de skill</text>
+<rect x="436" y="70" width="196" height="136" rx="10" class="c-apl"/>
+<text x="534" y="96" class="t t-b k-apl" text-anchor="middle">Herramientas</text>
+<text x="450" y="126" class="t t-s" text-anchor="start">• éxito de llamadas</text>
+<text x="450" y="146" class="t t-s" text-anchor="start">• tiempo ahorrado</text>
+<text x="450" y="166" class="t t-s" text-anchor="start">• denegaciones correctas</text>
+<text x="534" y="194" class="t t-xs t-m" text-anchor="middle">le importa a: integración</text>
+<rect x="644" y="70" width="196" height="136" rx="10" class="c-fis"/>
+<text x="742" y="96" class="t t-b k-fis" text-anchor="middle">Agentes</text>
+<text x="658" y="126" class="t t-s" text-anchor="start">• tareas completadas</text>
+<text x="658" y="146" class="t t-s" text-anchor="start">• calidad</text>
+<text x="658" y="166" class="t t-s" text-anchor="start">• intervención humana</text>
+<text x="742" y="194" class="t t-xs t-m" text-anchor="middle">le importa a: dueños de agente</text>
+<rect x="20" y="220" width="196" height="136" rx="10" class="c-enl"/>
+<text x="118" y="246" class="t t-b k-enl" text-anchor="middle">Gobierno</text>
+<text x="34" y="276" class="t t-s" text-anchor="start">• regresiones</text>
+<text x="34" y="296" class="t t-s" text-anchor="start">• incidentes</text>
+<text x="34" y="316" class="t t-s" text-anchor="start">• tiempo de revocación</text>
+<text x="118" y="344" class="t t-xs t-m" text-anchor="middle">le importa a: seguridad</text>
+<rect x="228" y="220" width="196" height="136" rx="10" class="c-red"/>
+<text x="326" y="246" class="t t-b k-red" text-anchor="middle">Conocimiento</text>
+<text x="242" y="276" class="t t-s" text-anchor="start">• relevancia</text>
+<text x="242" y="296" class="t t-s" text-anchor="start">• exactitud y cobertura</text>
+<text x="242" y="316" class="t t-s" text-anchor="start">• aislamiento por ACL</text>
+<text x="326" y="344" class="t t-xs t-m" text-anchor="middle">le importa a: dueños de datos</text>
+<rect x="436" y="220" width="196" height="136" rx="10" class="c-tra"/>
+<text x="534" y="246" class="t t-b k-tra" text-anchor="middle">Automatización</text>
+<text x="450" y="276" class="t t-s" text-anchor="start">• horas recuperadas</text>
+<text x="450" y="296" class="t t-s" text-anchor="start">• duplicaciones</text>
+<text x="450" y="316" class="t t-s" text-anchor="start">• fallos y reversiones</text>
+<text x="534" y="344" class="t t-xs t-m" text-anchor="middle">le importa a: operaciones</text>
+<rect x="644" y="220" width="196" height="136" rx="10" class="c-fis"/>
+<text x="742" y="246" class="t t-b k-fis" text-anchor="middle">Administración</text>
+<text x="658" y="276" class="t t-s" text-anchor="start">• tiempo de recuperación</text>
+<text x="658" y="296" class="t t-s" text-anchor="start">• cambios exitosos</text>
+<text x="658" y="316" class="t t-s" text-anchor="start">• costo operativo</text>
+<text x="742" y="344" class="t t-xs t-m" text-anchor="middle">le importa a: plataforma</text>
+
+<rect x="20" y="368" width="820" height="40" rx="8" class="d-sis"/>
+<text x="430" y="393" class="t t-s t-b k-sis" text-anchor="middle">Novena dimensión, transversal: adopción y valor (personas y negocio, capítulo 21)</text>
+</svg></div><figcaption><b>Ocho dimensiones de métricas.</b> Una cuadrícula de ocho tarjetas, una por dimensión, cada una con tres indicadores y un pequeño ícono de a quién le importa: acceso (finanzas, usuarios), skills (dueños de skill), herramientas (integración), agentes (dueños de agente), gobierno (seguridad), conocimiento (dueños de datos), automatización (operaciones) y administración (plataforma). Una cinta superior recuerda las dos reglas: el costo total incluye personal e infraestructura, y las horas recuperadas no son dinero ahorrado. Una franja inferior agrega la novena dimensión, adopción y valor (personas y negocio, capítulo 21).</figcaption></figure></section>
+<section><h2>Marcos de referencia: NIST AI RMF, ISO/IEC 42001, ISO/IEC 27001, DORA y CNCF, sin confundirlos con certificación</h2><div class="prose"><p>La plataforma no necesita inventar su gobierno desde cero: hay marcos públicos con los que contrastarla. Sirven para ordenar las conversaciones con auditoría, con la dirección y con clientes. Pero cada uno hace una cosa distinta, y confundirlos es un error costoso:</p><ul><li><b>NIST AI RMF</b> (<i>Artificial Intelligence Risk Management Framework</i>, marco de gestión de riesgos de IA del Instituto Nacional de Estándares y Tecnología de Estados Unidos): un marco <b>voluntario</b>, publicado en su versión 1.0 en enero de 2023, que organiza la gestión de riesgos de IA en cuatro funciones: gobernar (<i>govern</i>), mapear (<i>map</i>), medir (<i>measure</i>) y gestionar (<i>manage</i>). Es una guía, no se certifica.</li><li><b>ISO/IEC 42001</b>: norma internacional de 2023 para un <b>sistema de gestión de IA</b>: cómo una organización establece políticas, roles y mejora continua para la IA. Las organizaciones pueden <b>certificarse</b> con auditorías externas.</li><li><b>ISO/IEC 27001</b>: norma de <b>gestión de seguridad de la información</b>, anterior y muy extendida. También es certificable; si la empresa ya la tiene, la plataforma de IA debería encajar en ese sistema, no crear uno paralelo.</li><li><b>DORA</b> (<i>DevOps Research and Assessment</i>; no es el reglamento europeo DORA, <i>Digital Operational Resilience Act</i>, sobre resiliencia operativa del sector financiero): un programa de investigación sobre qué prácticas hacen que los equipos entreguen software mejor y más estable; sus métricas de entrega sirven para medir el flujo de cambios de la plataforma. No es una norma ni se certifica.</li><li><b>CNCF Platform Engineering</b> (Cloud Native Computing Foundation): materiales sobre cómo diseñar y gestionar plataformas internas como producto, con capacidades, interfaces y madurez.</li></ul><p>A ellos se suman los ya vistos en el capítulo 17: la lista de los diez riesgos principales de OWASP (<i>Open Worldwide Application Security Project</i>) para aplicaciones con modelos de lenguaje y para sistemas agénticos, y la base de conocimiento de tácticas de ataque MITRE ATLAS (<i>Adversarial Threat Landscape for AI Systems</i>); y, en el terreno de la adopción responsable, <a href="https://aaramirez.github.io/ia-responsable/temario.html" target="_blank" rel="noopener">IA responsable</a> trata la regulación y el gobierno ético. El curso también menciona los marcos de nube y de IA responsable de los grandes proveedores como material de apoyo.</p><p><b>Usar un marco no es cumplirlo ni estar certificado.</b> Decir «nuestra plataforma está alineada con el NIST AI RMF» es una afirmación sobre el diseño; decir «estamos certificados en ISO/IEC 42001» exige una auditoría externa. Esta propuesta del curso no entrega ninguna de las dos cosas por sí sola: da una estructura que facilita el camino, y las certificaciones, si la empresa las necesita, son proyectos aparte con su alcance y su costo.</p></div><figure class="fig fig-mapa" id="25-diagrama-4"><div class="lienzo"><svg viewBox="0 0 860 326" style="min-width:760px" role="img" aria-label="Qué cubre cada marco de referencia: NIST AI RMF es voluntario y no se certifica, ISO/IEC 42001 y 27001 son certificables, DORA es investigación y CNCF es una guía de plataformas; debajo de cada uno la parte de la plataforma con la que se relaciona; usar un marco no es estar certificado">
+<defs><marker id="c25d4-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker><marker id="c25d4-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-red"/></marker><marker id="c25d4-t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-tra"/></marker><marker id="c25d4-e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-enl"/></marker><marker id="c25d4-f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-fis"/></marker><marker id="c25d4-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-apl"/></marker></defs>
+<rect x="20" y="20" width="156" height="140" rx="10" class="c-red"/>
+<text x="98.0" y="46" class="t t-b k-red" text-anchor="middle">NIST AI RMF</text>
+<text x="98.0" y="72" class="t t-s" text-anchor="middle">riesgos de IA:</text>
+<text x="98.0" y="88" class="t t-s" text-anchor="middle">gobernar, mapear,</text>
+<text x="98.0" y="104" class="t t-s" text-anchor="middle">medir y gestionar</text>
+<rect x="26" y="122" width="144" height="28" rx="6" class="caja"/>
+<text x="98.0" y="140" class="t t-xs" text-anchor="middle">voluntario, no se certifica</text>
+<path d="M98.0 162V190" class="ln" marker-end="url(#c25d4-m)"/>
+<rect x="20" y="192" width="156" height="60" rx="8" class="d-sis"/>
+<text x="98.0" y="211" class="t t-xs t-m" text-anchor="middle">en la plataforma</text>
+<text x="98.0" y="230" class="t t-s t-b" text-anchor="middle">gobierno y</text>
+<text x="98.0" y="244" class="t t-s t-b" text-anchor="middle">evaluaciones</text>
+<rect x="186" y="20" width="156" height="140" rx="10" class="c-tra"/>
+<text x="264.0" y="46" class="t t-b k-tra" text-anchor="middle">ISO/IEC 42001</text>
+<text x="264.0" y="72" class="t t-s" text-anchor="middle">sistema de gestión</text>
+<text x="264.0" y="88" class="t t-s" text-anchor="middle">de IA: políticas,</text>
+<text x="264.0" y="104" class="t t-s" text-anchor="middle">roles y mejora</text>
+<rect x="192" y="122" width="144" height="28" rx="6" class="caja"/>
+<text x="264.0" y="140" class="t t-xs" text-anchor="middle">certificable (2023)</text>
+<path d="M264.0 162V190" class="ln" marker-end="url(#c25d4-m)"/>
+<rect x="186" y="192" width="156" height="60" rx="8" class="d-sis"/>
+<text x="264.0" y="211" class="t t-xs t-m" text-anchor="middle">en la plataforma</text>
+<text x="264.0" y="230" class="t t-s t-b" text-anchor="middle">políticas, roles y</text>
+<text x="264.0" y="244" class="t t-s t-b" text-anchor="middle">mejora</text>
+<rect x="352" y="20" width="156" height="140" rx="10" class="c-apl"/>
+<text x="430.0" y="46" class="t t-b k-apl" text-anchor="middle">ISO/IEC 27001</text>
+<text x="430.0" y="72" class="t t-s" text-anchor="middle">gestión de seguridad</text>
+<text x="430.0" y="88" class="t t-s" text-anchor="middle">de la información</text>
+<rect x="358" y="122" width="144" height="28" rx="6" class="caja"/>
+<text x="430.0" y="140" class="t t-xs" text-anchor="middle">certificable</text>
+<path d="M430.0 162V190" class="ln" marker-end="url(#c25d4-m)"/>
+<rect x="352" y="192" width="156" height="60" rx="8" class="d-sis"/>
+<text x="430.0" y="211" class="t t-xs t-m" text-anchor="middle">en la plataforma</text>
+<text x="430.0" y="230" class="t t-s t-b" text-anchor="middle">controles de</text>
+<text x="430.0" y="244" class="t t-s t-b" text-anchor="middle">seguridad</text>
+<rect x="518" y="20" width="156" height="140" rx="10" class="c-enl"/>
+<text x="596.0" y="46" class="t t-b k-enl" text-anchor="middle">DORA</text>
+<text x="596.0" y="72" class="t t-s" text-anchor="middle">qué prácticas</text>
+<text x="596.0" y="88" class="t t-s" text-anchor="middle">mejoran la entrega</text>
+<text x="596.0" y="104" class="t t-s" text-anchor="middle">de software</text>
+<rect x="524" y="122" width="144" height="28" rx="6" class="caja"/>
+<text x="596.0" y="140" class="t t-xs" text-anchor="middle">investigación, no se certifica</text>
+<path d="M596.0 162V190" class="ln" marker-end="url(#c25d4-m)"/>
+<rect x="518" y="192" width="156" height="60" rx="8" class="d-sis"/>
+<text x="596.0" y="211" class="t t-xs t-m" text-anchor="middle">en la plataforma</text>
+<text x="596.0" y="230" class="t t-s t-b" text-anchor="middle">flujo de cambios y</text>
+<text x="596.0" y="244" class="t t-s t-b" text-anchor="middle">métricas</text>
+<rect x="684" y="20" width="156" height="140" rx="10" class="c-fis"/>
+<text x="762.0" y="46" class="t t-b k-fis" text-anchor="middle">CNCF</text>
+<text x="762.0" y="72" class="t t-s" text-anchor="middle">plataformas internas</text>
+<text x="762.0" y="88" class="t t-s" text-anchor="middle">como producto</text>
+<rect x="690" y="122" width="144" height="28" rx="6" class="caja"/>
+<text x="762.0" y="140" class="t t-xs" text-anchor="middle">guía, no se certifica</text>
+<path d="M762.0 162V190" class="ln" marker-end="url(#c25d4-m)"/>
+<rect x="684" y="192" width="156" height="60" rx="8" class="d-sis"/>
+<text x="762.0" y="211" class="t t-xs t-m" text-anchor="middle">en la plataforma</text>
+<text x="762.0" y="230" class="t t-s t-b" text-anchor="middle">estructura de la</text>
+<text x="762.0" y="244" class="t t-s t-b" text-anchor="middle">plataforma</text>
+<rect x="20" y="268" width="820" height="40" rx="8" class="caja" style="stroke-dasharray:6 4"/>
+<text x="430" y="293" class="t t-s t-b" text-anchor="middle">Usar un marco no es cumplirlo ni estar certificado: la certificación exige una auditoría externa.</text>
+
+</svg></div><figcaption><b>Qué cubre cada marco.</b> Cinco columnas: NIST AI RMF (gestión de riesgos de IA: gobernar, mapear, medir, gestionar; voluntario), ISO/IEC 42001 (sistema de gestión de IA; certificable), ISO/IEC 27001 (seguridad de la información; certificable), DORA (rendimiento de la entrega de software; investigación, no certificable) y CNCF (plataformas internas como producto; guía, no certificable). Debajo de cada una, la parte de la plataforma del curso con la que más se relaciona: gobierno y evaluaciones, políticas y roles, controles de seguridad, el flujo de cambios y las métricas, y la estructura de la plataforma. Una franja inferior recuerda: usar un marco no es estar certificado.</figcaption></figure><div class="practica"><div class="practica-title"><span class="tag">En el navegador</span><h3>Lee el núcleo del NIST AI RMF y ubica la plataforma en él</h3></div><p>Vas a leer la guía pública del marco en el navegador, sin registrarte ni instalar nada. Abre la <a href="https://www.nist.gov/itl/ai-risk-management-framework" target="_blank" rel="noopener">página del AI RMF del NIST</a>.</p><ol class="steps"><li><span>Localiza las cuatro funciones del núcleo: gobernar, mapear, medir y gestionar. Anota con tus palabras qué hace cada una.</span></li><li><span>Para cada función, escribe una pieza de la plataforma del curso que la cumple. Por ejemplo, «gobernar» se relaciona con los roles y dueños de este capítulo.</span></li><li><span>Busca en la página qué dice el marco sobre si es obligatorio o voluntario y sobre si se certifica.</span></li><li><span>Busca el <i>Playbook</i> (guía de aplicación) y mira cómo desglosa una de las funciones en acciones concretas.</span></li></ol><p><b>Qué observar:</b> el marco no dice qué herramienta usar: dice qué preguntas debe poder responder una organización sobre sus sistemas de IA. Casi todo lo que construiste en el curso responde alguna: los registros y la tarjeta de comportamiento responden a «medir», y la lista de dueños responde a «gobernar». Fíjate en lo que la página no ofrece: ninguna certificación. Eso es lo que lo distingue de las normas ISO.</p></div></section>
+<section><h2>La lista de aceptación integral</h2><div class="prose"><p>Todo lo anterior se resume en una pregunta final: ¿está lista la plataforma? La <b>lista de aceptación integral</b> (<i>acceptance checklist</i>) responde con trece condiciones, cada una <b>demostrable</b>:</p><ol class="steps"><li><span>Identidad individual y SSO (<i>single sign-on</i>, inicio de sesión único); permisos por grupos y revocación probada.</span></li><li><span>Modelos autorizados, presupuesto y consumo individual.</span></li><li><span>Skills versionados, firmados, instalables sin GitHub y con reversión.</span></li><li><span>Herramientas con autorización del lado del servidor y OAuth (<i>Open Authorization</i>) delegado o credenciales restringidas.</span></li><li><span>Registro de agentes y configuración centralizada.</span></li><li><span>Puerta de administración separada de la de negocio.</span></li><li><span>Agentes administrativos con identidad propia y permisos limitados.</span></li><li><span>GitOps, evaluaciones, aprobación y verificación posterior a los cambios.</span></li><li><span>Sandbox, control de salida a Internet, prevención de fuga de datos, auditoría y <i>kill switch</i>.</span></li><li><span>RAG (<i>retrieval-augmented generation</i>, recuperación aumentada) con ACL, memoria gobernada y clasificación de datos.</span></li><li><span>Flujos de trabajo idempotentes, con límites y reintentos controlados.</span></li><li><span>Recuperación humana independiente, copias de seguridad y restauración probada.</span></li><li><span>Propietarios humanos, registro de casos de uso, métricas y FinOps.</span></li></ol><p>Cada casilla sin marcar es un <b>riesgo abierto</b> con nombre. Sin la 1, no se sabe quién hizo qué ni se puede cortar un acceso. Sin la 4, un agente puede ver datos de otra persona. Sin la 6, un agente de negocio podría llegar a herramientas de administración. Sin la 9, un error o un ataque no tiene freno. Sin la 12, un fallo de la plataforma deja a la empresa sin forma de reconstruirla. Sin la 13, nada de lo anterior tiene responsable.</p><p>Aceptar no es un trámite de firma: cada línea se prueba con una evidencia (un registro, un reporte, una grabación de la prueba). La lista tiene dos usos: al final de cada fase, para decidir si se avanza, y como inventario permanente, que se revisa con la cadencia del ciclo de mejora continua (capítulo 21).</p></div><div class="lab" id="25-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Lista de aceptación: marca lo que ya funciona y mira qué riesgo queda abierto por cada casilla vacía</h3></div><p class="hint">Marca las trece condiciones que ya demostraste. Por cada una que falte, el laboratorio muestra el riesgo concreto que queda abierto y si bloquea ampliar el uso de la plataforma. Prueba con el estado de la fase 3 y con el de la fase 7.</p><style>
+[id="25-lab-2"] .c25b-l{display:grid;gap:6px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+[id="25-lab-2"] .c25b-it{display:grid;grid-template-columns:auto 1fr;gap:3px 10px;border:1px solid var(--line);border-radius:9px;padding:8px 10px;background:var(--card);align-content:start}
+[id="25-lab-2"] .c25b-it input{width:18px;height:18px;margin-top:2px;accent-color:var(--good)}
+[id="25-lab-2"] .c25b-it label{font:600 .88rem/1.3 var(--f-display)}
+[id="25-lab-2"] .c25b-it small{grid-column:2;color:var(--warm);font-size:.8rem;line-height:1.35}
+[id="25-lab-2"] .c25b-it.hecho{border-color:var(--good);background:var(--good-soft)}
+[id="25-lab-2"] .c25b-it.hecho small{color:var(--muted)}
+[id="25-lab-2"] .c25b-bar{height:12px;border-radius:6px;background:var(--paper);border:1px solid var(--line);overflow:hidden}
+[id="25-lab-2"] .c25b-bar i{display:block;height:100%;background:var(--good);transition:width .25s}
+</style>
+<div class="btns"><button type="button" id="c25b-f3">Estado de la fase 3</button><button type="button" id="c25b-f7">Estado de la fase 7</button><button type="button" id="c25b-todo">Marcar todo</button><button type="button" id="c25b-nada">Vaciar</button></div>
+<div class="c25b-bar" aria-hidden="true"><i id="c25b-barra" style="width:0"></i></div>
+<div class="c25b-l" id="c25b-l"></div>
+<div class="readout" id="c25b-out" aria-live="polite"></div></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Revisa un registro de capacidades: dueño, métrica, evaluación y camino de vuelta</h3></div><p>Vas a revisar con código si cada capacidad de un registro de ejemplo cumple las cuatro condiciones de la lista de aceptación: dueño humano, métrica, evaluación y camino de vuelta. Usa solo Python estándar (3.9 o más nuevo). No toca la red.</p><ol class="steps"><li><span>Guarda como <code>capacidades.csv</code> este registro (a propósito tiene tres fallas):</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">capacidad,dueno_humano,metrica,evaluacion,camino_de_vuelta</span>
+<span class="ln">puerta de modelos,raldana,disponibilidad y costo por empleado,pruebas de cuota y revocación,volver al alias anterior</span>
+<span class="ln">registro de skills,raldana,versiones adoptadas,evaluación versionada,rollback a la versión previa</span>
+<span class="ln">puerta MCP de negocio,icastano,denegaciones correctas,pruebas de políticas,desactivar la herramienta</span>
+<span class="ln">agente-atencion,cbastidas,intervención humana,tarjeta de comportamiento,volver a 1.2.0</span>
+<span class="ln">agente-finanzas,olizarazo,,tarjeta de comportamiento,volver a la versión anterior</span>
+<span class="ln">finops-manager,finops-manager,costo por agente,pruebas de solo lectura,</span>
+<span class="ln">base de conocimiento,,relevancia y aislamiento,evaluación de recuperación,reindexar desde Git</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps" start="2" style="counter-reset:st 1"><li><span>Guarda como <code>aceptacion.py</code> el verificador:</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">"""Revisa un registro de capacidades: ¿cada una tiene dueño humano, métrica, evaluación y camino de vuelta?</span>
+<span class="ln"></span>
+<span class="ln">Uso: python aceptacion.py capacidades.csv</span>
+<span class="ln">"""</span>
+<span class="ln">import csv</span>
+<span class="ln">import sys</span>
+<span class="ln"></span>
+<span class="ln">AGENTES = {"finops-manager", "platform-manager", "capability-manager", "security-manager"}</span>
+<span class="ln">CAMPOS = ["dueno_humano", "metrica", "evaluacion", "camino_de_vuelta"]</span>
+<span class="ln"></span>
+<span class="ln">filas = list(csv.DictReader(open(sys.argv[1], encoding="utf-8")))</span>
+<span class="ln">abiertas = 0</span>
+<span class="ln">for fila in filas:</span>
+<span class="ln">    faltas = [c for c in CAMPOS if not fila[c].strip()]</span>
+<span class="ln">    if fila["dueno_humano"].strip() in AGENTES:</span>
+<span class="ln">        faltas = [c for c in faltas if c != "dueno_humano"] + ["dueno_humano (es un agente, no una persona)"]</span>
+<span class="ln">    estado = "lista" if not faltas else "ABIERTA"</span>
+<span class="ln">    abiertas += bool(faltas)</span>
+<span class="ln">    print(f"{fila['capacidad']:24} {estado:8}", ", ".join(faltas))</span>
+<span class="ln">print(f"\n{len(filas) - abiertas} de {len(filas)} capacidades cumplen las cuatro condiciones.")</span>
+<span class="ln">print("La plataforma NO está lista." if abiertas else "Las cuatro condiciones se cumplen.")</span>
+<span class="ln">sys.exit(1 if abiertas else 0)</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 22 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps" start="3" style="counter-reset:st 2"><li><span>Córrelo:</span></li></ol><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python aceptacion.py capacidades.csv</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 aceptacion.py capacidades.csv</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps" start="4" style="counter-reset:st 3"><li><span>Arregla las tres capacidades abiertas editando el CSV (por ejemplo, <code>mochoa</code> como dueño de <code>finops-manager</code>) y vuelve a correrlo.</span></li></ol><p><b>Qué observar:</b> la primera corrida deja tres capacidades abiertas y cada una por una razón distinta: una sin métrica, otra con un agente como dueño y sin camino de vuelta, y otra sin dueño. Fíjate en que el programa no necesita entender nada de IA: la rendición de cuentas se verifica con una tabla. Cuando las cuatro condiciones se cumplen, el programa termina con código 0, y ese código es lo que un flujo de integración continua puede usar para bloquear un cambio. Después de arreglarlas, la última línea cambia.</p></div></section>
+<section><h2>La plataforma de la empresa ficticia, completa: el recorrido final</h2><div class="prose"><p>Para cerrar, volvamos a la empresa ficticia de 800 empleados y recorramos cómo se ve la plataforma cuando todo está en su lugar. No es una instalación probada: es la propuesta del curso puesta a andar sobre un día de la empresa.</p><p><b>Los planos y las tres puertas.</b> Debajo de todo está el <b>plano de recuperación</b>, independiente y de acceso humano. Encima, el <b>plano de administración</b>, con los cuatro agentes administrativos y su puerta separada, y el <b>plano de control</b>, que distribuye capacidades y configuración. Luego, el <b>plano de trabajo</b>, donde los empleados usan modelos, skills, herramientas y agentes de negocio. Alrededor giran los dos planos de mejora: el de <b>mejora continua</b> (infraestructura, servicios y procesos, capítulo 21) y el de <b>aprendizaje del comportamiento</b> (agentes, capítulo 23). Las tres puertas son la de modelos (<code>https://llm.empresa.ejemplo/v1</code>), la de negocio, MCP (<i>Model Context Protocol</i>; <code>https://mcp.empresa.ejemplo/mcp</code>) y la de administración (<code>https://admin-mcp.empresa.ejemplo/mcp</code>), en otra red y con otras credenciales (capítulo 2).</p><p><b>Un día, de la mañana a la tarde:</b></p><ol class="steps"><li><span><b>Entrada.</b> Adrián Cuéllar abre su terminal y ejecuta <code>empresa-ai login</code>. Keycloak, en <code>https://sso.empresa.ejemplo/realms/empresa</code>, lo autentica; sus grupos (<code>grp-ai-piloto</code>) deciden qué modelos recibe y cuánto puede gastar: 50 USD al mes (capítulos 4 y 5).</span></li><li><span><b>Capacidades.</b> <code>empresa-ai sync</code> le trae los skills firmados del registro <code>https://skills.empresa.ejemplo</code>, entre ellos <code>architecture-review</code> 1.2.0 (capítulos 7 y 9). Trabaja con el agente de código en OpenCode.</span></li><li><span><b>Herramientas.</b> Su agente consulta <code>repository_read</code> en la puerta de negocio. OPA (<i>Open Policy Agent</i>, el motor que evalúa las políticas) decide por llamada si la identidad de Adrián puede leer ese repositorio; la credencial la pone el broker, nunca el modelo (capítulos 6 y 10).</span></li><li><span><b>Atención.</b> Celia Bastidas usa <code>agente-atencion</code> en LibreChat con <code>enterprise-fast</code> y un presupuesto de 15 USD. El agente usa <code>ticket_search</code> y <code>crm_customer_read</code> con sus permisos, no con los de otra persona; la base de conocimiento le responde solo con lo que ella puede ver (capítulo 12).</span></li><li><span><b>Incidente.</b> Una publicación sube la versión 1.3.0 de <code>agente-atencion</code> y entra en un bucle de reintentos al buscar tickets: el consumo de tokens se cuadruplica. La alerta de las 10:20 llega a Matías, que le pide el informe a <code>finops-manager</code> (capítulo 18); <code>platform-manager</code> propone volver a la 1.2.0, Rubén Aldana aprueba y el flujo GitOps la aplica a las 11:05. El agente propuso; las personas aprobaron; el mecanismo determinista ejecutó (capítulos 13 y 15).</span></li><li><span><b>Aprendizaje.</b> La tarjeta de comportamiento de una ejecución del agente da 76,25 sobre 100 contra el umbral de 85. El plano de aprendizaje encuentra la causa, propone un cambio al skill y a la descripción de una herramienta, lo prueba con un conjunto reservado y lo publica por etapas (capítulos 22 y 23).</span></li><li><span><b>Mejora.</b> El registro de mejoras tiene <code>IMP-0042</code>: <code>react-development</code> 1.0.0 pasó a 1.1.0, con 91 % de éxito en el piloto frente a 72 % (capítulo 21).</span></li><li><span><b>Baja.</b> El contrato de Horacio Benítez termina. Con una sola operación en el proveedor de identidad, pierde acceso a modelos, skills y herramientas, y su clave deja de funcionar (capítulo 4).</span></li><li><span><b>Recuperación.</b> Si la administración agéntica fallara por completo, Rubén tiene el plano de recuperación: acceso de emergencia (<i>break-glass</i>), copias probadas y procedimientos que no dependen de ningún agente (capítulo 16).</span></li></ol></div><figure class="fig fig-flujo" id="25-diagrama-6"><div class="lienzo"><svg viewBox="0 0 800 540" style="min-width:700px" role="img" aria-label="Recorrido de un día en la plataforma completa en nueve pasos: ① el empleado inicia sesión y recibe sus grupos, ② recibe skills firmados, ③ llama a una herramienta que OPA autoriza, ④ el agente de atención consulta tickets y CRM, ⑤ el agente administrativo de FinOps alerta de un bucle y una persona aprueba volver a la versión anterior por GitOps, ⑥ el aprendizaje propone un cambio al skill, ⑦ una persona aprueba la mejora, ⑧ se revoca el acceso de un contratista y ⑨ el acceso de emergencia al plano de recuperación sigue disponible sin agentes">
+<defs><marker id="d256-casa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--d-casa)"/></marker><marker id="d256-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-tra)"/></marker><marker id="d256-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-apl)"/></marker><marker id="d256-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-enl)"/></marker><marker id="d256-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-red)"/></marker></defs>
+<rect x="8" y="12" width="124" height="52" rx="10" class="d-casa"/>
+<text x="70.0" y="34.0" class="t t-b k-casa" text-anchor="middle">Empleado</text>
+<text x="70.0" y="51.0" class="t t-xs" text-anchor="middle">Adrián o Celia</text>
+<line x1="70" y1="64" x2="70" y2="530" class="vida"/>
+<rect x="138" y="12" width="124" height="52" rx="10" class="c-tra"/>
+<text x="200.0" y="34.0" class="t t-b k-tra" text-anchor="middle">Plataforma</text>
+<text x="200.0" y="51.0" class="t t-xs" text-anchor="middle">puertas y registros</text>
+<line x1="200" y1="64" x2="200" y2="530" class="vida"/>
+<rect x="268" y="12" width="124" height="52" rx="10" class="c-apl"/>
+<text x="330.0" y="34.0" class="t t-b k-apl" text-anchor="middle">Agente admin.</text>
+<text x="330.0" y="51.0" class="t t-xs" text-anchor="middle">finops-manager</text>
+<line x1="330" y1="64" x2="330" y2="530" class="vida"/>
+<rect x="398" y="12" width="124" height="52" rx="10" class="c-enl"/>
+<text x="460.0" y="34.0" class="t t-b k-enl" text-anchor="middle">Persona dueña</text>
+<text x="460.0" y="51.0" class="t t-xs" text-anchor="middle">Rubén, Matías, Irene</text>
+<line x1="460" y1="64" x2="460" y2="530" class="vida"/>
+<rect x="528" y="12" width="124" height="52" rx="10" class="c-red"/>
+<text x="590.0" y="34.0" class="t t-b k-red" text-anchor="middle">Recuperación</text>
+<text x="590.0" y="51.0" class="t t-xs" text-anchor="middle">otra red</text>
+<line x1="590" y1="64" x2="590" y2="530" class="vida"/>
+<line x1="70" y1="104" x2="200" y2="104" class="ln" style="stroke:var(--d-casa);stroke-width:2" marker-end="url(#d256-casa)"/>
+<text x="135.0" y="97" class="t t-s k-casa" text-anchor="middle">① login y grupos</text>
+<line x1="200" y1="148" x2="70" y2="148" class="ln" style="stroke:var(--c-tra);stroke-width:2" marker-end="url(#d256-tra)"/>
+<text x="135.0" y="141" class="t t-s k-tra" text-anchor="middle">② skills firmados</text>
+<line x1="70" y1="192" x2="200" y2="192" class="ln" style="stroke:var(--d-casa);stroke-width:2" marker-end="url(#d256-casa)"/>
+<text x="135.0" y="185" class="t t-s k-casa" text-anchor="middle">③ herramienta (OPA)</text>
+<line x1="70" y1="236" x2="200" y2="236" class="ln" style="stroke:var(--d-casa);stroke-width:2" marker-end="url(#d256-casa)"/>
+<text x="135.0" y="229" class="t t-s k-casa" text-anchor="middle">④ ticket y CRM</text>
+<line x1="330" y1="280" x2="460" y2="280" class="ln" style="stroke:var(--c-apl);stroke-width:2" marker-end="url(#d256-apl)"/>
+<text x="395.0" y="273" class="t t-s k-apl" text-anchor="middle">⑤ alerta de gasto</text>
+<line x1="460" y1="324" x2="200" y2="324" class="ln" style="stroke:var(--c-enl);stroke-width:2" marker-end="url(#d256-enl)"/>
+<text x="330.0" y="317" class="t t-s k-enl" text-anchor="middle">⑤ aprueba; GitOps revierte</text>
+<line x1="330" y1="368" x2="460" y2="368" class="ln" style="stroke:var(--c-apl);stroke-width:2" marker-end="url(#d256-apl)"/>
+<text x="395.0" y="361" class="t t-s k-apl" text-anchor="middle">⑥ cambio al skill</text>
+<line x1="460" y1="412" x2="200" y2="412" class="ln" style="stroke:var(--c-enl);stroke-width:2" marker-end="url(#d256-enl)"/>
+<text x="330.0" y="405" class="t t-s k-enl" text-anchor="middle">⑦ aprueba IMP-0042</text>
+<line x1="460" y1="456" x2="200" y2="456" class="ln" style="stroke:var(--c-enl);stroke-width:2" marker-end="url(#d256-enl)"/>
+<text x="330.0" y="449" class="t t-s k-enl" text-anchor="middle">⑧ revoca a Horacio</text>
+<line x1="460" y1="500" x2="590" y2="500" class="ln" style="stroke:var(--c-enl);stroke-width:2" marker-end="url(#d256-enl)"/>
+<text x="525.0" y="493" class="t t-s k-enl" text-anchor="middle">⑨ break-glass</text>
+<rect x="668" y="80" width="124" height="170" rx="10" class="c-tra"/>
+<text x="730" y="146.5" class="t t-s k-tra" text-anchor="middle">Uso diario</text>
+<text x="730" y="161.5" class="t t-s k-tra" text-anchor="middle">pasos ①–④</text>
+<text x="730" y="176.5" class="t t-s k-tra" text-anchor="middle">identidad, skills,</text>
+<text x="730" y="191.5" class="t t-s k-tra" text-anchor="middle">herramientas</text>
+<rect x="668" y="256" width="124" height="170" rx="10" class="c-apl"/>
+<text x="730" y="315.0" class="t t-s k-apl" text-anchor="middle">Incidente y</text>
+<text x="730" y="330.0" class="t t-s k-apl" text-anchor="middle">mejora</text>
+<text x="730" y="345.0" class="t t-s k-apl" text-anchor="middle">pasos ⑤–⑦</text>
+<text x="730" y="360.0" class="t t-s k-apl" text-anchor="middle">un agente propone,</text>
+<text x="730" y="375.0" class="t t-s k-apl" text-anchor="middle">una persona aprueba</text>
+<rect x="668" y="432" width="124" height="82" rx="10" class="c-red"/>
+<text x="730" y="462.0" class="t t-s k-red" text-anchor="middle">Baja y</text>
+<text x="730" y="477.0" class="t t-s k-red" text-anchor="middle">recuperación</text>
+<text x="730" y="492.0" class="t t-s k-red" text-anchor="middle">pasos ⑧–⑨</text>
+</svg></div><figcaption><b>Un día en la plataforma, de la entrada a la recuperación.</b> Cinco líneas de vida: el empleado, la plataforma, un agente administrativo, la persona dueña y el plano de recuperación. Las flechas numeradas ① a ⑨ siguen los nueve pasos del recorrido, de arriba abajo. A la derecha, tres bloques agrupan las fases: el uso diario (pasos 1 a 4), el incidente y la mejora, donde un agente propone y una persona aprueba (pasos 5 a 7), y la baja y la recuperación (pasos 8 y 9). El paso 5 tiene dos flechas: la alerta y la aprobación.</figcaption></figure><figure class="fig fig-arquitectura" id="25-diagrama-5"><div class="lienzo"><svg viewBox="0 0 892 420" style="min-width:760px" role="img" aria-label="La plataforma completa de la empresa ficticia: personas (Adrián, Celia, Óscar, Germán) con sus clientes OpenCode, LibreChat y el CLI empresa-ai; tres puertas, de modelos, MCP de negocio y de administración; servicios detrás (identidad, bóveda, registros, conocimiento, observabilidad, GitOps, OPA); a un lado la administración con cuatro agentes, al otro los planos de mejora continua y de aprendizaje; abajo el plano de recuperación independiente">
+<defs><marker id="c25d5-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker><marker id="c25d5-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-red"/></marker><marker id="c25d5-t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-tra"/></marker><marker id="c25d5-e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-enl"/></marker><marker id="c25d5-f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-fis"/></marker><marker id="c25d5-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-apl"/></marker></defs>
+<rect x="190" y="18" width="124" height="44" rx="10" class="d-casa"/>
+<text x="252" y="38" class="t t-s t-b k-casa" text-anchor="middle">Adrián</text>
+<text x="252" y="53" class="t t-xs" text-anchor="middle">desarrollo</text>
+<rect x="330" y="18" width="124" height="44" rx="10" class="d-casa"/>
+<text x="392" y="38" class="t t-s t-b k-casa" text-anchor="middle">Celia</text>
+<text x="392" y="53" class="t t-xs" text-anchor="middle">atención</text>
+<rect x="470" y="18" width="124" height="44" rx="10" class="d-casa"/>
+<text x="532" y="38" class="t t-s t-b k-casa" text-anchor="middle">Óscar</text>
+<text x="532" y="53" class="t t-xs" text-anchor="middle">finanzas</text>
+<rect x="610" y="18" width="124" height="44" rx="10" class="d-casa"/>
+<text x="672" y="38" class="t t-s t-b k-casa" text-anchor="middle">Germán</text>
+<text x="672" y="53" class="t t-xs" text-anchor="middle">técnicos</text>
+<text x="10" y="44" class="t t-xs t-b t-m" text-anchor="start">PERSONAS</text>
+<rect x="190" y="76" width="556" height="30" rx="8" class="caja"/>
+<text x="468" y="96" class="t t-s" text-anchor="middle">OpenCode · LibreChat · empresa-ai (CLI)</text>
+<rect x="190" y="126" width="178" height="56" rx="10" class="c-red"/>
+<text x="279" y="148" class="t t-s t-b k-red" text-anchor="middle">Puerta de modelos</text>
+<text x="279" y="166" class="t t-xs" text-anchor="middle">llm.empresa.ejemplo</text>
+<path d="M279 106V124" class="ln" marker-end="url(#c25d5-m)"/>
+<rect x="380" y="126" width="178" height="56" rx="10" class="c-tra"/>
+<text x="469" y="148" class="t t-s t-b k-tra" text-anchor="middle">Puerta MCP de negocio</text>
+<text x="469" y="166" class="t t-xs" text-anchor="middle">mcp.empresa.ejemplo</text>
+<path d="M469 106V124" class="ln" marker-end="url(#c25d5-m)"/>
+<rect x="570" y="126" width="178" height="56" rx="10" class="c-apl"/>
+<text x="659" y="148" class="t t-s t-b k-apl" text-anchor="middle">Puerta de administración</text>
+<text x="659" y="166" class="t t-xs" text-anchor="middle">admin-mcp.empresa.ejemplo</text>
+<path d="M659 106V124" class="ln" marker-end="url(#c25d5-m)"/>
+<text x="10" y="152" class="t t-xs t-b t-m" text-anchor="start">PUERTAS</text>
+<rect x="190" y="202" width="556" height="98" rx="10" class="caja"/>
+<rect x="198" y="210" width="128" height="34" rx="6" class="d-oper"/>
+<text x="262" y="231" class="t t-xs" text-anchor="middle">Identidad (Keycloak)</text>
+<rect x="334" y="210" width="128" height="34" rx="6" class="d-oper"/>
+<text x="398" y="231" class="t t-xs" text-anchor="middle">Bóveda y broker</text>
+<rect x="470" y="210" width="128" height="34" rx="6" class="d-oper"/>
+<text x="534" y="231" class="t t-xs" text-anchor="middle">Registro de skills</text>
+<rect x="606" y="210" width="128" height="34" rx="6" class="d-oper"/>
+<text x="670" y="231" class="t t-xs" text-anchor="middle">Registro de agentes</text>
+<rect x="198" y="252" width="128" height="34" rx="6" class="d-oper"/>
+<text x="262" y="273" class="t t-xs" text-anchor="middle">Conocimiento con ACL</text>
+<rect x="334" y="252" width="128" height="34" rx="6" class="d-oper"/>
+<text x="398" y="273" class="t t-xs" text-anchor="middle">Observabilidad y FinOps</text>
+<rect x="470" y="252" width="128" height="34" rx="6" class="d-oper"/>
+<text x="534" y="273" class="t t-xs" text-anchor="middle">GitOps y evaluaciones</text>
+<rect x="606" y="252" width="128" height="34" rx="6" class="d-oper"/>
+<text x="670" y="273" class="t t-xs" text-anchor="middle">OPA (políticas)</text>
+<rect x="762" y="126" width="120" height="174" rx="12" class="d-sis"/>
+<text x="822" y="148" class="t t-xs t-b k-sis" text-anchor="middle">ADMINISTRACIÓN</text>
+<text x="822" y="176" class="t t-xs" text-anchor="middle">platform-manager</text>
+<text x="822" y="198" class="t t-xs" text-anchor="middle">capability-manager</text>
+<text x="822" y="220" class="t t-xs" text-anchor="middle">security-manager</text>
+<text x="822" y="242" class="t t-xs" text-anchor="middle">finops-manager</text>
+<text x="822" y="276" class="t t-xs t-m" text-anchor="middle">dueño humano</text>
+<text x="822" y="290" class="t t-xs t-m" text-anchor="middle">de cada uno</text>
+<path d="M746 232H760" class="ln ln-d" marker-end="url(#c25d5-m)"/>
+<rect x="10" y="190" width="172" height="52" rx="12" class="c-fis"/>
+<text x="96" y="210" class="t t-xs t-b k-fis" text-anchor="middle">MEJORA CONTINUA</text>
+<text x="96" y="228" class="t t-xs" text-anchor="middle">infraestructura (cap. 21)</text>
+<rect x="10" y="250" width="172" height="52" rx="12" class="c-enl"/>
+<text x="96" y="270" class="t t-xs t-b k-enl" text-anchor="middle">APRENDIZAJE</text>
+<text x="96" y="288" class="t t-xs" text-anchor="middle">de los agentes (cap. 23)</text>
+<path d="M182 216H188" class="ln ln-d"/>
+<path d="M182 276H188" class="ln ln-d"/>
+<rect x="10" y="322" width="872" height="56" rx="12" class="caja" style="stroke-dasharray:7 5;stroke-width:1.6"/>
+<text x="446" y="344" class="t t-s t-b" text-anchor="middle">PLANO DE RECUPERACIÓN: otra red, acceso de emergencia, copias probadas, procedimientos sin agentes</text>
+<text x="446" y="364" class="t t-s t-m" text-anchor="middle">Un humano puede reconstruir la plataforma sin usar los agentes (cap. 16)</text>
+<text x="10" y="404" class="t t-s t-m" text-anchor="start">Cada bloque tiene un dueño humano; los agentes proponen y los mecanismos deterministas validan y ejecutan.</text>
+
+</svg></div><figcaption><b>La plataforma completa de la empresa ficticia.</b> Un diagrama de capas. Arriba, los usuarios: Adrián (desarrollo), Celia (atención), Óscar (finanzas) y Germán (técnicos), con sus clientes: terminal con OpenCode, LibreChat y el CLI <code>empresa-ai</code>. En el centro, las tres puertas: modelos, negocio y administración, y detrás de ellas los servicios (identidad, bóveda, registro de skills, registro de agentes, conocimiento, observabilidad, GitOps). A la izquierda, los planos de aprendizaje y de mejora continua rodeando el centro con flechas punteadas; a la derecha, el plano de administración con sus cuatro agentes y el plano de control con sus registros. Abajo, el plano de recuperación en otra red, con acceso de emergencia. Una franja lateral marca quién es el dueño humano de cada bloque.</figcaption></figure><div class="prose"><p><b>Lo que une todo.</b> Si el curso tuviera una sola frase, sería la de su principio: los agentes proponen; los mecanismos deterministas validan y ejecutan. La identidad individual hace que cada acción tenga una persona detrás. Las puertas hacen que nada llegue a un modelo o a una herramienta sin pasar por una política. Los registros y las versiones hacen que todo se pueda reconstruir y revertir. Las evaluaciones y los experimentos hacen que mejorar sea una afirmación con evidencia. Y los dueños humanos hacen que alguien responda. Ninguna pieza es suficiente sola; juntas, y con la lista de aceptación completa, la plataforma está lista.</p><p>Y queda decir lo que el curso es: una propuesta construida con proyectos del mercado, sin una instalación verificada de punta a punta. Antes de adoptarla hay que validar las licencias, las funciones y las interfaces de administración de cada herramienta, probar las integraciones en una prueba de concepto y ajustar la arquitectura a las normas y a la infraestructura reales de la empresa. Las cifras son ilustrativas. Lo que no depende de la herramienta, y es lo que este curso quiso dejar, es el diseño: planos independientes, identidad por persona, autorización por llamada, cambios como código y evaluados, humanos que aprueban y mecanismos que ejecutan.</p></div><div class="caso"><b>Un caso real</b><p>Un patrón ilustrativo (no un estudio medido): las plataformas internas que sobreviven comparten un rasgo poco vistoso: tienen dueños con nombre, métricas que alguien mira cada mes y un proceso para retirar lo que ya no sirve. Las que fracasan fallarían más por falta de responsables más que por la tecnología: un catálogo de skills que nadie mantiene, una herramienta con permisos que nadie revisa, un agente que quedó «de todos» y por eso no es de nadie. Por eso este capítulo trata personas antes que herramientas.</p></div><div class="ml"><b>En la práctica</b><p><b>La reunión de cierre.</b> Valeria presenta a la dirección la lista de aceptación con sus trece líneas. Doce tienen evidencia; la 12, la recuperación humana independiente, tiene la restauración de copias probada, pero la prueba completa de reconstrucción sin agentes está agendada para el mes siguiente. La directora de operaciones pregunta si se puede ampliar <code>agente-atencion</code> a todo el centro de atención. Valeria responde que sí, porque el agente solo propone y consulta con permisos de lectura, y que no a ampliar la autonomía de ningún agente administrativo hasta cerrar la 12. Con una frase y una tabla, la decisión queda justificada, y Irene Castaño firma el acta de aceptación parcial.</p></div></section>
+<section><h2>El principio</h2><div class="prose"><p><b>La plataforma está lista cuando cada capacidad tiene dueño, métrica, evaluación y camino de vuelta.</b></p><p>La lista de aceptación no se firma por entusiasmo: cada línea se prueba con una evidencia y cada casilla vacía es un riesgo abierto con nombre. Y detrás de cada capacidad hay una persona que responde, porque los agentes apoyan pero no rinden cuentas.</p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>¿Por qué un agente administrativo no puede ser el dueño de una capacidad?</summary><p>Porque la responsabilidad exige alguien que responda ante una auditoría, firme un cambio y asuma consecuencias. El agente apoya y ejecuta lo autorizado; el dueño es siempre una persona.</p></details><details><summary>¿Qué aporta cada lado del mercado federado?</summary><p>Las áreas aportan el conocimiento del oficio y mantienen sus skills y agentes; la plataforma central pone el formato, las evaluaciones, la firma, la publicación y las políticas, que son las mismas para todos.</p></details><details><summary>Un proyecto reporta que recuperó 400 horas al mes y que eso «ahorró» una suma de dinero. ¿Qué falta?</summary><p>Mostrar que el gasto bajó: horas recuperadas multiplicadas por el costo laboral son valor potencial, no ahorro efectivo, y además hay que descontar el costo total de la plataforma.</p></details><details><summary>¿Cuál es la diferencia entre el NIST AI RMF y la ISO/IEC 42001?</summary><p>El NIST AI RMF es un marco voluntario de gestión de riesgos que no se certifica; la ISO/IEC 42001 es una norma de sistema de gestión de IA que puede certificarse con una auditoría externa.</p></details><details><summary>En la lista de aceptación falta la condición «puerta de administración separada de la de negocio». ¿Qué riesgo queda abierto?</summary><p>Que un agente o una credencial de negocio llegue a herramientas de administración (cambiar presupuestos, reiniciar servicios, rotar credenciales).</p></details><details><summary>¿Qué etapa del ciclo de vida se suele olvidar y por qué importa?</summary><p>El retiro. Un skill o agente sin uso sigue instalable y puede volverse un riesgo; retirarlo exige avisar, marcar la versión como obsoleta y actualizar el registro.</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué cubren las cuatro métricas de entrega clásicas de DORA y cómo cambió el modelo en sus informes recientes?<small>Pista: busca «DORA four keys metrics».</small></li><li>¿Qué es una matriz RACI y en qué se diferencia de la asignación de un dueño único?<small>Pista: busca «RACI matrix accountable vs responsible».</small></li><li>¿Qué diferencia hay entre una auditoría de certificación y una auditoría interna de un sistema de gestión, y cuánto suele tardar el proceso de certificarse?<small>Pista: busca «ISO management system certification audit stages».</small></li><li>¿Qué costos ocultos de una plataforma interna (por ejemplo, el tiempo de las personas que la sostienen) se suelen dejar fuera del costo total de propiedad (<i>total cost of ownership</i>, TCO)?<small>Pista: busca «platform engineering hidden costs TCO».</small></li><li>¿Qué es el modelo de madurez de una plataforma interna y cómo se usa sin convertirlo en un trámite?<small>Pista: busca «CNCF platform engineering maturity model».</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://www.nist.gov/itl/ai-risk-management-framework" target="_blank" rel="noopener">NIST AI Risk Management Framework <small>el marco y su guía de aplicación, en inglés</small></a><a class="vid" href="https://www.iso.org/standard/81230.html" target="_blank" rel="noopener">ISO/IEC 42001 <small>la norma de sistemas de gestión de IA, en inglés</small></a><a class="vid" href="https://www.iso.org/standard/27001" target="_blank" rel="noopener">ISO/IEC 27001 <small>la norma de seguridad de la información, en inglés</small></a><a class="vid" href="https://dora.dev/" target="_blank" rel="noopener">DORA <small>investigación sobre entrega de software, en inglés</small></a><a class="vid" href="https://tag-app-delivery.cncf.io/whitepapers/platforms/" target="_blank" rel="noopener">CNCF Platforms White Paper <small>plataformas internas como producto, en inglés</small></a><a class="vid" href="https://genai.owasp.org/" target="_blank" rel="noopener">OWASP GenAI Security Project <small>riesgos de seguridad de aplicaciones con IA generativa, en inglés</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const $=s=>document.querySelector('[id="25-lab-1"] '+s);
+  const R=['(sin asignar)','Dueña de la plataforma','Ingeniero de plataforma','Seguridad y gobierno','FinOps','Dueño de skill','Dueño de agente','Dueño de datos','Referente de IA','Un agente administrativo','Un comité o «el equipo»'];
+  // [capacidad, roles habituales, por qué]
+  const C=[
+   ['Puerta de modelos y sus alias',[2],'La opera quien la construyó.'],
+   ['Presupuestos y anomalías de consumo',[4],'FinOps responde por el gasto; el agente finops-manager solo lo analiza.'],
+   ['Registro de skills y firma',[2],'Es infraestructura de plataforma.'],
+   ['El skill architecture-review',[5],'Lo mantiene quien más revisa arquitectura.'],
+   ['Políticas de acceso a las herramientas',[3],'Las escribe y aprueba seguridad.'],
+   ['El agente de atención',[6],'Responde por el comportamiento de ese agente.'],
+   ['La base de conocimiento de finanzas',[7],'Decide quién puede leerla y su clasificación.'],
+   ['Prioridades y paso de fase',[1],'Decide y responde ante la dirección.'],
+   ['Recuperación y acceso de emergencia',[2,3],'Humanos, independientes de los agentes.'],
+   ['Adopción en el centro de atención',[8],'Quien ayuda a sus compañeros y lleva sus quejas.']
+  ];
+  const v=C.map(()=>0);
+  const cont=$('#c25a-t');
+  C.forEach((c,i)=>{const d=document.createElement('div');d.className='c25a-f';d.id='c25a-f'+i;
+    d.innerHTML='<label for="c25a-s'+i+'">'+c[0]+'</label><select id="c25a-s'+i+'" data-i="'+i+'">'+R.map((r,k)=>'<option value="'+k+'">'+r+'</option>').join('')+'</select><small></small>';cont.appendChild(d);});
+  function pintar(){
+    const cuenta={};v.forEach(x=>{if(x>0&&x<9)cuenta[x]=(cuenta[x]||0)+1;});
+    let sin=0,agente=0,comite=0,raro=0,carga=0,ok=0;const det=[];
+    C.forEach((c,i)=>{const x=v[i],d=$('#c25a-f'+i),sm=d.querySelector('small');let cls='',msg='';
+      if(x===0){sin++;cls='mal';msg='Sin dueño: nadie responde.';}
+      else if(x===9){agente++;cls='mal';msg='Un agente no puede ser dueño: no responde ante una auditoría. Lo habitual: '+c[1].map(k=>R[k]).join(' o ')+'.';}
+      else if(x===10){comite++;cls='mal';msg='Un comité aconseja; alguien con nombre decide y responde.';}
+      else if(!c[1].includes(x)){raro++;msg='Posible, pero no es lo habitual. Lo habitual: '+c[1].map(k=>R[k]).join(' o ')+'. '+c[2];}
+      else{ok++;cls='ok';msg=c[2];}
+      d.className='c25a-f '+cls;sm.textContent=msg;});
+    Object.keys(cuenta).forEach(k=>{if(cuenta[k]>4)carga++;});
+    const humanos=C.length-sin-agente-comite;
+    let t='<span>Capacidades con dueño humano: <b>'+humanos+' de '+C.length+'</b> · con el dueño habitual: '+ok+'</span>';
+    if(sin)t+='<span class="warn">'+sin+' sin asignar.</span>';
+    if(agente)t+='<span class="warn">'+agente+' con un agente como dueño: los agentes apoyan, no sustituyen la rendición de cuentas.</span>';
+    if(comite)t+='<span class="warn">'+comite+' con «el equipo»: un equipo sin nombre suele significar que nadie actúa.</span>';
+    if(raro)t+='<span>'+raro+' con un rol poco habitual: revisa que quien responde tenga el conocimiento.</span>';
+    if(carga)t+='<span class="warn">Un mismo rol acumula más de 4 capacidades: es un punto único de falla.</span>';
+    if(humanos===C.length&&!raro&&!carga)t+='<span class="ok">Todo tiene dueño humano y un rol razonable. Falta lo mismo en cada capacidad real de tu plataforma.</span>';
+    $('#c25a-out').innerHTML=t;
+  }
+  cont.addEventListener('change',e=>{const s=e.target.closest('select');if(!s)return;v[+s.dataset.i]=+s.value;pintar();});
+  $('#c25a-hab').addEventListener('click',()=>{C.forEach((c,i)=>{v[i]=c[1][0];$('#c25a-s'+i).value=v[i];});pintar();});
+  $('#c25a-lim').addEventListener('click',()=>{C.forEach((c,i)=>{v[i]=0;$('#c25a-s'+i).value=0;});pintar();});
+  pintar();
+})();
+</script>
+<script>
+(function(){
+  const $=s=>document.querySelector('[id="25-lab-2"] '+s);
+  // [condición, riesgo si falta, crítica (bloquea ampliar)]
+  const C=[
+   ['Identidad individual y SSO; permisos por grupos y revocación probada','No se sabe quién hizo qué y no se puede cortar un acceso.',true],
+   ['Modelos autorizados, presupuesto y consumo individual','Un bucle o un abuso gasta sin tope y sin responsable.',false],
+   ['Skills versionados, firmados, instalables sin GitHub y con reversión','Un skill alterado o defectuoso se instala sin forma de volver atrás.',false],
+   ['Herramientas con autorización del lado del servidor y OAuth delegado o credenciales restringidas','Un agente puede ver o hacer lo que no le corresponde a la persona que lo usa.',true],
+   ['Registro de agentes y configuración centralizada','Nadie sabe qué agentes existen, con qué versión ni con qué permisos.',false],
+   ['Puerta de administración separada de la de negocio','Un agente o una credencial de negocio llega a herramientas de administración.',true],
+   ['Agentes administrativos con identidad propia y permisos limitados','Un agente de gestión actúa con permisos de una persona o puede ampliar los suyos.',true],
+   ['GitOps, evaluaciones, aprobación y verificación posterior a los cambios','Un cambio malo llega a producción sin haberse probado ni poderse revertir.',false],
+   ['Sandbox, control de salida, prevención de fuga de datos, auditoría y kill switch','Un error o un ataque no tiene freno y no deja rastro.',true],
+   ['RAG con ACL, memoria gobernada y clasificación de datos','Un agente responde con documentos que la persona no podía ver.',false],
+   ['Flujos de trabajo idempotentes, con límites y reintentos controlados','Un reintento duplica un efecto (un cobro doble) o un flujo corre sin tope.',false],
+   ['Recuperación humana independiente, copias de seguridad y restauración probada','Si falla la plataforma, la empresa no puede reconstruirla sin los propios agentes.',true],
+   ['Propietarios humanos, registro de casos de uso, métricas y FinOps','Nada de lo anterior tiene responsable, ni se puede medir su valor ni su costo.',false]
+  ];
+  const F3=[0,1,2,3],F7=[0,1,2,3,4,5,6,7,8,9,10];
+  const m=C.map(()=>false);
+  const cont=$('#c25b-l');
+  C.forEach((c,i)=>{const d=document.createElement('div');d.className='c25b-it';d.id='c25b-d'+i;
+    d.innerHTML='<input type="checkbox" id="c25b-c'+i+'" data-i="'+i+'"><label for="c25b-c'+i+'">'+(i+1)+'. '+c[0]+'</label><small></small>';cont.appendChild(d);});
+  function pintar(){
+    let n=0;const abiertas=[];
+    C.forEach((c,i)=>{const d=$('#c25b-d'+i),sm=d.querySelector('small');d.className='c25b-it'+(m[i]?' hecho':'');
+      $('#c25b-c'+i).checked=m[i];
+      if(m[i]){n++;sm.textContent='Demostrada.';}else{abiertas.push(i);sm.textContent='Riesgo abierto'+(c[2]?' (crítico)':'')+': '+c[1];}});
+    $('#c25b-barra').style.width=(100*n/C.length)+'%';
+    const crit=abiertas.filter(i=>C[i][2]);
+    let t='<span>Condiciones demostradas: <b>'+n+' de '+C.length+'</b> · riesgos abiertos: <b>'+abiertas.length+'</b> (críticos: '+crit.length+')</span>';
+    if(!abiertas.length)t+='<span class="ok">Aceptación integral: cada condición tiene su evidencia. La plataforma está lista.</span>';
+    else{
+      t+='<span class="'+(crit.length?'warn':'')+'">'+(crit.length?'Bloquea ampliar el uso: faltan '+crit.length+' condiciones críticas ('+crit.map(i=>i+1).join(', ')+'). Una condición crítica abierta protege contra daño a otras personas o a la empresa.':'Se puede ampliar con cuidado, pero la plataforma aún no está lista: quedan riesgos no críticos.')+'</span>';
+      t+='<span>Primera a cerrar: la '+(abiertas.find(i=>C[i][2])!==undefined?abiertas.find(i=>C[i][2])+1:abiertas[0]+1)+'.</span>';}
+    $('#c25b-out').innerHTML=t;
+  }
+  cont.addEventListener('change',e=>{const c=e.target.closest('input[data-i]');if(!c)return;m[+c.dataset.i]=c.checked;pintar();});
+  const poner=(f)=>{C.forEach((c,i)=>m[i]=f(i));pintar();};
+  $('#c25b-f3').addEventListener('click',()=>poner(i=>F3.includes(i)));
+  $('#c25b-f7').addEventListener('click',()=>poner(i=>F7.includes(i)));
+  $('#c25b-todo').addEventListener('click',()=>poner(()=>true));
+  $('#c25b-nada').addEventListener('click',()=>poner(()=>false));
+  pintar();
+})();
+</script>
+</body>
+</html>

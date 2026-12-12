@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Los clientes del empleado · Plataforma agéntica empresarial · Plataforma agéntica empresarial</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="La plataforma interna que lleva la IA a todos los empleados con seguridad: identidad, puerta a los modelos, credenciales por persona, skills, herramientas y agentes como código, administración con agentes de autonomía gobernada, recuperación independiente, observabilidad, FinOps y el ciclo que evalúa y mejora el comportamiento de cada agente.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="clientes-del-empleado">
+<header class="topbar"><a class="brand" href="index.html">Plataforma <b>agéntica</b> empresarial</a><span class="eyebrow">Curso visual e interactivo · Datos e inteligencia artificial</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 07 DE 25</span><h1>OpenCode, LibreChat y la configuración por capas</h1><p class="lede">La identidad, la puerta de modelos y las credenciales no sirven de nada si el empleado no tiene una pantalla donde usarlas. Este capítulo conecta dos clientes (un agente de código en la terminal y un chat web) a las dos puertas, ordena la configuración en capas que bajan de la empresa al proyecto, explica por qué lo obligatorio no puede vivir en un archivo del portátil y recorre el CLI corporativo que une todo.</p><p class="descargas"><a href="07-clientes-del-empleado.md" download>Descargar en Markdown (.md)</a><a href="curso-completo.md" download>El curso completo (.md)</a></p></header>
+<section><h2>Un agente de código (OpenCode como ejemplo) y un chat empresarial (LibreChat como ejemplo)</h2><div class="prose"><p>Hasta aquí la plataforma tiene piezas de servidor: una identidad, una puerta de modelos, un broker de credenciales. El empleado, sin embargo, no habla con ninguna de ellas directamente. Habla con un <b>cliente</b>: el programa que le da una pantalla, le arma la conversación y llama a las puertas en su nombre. La empresa ficticia usa dos, porque sirven a dos tipos de trabajo distintos.</p></div><div class="analogia"><b>Imagínalo así</b><p>Piensa en una cadena de supermercados. Las bodegas, los camiones y el sistema de inventario son lo que el cliente nunca ve; lo que sí ve son las cajas y las góndolas. Cambiar un precio es una decisión de la central: se actualiza en un sistema y llega a todas las tiendas. Cada tienda puede decorar su entrada y escoger la música, pero no puede decidir que ese día el pan cuesta cero. Los clientes de la plataforma (el agente de código, el chat) son las cajas y las góndolas: tienen preferencias propias, y las reglas del negocio las pone la central.</p></div><div class="prose"><p><b>OpenCode</b> es un <b>agente de código</b> (<i>coding agent</i>): un programa que corre en la terminal del desarrollador, lee y modifica archivos del proyecto, ejecuta comandos y usa un modelo de lenguaje para decidir qué hacer. Es de código abierto (licencia MIT) y se configura con archivos JSON. Alternativas del mercado: Aider y Cline. Es el cliente de <code>grp-ai-piloto</code>, el grupo de Adrián. Corre <b>en el portátil</b>, junto al código y a los skills instalados, lo que significa que la empresa no controla ese equipo tanto como controla un servidor.</p><p><b>LibreChat</b> es un <b>chat empresarial</b> (<i>enterprise chat</i>): una aplicación web, de código abierto con licencia MIT, parecida a los chats comerciales, que se instala en un servidor y se usa desde el navegador. Permite varios proveedores y puntos de acceso, inicio de sesión corporativo con OpenID Connect (OIDC, capítulo 4), agentes y servidores MCP (<i>Model Context Protocol</i>, protocolo de contexto de modelo). Alternativa: AnythingLLM. Es el cliente de quienes no programan: Celia Bastidas lo usa para el agente de atención, Óscar Lizarazo para el de finanzas. Corre <b>en un servidor de la empresa</b>, de modo que el administrador sí controla su configuración. Un aviso que repite el principio del capítulo 3: ningún chat de código abierto equivale por sí solo a un producto comercial de nivel empresarial; hay que probar cada función que se necesita (inicio de sesión único, o <i>single sign-on</i>, SSO; permisos por grupo; auditoría) en la versión que se despliega.</p></div><figure class="fig fig-arquitectura" id="07-diagrama-1"><div class="lienzo"><svg viewBox="0 0 800 400" style="min-width:700px" role="img" aria-label="Los dos clientes del empleado y las puertas a las que se conectan: OpenCode corre en el portátil del desarrollador y LibreChat corre en un servidor de la empresa que se usa desde el navegador; ambos inician sesión con el proveedor de identidad y hablan con la puerta de modelos usando una clave virtual y con la puerta MCP usando un token de herramientas">
+<defs><marker id="d71-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-red)"/></marker><marker id="d71-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-tra)"/></marker><marker id="d71-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-enl)"/></marker><marker id="d71-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-apl)"/></marker><marker id="d71-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-fis)"/></marker><marker id="d71-casa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--d-casa)"/></marker><marker id="d71-oper" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--d-oper)"/></marker><marker id="d71-inet" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--d-inet)"/></marker><marker id="d71-sis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--d-sis)"/></marker><marker id="d71-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<rect x="10" y="150" width="170" height="80" rx="10" class="d-sis"/>
+<text x="95.0" y="186.0" class="t t-b k-sis" text-anchor="middle">Proveedor de identidad</text>
+<text x="95.0" y="203.0" class="t t-s" text-anchor="middle">inicio de sesión (SSO)</text>
+<rect x="250" y="60" width="250" height="70" rx="10" class="d-casa"/>
+<text x="375.0" y="91.0" class="t t-b k-casa" text-anchor="middle">OpenCode</text>
+<text x="375.0" y="108.0" class="t t-s" text-anchor="middle">agente de código · portátil</text>
+<rect x="250" y="250" width="250" height="70" rx="10" class="d-casa"/>
+<text x="375.0" y="281.0" class="t t-b k-casa" text-anchor="middle">LibreChat</text>
+<text x="375.0" y="298.0" class="t t-s" text-anchor="middle">chat web · servidor de la empresa</text>
+<rect x="590" y="60" width="200" height="70" rx="10" class="c-tra"/>
+<text x="690.0" y="91.0" class="t t-b k-tra" text-anchor="middle">Puerta de modelos</text>
+<text x="690.0" y="108.0" class="t t-s" text-anchor="middle">llm.empresa.ejemplo/v1</text>
+<rect x="590" y="250" width="200" height="70" rx="10" class="c-enl"/>
+<text x="690.0" y="281.0" class="t t-b k-enl" text-anchor="middle">Puerta MCP</text>
+<text x="690.0" y="298.0" class="t t-s" text-anchor="middle">mcp.empresa.ejemplo/mcp</text>
+<line x1="180" y1="175" x2="248" y2="105" class="ln ln-d" style="stroke:var(--d-sis);stroke-width:2" marker-end="url(#d71-sis)"/>
+<line x1="180" y1="205" x2="248" y2="275" class="ln ln-d" style="stroke:var(--d-sis);stroke-width:2" marker-end="url(#d71-sis)"/>
+<text x="130" y="140" class="t t-s k-sis" text-anchor="middle">login OIDC</text>
+<line x1="500" y1="85" x2="588" y2="85" class="ln" style="stroke:var(--c-tra);stroke-width:2" marker-end="url(#d71-tra)"/>
+<line x1="500" y1="118" x2="588" y2="262" class="ln" style="stroke:var(--c-enl);stroke-width:1.6" marker-end="url(#d71-enl)"/>
+<line x1="500" y1="295" x2="588" y2="295" class="ln" style="stroke:var(--c-enl);stroke-width:2" marker-end="url(#d71-enl)"/>
+<line x1="500" y1="262" x2="588" y2="118" class="ln" style="stroke:var(--c-tra);stroke-width:1.6" marker-end="url(#d71-tra)"/>
+<text x="545" y="76" class="t t-s k-tra" text-anchor="middle">clave virtual</text>
+<text x="545" y="312" class="t t-s k-enl" text-anchor="middle">token de herramientas</text>
+<rect x="10" y="350" width="780" height="40" rx="8" class="caja" style="stroke-dasharray:6 5;stroke-width:1.6"/>
+<text x="400" y="375" class="t t-s" text-anchor="middle">Dos clientes distintos, las mismas dos puertas: por eso las reglas viven en las puertas y no en cada cliente.</text>
+</svg></div><figcaption><b>Dos clientes, las mismas dos puertas.</b> A la izquierda, OpenCode (en el portátil del desarrollador) y LibreChat (en un servidor, usado desde el navegador). Ambos inician sesión con el proveedor de identidad. Hacia la derecha, los dos hablan con la puerta de modelos usando una clave virtual y con la puerta MCP usando un token de herramientas. Como las puertas son las mismas, las reglas (modelos permitidos, presupuestos, permisos por herramienta) se escriben una sola vez, en ellas, y no en cada cliente.</figcaption></figure></section>
+<section><h2>Conectar el cliente a la puerta de modelos: proveedor compatible con OpenAI y clave por variable de entorno</h2><div class="prose"><p>Como la puerta habla el idioma compatible con OpenAI (capítulo 5), conectar un cliente se reduce a dos datos: la <b>dirección</b> (<code>https://llm.empresa.ejemplo/v1</code>) y la <b>clave</b> (la virtual del empleado). En OpenCode, un archivo <code>opencode.json</code> los declara:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">{</span>
+<span class="ln">  "$schema": "https://opencode.ai/config.json",</span>
+<span class="ln">  "provider": {</span>
+<span class="ln">    "litellm": {</span>
+<span class="ln">      "npm": "@ai-sdk/openai-compatible",</span>
+<span class="ln">      "name": "Puerta de modelos de la empresa",</span>
+<span class="ln">      "options": {</span>
+<span class="ln">        "baseURL": "https://llm.empresa.ejemplo/v1",</span>
+<span class="ln">        "apiKey": "{env:LITELLM_API_KEY}"</span>
+<span class="ln">      },</span>
+<span class="ln">      "models": {</span>
+<span class="ln">        "enterprise-code": {"name": "Enterprise Code"},</span>
+<span class="ln">        "enterprise-fast": {"name": "Enterprise Fast"}</span>
+<span class="ln">      }</span>
+<span class="ln">    }</span>
+<span class="ln">  },</span>
+<span class="ln">  "model": "litellm/enterprise-code"</span>
+<span class="ln">}</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Línea por línea: <code>$schema</code> dice contra qué esquema se valida el archivo (la práctica del final lo usa). <code>provider.litellm</code> es un nombre elegido por la empresa para el proveedor; que se llame <code>litellm</code> es solo una etiqueta, el cliente solo ve una API compatible. <code>npm</code> indica el adaptador que habla ese idioma. <code>options.baseURL</code> apunta a la puerta, no a un proveedor. <code>options.apiKey</code> usa la sintaxis <code>{env:LITELLM_API_KEY}</code>, con la que OpenCode lee el valor de una <b>variable de entorno</b> al cargar el archivo, de modo que <b>la clave no está escrita en el archivo</b>, que se puede compartir, versionar y revisar sin riesgo. <code>models</code> lista los alias que el cliente muestra: son los de la empresa, no los de ningún proveedor. Y <code>model</code> escoge el alias por defecto, con el formato <code>proveedor/alias</code>.</p><p>De dónde sale la variable de entorno es una pregunta de diseño que el archivo no responde. Escribirla en un archivo de arranque de la terminal la deja en texto claro y la copia a cada proceso. La alternativa es que el CLI corporativo (última sección) la guarde en el <b>llavero del sistema operativo</b> (<i>keychain</i>, el almacén cifrado que trae cada sistema) y la entregue solo al proceso del cliente al lanzarlo. La clave virtual se aprovisiona de forma segura, individual, y no se distribuye en archivos compartidos.</p><p>Una advertencia de honestidad que vale para todo el capítulo: <b>los formatos de configuración de los clientes cambian con rapidez</b>. El esquema público de OpenCode, que la práctica descarga, hoy acepta varias formas de declarar un proveedor o un servidor MCP (una más antigua, que es la de arriba, y una más nueva con otras claves, cuyos nombres cambian), y marca la antigua como obsoleta. Por eso la plataforma no confía en la memoria: <b>valida cada archivo contra el esquema de la versión desplegada</b>, como en la práctica. Y la integración entre un cliente y la puerta se prueba con el proveedor compatible con OpenAI, que es lo estable, no con una integración experimental específica.</p><p>En LibreChat el equivalente vive en <code>librechat.yaml</code>, un archivo del servidor, con un punto de acceso personalizado (<i>custom endpoint</i>):</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">endpoints:</span>
+<span class="ln">  custom:</span>
+<span class="ln">    - name: "Puerta de modelos"</span>
+<span class="ln">      apiKey: "user_provided"          # cada persona usa su clave virtual; o una referencia ${...} del servidor</span>
+<span class="ln">      baseURL: "https://llm.empresa.ejemplo/v1"</span>
+<span class="ln">      models:</span>
+<span class="ln">        default: ["enterprise-fast"]</span>
+<span class="ln">        fetch: false</span>
+<span class="ln">      titleConvo: true</span>
+<span class="ln">      titleModel: "enterprise-fast"</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Aquí hay una decisión que se escribe en un registro de decisión de arquitectura (<i>architecture decision record</i>, ADR; capítulo 3). Con <code>apiKey: user_provided</code>, LibreChat pide a cada persona su clave virtual y la guarda cifrada: el gasto queda atribuido a cada empleado, pero hay que hacer llegar la clave a cada uno. Con una clave de servicio por grupo (<code>${LIBRECHAT_GRP_ATENCION_KEY}</code>, definida en el servidor), el empleado no maneja ninguna clave, pero el gasto se atribuye al grupo y no a la persona, a menos que se pase la identidad por otra vía. No hay una respuesta única: depende de cuánto pese la atribución individual para esa área. El inicio de sesión de LibreChat con el proveedor de identidad se configura aparte, con variables de entorno del servidor (<code>OPENID_ISSUER</code>, <code>OPENID_CLIENT_ID</code>, <code>OPENID_CLIENT_SECRET</code>, entre otras), y usa el flujo del capítulo 4.</p></div></section>
+<section><h2>Conectar el cliente a la puerta MCP remota con OAuth</h2><div class="prose"><p>La puerta MCP (capítulo 10) es la de las herramientas de negocio: <code>ticket_search</code>, <code>repository_read</code> y las demás. Un servidor MCP <b>remoto</b> (<i>remote</i>) se alcanza por HTTP, no por un proceso local, y se declara con su dirección. Lo importante es la autenticación: no lleva una clave pegada, sino <b>OAuth</b> (<i>Open Authorization</i>, autorización abierta), con el flujo del capítulo 4.</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">{</span>
+<span class="ln">  "$schema": "https://opencode.ai/config.json",</span>
+<span class="ln">  "mcp": {</span>
+<span class="ln">    "empresa-herramientas": {</span>
+<span class="ln">      "type": "remote",</span>
+<span class="ln">      "url": "https://mcp.empresa.ejemplo/mcp",</span>
+<span class="ln">      "enabled": true,</span>
+<span class="ln">      "oauth": {}</span>
+<span class="ln">    }</span>
+<span class="ln">  }</span>
+<span class="ln">}</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p><code>"oauth": {}</code> le dice al cliente que use OAuth con lo que el servidor le anuncie, y <code>"enabled": true</code> lo activa al arrancar. Lo que ocurre la primera vez que se usa una herramienta es el flujo de la figura «Inicio de sesión con OpenID Connect, paso a paso» del <a href="04-identidad.html#04-diagrama-1">capítulo 4</a>, con otro destino: la puerta MCP. Los participantes son cuatro: la persona, con su navegador; el cliente (OpenCode); la puerta MCP, que protege las herramientas; y el proveedor de identidad, que hace de servidor de autorización. En orden: el cliente llama a la puerta MCP sin token y esta le responde que necesita autorización; el cliente descubre del servidor MCP dónde está su servidor de autorización (el proveedor de identidad); abre el navegador; la persona inicia sesión con su segundo factor y da su consentimiento; y el cliente recibe y guarda un <b>token de herramientas</b> cuya audiencia es la puerta MCP, no la de modelos. La renovación es automática, con el token de refresco. Para registrar al cliente ante el proveedor hay dos caminos: el <b>registro dinámico de clientes</b> (<i>dynamic client registration</i>, <a href="https://www.rfc-editor.org/rfc/rfc7591" target="_blank" rel="noopener">RFC 7591</a>), cómodo pero que muchas empresas deshabilitan por seguridad; y un <b>cliente preregistrado</b>, que el equipo de plataforma crea de antemano en el proveedor, sin secreto (un cliente público que usa PKCE, <i>Proof Key for Code Exchange</i>, un código de un solo uso que reemplaza al secreto del cliente). El segundo se declara así, con un identificador y un alcance:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">"oauth": {"clientId": "opencode-empresa", "scope": "mcp:tools"}</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Dos precauciones. La <b>audiencia</b>: el token que el cliente recibe debe ser para la puerta MCP, que <b>lo comprueba y rechaza los demás</b> (capítulo 6, el reenvío de tokens está prohibido). Y la <b>dirección fija</b>: la puerta MCP de negocio es <code>https://mcp.empresa.ejemplo/mcp</code> y la de administración, en otra red y con otras credenciales (capítulo 13), no se configura nunca en el cliente de un empleado. Los nombres exactos de las opciones de OAuth, y los comandos del cliente para iniciar o cerrar una autorización, deben comprobarse contra la versión desplegada, con la práctica de validación y la ayuda del propio programa.</p></div></section>
+<section><h2>Configuración por capas: empresa, departamento, proyecto y preferencias permitidas</h2><div class="prose"><p>Una empresa de 800 personas no puede pedir a cada una que arme su archivo. La configuración se organiza en <b>capas</b> (<i>layers</i>), de la más general a la más específica:</p><ol class="steps"><li><span><b>Empresa.</b> Lo que vale para todos: la dirección de la puerta de modelos, la de la puerta MCP, si se pueden compartir sesiones, la política de telemetría. Algunas claves son <b>obligatorias</b> (<i>enforced</i>) y ninguna capa inferior las puede cambiar.</span></li><li><span><b>Departamento.</b> Lo que depende del grupo: el modelo por defecto de <code>grp-ai-piloto</code> es <code>enterprise-code</code>; el de atención, <code>enterprise-fast</code>.</span></li><li><span><b>Proyecto.</b> Lo que depende del repositorio: instrucciones propias, comandos, un servidor MCP adicional aprobado.</span></li><li><span><b>Preferencias permitidas.</b> Lo que la persona puede decidir: el tema, los atajos, el nivel de detalle.</span></li></ol><p>La regla de fusión es simple, y aun así la fuente de la mayoría de las sorpresas: se parte de la capa más general y <b>cada capa más específica pisa a la anterior, salvo en las claves que una capa superior bloqueó</b>.</p></div><figure class="fig fig-esquema" id="07-diagrama-2"><div class="lienzo"><svg viewBox="0 0 800 380" style="min-width:700px" role="img" aria-label="Cuatro capas de configuración, de la más general a la más específica: empresa, departamento, proyecto y preferencias de la persona; la capa más específica gana, salvo en los valores que la empresa bloqueó, que ninguna capa inferior puede cambiar; ejemplo con la dirección de la puerta de modelos, el modelo por defecto, la dirección de la puerta MCP y el tema">
+<defs><marker id="d72-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-red)"/></marker><marker id="d72-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-tra)"/></marker><marker id="d72-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-enl)"/></marker><marker id="d72-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-apl)"/></marker><marker id="d72-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-fis)"/></marker><marker id="d72-casa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--d-casa)"/></marker><marker id="d72-oper" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--d-oper)"/></marker><marker id="d72-inet" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--d-inet)"/></marker><marker id="d72-sis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--d-sis)"/></marker><marker id="d72-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<rect x="10" y="12" width="200" height="70" rx="10" class="d-sis"/>
+<text x="110.0" y="43.0" class="t t-b k-sis" text-anchor="middle">1. Empresa</text>
+<text x="110.0" y="60.0" class="t t-s" text-anchor="middle">la plataforma · obligatorio</text>
+<rect x="220" y="12" width="450" height="70" rx="8" class="caja"/>
+<text x="232" y="32" class="t t-s t-mono" text-anchor="start">baseURL = llm.empresa.ejemplo/v1  [bloqueado]</text>
+<text x="232" y="50" class="t t-s t-mono" text-anchor="start">mcp = mcp.empresa.ejemplo/mcp  [bloqueado]</text>
+<text x="232" y="68" class="t t-s t-mono" text-anchor="start">model = enterprise-fast</text>
+<line x1="110" y1="82" x2="110" y2="94" class="ln" style="stroke:var(--muted);stroke-width:1.6" marker-end="url(#d72-muted)"/>
+<rect x="10" y="94" width="200" height="70" rx="10" class="c-tra"/>
+<text x="110.0" y="125.0" class="t t-b k-tra" text-anchor="middle">2. Departamento</text>
+<text x="110.0" y="142.0" class="t t-s" text-anchor="middle">grp-ai-piloto</text>
+<rect x="220" y="94" width="450" height="70" rx="8" class="caja"/>
+<text x="232" y="118" class="t t-s t-mono" text-anchor="start">model = enterprise-code</text>
+<line x1="110" y1="164" x2="110" y2="176" class="ln" style="stroke:var(--muted);stroke-width:1.6" marker-end="url(#d72-muted)"/>
+<rect x="10" y="176" width="200" height="70" rx="10" class="c-red"/>
+<text x="110.0" y="207.0" class="t t-b k-red" text-anchor="middle">3. Proyecto</text>
+<text x="110.0" y="224.0" class="t t-s" text-anchor="middle">archivo del repositorio</text>
+<rect x="220" y="176" width="450" height="70" rx="8" class="caja"/>
+<text x="232" y="200" class="t t-s t-mono" text-anchor="start">instrucciones = AGENTS.md del proyecto</text>
+<line x1="110" y1="246" x2="110" y2="258" class="ln" style="stroke:var(--muted);stroke-width:1.6" marker-end="url(#d72-muted)"/>
+<rect x="10" y="258" width="200" height="70" rx="10" class="d-casa"/>
+<text x="110.0" y="289.0" class="t t-b k-casa" text-anchor="middle">4. Preferencias</text>
+<text x="110.0" y="306.0" class="t t-s" text-anchor="middle">la persona · solo lo permitido</text>
+<rect x="220" y="258" width="450" height="70" rx="8" class="caja"/>
+<text x="232" y="282" class="t t-s t-mono" text-anchor="start">tema = oscuro</text>
+<rect x="682" y="12" width="108" height="316" rx="8" class="caja" style="stroke-dasharray:6 5;stroke-width:1.6"/>
+<text x="736" y="120" class="t t-s" text-anchor="middle">Gana lo</text>
+<text x="736" y="137" class="t t-s" text-anchor="middle">más cercano</text>
+<text x="736" y="154" class="t t-s" text-anchor="middle">a la persona,</text>
+<text x="736" y="171" class="t t-s" text-anchor="middle">salvo lo</text>
+<text x="736" y="188" class="t t-s" text-anchor="middle">bloqueado</text>
+<text x="736" y="205" class="t t-s" text-anchor="middle">arriba</text>
+<line x1="736" y1="250" x2="736" y2="320" class="ln" style="stroke:var(--muted);stroke-width:2" marker-end="url(#d72-muted)"/>
+<rect x="10" y="344" width="780" height="28" rx="8" class="caja"/>
+<text x="400.0" y="363.0" class="t t-s t-b" text-anchor="middle">Resultado efectivo: model = enterprise-code · baseURL = la de la empresa · tema = oscuro</text>
+</svg></div><figcaption><b>Cuatro capas y una regla.</b> De arriba abajo, empresa, departamento, proyecto y preferencias, cada una con ejemplos de las claves que fija. La flecha de la derecha indica que gana lo más cercano a la persona, salvo lo bloqueado arriba: en el ejemplo, la dirección de la puerta de modelos y la de la puerta MCP son de la empresa y no se pueden cambiar. Abajo, el resultado efectivo que ve el cliente.</figcaption></figure><div class="prose"><p>El <b>formato</b> de estas capas es una propuesta corporativa, no un estándar. Lo que sí existe en los clientes es una mecánica parecida. OpenCode, según su documentación, combina un archivo global en la carpeta del usuario, los archivos <code>opencode.json</code> del repositorio y una configuración administrada del sistema que prevalece sobre todas. Esa configuración vive en una carpeta de la máquina que exige permisos de administrador (<code>/etc/opencode</code> en Linux, <code>/Library/Application Support/opencode</code> en macOS y <code>%ProgramData%\opencode</code> en Windows) y puede entregarse con las herramientas de gestión de dispositivos de la empresa. Hay una capa aún más alta: las preferencias administradas de macOS y la clave del registro de Windows (<code>HKLM\SOFTWARE\Policies\opencode</code>) que esas herramientas pueden fijar prevalecen incluso sobre esa carpeta. Y un límite que conviene saber: los ajustes solos no impiden que alguien añada proveedores, servidores MCP, agentes o complementos; para restringir eso, la configuración administrada trae políticas (<code>policies</code>, más abajo). Así que las capas lógicas de la empresa se traducen a archivos físicos:</p><div class="tbl"><table><thead><tr><th>Capa lógica</th><th>Dónde vive en el portátil</th><th>Quién la escribe</th><th>¿Puede cambiarla la persona?</th></tr></thead><tbody><tr><td>Empresa, obligatoria</td><td>configuración administrada del sistema (carpeta del sistema, preferencias administradas o registro)</td><td>gestión de dispositivos o <code>empresa-ai sync</code> con permisos de administrador</td><td>no, sin permisos de administrador</td></tr><tr><td>Empresa y departamento, por defecto</td><td>archivo global del usuario</td><td><code>empresa-ai sync</code></td><td>puede editarlo, pero <code>sync</code> lo restaura</td></tr><tr><td>Proyecto</td><td><code>opencode.json</code> del repositorio</td><td>el equipo del proyecto, por pull request</td><td>según el repositorio</td></tr><tr><td>Preferencias</td><td>una sección o archivo que <code>sync</code> no toca</td><td>la persona</td><td>sí, solo claves permitidas</td></tr></tbody></table></div></div><div class="lab" id="07-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Capas de configuración: cambia un valor en cada capa y mira cuál gana</h3></div><p class="hint">Cambia una celda de cualquier capa y mira el valor efectivo y de dónde viene. Prueba el «intento de saltarse las reglas»: la persona escribe en su archivo otra dirección para los modelos y el sistema ignora el cambio porque la empresa la bloqueó. Después desbloquea la clave y mira cómo el mismo cambio sí gana.</p><style>
+[id="07-lab-1"] .c7l1-t{width:100%;border-collapse:collapse;font:500 .8rem var(--f-display)}
+[id="07-lab-1"] .c7l1-t th,[id="07-lab-1"] .c7l1-t td{padding:5px 4px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+[id="07-lab-1"] .c7l1-t td:first-child{font-weight:700;font-family:var(--f-mono);font-size:.78rem}
+[id="07-lab-1"] .c7l1-t select{font-size:.78rem;max-width:100%}
+[id="07-lab-1"] .c7l1-t td.ef{background:var(--accent-soft);font-family:var(--f-mono);font-size:.78rem;overflow-wrap:anywhere}
+[id="07-lab-1"] .c7l1-t td.ign select{border-color:var(--warm);color:var(--warm)}
+[id="07-lab-1"] .c7l1-t .lock{display:flex;gap:4px;align-items:center;font:600 .74rem var(--f-display);color:var(--muted)}
+[id="07-lab-1"] .c7l1-t small{display:block;color:var(--muted);font-weight:500;font-family:var(--f-display)}
+[id="07-lab-1"] .c7l1-scroll{overflow-x:auto}
+[id="07-lab-1"] .c7l1-ig{margin:6px 0 0;padding-left:18px}
+</style>
+<div class="btns">
+  <button type="button" id="c7l1-leg">Cambios legítimos</button>
+  <button type="button" id="c7l1-saltar">Intento de saltarse las reglas</button>
+  <button type="button" id="c7l1-cero">Volver al inicio</button>
+</div>
+<div class="c7l1-scroll"><table class="c7l1-t" id="c7l1-t" aria-label="Valor de cada clave en cada capa de configuración y valor efectivo"></table></div>
+<div class="readout texto" id="c7l1-out" aria-live="polite"></div></div></section>
+<section><h2>Lo obligatorio se aplica en el servidor y en la red, no solo en un archivo local</h2><div class="prose"><p>Aquí está la idea más importante del capítulo, y la que más se olvida: <b>un archivo del portátil es del usuario</b>. Aunque la configuración administrada requiera permisos de administrador, hay desarrolladores con esos permisos, equipos fuera de la gestión, perfiles nuevos, otras máquinas. Si una regla solo existe como una línea de un archivo local, es una <b>sugerencia</b>, no una regla.</p><p>Entonces, ¿para qué sirven las capas? Para la <b>comodidad y la coherencia</b>: que el cliente arranque ya apuntando a la puerta correcta, con los alias correctos, sin que nadie tenga que saberlo. Lo que <b>impide</b> algo es otra cosa, y vive donde el usuario no llega:</p><ul><li><b>La puerta de modelos.</b> Solo acepta claves virtuales válidas, solo atiende los alias que el grupo de esa clave tiene permitidos y aplica presupuestos y límites (capítulo 5). Si alguien edita su archivo para pedir un alias que no es suyo, la puerta lo rechaza.</li><li><b>La puerta MCP.</b> Valida el token, su audiencia y la política de cada llamada (capítulo 10). Un servidor MCP añadido a mano en el cliente no tiene acceso a nada de la empresa, porque lo de la empresa solo se alcanza por esta puerta.</li><li><b>La red.</b> Controla la salida (<i>egress</i>): desde los portátiles y servidores de la empresa, el tráfico hacia modelos solo puede ir a <code>llm.empresa.ejemplo</code>. Si alguien apunta su cliente a <code>api.otro-proveedor.ejemplo</code>, la red lo bloquea. Es el control que cubre el caso del proveedor no aprobado (capítulo 17).</li></ul></div><figure class="fig fig-flujo" id="07-diagrama-3"><div class="lienzo"><svg viewBox="0 0 800 400" style="min-width:700px" role="img" aria-label="Qué pasa si alguien edita su archivo de configuración local para apuntar a otro proveedor: el cliente intenta salir hacia un proveedor externo no aprobado y la red de la empresa lo bloquea; si apunta a la puerta de modelos con una clave que no es suya, la puerta la rechaza; si pide un alias que su grupo no tiene, la puerta lo rechaza; el archivo local solo guarda preferencias, el servidor y la red aplican las reglas">
+<defs><marker id="d73-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-red)"/></marker><marker id="d73-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-tra)"/></marker><marker id="d73-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-enl)"/></marker><marker id="d73-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-apl)"/></marker><marker id="d73-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-fis)"/></marker><marker id="d73-casa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--d-casa)"/></marker><marker id="d73-oper" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--d-oper)"/></marker><marker id="d73-inet" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--d-inet)"/></marker><marker id="d73-sis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--d-sis)"/></marker><marker id="d73-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<rect x="10" y="150" width="190" height="90" rx="10" class="d-casa"/>
+<text x="105.0" y="191.0" class="t t-b k-casa" text-anchor="middle">Portátil</text>
+<text x="105.0" y="208.0" class="t t-s" text-anchor="middle">opencode.json editado a mano</text>
+<text x="105" y="262" class="t t-xs t-m" text-anchor="middle">(el archivo local es del usuario)</text>
+<rect x="300" y="12" width="250" height="60" rx="10" class="caja"/>
+<text x="425.0" y="38.0" class="t t-b" text-anchor="middle">api.otro-proveedor.ejemplo</text>
+<text x="425.0" y="55.0" class="t t-s" text-anchor="middle">proveedor no aprobado</text>
+<rect x="300" y="150" width="250" height="90" rx="10" class="c-tra"/>
+<text x="425.0" y="191.0" class="t t-b k-tra" text-anchor="middle">Puerta de modelos</text>
+<text x="425.0" y="208.0" class="t t-s" text-anchor="middle">valida clave, grupo y alias</text>
+<rect x="300" y="310" width="250" height="60" rx="10" class="c-enl"/>
+<text x="425.0" y="336.0" class="t t-b k-enl" text-anchor="middle">Modelo aprobado</text>
+<text x="425.0" y="353.0" class="t t-s" text-anchor="middle">solo alias permitidos</text>
+<line x1="200" y1="170" x2="298" y2="50" class="ln" style="stroke:var(--d-sis);stroke-width:2" marker-end="url(#d73-sis)"/>
+<line x1="200" y1="195" x2="298" y2="195" class="ln" style="stroke:var(--c-tra);stroke-width:2" marker-end="url(#d73-tra)"/>
+<line x1="425" y1="240" x2="425" y2="308" class="ln" style="stroke:var(--c-enl);stroke-width:2" marker-end="url(#d73-enl)"/>
+<rect x="222" y="82" width="62" height="28" rx="6" class="d-sis"/>
+<text x="253.0" y="101.0" class="t t-s t-b k-sis" text-anchor="middle">✗ red</text>
+<text x="130" y="80" class="t t-s k-sis" text-anchor="middle">① otro proveedor</text>
+<text x="425" y="138" class="t t-s k-tra" text-anchor="middle">② clave ajena o alias no permitido: ✗</text>
+<text x="436" y="280" class="t t-s k-enl" text-anchor="start">③ clave propia + alias del grupo: ✓</text>
+<rect x="580" y="150" width="210" height="90" rx="10" class="d-sis"/>
+<text x="685.0" y="191.0" class="t t-b k-sis" text-anchor="middle">Red de la empresa</text>
+<text x="685.0" y="208.0" class="t t-s" text-anchor="middle">salida a Internet solo por la puerta</text>
+<text x="580" y="12" class="t t-s" text-anchor="start">① lo bloquea la red:</text>
+<text x="580" y="27" class="t t-s" text-anchor="start">el egress solo permite</text>
+<text x="580" y="42" class="t t-s" text-anchor="start">llm.empresa.ejemplo</text>
+<rect x="580" y="290" width="210" height="80" rx="8" class="caja" style="stroke-dasharray:6 5;stroke-width:1.6"/>
+<text x="592" y="312" class="t t-s" text-anchor="start">El archivo local guarda</text>
+<text x="592" y="327" class="t t-s" text-anchor="start">preferencias (tema, atajos).</text>
+<text x="592" y="342" class="t t-s" text-anchor="start">Las reglas se hacen cumplir</text>
+<text x="592" y="357" class="t t-s" text-anchor="start">donde el usuario no llega.</text>
+</svg></div><figcaption><b>Qué pasa cuando alguien edita su archivo.</b> El portátil tiene un <code>opencode.json</code> modificado a mano. ① Apunta a otro proveedor: la red de la empresa lo bloquea, porque la salida solo se permite hacia la puerta. ② Apunta a la puerta con la clave de otra persona o con un alias que su grupo no tiene: la puerta lo rechaza. ③ Usa su propia clave y un alias del grupo: pasa, porque es exactamente lo que se le permite. El archivo local nunca fue lo que decidía.</figcaption></figure><div class="prose"><p>Algunos clientes empiezan a ofrecer controles propios de este tipo: por ejemplo, el esquema actual de OpenCode incluye una lista de políticas (<code>policies</code>) para permitir o negar proveedores y servidores MCP. Son útiles como una capa más, siempre que se verifiquen en la versión desplegada, pero siguen estando del lado del cliente: no reemplazan a la puerta ni a la red. La regla de diseño es una frase: <b>si romperla no está bloqueada por un servidor o por la red, no es una regla</b>.</p></div></section>
+<section><h2>Un CLI corporativo: entrar, sincronizar, listar skills y agentes, diagnosticar y lanzar</h2><div class="prose"><p>Entre un portátil y las puertas hay mucho que hacer en secuencia: iniciar sesión, obtener la clave virtual, guardarla bien, bajar la configuración de la empresa, instalar los skills asignados, comprobar firmas, abrir el cliente. Hacerlo a mano es un fracaso asegurado. Un <b>CLI corporativo</b> (<i>corporate CLI</i>) junta esos pasos en comandos. En la empresa ficticia se llama <code>empresa-ai</code>:</p><div class="tbl"><table><thead><tr><th>Comando</th><th>Qué hace</th></tr></thead><tbody><tr><td><code>empresa-ai login</code></td><td>Inicia sesión con OpenID Connect y segundo factor (<i>multi-factor authentication</i>, MFA; capítulo 4); aprovisiona la clave virtual y la guarda en el llavero del sistema</td></tr><tr><td><code>empresa-ai sync</code></td><td>Baja la configuración de las capas de la empresa y del grupo y los skills asignados, y verifica sus firmas (capítulo 9)</td></tr><tr><td><code>empresa-ai skills list</code></td><td>Muestra los skills asignados e instalados, con su versión</td></tr><tr><td><code>empresa-ai agents list</code></td><td>Muestra los agentes asignados a la persona (capítulo 11)</td></tr><tr><td><code>empresa-ai doctor</code></td><td>Diagnostica las siete piezas: identidad, clave, red, puerta MCP, versión, configuración y firmas</td></tr><tr><td><code>empresa-ai launch</code></td><td>Abre OpenCode con la clave entregada solo a ese proceso y con todo en orden</td></tr></tbody></table></div><p>La advertencia del documento de arquitectura es sensata, y se conserva: <b>antes de construir un CLI propio, evaluar lo que ya existe</b>. Quizá un script de arranque, la gestión de dispositivos de la empresa o los comandos del propio cliente alcancen. Un CLI propio se justifica si hace algo que nada de eso hace, y lo que aquí lo justifica es aprovisionar la clave de forma segura, sincronizar skills firmados y diagnosticar. Y tiene un costo de mantenimiento: es código de la empresa, con sus versiones y sus errores, y entra al catálogo como cualquier otra pieza, con su decisión escrita. Los nombres de los comandos son los del ejemplo del curso, un diseño propuesto y no un producto instalado.</p></div><figure class="fig fig-flujo" id="07-diagrama-4"><div class="lienzo"><svg viewBox="0 0 800 300" style="min-width:700px" role="img" aria-label="Los seis comandos del CLI corporativo empresa-ai: login inicia sesión y deja la clave virtual en el llavero, sync baja la configuración de la empresa y los skills firmados, skills list y agents list muestran lo asignado, doctor diagnostica identidad, clave, red, puerta MCP, versión, configuración y firmas, y launch abre el cliente con todo listo">
+<defs><marker id="d74-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-red)"/></marker><marker id="d74-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-tra)"/></marker><marker id="d74-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-enl)"/></marker><marker id="d74-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-apl)"/></marker><marker id="d74-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-fis)"/></marker><marker id="d74-casa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--d-casa)"/></marker><marker id="d74-oper" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--d-oper)"/></marker><marker id="d74-inet" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--d-inet)"/></marker><marker id="d74-sis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--d-sis)"/></marker><marker id="d74-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<rect x="10" y="40" width="146" height="120" rx="10" class="d-sis"/>
+<text x="83" y="66" class="t t-b t-mono" text-anchor="middle">login</text>
+<text x="83" y="112" class="t t-s" text-anchor="middle">OIDC + MFA</text>
+<text x="83" y="130" class="t t-s t-m" text-anchor="middle">clave virtual al llavero</text>
+<line x1="156" y1="100" x2="168" y2="100" class="ln" style="stroke:var(--muted);stroke-width:2" marker-end="url(#d74-muted)"/>
+<circle cx="24" cy="52" r="10" class="d-sis"/>
+<text x="24" y="56" class="t t-s t-b k-sis" text-anchor="middle">1</text>
+<rect x="168" y="40" width="146" height="120" rx="10" class="c-red"/>
+<text x="241" y="66" class="t t-b t-mono" text-anchor="middle">sync</text>
+<text x="241" y="112" class="t t-s" text-anchor="middle">configuración y skills</text>
+<text x="241" y="130" class="t t-s t-m" text-anchor="middle">verifica firmas</text>
+<line x1="314" y1="100" x2="326" y2="100" class="ln" style="stroke:var(--muted);stroke-width:2" marker-end="url(#d74-muted)"/>
+<circle cx="182" cy="52" r="10" class="c-red"/>
+<text x="182" y="56" class="t t-s t-b k-red" text-anchor="middle">2</text>
+<rect x="326" y="40" width="146" height="120" rx="10" class="c-enl"/>
+<text x="399" y="66" class="t t-b t-mono" text-anchor="middle">skills list</text>
+<text x="399" y="84" class="t t-b t-mono" text-anchor="middle">agents list</text>
+<text x="399" y="120" class="t t-s" text-anchor="middle">lo asignado</text>
+<text x="399" y="138" class="t t-s t-m" text-anchor="middle">por grupo</text>
+<line x1="472" y1="100" x2="484" y2="100" class="ln" style="stroke:var(--muted);stroke-width:2" marker-end="url(#d74-muted)"/>
+<circle cx="340" cy="52" r="10" class="c-enl"/>
+<text x="340" y="56" class="t t-s t-b k-enl" text-anchor="middle">3</text>
+<rect x="484" y="40" width="146" height="120" rx="10" class="c-fis"/>
+<text x="557" y="66" class="t t-b t-mono" text-anchor="middle">doctor</text>
+<text x="557" y="112" class="t t-s" text-anchor="middle">diagnostica</text>
+<text x="557" y="130" class="t t-s t-m" text-anchor="middle">siete comprobaciones</text>
+<line x1="630" y1="100" x2="642" y2="100" class="ln" style="stroke:var(--muted);stroke-width:2" marker-end="url(#d74-muted)"/>
+<circle cx="498" cy="52" r="10" class="c-fis"/>
+<text x="498" y="56" class="t t-s t-b k-fis" text-anchor="middle">4</text>
+<rect x="642" y="40" width="146" height="120" rx="10" class="c-tra"/>
+<text x="715" y="66" class="t t-b t-mono" text-anchor="middle">launch</text>
+<text x="715" y="112" class="t t-s" text-anchor="middle">abre el cliente</text>
+<text x="715" y="130" class="t t-s t-m" text-anchor="middle">con todo listo</text>
+<circle cx="656" cy="52" r="10" class="c-tra"/>
+<text x="656" y="56" class="t t-s t-b k-tra" text-anchor="middle">5</text>
+<text x="10" y="24" class="t t-b t-mono" text-anchor="start">empresa-ai</text>
+<rect x="10" y="190" width="780" height="94" rx="8" class="caja" style="stroke-dasharray:6 5;stroke-width:1.6"/>
+<text x="24" y="214" class="t t-s" text-anchor="start">Evaluar primero lo que ya existe: un script de arranque, la configuración administrada del sistema operativo o el propio cliente.</text>
+<text x="24" y="236" class="t t-s" text-anchor="start">Un CLI propio solo se justifica si hace algo que nada de eso hace: aprovisionar la clave, sincronizar skills firmados y diagnosticar.</text>
+<text x="24" y="258" class="t t-s" text-anchor="start">Es un diseño propuesto (los nombres de los comandos son los del ejemplo del curso), no un producto instalado.</text>
+</svg></div><figcaption><b>El ciclo del CLI corporativo.</b> De izquierda a derecha: <code>login</code> inicia sesión y guarda la clave; <code>sync</code> baja la configuración y los skills firmados; <code>skills list</code> y <code>agents list</code> muestran lo asignado; <code>doctor</code> diagnostica; <code>launch</code> abre el cliente. El recuadro inferior recuerda que el CLI es una pieza que debe justificarse frente a lo que ya existe.</figcaption></figure><div class="prose"><p>Una sesión típica de Adrián, que usa tres de los comandos, uno por línea:</p><div class="cmds"><div class="cmd-panel" data-so="win mac linux"><div class="cmd-l"><code>empresa-ai login</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>empresa-ai sync</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>empresa-ai skills list</code><button type="button" class="copiar">Copiar</button></div></div></div><p>Lo que cada comando le muestra, en el mismo orden (salida de ejemplo del CLI propuesto):</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln"># salida de empresa-ai login</span>
+<span class="ln">Abriendo el navegador para iniciar sesión en sso.empresa.ejemplo ...</span>
+<span class="ln">Sesión iniciada: acuellar (grp-ai-piloto). Clave guardada en el llavero.</span>
+<span class="ln"></span>
+<span class="ln"># salida de empresa-ai sync</span>
+<span class="ln">Configuración de la empresa: actualizada (hash 9f3a…)</span>
+<span class="ln">Skills: 5 instalados, 0 nuevos; 5 firmas verificadas</span>
+<span class="ln"></span>
+<span class="ln"># salida de empresa-ai skills list</span>
+<span class="ln">corporate-coding-standards   (versión actual)</span>
+<span class="ln">architecture-review          1.2.0</span>
+<span class="ln">code-review                  (versión actual)</span>
+<span class="ln">unit-testing                 (versión actual)</span>
+<span class="ln">technical-documentation      (versión actual)</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>El comando que más se usa a los dos meses es <code>doctor</code>. El diagnóstico es lo que ahorra los tickets de «no me funciona»: en lugar de una persona que describe un síntoma, un reporte que dice qué pieza falló y qué comando la arregla. Por eso cada comprobación tiene dos partes: una <b>prueba</b> y un <b>remedio</b>.</p></div><div class="lab" id="07-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>El diagnóstico del CLI: rompe una pieza y mira qué informa doctor</h3></div><p class="hint">Elige qué se rompe en el portátil de Adrián (la clave, la red, la versión, la configuración, un skill) y ejecuta el diagnóstico. Fíjate en que cada fallo apunta a una comprobación y trae su remedio, y en que algunos, como el presupuesto agotado, no son un error técnico y lo dicen así.</p><style>
+[id="07-lab-2"] .c7l2-term{margin:0;padding:12px 14px;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:8px;font:500 .8rem/1.6 var(--f-mono);overflow-x:auto;white-space:pre}
+[id="07-lab-2"] .c7l2-term .ok{color:var(--good)}
+[id="07-lab-2"] .c7l2-term .ko{color:var(--warm);font-weight:700}
+[id="07-lab-2"] .c7l2-term .av{color:var(--c-fis)}
+[id="07-lab-2"] .c7l2-term .m{opacity:.7}
+</style>
+<div class="opciones">
+  <label>Qué se rompe en el portátil de Adrián
+    <select id="c7l2-rompe">
+      <option value="nada">Nada: todo en orden</option>
+      <option value="token">Su token de identidad venció</option>
+      <option value="clave">La clave virtual está vencida</option>
+      <option value="presupuesto">Se agotó su presupuesto del mes</option>
+      <option value="red">No hay ruta a la puerta de modelos (VPN apagada)</option>
+      <option value="mcp">La puerta MCP rechaza su token (audiencia equivocada)</option>
+      <option value="version">El CLI está desactualizado</option>
+      <option value="config">Editó la capa obligatoria de la configuración</option>
+      <option value="skill">Un skill instalado no coincide con su firma</option>
+    </select></label>
+</div>
+<div class="btns"><button type="button" id="c7l2-run" class="primary">Ejecutar empresa-ai doctor</button></div>
+<pre class="c7l2-term" id="c7l2-term" aria-live="polite"></pre>
+<div class="readout texto" id="c7l2-out"></div></div><div class="caso"><b>Un caso real</b><p>Cuando un operador FTTH (<i>fiber to the home</i>, fibra hasta el hogar) de la región reparte una herramienta nueva a su personal de oficina, lo habitual es que las primeras semanas de soporte se vayan en tres causas: la VPN (<i>virtual private network</i>, red privada virtual) apagada, la sesión vencida y una versión vieja del programa. Ninguna es un fallo del producto, y todas se resuelven en un minuto si alguien sabe cuál es. Esa es la justificación de un comando de diagnóstico: convertir un síntoma («no me funciona») en una causa («tu sesión venció, ejecuta <code>login</code>») sin pasar por una mesa de ayuda.</p></div><div class="ml"><b>En la práctica</b><p><b>Dos semanas con el piloto.</b> Rubén Aldana le entrega <code>empresa-ai</code> a los 8 desarrolladores del piloto. A los tres días, uno cambia en su <code>opencode.json</code> la dirección de los modelos para probar un proveedor que le gusta; la red lo bloquea y su cliente muestra un error de conexión. El diagnóstico dice «la capa obligatoria no coincide con la de la empresa»; ejecuta <code>sync</code> y todo vuelve. Irene Castaño revisa el registro de la red y comprueba que el intento está anotado. No hubo sanción ni sorpresa: el cambio estaba permitido en el archivo y bloqueado en la red, exactamente como se diseñó.</p></div></section>
+<section><h2>Práctica: leer y validar un archivo de configuración contra su esquema</h2><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Valida un opencode.json contra el esquema oficial y rómpelo a propósito</h3></div><p>Vas a escribir un <code>opencode.json</code> con la configuración de este capítulo y un programa de Python que lo valida con la biblioteca <code>jsonschema</code> contra el esquema que el propio archivo declara en <code>$schema</code>. Necesitas Python 3.8 o más reciente y conexión a Internet (el programa descarga el esquema público de <code>https://opencode.ai/config.json</code>). No usa claves ni cuentas. Crea la carpeta y el entorno:</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>mkdir $HOME\validar</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>cd $HOME\validar</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python -m venv .venv</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>.venv\Scripts\activate</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>pip install jsonschema</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>mkdir -p ~/validar</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>cd ~/validar</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python3 -m venv .venv</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>source .venv/bin/activate</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>pip install jsonschema</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Guarda este archivo como <code>opencode.json</code>:</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">{</span>
+<span class="ln">  "$schema": "https://opencode.ai/config.json",</span>
+<span class="ln">  "provider": {</span>
+<span class="ln">    "litellm": {</span>
+<span class="ln">      "npm": "@ai-sdk/openai-compatible",</span>
+<span class="ln">      "name": "Puerta de modelos de la empresa",</span>
+<span class="ln">      "options": {"baseURL": "https://llm.empresa.ejemplo/v1", "apiKey": "{env:LITELLM_API_KEY}"},</span>
+<span class="ln">      "models": {</span>
+<span class="ln">        "enterprise-code": {"name": "Enterprise Code"},</span>
+<span class="ln">        "enterprise-fast": {"name": "Enterprise Fast"}</span>
+<span class="ln">      }</span>
+<span class="ln">    }</span>
+<span class="ln">  },</span>
+<span class="ln">  "model": "litellm/enterprise-code",</span>
+<span class="ln">  "mcp": {</span>
+<span class="ln">    "empresa-herramientas": {"type": "remote", "url": "https://mcp.empresa.ejemplo/mcp", "enabled": true, "oauth": {}}</span>
+<span class="ln">  }</span>
+<span class="ln">}</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps" start="2" style="counter-reset:st 1"><li><span>Guarda este programa como <code>validar_opencode.py</code>:</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">"""Valida un opencode.json contra el esquema publicado por OpenCode.</span>
+<span class="ln"></span>
+<span class="ln">Uso: python validar_opencode.py opencode.json</span>
+<span class="ln">"""</span>
+<span class="ln">import json</span>
+<span class="ln">import sys</span>
+<span class="ln">import urllib.request</span>
+<span class="ln"></span>
+<span class="ln">from jsonschema import Draft202012Validator</span>
+<span class="ln">from jsonschema.exceptions import best_match</span>
+<span class="ln"></span>
+<span class="ln">sys.stdout.reconfigure(encoding="utf-8")</span>
+<span class="ln"></span>
+<span class="ln">ruta = sys.argv[1]</span>
+<span class="ln">configuracion = json.load(open(ruta, encoding="utf-8"))</span>
+<span class="ln">url = configuracion["$schema"]                                  # el archivo dice contra qué esquema se valida</span>
+<span class="ln">esquema = json.load(urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})))</span>
+<span class="ln"></span>
+<span class="ln">errores = sorted(Draft202012Validator(esquema).iter_errors(configuracion), key=lambda e: list(e.path))</span>
+<span class="ln">if not errores:</span>
+<span class="ln">    print(f"{ruta}: válido contra {url}")</span>
+<span class="ln">for e in errores:</span>
+<span class="ln">    e = best_match([e]) if not e.context else best_match(e.context)   # baja al error más específico dentro de un «anyOf»</span>
+<span class="ln">    donde = "/".join(str(p) for p in e.absolute_path) or "(raíz)"</span>
+<span class="ln">    print(f"{ruta}: error en {donde}: {e.message[:200]}")</span>
+<span class="ln">sys.exit(1 if errores else 0)</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 26 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps" start="3" style="counter-reset:st 2"><li><span>Valida el archivo correcto:</span></li></ol><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python validar_opencode.py opencode.json</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 validar_opencode.py opencode.json</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps" start="4" style="counter-reset:st 3"><li><span>Ahora rómpelo de dos maneras, copiando el archivo y editando la copia. Primero, en <code>roto1.json</code>, cambia <code>"model"</code> por <code>"modle"</code>. Después, en <code>roto2.json</code>, cambia <code>"type": "remote"</code> por <code>"type": "remoto"</code>. Valida cada uno:</span></li></ol><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python validar_opencode.py roto1.json</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python validar_opencode.py roto2.json</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 validar_opencode.py roto1.json</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python3 validar_opencode.py roto2.json</code><button type="button" class="copiar">Copiar</button></div></div></div><p><b>Qué observar:</b> el archivo correcto sale «válido» (probado con el esquema vigente de OpenCode en diciembre de 2026; el esquema cambia con las versiones). El primer error dice, con claridad, que la propiedad <code>modle</code> no está permitida: el esquema atrapa la errata que un cliente quizá ignoraría en silencio, con la consecuencia de usar el modelo por defecto sin que nadie se entere. El segundo error está en <code>mcp/empresa-herramientas</code> y su mensaje es menos claro, porque el esquema acepta varias formas para un servidor MCP y ninguna calza: lo útil es <b>la ubicación</b> del error. Fíjate también en que la validación no prueba que la dirección exista ni que la clave sirva: comprueba la forma, no el contenido, por eso <code>doctor</code> y la puerta siguen haciendo falta. Prueba cambiar el archivo a la forma nueva del esquema (<code>providers</code> en lugar de <code>provider</code>) y comprueba si sigue siendo válido: así se detecta qué formas acepta tu versión.</p></div></section>
+<section><h2>El principio</h2><div class="prose"><p><b>El portátil tiene preferencias; las reglas viven en el servidor.</b> Los clientes son cómodos y reemplazables: se configuran por capas, se diagnostican con un comando y se validan contra su esquema. Lo que decide qué modelo se usa, qué herramienta se llama y a dónde puede salir el tráfico vive en las puertas y en la red, donde el usuario no llega. Con este capítulo se cierra la parte de acceso. En el capítulo 8 empieza la de capacidades como código: los registros que dicen qué existe en la plataforma y quién lo usa.</p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>¿Por qué un cliente se conecta a la puerta de modelos solo con una dirección y una clave?</summary><p>Porque la puerta habla la API compatible con OpenAI, que los clientes ya entienden; basta apuntar el cliente a su dirección y darle la clave virtual del empleado.</p></details><details><summary>¿Por qué la clave se escribe como <code>{env:LITELLM_API_KEY}</code> en lugar de pegarla en el archivo?</summary><p>Para que el archivo pueda compartirse, versionarse y revisarse sin exponer un secreto; la clave se entrega por variable de entorno, idealmente desde el llavero del sistema solo al proceso del cliente.</p></details><details><summary>Un departamento fija <code>model = enterprise-code</code> y una persona escribe <code>model = enterprise-fast</code> en su archivo. ¿Cuál gana si la clave no está bloqueada? ¿Y si la empresa la bloqueó?</summary><p>Si no está bloqueada, gana la más cercana a la persona: <code>enterprise-fast</code>. Si la empresa la bloqueó, ninguna capa inferior puede cambiarla y el valor de la empresa prevalece.</p></details><details><summary>Un desarrollador edita su configuración para apuntar a un proveedor no aprobado. ¿Qué lo impide realmente?</summary><p>La red de la empresa, que solo permite salida hacia la puerta de modelos. El archivo local nunca fue una barrera: es del usuario.</p></details><details><summary>¿Qué dos comprobaciones hace la puerta MCP sobre el token que recibe del cliente, además de la firma?</summary><p>Que el emisor sea el proveedor de identidad esperado y que la audiencia sea la puerta MCP; un token emitido para otra puerta se rechaza, y la política decide después si esa persona puede usar esa herramienta.</p></details><details><summary>¿Qué problema resuelve <code>empresa-ai doctor</code> y qué dos partes tiene cada comprobación?</summary><p>Convierte un síntoma («no me funciona») en una causa identificable sin una mesa de ayuda. Cada comprobación tiene una prueba y un remedio.</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué riesgos concretos abre que cualquiera pueda registrar un cliente OAuth por registro dinámico (<a href="https://www.rfc-editor.org/rfc/rfc7591" target="_blank" rel="noopener">RFC 7591</a>) y cómo los reducen los servidores de autorización?<small>Pista: busca «<a href="https://www.rfc-editor.org/rfc/rfc7591" target="_blank" rel="noopener">RFC 7591</a> dynamic client registration security considerations».</small></li><li>¿Qué metadatos publica un servidor protegido con OAuth en <code>/.well-known/oauth-protected-resource</code> y para qué los usa un cliente MCP?<small>Pista: busca «<a href="https://www.rfc-editor.org/rfc/rfc9728" target="_blank" rel="noopener">RFC 9728</a> protected resource metadata».</small></li><li>¿Qué es el llavero de un sistema operativo (Keychain, Credential Manager, libsecret) y cómo protege un secreto mejor que un archivo?<small>Pista: busca «OS keychain secret storage credential manager».</small></li><li>¿Qué es la gestión de dispositivos móviles y de escritorio (MDM) y cómo entrega una configuración obligatoria a cientos de portátiles?<small>Pista: busca «Intune MDM configuration profile managed settings».</small></li><li>¿Con qué mecanismos concretos (un proxy de salida, filtros por nombre de dominio o listas de direcciones permitidas) se implementa el control de salida de red y qué límites tiene frente al tráfico cifrado?<small>Pista: busca «egress filtering allowlist proxy SNI».</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://opencode.ai/docs/config/" target="_blank" rel="noopener">OpenCode: configuración <small>las capas, la sustitución de variables y la configuración administrada, en inglés</small></a><a class="vid" href="https://opencode.ai/docs/mcp-servers/" target="_blank" rel="noopener">OpenCode: servidores MCP <small>servidores remotos y OAuth, en inglés</small></a><a class="vid" href="https://www.librechat.ai/docs/configuration/librechat_yaml" target="_blank" rel="noopener">LibreChat: configuración de librechat.yaml <small>puntos de acceso personalizados y servidores MCP, en inglés</small></a><a class="vid" href="https://modelcontextprotocol.io/specification/2025-06-18/basic/authorization" target="_blank" rel="noopener">MCP: autorización <small>cómo un cliente MCP obtiene un token para un servidor remoto, en inglés</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const $=s=>document.querySelector(s);
+  const CAPAS=['empresa','departamento','proyecto','persona'];
+  const CN={empresa:'Empresa',departamento:'Departamento (grp-ai-piloto)',proyecto:'Proyecto',persona:'Persona'};
+  const H='(heredar)';
+  const CLAVES=[
+    {k:'baseURL',op:[H,'https://llm.empresa.ejemplo/v1','https://api.otro-proveedor.ejemplo/v1'],def:'(sin valor)'},
+    {k:'model',op:[H,'enterprise-fast','enterprise-code','enterprise-reasoning'],def:'(sin valor)'},
+    {k:'mcp.url',op:[H,'https://mcp.empresa.ejemplo/mcp','https://mcp.local.ejemplo/mcp'],def:'(sin valor)'},
+    {k:'share',op:[H,'disabled','manual'],def:'manual'},
+    {k:'theme',op:[H,'claro','oscuro'],def:'sistema'}
+  ];
+  let V,B;
+  function inicio(){
+    V={baseURL:{empresa:'https://llm.empresa.ejemplo/v1'},model:{empresa:'enterprise-fast',departamento:'enterprise-code'},'mcp.url':{empresa:'https://mcp.empresa.ejemplo/mcp'},share:{empresa:'disabled'},theme:{}};
+    B={baseURL:true,model:false,'mcp.url':true,share:true,theme:false};
+  }
+  function efectivo(c){
+    const v=V[c.k];
+    if(B[c.k]&&v.empresa)return {val:v.empresa,de:'empresa (bloqueado)'};
+    let r={val:c.def,de:'valor por defecto'};
+    CAPAS.forEach(l=>{if(v[l])r={val:v[l],de:CN[l].split(' ')[0].toLowerCase()};});
+    return r;
+  }
+  function pintar(){
+    let h='<tr><th>Clave</th>'+CAPAS.map(l=>`<th>${CN[l]}</th>`).join('')+'<th>Valor efectivo</th></tr>';
+    const ign=[];
+    CLAVES.forEach(c=>{
+      h+=`<tr><td>${c.k}<label class="lock"><input type="checkbox" data-b="${c.k}" ${B[c.k]?'checked':''} aria-label="Bloquear ${c.k} desde la empresa"> bloqueado</label></td>`;
+      CAPAS.forEach(l=>{
+        const cur=V[c.k][l]||H;
+        const ig=B[c.k]&&l!=='empresa'&&V[c.k][l]&&V[c.k].empresa;
+        if(ig)ign.push(`<code>${c.k}</code> en ${CN[l].split(' ')[0].toLowerCase()}: «${V[c.k][l]}»`);
+        h+=`<td class="${ig?'ign':''}"><select data-k="${c.k}" data-l="${l}" aria-label="${c.k} en la capa ${l}">${c.op.map(o=>`<option ${o===cur?'selected':''}>${o}</option>`).join('')}</select></td>`;
+      });
+      const e=efectivo(c);
+      h+=`<td class="ef">${e.val}<small>${e.de}</small></td></tr>`;
+    });
+    $('#c7l1-t').innerHTML=h;
+    const bl=CLAVES.filter(c=>B[c.k]).map(c=>c.k);
+    let o=`<p class="big">${bl.length} clave${bl.length===1?'':'s'} bloqueada${bl.length===1?'':'s'} por la empresa.</p>`;
+    if(ign.length)o+=`<p class="warn" style="margin:6px 0 0">Valores ignorados porque la capa de empresa los bloquea:</p><ul class="c7l1-ig">${ign.map(x=>`<li>${x}</li>`).join('')}</ul><p style="margin:6px 0 0">En el archivo local el valor está escrito, pero el cliente no lo usa. Y aunque lo usara, el servidor y la red no lo aceptarían (siguiente sección).</p>`;
+    else o+=`<p style="margin:6px 0 0">Cambia una celda de una capa inferior: en una clave libre gana el valor más cercano a la persona; en una bloqueada, se ignora.</p>`;
+    $('#c7l1-out').innerHTML=o;
+  }
+  $('#c7l1-t').addEventListener('change',e=>{
+    const t=e.target;
+    if(t.dataset.b){B[t.dataset.b]=t.checked;}
+    else if(t.dataset.k){const v=t.value;if(v===H)delete V[t.dataset.k][t.dataset.l];else V[t.dataset.k][t.dataset.l]=v;}
+    pintar();
+  });
+  $('#c7l1-leg').onclick=()=>{inicio();V.model.proyecto='enterprise-reasoning';V.theme.persona='oscuro';pintar();};
+  $('#c7l1-saltar').onclick=()=>{inicio();V.baseURL.persona='https://api.otro-proveedor.ejemplo/v1';V.share.persona='manual';V['mcp.url'].proyecto='https://mcp.local.ejemplo/mcp';pintar();};
+  $('#c7l1-cero').onclick=()=>{inicio();pintar();};
+  inicio();pintar();
+})();
+</script>
+<script>
+(function(){
+  const $=s=>document.querySelector(s);
+  const R={
+    token:{c:0,t:'Token de identidad vencido hace 2 h',f:'Ejecuta «empresa-ai login». Es lo normal tras una jornada: el token de acceso dura minutos y el de refresco, horas.'},
+    clave:{c:1,t:'La clave virtual venció el 30/11',f:'Ejecuta «empresa-ai sync»: con una identidad válida, la plataforma emite una clave nueva. Si no se emite, la identidad o el grupo cambiaron.'},
+    presupuesto:{c:1,t:'Presupuesto agotado: 50,00 de 50,00 USD (se reinicia en 9 días)',f:'No es un fallo técnico. Matías Ochoa, de FinOps, puede aprobar una ampliación; el CLI no la concede.'},
+    red:{c:2,t:'llm.empresa.ejemplo no responde (sin ruta; ¿VPN apagada?)',f:'Activa la VPN o la red corporativa. La puerta no es alcanzable desde fuera por diseño.'},
+    mcp:{c:3,t:'401: el token de herramientas tiene aud=llm-gateway; se esperaba mcp-gateway',f:'Ejecuta «empresa-ai login» otra vez: el token de herramientas se pide con la audiencia de la puerta MCP.'},
+    version:{c:4,t:'Versión 1.2.0; la mínima admitida es 1.4.0',f:'Actualiza el CLI con el gestor de paquetes de la empresa. Una versión vieja puede no entender los esquemas nuevos.'},
+    config:{c:5,t:'La capa obligatoria no coincide con la de la empresa (baseURL cambiada)',f:'Ejecuta «empresa-ai sync» para restaurarla. Aunque no lo hicieras, la red igual bloquearía esa dirección.'},
+    skill:{c:6,t:'architecture-review 1.2.0: la firma no coincide con el registro',f:'No lo uses. Ejecuta «empresa-ai sync» para reinstalarlo desde el registro y avisa al equipo de seguridad si vuelve a ocurrir.'}
+  };
+  const CK=[
+    ['Identidad','token vigente, vence en 4 min · usuario acuellar · grupo grp-ai-piloto'],
+    ['Clave virtual','activa · 3 alias permitidos · gasto 31,20 de 50,00 USD'],
+    ['Red','llm.empresa.ejemplo/v1 responde en 84 ms'],
+    ['Puerta MCP','mcp.empresa.ejemplo/mcp responde · token con audiencia correcta'],
+    ['Versión','empresa-ai 1.4.2 (mínima 1.4.0)'],
+    ['Configuración','capa de empresa idéntica a la del servidor (hash 9f3a…)'],
+    ['Skills','5 instalados · 5 firmas verificadas contra el registro']
+  ];
+  const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+  function correr(){
+    const r=$('#c7l2-rompe').value,bad=R[r];
+    let o='<span class="m">$ empresa-ai doctor</span>\n';
+    CK.forEach((c,i)=>{
+      const nombre=c[0].padEnd(15);
+      if(bad&&bad.c===i)o+=`<span class="ko">✗ ${nombre}</span>${esc(bad.t)}\n`;
+      else o+=`<span class="ok">✓ ${nombre}</span><span class="m">${esc(c[1])}</span>\n`;
+    });
+    const fallos=bad?1:0;
+    o+=`\n${fallos?'<span class="ko">1 comprobación falló de 7.</span>':'<span class="ok">7 de 7 comprobaciones en orden.</span>'}`;
+    $('#c7l2-term').innerHTML=o;
+    $('#c7l2-out').innerHTML=bad?`<p class="big">Qué hacer</p><p style="margin:6px 0 0">${esc(bad.f)}</p><p style="margin:6px 0 0">El diagnóstico dice <b>qué pieza</b> falló y <b>qué comando</b> lo arregla, sin que la persona tenga que abrir un ticket para descubrir que su VPN estaba apagada.</p>`:`<p class="big">Todo en orden.</p><p style="margin:6px 0 0">Rompe una pieza y vuelve a ejecutar el diagnóstico. Fíjate en que cada fallo apunta a una sola comprobación y trae su propio remedio.</p>`;
+  }
+  $('#c7l2-run').onclick=correr;
+  $('#c7l2-rompe').addEventListener('change',correr);
+  correr();
+})();
+</script>
+</body>
+</html>

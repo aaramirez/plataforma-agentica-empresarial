@@ -1,0 +1,757 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Arquitectura de referencia · Plataforma agéntica empresarial · Plataforma agéntica empresarial</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="La plataforma interna que lleva la IA a todos los empleados con seguridad: identidad, puerta a los modelos, credenciales por persona, skills, herramientas y agentes como código, administración con agentes de autonomía gobernada, recuperación independiente, observabilidad, FinOps y el ciclo que evalúa y mejora el comportamiento de cada agente.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="arquitectura-de-referencia">
+<header class="topbar"><a class="brand" href="index.html">Plataforma <b>agéntica</b> empresarial</a><span class="eyebrow">Curso visual e interactivo · Datos e inteligencia artificial</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 02 DE 25</span><h1>La arquitectura de referencia: planos, puertas y registros</h1><p class="lede">Una plataforma de IA no es una sola cosa: es cuatro planos con trabajos distintos, tres puertas por las que pasa todo lo que hace un empleado o un agente, y un conjunto de piezas que atraviesan todo. Este capítulo dibuja ese mapa y explica por qué lo que administra la plataforma no puede ser lo único que permite administrarla.</p><p class="descargas"><a href="02-arquitectura-de-referencia.md" download>Descargar en Markdown (.md)</a><a href="curso-completo.md" download>El curso completo (.md)</a></p></header>
+<section><h2>El plano de trabajo (<i>workload plane</i>): lo que usan los empleados</h2><div class="prose"><p>En el capítulo 1, Adrián recorrió la plataforma de punta a punta: entró, recibió modelos, instaló un skill, trabajó y dejó rastro. Para que esa demostración se convierta en una plataforma que crece sin volverse inmanejable, hace falta un mapa que diga qué pieza vive dónde y qué le está permitido tocar. Ese mapa se organiza en <b>planos</b> (<i>planes</i>): grupos de piezas que tienen un mismo trabajo, un mismo público y un mismo riesgo.</p></div><div class="analogia"><b>Imagínalo así</b><p>Piensa en la plataforma como una ciudad. El <b>plano de trabajo</b> son las calles, oficinas y casas donde la gente vive y trabaja todos los días. El <b>plano de administración</b> es la alcaldía: arregla las calles, abre una avenida nueva, cambia un semáforo. El <b>plano de control</b> es el catastro y el registro civil: dice qué edificios existen, quién vive en cada uno y qué reglas aplican. El <b>plano de recuperación</b> es el cuerpo de bomberos con su propia planta eléctrica y su propia radio: tiene que funcionar justo cuando la ciudad se quedó sin luz, así que no puede depender de ella. Cada plano tiene un público distinto, un nivel de riesgo distinto y, sobre todo, no se mezclan: un vecino no entra a la alcaldía a cambiar un semáforo, y la radio de los bomberos no pasa por la central eléctrica que se apagó.</p></div><div class="prose"><p>El <b>plano de trabajo</b> (<i>workload plane</i>) es lo que usan los empleados para hacer su trabajo con IA. Es el plano con más tráfico y con los permisos más acotados, porque lo usan cientos de personas todos los días. Contiene:</p><ul><li><b>Los clientes del empleado</b>: un agente de código (OpenCode es un ejemplo) y un chat empresarial (LibreChat es otro). En el capítulo 7 se configuran.</li><li><b>Las tres puertas</b>, que se ven en la sección de este capítulo dedicada a ellas: la de modelos, la de herramientas de negocio y la de conocimiento.</li><li><b>Los skills instalados y los agentes de negocio</b>: lo que el empleado recibió de la plataforma y usa, como <code>architecture-review</code> o <code>agente-atencion</code>.</li></ul><p>Lo que <b>no</b> hay en el plano de trabajo es la capacidad de cambiar la plataforma. Adrián puede pedirle a un modelo que revise una arquitectura; no puede, desde ahí, publicar un skill nuevo, subir su presupuesto ni cambiar una política. Para eso existe otro plano.</p><p>La tabla siguiente resume los cuatro planos de este capítulo. Se completa a medida que avanzan las secciones:</p><div class="tbl"><table><thead><tr><th>Plano</th><th>Responsabilidad</th><th>Quién lo usa</th><th>Piezas de ejemplo</th><th>Capítulos</th></tr></thead><tbody><tr><td>Trabajo (<i>workload</i>)</td><td>Hacer el trabajo con IA</td><td>Los 800 empleados y sus agentes</td><td>OpenCode, LibreChat, puertas, skills instalados</td><td>4 a 7, 9, 10, 12</td></tr><tr><td>Administración (<i>management</i>)</td><td>Cambiar la plataforma de forma gobernada</td><td>Agentes administrativos y administradores</td><td>Agentes administrativos, puerta de administración, GitOps</td><td>13 a 15</td></tr><tr><td>Control (<i>control</i>)</td><td>Decir qué existe y quién lo usa</td><td>Las puertas y el plano de administración</td><td>Registros, políticas</td><td>8</td></tr><tr><td>Recuperación (<i>recovery</i>)</td><td>Volver a operar sin depender de la IA</td><td>Humanos con acceso de emergencia</td><td>Respaldos, acceso de emergencia, monitoreo externo</td><td>16</td></tr></tbody></table></div></div><figure class="fig fig-arquitectura" id="02-diagrama-1"><div class="lienzo"><svg viewBox="0 0 900 540" style="min-width:700px" role="img" aria-label="Mapa de los cuatro planos. Arriba, la gobernanza humana. En el centro, de arriba abajo: el plano de administración con los agentes administrativos, la puerta MCP de administración y GitOps con aprobaciones; el plano de control con los registros y las políticas; y el plano de trabajo con OpenCode, LibreChat, los agentes de negocio y las tres puertas de modelos, de herramientas y de conocimiento. A la izquierda, el plano de recuperación con acceso de emergencia, respaldos, monitoreo externo y scripts, que llega a los demás planos por caminos punteados. A la derecha, las piezas transversales: identidad, secretos, auditoría y observabilidad con costos.">
+  <defs><marker id="e1-m-s-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-apl"/></marker><marker id="e1-m-s-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-red"/></marker><marker id="e1-m-s-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-fis"/></marker></defs>
+<rect x="215" y="8" width="485" height="52" rx="10" class="d-oper" />
+  <text x="457.5" y="30.5" class="t t-b k-oper" text-anchor="middle">Gobernanza humana</text>
+  <text x="457.5" y="46.5" class="t t-s" text-anchor="middle">Valeria, Irene y Matías: deciden y aprueban</text>
+  <rect x="215" y="78" width="485" height="118" rx="12" class="c-apl" />
+  <text x="230" y="98" class="t t-xs t-b k-apl">PLANO DE ADMINISTRACIÓN</text>
+  <rect x="228" y="112" width="143" height="70" rx="10" class="caja" />
+  <text x="299.5" y="143.5" class="t t-b k-apl" text-anchor="middle">Agentes</text>
+  <text x="299.5" y="159.5" class="t t-s" text-anchor="middle">administrativos</text>
+  <rect x="381" y="112" width="143" height="70" rx="10" class="caja" />
+  <text x="452.5" y="143.5" class="t t-b k-apl" text-anchor="middle">Puerta MCP de</text>
+  <text x="452.5" y="159.5" class="t t-s" text-anchor="middle">administración</text>
+  <rect x="534" y="112" width="143" height="70" rx="10" class="caja" />
+  <text x="605.5" y="143.5" class="t t-b k-apl" text-anchor="middle">GitOps y</text>
+  <text x="605.5" y="159.5" class="t t-s" text-anchor="middle">aprobaciones</text>
+  <rect x="215" y="224" width="485" height="86" rx="12" class="c-red" />
+  <text x="230" y="244" class="t t-xs t-b k-red">PLANO DE CONTROL</text>
+  <rect x="228" y="254" width="220" height="46" rx="10" class="caja" />
+  <text x="338.0" y="273.5" class="t t-b k-red" text-anchor="middle">Registros (8)</text>
+  <text x="338.0" y="289.5" class="t t-s" text-anchor="middle">qué existe</text>
+  <rect x="460" y="254" width="220" height="46" rx="10" class="caja" />
+  <text x="570.0" y="273.5" class="t t-b k-red" text-anchor="middle">Políticas</text>
+  <text x="570.0" y="289.5" class="t t-s" text-anchor="middle">quién puede qué</text>
+  <rect x="215" y="338" width="485" height="190" rx="12" class="c-enl" />
+  <text x="230" y="358" class="t t-xs t-b k-enl">PLANO DE TRABAJO</text>
+  <rect x="228" y="372" width="143" height="40" rx="10" class="caja" />
+  <text x="299.5" y="396.5" class="t t-b k-enl" text-anchor="middle">OpenCode</text>
+  <rect x="381" y="372" width="143" height="40" rx="10" class="caja" />
+  <text x="452.5" y="396.5" class="t t-b k-enl" text-anchor="middle">LibreChat</text>
+  <rect x="534" y="372" width="143" height="40" rx="10" class="caja" />
+  <text x="605.5" y="396.5" class="t t-b k-enl" text-anchor="middle">Agentes de negocio</text>
+  <rect x="228" y="432" width="143" height="82" rx="10" class="c-tra" />
+  <text x="299.5" y="469.5" class="t t-b k-tra" text-anchor="middle">Puerta de</text>
+  <text x="299.5" y="485.5" class="t t-s" text-anchor="middle">modelos</text>
+  <rect x="381" y="432" width="143" height="82" rx="10" class="c-tra" />
+  <text x="452.5" y="469.5" class="t t-b k-tra" text-anchor="middle">Puerta de</text>
+  <text x="452.5" y="485.5" class="t t-s" text-anchor="middle">herramientas</text>
+  <rect x="534" y="432" width="143" height="82" rx="10" class="c-tra" />
+  <text x="605.5" y="469.5" class="t t-b k-tra" text-anchor="middle">Puerta de</text>
+  <text x="605.5" y="485.5" class="t t-s" text-anchor="middle">conocimiento</text>
+  <line x1="457" y1="196" x2="457" y2="222" class="ln s-apl" style="stroke-width:2" marker-end="url(#e1-m-s-apl)"/>
+  <text x="467" y="214" class="t t-s">cambia, vía Git</text>
+  <line x1="457" y1="338" x2="457" y2="312" class="ln s-red" style="stroke-width:2" marker-end="url(#e1-m-s-red)"/>
+  <text x="467" y="328" class="t t-s">lo consultan las puertas</text>
+  <line x1="457" y1="60" x2="457" y2="76" class="ln" style="stroke-width:1.6"/>
+  <line x1="457" y1="426" x2="457" y2="414" class="ln s-tra" style="stroke-width:1.6"/>
+  <rect x="10" y="78" width="180" height="450" rx="12" class="c-fis" />
+  <text x="24" y="98" class="t t-xs t-b k-fis">PLANO DE</text>
+  <text x="24" y="111" class="t t-xs t-b k-fis">RECUPERACIÓN</text>
+  <rect x="22" y="128" width="156" height="82" rx="10" class="caja" />
+  <text x="100.0" y="165.5" class="t t-b k-fis" text-anchor="middle">Acceso de</text>
+  <text x="100.0" y="181.5" class="t t-s" text-anchor="middle">emergencia</text>
+  <rect x="22" y="226" width="156" height="82" rx="10" class="caja" />
+  <text x="100.0" y="263.5" class="t t-b k-fis" text-anchor="middle">Respaldos</text>
+  <text x="100.0" y="279.5" class="t t-s" text-anchor="middle">probados</text>
+  <rect x="22" y="324" width="156" height="82" rx="10" class="caja" />
+  <text x="100.0" y="361.5" class="t t-b k-fis" text-anchor="middle">Monitoreo</text>
+  <text x="100.0" y="377.5" class="t t-s" text-anchor="middle">externo</text>
+  <rect x="22" y="422" width="156" height="82" rx="10" class="caja" />
+  <text x="100.0" y="459.5" class="t t-b k-fis" text-anchor="middle">Scripts y</text>
+  <text x="100.0" y="475.5" class="t t-s" text-anchor="middle">runbooks</text>
+  <line x1="190" y1="250" x2="213" y2="150" class="ln s-fis ln-d" style="stroke-width:1.8" marker-end="url(#e1-m-s-fis)"/>
+  <line x1="190" y1="380" x2="213" y2="470" class="ln s-fis ln-d" style="stroke-width:1.8" marker-end="url(#e1-m-s-fis)"/>
+  <rect x="725" y="78" width="165" height="450" rx="12" class="d-inet" />
+  <text x="739" y="98" class="t t-xs t-b k-inet">TRANSVERSAL</text>
+  <rect x="737" y="128" width="141" height="82" rx="10" class="caja" />
+  <text x="807.5" y="165.5" class="t t-b k-inet" text-anchor="middle">Identidad</text>
+  <text x="807.5" y="181.5" class="t t-s" text-anchor="middle">quién es cada uno</text>
+  <rect x="737" y="226" width="141" height="82" rx="10" class="caja" />
+  <text x="807.5" y="263.5" class="t t-b k-inet" text-anchor="middle">Secretos</text>
+  <text x="807.5" y="279.5" class="t t-s" text-anchor="middle">bóveda y broker</text>
+  <rect x="737" y="324" width="141" height="82" rx="10" class="caja" />
+  <text x="807.5" y="361.5" class="t t-b k-inet" text-anchor="middle">Auditoría</text>
+  <text x="807.5" y="377.5" class="t t-s" text-anchor="middle">quién hizo qué</text>
+  <rect x="737" y="422" width="141" height="82" rx="10" class="caja" />
+  <text x="807.5" y="459.5" class="t t-b k-inet" text-anchor="middle">Observabilidad</text>
+  <text x="807.5" y="475.5" class="t t-s" text-anchor="middle">y costos</text>
+  <line x1="725" y1="160" x2="702" y2="160" class="ln ln-d"/>
+  <line x1="725" y1="270" x2="702" y2="270" class="ln ln-d"/>
+  <line x1="725" y1="380" x2="702" y2="380" class="ln ln-d"/>
+  <line x1="725" y1="470" x2="702" y2="470" class="ln ln-d"/>
+</svg></div><figcaption><b>Los cuatro planos y sus piezas.</b> Arriba, la gobernanza humana (la dueña de la plataforma, seguridad y finanzas), que decide y aprueba. En el centro, de abajo hacia arriba: el plano de trabajo, con los clientes del empleado y las tres puertas; el plano de control, con los registros y las políticas que las puertas consultan; y el plano de administración, con los agentes administrativos y su propia puerta, que cambia el plano de control mediante Git. A la izquierda, el plano de recuperación, separado, con acceso humano de emergencia, respaldos y monitoreo externo, que llega al de trabajo y al de administración sin pasar por ellos. A la derecha, las piezas transversales (identidad, secretos, auditoría) que todos los planos usan. Los trazos sólidos son llamadas normales y los punteados, caminos de emergencia.</figcaption></figure></section>
+<section><h2>El plano de administración (<i>management plane</i>): agentes administrativos, políticas, GitOps y aprobaciones</h2><div class="prose"><p>Si el plano de trabajo es donde se usa la plataforma, el <b>plano de administración</b> (<i>management plane</i>) es donde se cambia. Allí viven las operaciones que modifican algo: publicar un skill, dar de alta a una persona, cambiar un presupuesto, rotar una credencial, volver un servicio a una versión anterior. Sus piezas son:</p><ul><li><b>Los agentes administrativos</b> (<i>management agents</i>): agentes con identidad de servicio propia, un dueño humano y permisos específicos, que investigan y proponen. El equipo inicial son cuatro: <code>platform-manager</code>, <code>capability-manager</code>, <code>security-manager</code> y <code>finops-manager</code>. A diferencia de los agentes de negocio, que generan valor para los empleados, estos administran la plataforma misma. El capítulo 13 los presenta.</li><li><b>Una puerta de herramientas propia</b>, la <b>puerta MCP de administración</b> (MCP, <i>Model Context Protocol</i>, es el estándar con que los agentes descubren y llaman herramientas), separada de la de negocio: otra dirección (<code>https://admin-mcp.empresa.ejemplo/mcp</code>), otra red y otras credenciales. Una herramienta como <code>budgets_update</code> o <code>credentials_rotate</code> no existe en la puerta que usan los empleados.</li><li><b>GitOps y aprobaciones</b>: los cambios no se aplican «a mano» sobre los servidores. Pasan por Git, por pruebas y por una aprobación atada al cambio concreto, y un ejecutor automático los aplica. <b>GitOps</b> es la práctica de usar un repositorio de Git como fuente de verdad de lo que debe correr y un controlador que lo aplica y lo mantiene; el capítulo 15 la desarrolla.</li><li><b>Las políticas de administración</b>: reglas que dicen qué puede proponer, qué puede ejecutar con aprobación y qué no puede hacer nunca cada agente.</li></ul><p>Dos reglas definen el plano. La primera es de <b>reparto de roles</b>: quien propone, quien aprueba y quien ejecuta un cambio crítico son actores distintos (capítulo 1). La segunda es de <b>techo</b>: ningún agente puede elevar sus propios privilegios, cambiar sus políticas de autorización, borrar la auditoría ni desactivar los controles que lo supervisan. Estas dos reglas son la razón por la que el plano de administración puede incluir agentes sin convertirse en un riesgo: aunque un agente se equivoque o lo manipulen, lo que puede producir es una propuesta, y el techo no se mueve.</p><p>Encima de los dos planos está lo que no es tecnología: la <b>gobernanza humana</b> (<i>human governance</i>). Una persona con nombre es dueña de cada agente administrativo (Rubén de <code>platform-manager</code> y <code>capability-manager</code>, Irene de <code>security-manager</code>, Matías de <code>finops-manager</code>), y las aprobaciones críticas las firma alguien de carne y hueso. Los agentes apoyan la operación; no sustituyen la rendición de cuentas.</p></div></section>
+<section><h2>El plano de control (<i>control plane</i>): registros y políticas que dicen qué existe y quién lo usa</h2><div class="prose"><p>El tercer plano genera confusión por su nombre. En Kubernetes y en las redes, «plano de control» designa el componente que decide cómo se programa o enruta el tráfico. Aquí significa algo más sencillo y distinto: es el <b>plano de control</b> (<i>control plane</i>) de la plataforma, el conjunto de <b>registros</b> y <b>políticas</b> que declaran qué existe y quién puede usarlo. Es el catastro de la ciudad.</p><p>Los registros son ocho, y el capítulo 8 los explica uno por uno. Aquí basta con la idea:</p><div class="tbl"><table><thead><tr><th>Registro</th><th>Qué declara</th></tr></thead><tbody><tr><td>De modelos</td><td>Los alias autorizados, su costo y sus capacidades</td></tr><tr><td>De skills</td><td>Los procedimientos reutilizables y sus versiones</td></tr><tr><td>De herramientas</td><td>Las acciones disponibles, su autenticación y sus permisos</td></tr><tr><td>De agentes</td><td>La composición de cada agente: modelo, skills, herramientas y límites</td></tr><tr><td>De conocimiento</td><td>Las fuentes, sus dueños y su clasificación</td></tr><tr><td>De casos de uso</td><td>El problema, el dueño, el riesgo y el beneficio de cada uso</td></tr><tr><td>De flujos</td><td>Los procesos, sus disparadores y sus aprobaciones</td></tr><tr><td>De evaluaciones</td><td>Los conjuntos de prueba y los criterios de aceptación</td></tr></tbody></table></div><p>Un registro no es una base de datos más: es una <b>declaración versionada</b>. Por ejemplo, el alias <code>enterprise-code</code> podría verse así en el registro de modelos (formato corporativo propuesto, no un estándar):</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln"># registries/models/enterprise-code.yml</span>
+<span class="ln">alias: enterprise-code</span>
+<span class="ln">uso: agente de código</span>
+<span class="ln">precio_usd_por_millon: {entrada: 3, salida: 15}   # precios del curso, no de un proveedor</span>
+<span class="ln">grupos: [grp-ai-piloto, grp-plataforma-admin]</span>
+<span class="ln">estado: activo</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>La relación entre los planos se entiende con tres frases. El plano de <b>administración cambia</b> el plano de control (por ejemplo, agrega un modelo o retira una versión de un skill) a través de Git. El plano de <b>trabajo lee</b> el plano de control (la puerta de modelos consulta qué alias existen y para qué grupos). Y el plano de control <b>no ejecuta nada</b>: solo dice qué hay. Esa separación es la que permite responder, sin mirar ningún servidor, «¿qué agentes usan este modelo?» o «¿quién se afecta si retiro este skill?».</p></div></section>
+<section><h2>El plano de recuperación (<i>recovery plane</i>): volver a operar sin depender de la IA</h2><div class="prose"><p>El <b>plano de recuperación</b> (<i>recovery plane</i>) es el que se usa cuando todo lo demás falló, incluida la parte que debería arreglarlo. Sus piezas son deliberadamente aburridas:</p><ul><li><b>Acceso humano de emergencia</b> (<i>break-glass</i>, «rompa el vidrio»): unas pocas cuentas guardadas, con doble custodia, que dan acceso directo a los servicios y se usan solo en una emergencia. Cada uso queda registrado y dispara una revisión posterior.</li><li><b>Scripts y runbooks convencionales</b>: procedimientos escritos para ejecutarlos una persona con una terminal, sin un agente de por medio.</li><li><b>Respaldos con restauración probada</b>: de las bases de datos y de la configuración que no está en Git.</li><li><b>Monitoreo externo</b>: un servicio de vigilancia que no corre dentro de la plataforma, de modo que pueda avisar cuando la plataforma entera cae.</li></ul><p>El criterio de diseño es una frase: <i>siempre existe un camino humano y convencional para volver a operar</i>. «Humano» porque no depende de agentes; «convencional» porque usa herramientas que cualquier ingeniero de guardia conoce, no una pieza nueva de IA. El capítulo 16 lo detalla, con el tiempo objetivo de recuperación (<i>Recovery Time Objective</i>, RTO: cuánto puede tardar en volver a operar), el punto objetivo de recuperación (<i>Recovery Point Objective</i>, RPO: cuántos datos recientes se aceptan perder) y el interruptor de corte.</p></div></section>
+<section><h2>Las tres puertas: de modelos, de herramientas de negocio y de conocimiento</h2><div class="prose"><p>Todo lo que hace un empleado o un agente en el plano de trabajo cruza una de tres puertas. Una <b>puerta</b> (<i>gateway</i>) es una pieza que se interpone entre quien pide y el recurso, y que decide, registra y traduce. Hay una por cada tipo de recurso:</p><div class="tbl"><table><thead><tr><th>Puerta</th><th>Qué protege</th><th>Qué decide</th></tr></thead><tbody><tr><td><b>De modelos</b> (<i>model gateway</i>), capítulo 5</td><td>Los modelos de lenguaje</td><td>Qué alias puede usar la persona, con qué cuota y presupuesto, y a qué modelo se enruta</td></tr><tr><td><b>De herramientas de negocio</b> (<i>business MCP gateway</i>), capítulo 10</td><td>Las APIs de los sistemas de la empresa</td><td>Si esta persona puede llamar a esta herramienta, sobre este recurso, con estos argumentos</td></tr><tr><td><b>De conocimiento</b> (<i>knowledge gateway</i>), capítulo 12</td><td>Los documentos y datos autorizados</td><td>Qué fragmentos puede ver la persona, según los permisos originales de cada documento</td></tr></tbody></table></div><p>En la empresa ficticia, la de modelos vive en <code>https://llm.empresa.ejemplo/v1</code> y la de herramientas de negocio en <code>https://mcp.empresa.ejemplo/mcp</code>; la de conocimiento es un servicio detrás de la misma identidad.</p><p>Las tres tienen la misma anatomía. Cada petición que cruza una puerta sigue el mismo orden: <b>autenticar</b> (¿quién eres?), <b>autorizar</b> (¿puedes hacer esto?), <b>resolver la credencial</b> (conseguir la clave o el token que el sistema destino necesita, sin entregársela al que pide), <b>ejecutar</b>, <b>auditar</b> y <b>devolver</b> el resultado autorizado. La puerta de modelos, por ejemplo, recibe una llamada como esta (ilustrativa; la dirección es ficticia):</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">POST /v1/chat/completions HTTP/1.1</span>
+<span class="ln">Host: llm.empresa.ejemplo</span>
+<span class="ln">Authorization: Bearer &lt;clave virtual de la persona&gt;</span>
+<span class="ln">Content-Type: application/json</span>
+<span class="ln"></span>
+<span class="ln">{"model": "enterprise-fast",</span>
+<span class="ln"> "messages": [{"role": "user", "content": "Resume este ticket en dos líneas"}]}</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Se la puede leer línea por línea. La primera dice que es una petición de conversación al estilo OpenAI (por qué casi todo habla ese idioma se explica en el capítulo 5). <code>Authorization</code> lleva la <b>clave virtual</b> de la persona, no una clave de proveedor: así la puerta sabe quién llama. En el cuerpo, <code>model</code> pide un <b>alias</b> (<code>enterprise-fast</code>), no un modelo de un proveedor concreto: la puerta decide a qué modelo real se enruta. Y la puerta de herramientas recibe, en el protocolo MCP, un mensaje en <b>JSON-RPC</b> (<i>JSON Remote Procedure Call</i>, un formato en JSON para pedir que se ejecute una función remota) como este:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">{"jsonrpc": "2.0", "id": 7, "method": "tools/call",</span>
+<span class="ln"> "params": {</span>
+<span class="ln">   "name": "ticket_search",</span>
+<span class="ln">   "arguments": {"customer_id": "C-48213", "status": "open"}}}</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Aquí el agente pide la herramienta <code>ticket_search</code> con sus argumentos. La puerta no se limita a reenviarlo: comprueba quién es la persona, si el grupo puede usar esa herramienta, si los argumentos son válidos y recién entonces usa una credencial de corta vida para llamar al sistema de tickets. El agente nunca ve esa credencial. MCP se explica a fondo en <a href="https://aaramirez.github.io/aplicaciones-con-ia/10-mcp.html" target="_blank" rel="noopener">Aplicaciones con IA</a>.</p></div><figure class="fig fig-flujo" id="02-diagrama-6"><div class="lienzo"><svg viewBox="0 0 1000 540" style="min-width:760px" role="img" aria-label="Diagrama de secuencia de una petición que cruza una puerta de la plataforma, con siete participantes: el cliente, la puerta, la identidad, las políticas, la bóveda de secretos, el destino (un modelo o una API) y la auditoría. La petición llega con una credencial. Uno: la puerta autentica y la identidad le devuelve la persona y sus grupos. Dos: la puerta autoriza y las políticas responden permitir o negar. Tres: la puerta pide una credencial corta a la bóveda, que se la entrega sin que el cliente la vea. Cuatro: la puerta ejecuta la llamada en el destino y recibe el resultado. Cinco: la puerta escribe un evento en la auditoría. Seis: la puerta devuelve al cliente el resultado autorizado. Las fases son decidir, actuar y cerrar.">
+  <defs><marker id="d6-m-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-tra"/></marker><marker id="d6-m-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-apl"/></marker><marker id="d6-m-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-red"/></marker><marker id="d6-m-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-enl"/></marker><marker id="d6-m-inet" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-inet"/></marker><marker id="d6-m-casa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-casa"/></marker><marker id="d6-m-sis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-sis"/></marker></defs>
+  <rect x="6" y="10" width="112" height="52" rx="10" class="d-casa" />
+  <text x="62" y="31" class="t t-b k-casa" text-anchor="middle">Cliente</text>
+  <text x="62" y="48" class="t t-xs t-m" text-anchor="middle">persona o agente</text>
+  <line x1="62" y1="62" x2="62" y2="524" class="vida"/>
+  <rect x="134" y="10" width="112" height="52" rx="10" class="c-tra" />
+  <text x="190" y="31" class="t t-b k-tra" text-anchor="middle">Puerta</text>
+  <text x="190" y="48" class="t t-xs t-m" text-anchor="middle">modelos o MCP</text>
+  <line x1="190" y1="62" x2="190" y2="524" class="vida"/>
+  <rect x="262" y="10" width="112" height="52" rx="10" class="c-apl" />
+  <text x="318" y="31" class="t t-b k-apl" text-anchor="middle">Identidad</text>
+  <text x="318" y="48" class="t t-xs t-m" text-anchor="middle">Keycloak</text>
+  <line x1="318" y1="62" x2="318" y2="524" class="vida"/>
+  <rect x="390" y="10" width="112" height="52" rx="10" class="c-red" />
+  <text x="446" y="31" class="t t-b k-red" text-anchor="middle">Políticas</text>
+  <text x="446" y="48" class="t t-xs t-m" text-anchor="middle">reglas de acceso</text>
+  <line x1="446" y1="62" x2="446" y2="524" class="vida"/>
+  <rect x="518" y="10" width="112" height="52" rx="10" class="c-enl" />
+  <text x="574" y="31" class="t t-b k-enl" text-anchor="middle">Bóveda</text>
+  <text x="574" y="48" class="t t-xs t-m" text-anchor="middle">secretos</text>
+  <line x1="574" y1="62" x2="574" y2="524" class="vida"/>
+  <rect x="646" y="10" width="112" height="52" rx="10" class="d-sis" />
+  <text x="702" y="31" class="t t-b k-sis" text-anchor="middle">Destino</text>
+  <text x="702" y="48" class="t t-xs t-m" text-anchor="middle">modelo o API</text>
+  <line x1="702" y1="62" x2="702" y2="524" class="vida"/>
+  <rect x="774" y="10" width="112" height="52" rx="10" class="d-inet" />
+  <text x="830" y="31" class="t t-b k-inet" text-anchor="middle">Auditoría</text>
+  <text x="830" y="48" class="t t-xs t-m" text-anchor="middle">registro de eventos</text>
+  <line x1="830" y1="62" x2="830" y2="524" class="vida"/>
+  <line x1="64" y1="100" x2="188" y2="100" class="ln s-casa" style="stroke-width:2" marker-end="url(#d6-m-casa)"/>
+  <text x="70" y="93" class="t t-s">petición + credencial</text>
+  <line x1="192" y1="148" x2="316" y2="148" class="ln s-tra" style="stroke-width:2" marker-end="url(#d6-m-tra)"/>
+  <text x="198" y="141" class="t t-s">① autenticar</text>
+  <line x1="316" y1="176" x2="192" y2="176" class="ln s-apl ln-d" style="stroke-width:2" marker-end="url(#d6-m-apl)"/>
+  <text x="198" y="169" class="t t-s">persona y grupos</text>
+  <line x1="192" y1="224" x2="444" y2="224" class="ln s-tra" style="stroke-width:2" marker-end="url(#d6-m-tra)"/>
+  <text x="198" y="217" class="t t-s">② autorizar</text>
+  <line x1="444" y1="252" x2="192" y2="252" class="ln s-red ln-d" style="stroke-width:2" marker-end="url(#d6-m-red)"/>
+  <text x="198" y="245" class="t t-s">permitir o negar</text>
+  <line x1="192" y1="300" x2="572" y2="300" class="ln s-tra" style="stroke-width:2" marker-end="url(#d6-m-tra)"/>
+  <text x="198" y="293" class="t t-s">③ pedir credencial</text>
+  <line x1="572" y1="328" x2="192" y2="328" class="ln s-enl ln-d" style="stroke-width:2" marker-end="url(#d6-m-enl)"/>
+  <text x="198" y="321" class="t t-s">credencial corta</text>
+  <line x1="192" y1="376" x2="700" y2="376" class="ln s-tra" style="stroke-width:2" marker-end="url(#d6-m-tra)"/>
+  <text x="198" y="369" class="t t-s">④ ejecutar</text>
+  <line x1="700" y1="404" x2="192" y2="404" class="ln s-sis ln-d" style="stroke-width:2" marker-end="url(#d6-m-sis)"/>
+  <text x="198" y="397" class="t t-s">resultado</text>
+  <line x1="192" y1="452" x2="828" y2="452" class="ln s-inet ln-d" style="stroke-width:2" marker-end="url(#d6-m-inet)"/>
+  <text x="198" y="445" class="t t-s">⑤ auditar: quién, qué y cuánto costó</text>
+  <line x1="188" y1="496" x2="64" y2="496" class="ln s-tra" style="stroke-width:2" marker-end="url(#d6-m-tra)"/>
+  <text x="70" y="489" class="t t-s">⑥ devolver lo autorizado</text>
+  <rect x="904" y="124" width="90" height="148" rx="8" class="c-apl"/>
+  <text x="949" y="186" class="t t-s t-b k-apl" text-anchor="middle">Decidir</text>
+  <text x="949" y="201" class="t t-s" text-anchor="middle">quién eres y</text>
+  <text x="949" y="215" class="t t-s" text-anchor="middle">qué puedes</text>
+  <rect x="904" y="284" width="90" height="136" rx="8" class="c-enl"/>
+  <text x="949" y="340" class="t t-s t-b k-enl" text-anchor="middle">Actuar</text>
+  <text x="949" y="355" class="t t-s" text-anchor="middle">sin exponer</text>
+  <text x="949" y="369" class="t t-s" text-anchor="middle">la credencial</text>
+  <rect x="904" y="436" width="90" height="76" rx="8" class="c-tra"/>
+  <text x="949" y="462" class="t t-s t-b k-tra" text-anchor="middle">Cerrar</text>
+  <text x="949" y="477" class="t t-s" text-anchor="middle">registro y</text>
+  <text x="949" y="491" class="t t-s" text-anchor="middle">respuesta</text>
+</svg></div><figcaption><b>Una petición cruza una puerta.</b> Siete participantes de izquierda a derecha: el cliente (una persona o un agente), la puerta, la identidad, las políticas, la bóveda de secretos, el destino (un modelo o una API) y la auditoría. La petición llega a la puerta con una credencial. La puerta autentica (①: la identidad le devuelve quién es y a qué grupos pertenece), autoriza (②: las políticas responden permitir o negar), pide una credencial corta a la bóveda (③), ejecuta la llamada en el destino (④), escribe un evento de auditoría (⑤) y devuelve el resultado autorizado (⑥). Las flechas punteadas son respuestas. A la derecha, las tres fases: decidir, actuar y cerrar. El cliente nunca ve la credencial del paso ③. El tiempo corre hacia abajo.</figcaption></figure><div class="prose"><p>La puerta de <b>conocimiento</b> completa el trío con una idea que se ve en el capítulo 12: la recuperación de documentos (<i>retrieval-augmented generation</i>, RAG, buscar fragmentos relevantes para que el modelo responda con ellos) debe respetar la <b>lista de control de acceso</b> (<i>access control list</i>, ACL) original de cada documento. Dos personas hacen la misma pregunta y reciben fragmentos distintos, porque no pueden abrir los mismos documentos. La técnica de RAG en sí está en <a href="https://aaramirez.github.io/aplicaciones-con-ia/08-rag.html" target="_blank" rel="noopener">Aplicaciones con IA</a>.</p></div><figure class="fig fig-arquitectura" id="02-diagrama-2"><div class="lienzo"><svg viewBox="0 0 900 470" style="min-width:700px" role="img" aria-label="Diagrama de las puertas. A la izquierda, tres clientes: un empleado con OpenCode, un agente de negocio en LibreChat y un agente administrativo. En el centro, la puerta de modelos, la de herramientas de negocio y la de conocimiento, y aparte, en su propia franja, la puerta MCP de administración, con otra red y otras credenciales. A la derecha, lo que protegen: modelos de proveedores aprobados, las APIs de los sistemas de la empresa, los datos autorizados con sus listas de control de acceso y los servicios de la plataforma. Debajo, tres barras transversales: identidad, secretos y auditoría, que cada puerta consulta.">
+  <defs><marker id="e2-m-s-inet" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-inet"/></marker><marker id="e2-m-s-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-tra"/></marker><marker id="e2-m-s-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-enl"/></marker><marker id="e2-m-s-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-red"/></marker><marker id="e2-m-s-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-apl"/></marker></defs>
+<rect x="10" y="30" width="190" height="64" rx="10" class="d-casa" />
+  <text x="105.0" y="58.5" class="t t-b k-casa" text-anchor="middle">Empleado</text>
+  <text x="105.0" y="74.5" class="t t-s" text-anchor="middle">Adrián · OpenCode</text>
+  <rect x="10" y="140" width="190" height="64" rx="10" class="d-casa" />
+  <text x="105.0" y="168.5" class="t t-b k-casa" text-anchor="middle">Agente de negocio</text>
+  <text x="105.0" y="184.5" class="t t-s" text-anchor="middle">agente-atencion · LibreChat</text>
+  <rect x="10" y="290" width="190" height="64" rx="10" class="d-casa" />
+  <text x="105.0" y="318.5" class="t t-b k-casa" text-anchor="middle">Agente administrativo</text>
+  <text x="105.0" y="334.5" class="t t-s" text-anchor="middle">finops-manager</text>
+  <rect x="300" y="20" width="230" height="66" rx="10" class="c-tra" />
+  <text x="415.0" y="49.5" class="t t-b k-tra" text-anchor="middle">Puerta de modelos</text>
+  <text x="415.0" y="65.5" class="t t-s" text-anchor="middle">alias · cuota · presupuesto</text>
+  <rect x="300" y="105" width="230" height="66" rx="10" class="c-enl" />
+  <text x="415.0" y="134.5" class="t t-b k-enl" text-anchor="middle">Puerta de herramientas</text>
+  <text x="415.0" y="150.5" class="t t-s" text-anchor="middle">autoriza cada llamada</text>
+  <rect x="300" y="190" width="230" height="66" rx="10" class="c-red" />
+  <text x="415.0" y="219.5" class="t t-b k-red" text-anchor="middle">Puerta de conocimiento</text>
+  <text x="415.0" y="235.5" class="t t-s" text-anchor="middle">respeta los permisos</text>
+  <rect x="290" y="268" width="250" height="120" rx="12" class="d-sis" />
+  <text x="304" y="288" class="t t-xs t-b k-sis">FRANJA DE ADMINISTRACIÓN</text>
+  <rect x="300" y="300" width="230" height="66" rx="10" class="c-apl" />
+  <text x="415.0" y="329.5" class="t t-b k-apl" text-anchor="middle">Puerta MCP de administración</text>
+  <text x="415.0" y="345.5" class="t t-s" text-anchor="middle">otra red y otras credenciales</text>
+  <rect x="640" y="20" width="250" height="66" rx="10" class="d-inet" />
+  <text x="765.0" y="49.5" class="t t-b k-inet" text-anchor="middle">Modelos aprobados</text>
+  <text x="765.0" y="65.5" class="t t-s" text-anchor="middle">varios proveedores</text>
+  <line x1="530" y1="53" x2="638" y2="53" class="ln" style="stroke-width:1.6" marker-end="url(#e2-m-s-inet)"/>
+  <rect x="640" y="105" width="250" height="66" rx="10" class="d-inet" />
+  <text x="765.0" y="134.5" class="t t-b k-inet" text-anchor="middle">APIs de los sistemas</text>
+  <text x="765.0" y="150.5" class="t t-s" text-anchor="middle">CRM · tickets · facturación</text>
+  <line x1="530" y1="138" x2="638" y2="138" class="ln" style="stroke-width:1.6" marker-end="url(#e2-m-s-inet)"/>
+  <rect x="640" y="190" width="250" height="66" rx="10" class="d-inet" />
+  <text x="765.0" y="219.5" class="t t-b k-inet" text-anchor="middle">Datos autorizados</text>
+  <text x="765.0" y="235.5" class="t t-s" text-anchor="middle">con sus ACL originales</text>
+  <line x1="530" y1="223" x2="638" y2="223" class="ln" style="stroke-width:1.6" marker-end="url(#e2-m-s-inet)"/>
+  <rect x="640" y="300" width="250" height="66" rx="10" class="d-inet" />
+  <text x="765.0" y="329.5" class="t t-b k-inet" text-anchor="middle">Servicios de la plataforma</text>
+  <text x="765.0" y="345.5" class="t t-s" text-anchor="middle">GitOps · skills · presupuestos</text>
+  <line x1="530" y1="333" x2="638" y2="333" class="ln" style="stroke-width:1.6" marker-end="url(#e2-m-s-inet)"/>
+  <line x1="200" y1="62" x2="298" y2="53" class="ln s-tra" style="stroke-width:1.6" marker-end="url(#e2-m-s-tra)"/>
+  <line x1="200" y1="72" x2="298" y2="138" class="ln s-enl" style="stroke-width:1.6" marker-end="url(#e2-m-s-enl)"/>
+  <line x1="200" y1="160" x2="298" y2="62" class="ln s-tra" style="stroke-width:1.6" marker-end="url(#e2-m-s-tra)"/>
+  <line x1="200" y1="172" x2="298" y2="138" class="ln s-enl" style="stroke-width:1.6" marker-end="url(#e2-m-s-enl)"/>
+  <line x1="200" y1="184" x2="298" y2="223" class="ln s-red" style="stroke-width:1.6" marker-end="url(#e2-m-s-red)"/>
+  <line x1="200" y1="316" x2="298" y2="66" class="ln s-tra" style="stroke-width:1.6" marker-end="url(#e2-m-s-tra)"/>
+  <line x1="200" y1="330" x2="298" y2="333" class="ln s-apl" style="stroke-width:1.6" marker-end="url(#e2-m-s-apl)"/>
+  <rect x="10" y="404" width="290" height="56" rx="10" class="d-inet" />
+  <text x="155.0" y="428.5" class="t t-b k-inet" text-anchor="middle">Identidad</text>
+  <text x="155.0" y="444.5" class="t t-s" text-anchor="middle">quién llama</text>
+  <rect x="305" y="404" width="290" height="56" rx="10" class="d-inet" />
+  <text x="450.0" y="428.5" class="t t-b k-inet" text-anchor="middle">Secretos</text>
+  <text x="450.0" y="444.5" class="t t-s" text-anchor="middle">credenciales cortas</text>
+  <rect x="600" y="404" width="290" height="56" rx="10" class="d-inet" />
+  <text x="745.0" y="428.5" class="t t-b k-inet" text-anchor="middle">Auditoría</text>
+  <text x="745.0" y="444.5" class="t t-s" text-anchor="middle">un evento por puerta</text>
+  <text x="450" y="398" class="t t-s t-m" text-anchor="middle">cada puerta consulta la identidad, pide la credencial a la bóveda y escribe en la auditoría</text>
+</svg></div><figcaption><b>Las tres puertas y lo que cruzan.</b> A la izquierda, tres clientes distintos: un empleado en OpenCode, un agente de negocio en LibreChat y un agente administrativo. En el centro, las puertas: de modelos, de herramientas de negocio y de conocimiento, más la puerta de administración, separada y en su propia franja. A la derecha, lo que protegen: modelos de proveedores aprobados, las APIs de los sistemas (CRM, tickets, facturación, repositorios) y los datos autorizados. Debajo, tres barras que cruzan todo: identidad, secretos y auditoría. Cada puerta consulta a la identidad, pide la credencial a la bóveda y escribe en la auditoría.</figcaption></figure><div class="prose"><p>Antes de pasar a lo transversal, un laboratorio. Arma la arquitectura: coloca cada pieza en su plano y mira qué flujos se rompen cuando falta una o cuando está en el lugar equivocado.</p></div><div class="lab" id="02-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Arma la arquitectura: cada pieza en su plano</h3></div><p class="hint">Elige una pieza (clic o arrastre) y luego el plano donde va. Debajo, cinco flujos reales de la plataforma te dicen si están completos, si les falta una pieza o si alguna está en el plano equivocado. El botón «Ubicar bien todo» muestra la solución.</p><style>
+[id="02-lab-1"] .c2l1-rot{font:700 .7rem var(--f-display);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:6px}
+[id="02-lab-1"] .c2l1-pool,[id="02-lab-1"] .c2l1-z .c2l1-c{display:flex;flex-wrap:wrap;gap:6px;min-height:40px;align-content:flex-start}
+[id="02-lab-1"] .c2l1-pool{border:1.5px dashed var(--line);border-radius:10px;padding:8px;background:var(--paper)}
+[id="02-lab-1"] .c2l1-chip{font:600 .78rem var(--f-display);border:1.5px solid var(--line);border-radius:8px;padding:5px 9px;background:var(--card);cursor:grab;text-align:left}
+[id="02-lab-1"] .c2l1-chip[aria-pressed="true"]{outline:2px solid var(--accent);background:var(--accent-soft)}
+[id="02-lab-1"] .c2l1-chip.mal{border-color:var(--warm);background:var(--warm-soft)}
+[id="02-lab-1"] .c2l1-zs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px}
+[id="02-lab-1"] .c2l1-z{border:1.5px solid var(--line);border-radius:10px;padding:8px;background:var(--card);display:grid;gap:6px;align-content:start}
+[id="02-lab-1"] .c2l1-z.sobre{border-color:var(--accent);background:var(--accent-soft)}
+[id="02-lab-1"] .c2l1-z header{display:flex;justify-content:space-between;align-items:center;gap:6px}
+[id="02-lab-1"] .c2l1-z header b{font:700 .74rem var(--f-display);letter-spacing:.05em;text-transform:uppercase}
+[id="02-lab-1"] .c2l1-z header button{font-size:.72rem;padding:3px 8px}
+[id="02-lab-1"] .c2l1-fl{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+[id="02-lab-1"] .c2l1-fl li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);font:500 .84rem var(--f-display)}
+[id="02-lab-1"] .c2l1-fl li.no{border-style:dashed}
+[id="02-lab-1"] .c2l1-fl .d{grid-column:1/-1;font:500 .78rem/1.4 var(--f-body);color:var(--muted)}
+[id="02-lab-1"] .c2l1-tag{font:700 .64rem var(--f-display);letter-spacing:.05em;text-transform:uppercase;padding:2px 7px;border-radius:4px;color:var(--card);white-space:nowrap}
+</style>
+<span class="c2l1-rot" id="c2l1-sel">Piezas sin ubicar</span>
+<div class="c2l1-pool" id="c2l1-pool" role="group" aria-label="Piezas sin ubicar"></div>
+<span class="c2l1-rot">Planos</span>
+<div class="c2l1-zs" id="c2l1-zs"></div>
+<div class="btns">
+  <button type="button" id="c2l1-sol">Ubicar bien todo</button>
+  <button type="button" id="c2l1-vac">Vaciar</button>
+</div>
+<span class="c2l1-rot">Flujos de la plataforma</span>
+<ul class="c2l1-fl" id="c2l1-fl" aria-live="polite"></ul>
+<div class="readout texto" id="c2l1-out" aria-live="polite"></div></div></section>
+<section><h2>Lo transversal: identidad, secretos, auditoría, observabilidad y FinOps</h2><div class="prose"><p>Algunas piezas no pertenecen a un plano: los atraviesan todos. Se llaman <b>transversales</b> (<i>cross-cutting</i>), y no se duplican por plano. La razón es práctica: si cada plano tuviera su propia identidad, habría dos formas de dar de baja a una persona y una de ellas se olvidaría. Son cinco:</p><div class="tbl"><table><thead><tr><th>Pieza transversal</th><th>Qué aporta a todos los planos</th><th>Ejemplos del mercado</th><th>Capítulo</th></tr></thead><tbody><tr><td><b>Identidad</b> (<i>identity</i>)</td><td>Quién es cada persona, agente o servicio, con una identidad individual</td><td>Entra ID (el directorio de identidad de Microsoft), Keycloak (proveedor de identidad de código abierto)</td><td>4</td></tr><tr><td><b>Secretos</b> (<i>secrets</i>)</td><td>Dónde viven las credenciales originales y cómo se entregan credenciales cortas</td><td>Key Vault (la bóveda de secretos de Azure), OpenBao (bóveda de código abierto), un broker de OAuth</td><td>6</td></tr><tr><td><b>Auditoría</b> (<i>audit</i>)</td><td>Un registro inalterable de quién hizo qué, con qué y con qué resultado</td><td>El registro de eventos de cada puerta</td><td>18</td></tr><tr><td><b>Observabilidad</b> (<i>observability</i>)</td><td>Métricas, registros y trazas correlacionados por ejecución, persona, agente, skill y versión</td><td>OpenTelemetry, Langfuse</td><td>18</td></tr><tr><td><b>FinOps</b> (<i>Financial Operations</i>, la gestión del costo)</td><td>Cuánto cuesta cada persona, agente, skill y tarea, y de quién es esa cuenta</td><td>Los costos de la puerta de modelos</td><td>18</td></tr></tbody></table></div></div><figure class="fig fig-comparacion" id="02-diagrama-3"><div class="lienzo"><svg viewBox="0 0 900 470" style="min-width:700px" role="img" aria-label="Matriz de los cuatro planos por las cinco piezas transversales. Un círculo lleno indica que el plano usa la pieza compartida y un círculo vacío que no la usa o que la sustituye por una propia. Trabajo: identidad en cada llamada, credencial corta, un evento por puerta, trazas por ejecución y costo por persona. Administración: identidad de servicio, credenciales separadas, cambios y aprobaciones, salud y cambios, costo de los agentes. Control: dueño de cada registro, sin secretos, historial en Git, qué versión corre y costo por alias. Recuperación: identidad propia de emergencia, copia sellada, registro propio, monitoreo externo y sin costo asociado.">
+  <rect x="180" y="10" width="134" height="40" rx="10" class="d-inet" />
+  <text x="247.0" y="34.5" class="t t-b k-inet" text-anchor="middle">Identidad</text>
+  <rect x="322" y="10" width="134" height="40" rx="10" class="d-inet" />
+  <text x="389.0" y="34.5" class="t t-b k-inet" text-anchor="middle">Secretos</text>
+  <rect x="464" y="10" width="134" height="40" rx="10" class="d-inet" />
+  <text x="531.0" y="34.5" class="t t-b k-inet" text-anchor="middle">Auditoría</text>
+  <rect x="606" y="10" width="134" height="40" rx="10" class="d-inet" />
+  <text x="673.0" y="34.5" class="t t-b k-inet" text-anchor="middle">Observabilidad</text>
+  <rect x="748" y="10" width="134" height="40" rx="10" class="d-inet" />
+  <text x="815.0" y="34.5" class="t t-b k-inet" text-anchor="middle">FinOps</text>
+  <rect x="10" y="62" width="160" height="80" rx="10" class="c-enl" />
+  <text x="90.0" y="106.5" class="t t-b k-enl" text-anchor="middle">Trabajo</text>
+  <rect x="176" y="62" width="714" height="80" rx="10" class="caja" />
+  <circle cx="247" cy="88" r="10" class="k-enl"/>
+  <text x="247" y="118" class="t t-s" text-anchor="middle">cada llamada</text>
+  <circle cx="389" cy="88" r="10" class="k-enl"/>
+  <text x="389" y="118" class="t t-s" text-anchor="middle">credencial corta</text>
+  <line x1="320" y1="70" x2="320" y2="134" class="ln ln-d" style="stroke-width:.8"/>
+  <circle cx="531" cy="88" r="10" class="k-enl"/>
+  <text x="531" y="118" class="t t-s" text-anchor="middle">evento por puerta</text>
+  <line x1="462" y1="70" x2="462" y2="134" class="ln ln-d" style="stroke-width:.8"/>
+  <circle cx="673" cy="88" r="10" class="k-enl"/>
+  <text x="673" y="118" class="t t-s" text-anchor="middle">trazas por ejecución</text>
+  <line x1="604" y1="70" x2="604" y2="134" class="ln ln-d" style="stroke-width:.8"/>
+  <circle cx="815" cy="88" r="10" class="k-enl"/>
+  <text x="815" y="118" class="t t-s" text-anchor="middle">costo por persona</text>
+  <line x1="746" y1="70" x2="746" y2="134" class="ln ln-d" style="stroke-width:.8"/>
+  <rect x="10" y="154" width="160" height="80" rx="10" class="c-apl" />
+  <text x="90.0" y="198.5" class="t t-b k-apl" text-anchor="middle">Administración</text>
+  <rect x="176" y="154" width="714" height="80" rx="10" class="caja" />
+  <circle cx="247" cy="180" r="10" class="k-enl"/>
+  <text x="247" y="210" class="t t-s" text-anchor="middle">identidad de servicio</text>
+  <circle cx="389" cy="180" r="10" class="k-enl"/>
+  <text x="389" y="210" class="t t-s" text-anchor="middle">credenciales separadas</text>
+  <line x1="320" y1="162" x2="320" y2="226" class="ln ln-d" style="stroke-width:.8"/>
+  <circle cx="531" cy="180" r="10" class="k-enl"/>
+  <text x="531" y="210" class="t t-s" text-anchor="middle">cambios y aprobaciones</text>
+  <line x1="462" y1="162" x2="462" y2="226" class="ln ln-d" style="stroke-width:.8"/>
+  <circle cx="673" cy="180" r="10" class="k-enl"/>
+  <text x="673" y="210" class="t t-s" text-anchor="middle">salud y cambios</text>
+  <line x1="604" y1="162" x2="604" y2="226" class="ln ln-d" style="stroke-width:.8"/>
+  <circle cx="815" cy="180" r="10" class="k-enl"/>
+  <text x="815" y="210" class="t t-s" text-anchor="middle">costo de los agentes</text>
+  <line x1="746" y1="162" x2="746" y2="226" class="ln ln-d" style="stroke-width:.8"/>
+  <rect x="10" y="246" width="160" height="80" rx="10" class="c-red" />
+  <text x="90.0" y="290.5" class="t t-b k-red" text-anchor="middle">Control</text>
+  <rect x="176" y="246" width="714" height="80" rx="10" class="caja" />
+  <circle cx="247" cy="272" r="10" class="k-enl"/>
+  <text x="247" y="302" class="t t-s" text-anchor="middle">dueño de cada registro</text>
+  <circle cx="389" cy="272" r="10" class="caja"/>
+  <text x="389" y="302" class="t t-s" text-anchor="middle">no guarda secretos</text>
+  <line x1="320" y1="254" x2="320" y2="318" class="ln ln-d" style="stroke-width:.8"/>
+  <circle cx="531" cy="272" r="10" class="k-enl"/>
+  <text x="531" y="302" class="t t-s" text-anchor="middle">historial en Git</text>
+  <line x1="462" y1="254" x2="462" y2="318" class="ln ln-d" style="stroke-width:.8"/>
+  <circle cx="673" cy="272" r="10" class="k-enl"/>
+  <text x="673" y="302" class="t t-s" text-anchor="middle">qué versión corre</text>
+  <line x1="604" y1="254" x2="604" y2="318" class="ln ln-d" style="stroke-width:.8"/>
+  <circle cx="815" cy="272" r="10" class="k-enl"/>
+  <text x="815" y="302" class="t t-s" text-anchor="middle">costo por alias</text>
+  <line x1="746" y1="254" x2="746" y2="318" class="ln ln-d" style="stroke-width:.8"/>
+  <rect x="10" y="338" width="160" height="80" rx="10" class="c-fis" />
+  <text x="90.0" y="382.5" class="t t-b k-fis" text-anchor="middle">Recuperación</text>
+  <rect x="176" y="338" width="714" height="80" rx="10" class="caja" />
+  <circle cx="247" cy="364" r="10" class="caja"/>
+  <text x="247" y="394" class="t t-s" text-anchor="middle">propia, de emergencia</text>
+  <circle cx="389" cy="364" r="10" class="k-enl"/>
+  <text x="389" y="394" class="t t-s" text-anchor="middle">copia sellada</text>
+  <line x1="320" y1="346" x2="320" y2="410" class="ln ln-d" style="stroke-width:.8"/>
+  <circle cx="531" cy="364" r="10" class="caja"/>
+  <text x="531" y="394" class="t t-s" text-anchor="middle">registro propio</text>
+  <line x1="462" y1="346" x2="462" y2="410" class="ln ln-d" style="stroke-width:.8"/>
+  <circle cx="673" cy="364" r="10" class="k-enl"/>
+  <text x="673" y="394" class="t t-s" text-anchor="middle">monitoreo externo</text>
+  <line x1="604" y1="346" x2="604" y2="410" class="ln ln-d" style="stroke-width:.8"/>
+  <circle cx="815" cy="364" r="10" class="caja"/>
+  <text x="815" y="394" class="t t-s" text-anchor="middle">no aplica</text>
+  <line x1="746" y1="346" x2="746" y2="410" class="ln ln-d" style="stroke-width:.8"/>
+  <circle cx="30" cy="442" r="8" class="k-enl"/>
+  <text x="46" y="446" class="t t-s">usa la pieza compartida</text>
+  <circle cx="260" cy="442" r="8" class="caja"/>
+  <text x="276" y="446" class="t t-s">no la usa, o la sustituye por una propia (recuperación, a propósito)</text>
+</svg></div><figcaption><b>Quién usa qué pieza transversal.</b> Una matriz: en las filas, los cuatro planos; en las columnas, las cinco piezas transversales. Un círculo lleno dice que el plano usa esa pieza compartida y la nota debajo explica cómo; uno vacío, que no la usa o que la sustituye por una propia. El de recuperación tiene su propia identidad de emergencia y su propio registro, a propósito, para no depender de lo que debe recuperar; el de control no guarda secretos, solo referencias.</figcaption></figure><div class="prose"><p>Detrás de lo transversal hay un principio de seguridad que conviene nombrar: <b>Zero Trust</b> (confianza cero). Significa que ninguna petición se considera segura por venir «de adentro» de la red: cada una se autentica y se autoriza, siempre, con la identidad individual de quien la hace. Por eso la identidad es transversal y no un detalle del plano de trabajo: lo que Adrián puede hacer lo decide quién es, no desde dónde llama.</p></div></section>
+<section><h2>Por qué el plano de administración no depende solo de la puerta que administra</h2><div class="prose"><p>Aquí aparece el problema de diseño que justifica separar los planos. Los agentes administrativos usan un modelo de lenguaje para razonar. ¿De dónde lo sacan? Lo natural es: de la puerta de modelos, la misma que usan todos. Funciona bien hasta el día en que la puerta de modelos falla.</p><p>Imagina que alguien publica una configuración errónea y la puerta de modelos deja de responder. Quien debería diagnosticarla y repararla es <code>platform-manager</code>, pero ese agente necesita <code>enterprise-reasoning</code> para pensar, y <code>enterprise-reasoning</code> se pide a la puerta que está caída. Es una <b>dependencia circular</b>: lo que se rompió es lo único que permitía arreglarlo. La analogía es un mecánico cuyas herramientas están dentro del auto que no arranca.</p></div><div class="analogia"><b>Imagínalo así</b><p>Un hospital tiene una planta eléctrica de emergencia, y esa planta no se enciende con la electricidad de la red: tiene su propio arranque. Sería absurdo que para arrancar el generador hiciera falta la corriente que el generador debe reemplazar. Pasa lo mismo con la IA que administra la IA: el camino para volver a operar no puede pasar por la pieza que se cayó.</p></div><div class="prose"><p>La solución no es una pieza mágica sino una regla de diseño: <b>para cada pieza crítica debe existir un camino de reparación que no dependa de ella</b>. En la práctica hay tres capas:</p><ol class="steps"><li><span><b>El plano de recuperación</b>, con acceso humano de emergencia y scripts convencionales, que no usa agentes ni la puerta de modelos (sección anterior).</span></li><li><span><b>Separación de credenciales y red</b> entre la puerta de administración y la de negocio, para que una falla o un ataque en una no se propague a la otra.</span></li><li><span><b>Opcionalmente, un camino alterno a un modelo</b> para los agentes administrativos (por ejemplo una segunda instancia de la puerta, con su propia base de datos y configuración, usada solo por la administración). Cuesta más y duplica una pieza, por lo que se agrega solo si la operación lo exige; no es obligatoria si la ruta humana existe.</span></li></ol></div><figure class="fig fig-comparacion" id="02-diagrama-4"><div class="lienzo"><svg viewBox="0 0 900 420" style="min-width:700px" role="img" aria-label="Comparación de dos diseños. A la izquierda, dependencia circular: el agente administrativo razona con un modelo pedido a la puerta de modelos, y la puerta de modelos solo se repara mediante ese agente; si la puerta cae, nada puede repararla. A la derecha, ruta independiente: el agente sigue siendo el camino normal hacia la puerta, pero un humano de guardia puede llegar a la puerta con acceso de emergencia, scripts y respaldos, sin pasar por el agente ni por la propia puerta.">
+  <defs><marker id="e4-m-s-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-apl"/></marker><marker id="e4-m-s-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-warm"/></marker><marker id="e4-m-s-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-fis"/></marker></defs>
+<rect x="10" y="10" width="425" height="400" rx="12" class="caja" />
+  <rect x="465" y="10" width="425" height="400" rx="12" class="caja" />
+  <text x="26" y="36" class="t t-xs t-b k-warm">DEPENDENCIA CIRCULAR</text>
+  <text x="481" y="36" class="t t-xs t-b k-enl">RUTA INDEPENDIENTE</text>
+  <rect x="40" y="70" width="180" height="60" rx="10" class="c-apl" />
+  <text x="130.0" y="96.5" class="t t-b k-apl" text-anchor="middle">Agente administrativo</text>
+  <text x="130.0" y="112.5" class="t t-s" text-anchor="middle">platform-manager</text>
+  <rect x="235" y="240" width="180" height="60" rx="10" class="c-tra" />
+  <text x="325.0" y="266.5" class="t t-b k-tra" text-anchor="middle">Puerta de modelos</text>
+  <text x="325.0" y="282.5" class="t t-xs k-tra" text-anchor="middle">CAÍDA</text>
+  <path d="M130 130 V270 H233" class="ln s-apl" style="stroke-width:2" marker-end="url(#e4-m-s-apl)" fill="none"/>
+  <text x="142" y="206" class="t t-s">piensa con</text>
+  <text x="142" y="220" class="t t-s">enterprise-reasoning</text>
+  <path d="M325 240 V100 H222" class="ln s-warm" style="stroke-width:2" marker-end="url(#e4-m-s-warm)" fill="none"/>
+  <text x="338" y="160" class="t t-s">solo la repara</text>
+  <text x="338" y="174" class="t t-s">este agente</text>
+  <rect x="40" y="330" width="375" height="62" rx="10" class="d-sis" />
+  <text x="227.5" y="357.5" class="t t-b k-sis" text-anchor="middle">Se rompe lo único que permitía repararla</text>
+  <text x="227.5" y="373.5" class="t t-s" text-anchor="middle">no hay un camino para volver a operar</text>
+  <rect x="495" y="70" width="180" height="60" rx="10" class="c-apl" />
+  <text x="585.0" y="96.5" class="t t-b k-apl" text-anchor="middle">Agente administrativo</text>
+  <text x="585.0" y="112.5" class="t t-s" text-anchor="middle">camino normal</text>
+  <rect x="700" y="70" width="170" height="60" rx="10" class="c-tra" />
+  <text x="785.0" y="96.5" class="t t-b k-tra" text-anchor="middle">Puerta de modelos</text>
+  <text x="785.0" y="112.5" class="t t-xs k-tra" text-anchor="middle">CAÍDA</text>
+  <line x1="675" y1="100" x2="698" y2="100" class="ln s-apl" style="stroke-width:2" marker-end="url(#e4-m-s-apl)"/>
+  <rect x="495" y="170" width="180" height="50" rx="10" class="d-casa" />
+  <text x="585.0" y="191.5" class="t t-b k-casa" text-anchor="middle">Humano de guardia</text>
+  <text x="585.0" y="207.5" class="t t-s" text-anchor="middle">no depende de agentes</text>
+  <rect x="495" y="250" width="180" height="70" rx="10" class="c-fis" />
+  <text x="585.0" y="273.5" class="t t-b k-fis" text-anchor="middle">Acceso de emergencia</text>
+  <text x="585.0" y="289.5" class="t t-s" text-anchor="middle">scripts y respaldos</text>
+  <text x="585.0" y="305.5" class="t t-s" text-anchor="middle">plano de recuperación</text>
+  <line x1="585" y1="220" x2="585" y2="248" class="ln" style="stroke:var(--c-fis);stroke-width:2" marker-end="url(#e4-m-s-fis)"/>
+  <path d="M675 285 H785 V132" class="ln ln-d" style="stroke:var(--c-fis);stroke-width:2" marker-end="url(#e4-m-s-fis)" fill="none"/>
+  <text x="683" y="304" class="t t-s">ruta humana, sin agente</text>
+  <rect x="495" y="336" width="375" height="56" rx="10" class="c-enl" />
+  <text x="682.5" y="360.5" class="t t-b k-enl" text-anchor="middle">Siempre hay otro camino</text>
+  <text x="682.5" y="376.5" class="t t-s" text-anchor="middle">humano y convencional hasta la pieza caída</text>
+</svg></div><figcaption><b>Dependencia circular y ruta independiente.</b> A la izquierda, el diseño frágil: el agente administrativo depende de la puerta de modelos para razonar y la puerta de modelos solo se repara mediante ese agente; si la puerta cae, no hay forma de repararla. A la derecha, el diseño robusto: el agente sigue siendo el camino normal, pero existe un segundo camino, humano y convencional (acceso de emergencia, scripts y respaldos), que llega a la puerta de modelos sin pasar por el agente ni por ella misma.</figcaption></figure><div class="ml"><b>En la práctica</b><p><b>El simulacro de la semana tres.</b> Con la puerta de modelos ya instalada, Irene hizo una pregunta incómoda en la reunión del equipo: «si se cae LiteLLM, ¿quién arregla LiteLLM?». Rubén respondió que <code>platform-manager</code>, y Matías notó el problema: ese agente piensa con <code>enterprise-reasoning</code>, que pasa por LiteLLM. Valeria no dejó que la pregunta quedara en el aire. Pidió un simulacro: Rubén apagó la puerta de modelos en el entorno de pruebas y el equipo comprobó qué funcionaba. La conclusión cabía en una línea: sin una ruta de recuperación humana escrita, la plataforma no se podía reparar. Esa semana se agregó el plano de recuperación a la lista de entregables de la fase 1, junto a la puerta de modelos y no después.</p></div><div class="prose"><p>La práctica siguiente convierte esa pregunta en un programa de pocas líneas. Declaras las piezas y sus dependencias en un archivo, «caes» una pieza y el programa te dice qué se cae en cascada y si alguien puede repararla.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Revisar si la arquitectura puede repararse sola</h3></div><p>Vas a describir la arquitectura de la empresa ficticia en un archivo YAML, a simular la caída de una pieza y a comprobar si existe un camino de reparación que no dependa de la pieza caída. Necesitas Python 3.10 o más reciente. Si ya tienes la carpeta <code>plataforma</code> del capítulo 1, entra a ella y activa su entorno (<code>cd</code> y <code>activate</code>); si no, créala como se muestra.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>mkdir $HOME\plataforma</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>cd $HOME\plataforma</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python -m venv .venv</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>.venv\Scripts\activate</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>mkdir -p ~/plataforma</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>cd ~/plataforma</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python3 -m venv .venv</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>source .venv/bin/activate</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Instala la única biblioteca que usa el programa, para leer YAML:</span></li></ol><div class="cmds"><div class="cmd-panel" data-so="win mac linux"><div class="cmd-l"><code>pip install pyyaml</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps" start="2" style="counter-reset:st 1"><li><span>Guarda esta descripción como <code>arquitectura.yml</code>:</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln"># Piezas de la plataforma de la empresa ficticia, su plano y de qué dependen.</span>
+<span class="ln"># depende_de: lo que debe estar operativo para que la pieza funcione.</span>
+<span class="ln">#   Un elemento que es una lista, por ejemplo [a, b], significa «a o b» (alternativas).</span>
+<span class="ln"># reparado_por: quién puede arreglar la pieza si se cae (también alternativas).</span>
+<span class="ln">piezas:</span>
+<span class="ln">  postgres:                    # PostgreSQL: base de datos de la puerta y de otras piezas</span>
+<span class="ln">    plano: transversal</span>
+<span class="ln">    depende_de: []</span>
+<span class="ln">    reparado_por: [platform-manager]</span>
+<span class="ln">  keycloak:                    # proveedor de identidad (Keycloak)</span>
+<span class="ln">    plano: transversal</span>
+<span class="ln">    depende_de: [postgres]</span>
+<span class="ln">    reparado_por: [platform-manager]</span>
+<span class="ln">  openbao:                     # bóveda de secretos (OpenBao)</span>
+<span class="ln">    plano: transversal</span>
+<span class="ln">    depende_de: []</span>
+<span class="ln">    reparado_por: [platform-manager]</span>
+<span class="ln">  proveedor-modelos:           # el modelo externo detrás de los alias</span>
+<span class="ln">    plano: externo</span>
+<span class="ln">    depende_de: []</span>
+<span class="ln">    reparado_por: []</span>
+<span class="ln">  litellm:                     # puerta de modelos (LiteLLM)</span>
+<span class="ln">    plano: trabajo</span>
+<span class="ln">    depende_de: [postgres, keycloak, openbao, proveedor-modelos]</span>
+<span class="ln">    reparado_por: [platform-manager]</span>
+<span class="ln">  opa:                         # motor de políticas (Open Policy Agent, OPA)</span>
+<span class="ln">    plano: control</span>
+<span class="ln">    depende_de: []</span>
+<span class="ln">    reparado_por: [platform-manager]</span>
+<span class="ln">  mcp-negocio:                 # puerta MCP de herramientas de negocio</span>
+<span class="ln">    plano: trabajo</span>
+<span class="ln">    depende_de: [keycloak, opa, openbao]</span>
+<span class="ln">    reparado_por: [platform-manager]</span>
+<span class="ln">  opencode:                    # cliente de código del empleado</span>
+<span class="ln">    plano: trabajo</span>
+<span class="ln">    depende_de: [litellm, mcp-negocio]</span>
+<span class="ln">    reparado_por: []</span>
+<span class="ln">  git:                         # repositorio: fuente de verdad de la configuración</span>
+<span class="ln">    plano: control</span>
+<span class="ln">    depende_de: []</span>
+<span class="ln">    reparado_por: []</span>
+<span class="ln">  argocd:                      # controlador de GitOps (Argo CD)</span>
+<span class="ln">    plano: administracion</span>
+<span class="ln">    depende_de: [git]</span>
+<span class="ln">    reparado_por: [platform-manager]</span>
+<span class="ln">  mcp-admin:                   # puerta MCP de administración</span>
+<span class="ln">    plano: administracion</span>
+<span class="ln">    depende_de: [keycloak, opa, openbao, argocd]</span>
+<span class="ln">    reparado_por: [platform-manager]</span>
+<span class="ln">  platform-manager:            # agente administrativo</span>
+<span class="ln">    plano: administracion</span>
+<span class="ln">    depende_de: [litellm, mcp-admin]</span>
+<span class="ln">    reparado_por: []</span>
+<span class="ln">  ruta-de-emergencia:          # acceso humano y scripts convencionales</span>
+<span class="ln">    plano: recuperacion</span>
+<span class="ln">    depende_de: []</span>
+<span class="ln">    reparado_por: []</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 57 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps" start="3" style="counter-reset:st 2"><li><span>Guarda este programa como <code>arquitectura.py</code>:</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">"""Revisa si la arquitectura puede repararse a sí misma cuando se cae una pieza.</span>
+<span class="ln"></span>
+<span class="ln">Lee arquitectura.yml, marca como caídas las piezas que pasas en la línea de comandos y calcula:</span>
+<span class="ln">  1. qué piezas dejan de funcionar en cascada (todo lo que depende de ellas),</span>
+<span class="ln">  2. si existe algún reparador que siga funcionando para cada pieza caída.</span>
+<span class="ln">Uso: python arquitectura.py litellm        (puedes pasar varias piezas)</span>
+<span class="ln">"""</span>
+<span class="ln">import sys</span>
+<span class="ln"></span>
+<span class="ln">import yaml</span>
+<span class="ln"></span>
+<span class="ln">with open("arquitectura.yml", encoding="utf-8") as f:</span>
+<span class="ln">    piezas = yaml.safe_load(f)["piezas"]</span>
+<span class="ln"></span>
+<span class="ln">caidas = set(sys.argv[1:])</span>
+<span class="ln">desconocidas = caidas - set(piezas)</span>
+<span class="ln">if desconocidas:</span>
+<span class="ln">    sys.exit(f"No existen: {', '.join(sorted(desconocidas))}. Piezas válidas: {', '.join(piezas)}")</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def operativa(nombre, memo={}):</span>
+<span class="ln">    """Una pieza funciona si no está caída y cada una de sus dependencias tiene alguna alternativa operativa."""</span>
+<span class="ln">    if nombre in memo:</span>
+<span class="ln">        return memo[nombre]</span>
+<span class="ln">    ok = nombre not in caidas</span>
+<span class="ln">    for dep in piezas[nombre].get("depende_de", []):</span>
+<span class="ln">        alternativas = dep if isinstance(dep, list) else [dep]</span>
+<span class="ln">        ok = ok and any(operativa(a) for a in alternativas)</span>
+<span class="ln">    memo[nombre] = ok</span>
+<span class="ln">    return ok</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">print(f"Piezas caídas: {', '.join(sorted(caidas)) or 'ninguna'}\n")</span>
+<span class="ln">print("Estado por plano:")</span>
+<span class="ln">planos = {}</span>
+<span class="ln">for nombre, datos in piezas.items():</span>
+<span class="ln">    planos.setdefault(datos["plano"], []).append(nombre)</span>
+<span class="ln">for plano, nombres in planos.items():</span>
+<span class="ln">    marcas = [f"{n} {'ok' if operativa(n) else 'CAÍDA'}" for n in nombres]</span>
+<span class="ln">    print(f"  {plano:14} " + " | ".join(marcas))</span>
+<span class="ln"></span>
+<span class="ln">print("\nCamino de reparación de cada pieza caída:")</span>
+<span class="ln">problemas = 0</span>
+<span class="ln">for nombre in sorted(caidas):</span>
+<span class="ln">    reparadores = piezas[nombre].get("reparado_por", [])</span>
+<span class="ln">    vivos = [r for r in reparadores if operativa(r)]</span>
+<span class="ln">    if vivos:</span>
+<span class="ln">        print(f"  {nombre}: se repara con {', '.join(vivos)}")</span>
+<span class="ln">    else:</span>
+<span class="ln">        problemas += 1</span>
+<span class="ln">        print(f"  {nombre}: SIN CAMINO. Reparadores declarados: {reparadores or 'ninguno'}, y ninguno funciona con esta caída")</span>
+<span class="ln">print("\nResultado:", "la arquitectura se puede reparar" if not problemas else f"{problemas} pieza(s) que nadie puede reparar")</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 52 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps" start="4" style="counter-reset:st 3"><li><span>Cae la puerta de modelos y mira el resultado:</span></li></ol><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python arquitectura.py litellm</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 arquitectura.py litellm</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps" start="5" style="counter-reset:st 4"><li><span>Arregla el diseño. En <code>arquitectura.yml</code>, cambia el <code>reparado_por</code> de <code>litellm</code>, <code>keycloak</code> y <code>openbao</code> para que quede <code>[platform-manager, ruta-de-emergencia]</code>, y vuelve a correr el programa con las tres piezas caídas a la vez:</span></li></ol><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python arquitectura.py litellm keycloak openbao</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 arquitectura.py litellm keycloak openbao</code><button type="button" class="copiar">Copiar</button></div></div></div><p><b>Qué observar:</b> en el paso 4 caen <code>litellm</code>, <code>opencode</code> y <code>platform-manager</code> (el agente depende de la puerta), y el programa informa «SIN CAMINO»: el único reparador declarado es el agente, que también cayó. Es la dependencia circular de la sección. En el paso 5, <code>ruta-de-emergencia</code> no depende de nada, así que sigue operativa y el resultado cambia a «la arquitectura se puede reparar». Prueba también a caer <code>argocd</code> o <code>postgres</code> y fíjate en cuántas piezas arrastran. Es un modelo mínimo: no sustituye una prueba real de restauración, que el capítulo 16 trata.</p></div></section>
+<section><h2>Los dos planos que se agregan al final del curso: mejora continua y aprendizaje del comportamiento</h2><div class="prose"><p>Los cuatro planos anteriores bastan para operar una plataforma. Falta una pregunta: ¿cómo mejora? Si la plataforma solo se vigila para que no se caiga, nunca se vuelve mejor. El diseño completo agrega dos planos más (seis en total), que el curso construye en su sexta parte y que aquí solo se ubican en el mapa:</p><ul><li>El <b>plano de mejora continua</b> (<i>continuous improvement plane</i>) observa, analiza, planifica, ejecuta, valida y aprende, aplicado a la infraestructura, los servicios y los procesos. Se inspira en el ciclo PDCA (<i>Plan-Do-Check-Act</i>, planificar-hacer-verificar-actuar), en MAPE-K (<i>Monitor-Analyze-Plan-Execute</i> sobre una base de conocimiento, un modelo de computación autónoma de IBM) y en las prácticas de ingeniería de confiabilidad de sitios (<i>site reliability engineering</i>, SRE). Capítulo 21.</li><li>El <b>plano de aprendizaje del comportamiento</b> (<i>behavioral learning plane</i>) evalúa <b>lo que hizo cada agente</b>, de negocio o administrativo, y mejora su comportamiento de forma controlada: del fallo a su causa y de la causa a la pieza que se cambia. Capítulos 22 y 23.</li></ul><p>Los dos no son servicios nuevos que se instalan: son <b>ciclos</b> que usan los registros, las evaluaciones y los agentes que ya existen, y se asumen primero como skills de los cuatro agentes administrativos. Por eso aparecen al final y con líneas punteadas en el mapa de los seis planos. Funcionan con tres ciclos que conviene distinguir ya:</p><div class="tbl"><table><thead><tr><th>Ciclo</th><th>Qué cuida</th><th>Pregunta que responde</th></tr></thead><tbody><tr><td>Operacional (<i>operational loop</i>)</td><td>Disponibilidad y funcionamiento</td><td>¿La plataforma funciona?</td></tr><tr><td>De producto (<i>product loop</i>)</td><td>Capacidades y valor</td><td>¿Entrega lo que la empresa necesita?</td></tr><tr><td>De aprendizaje del comportamiento (<i>behavioral learning loop</i>)</td><td>Competencia y comportamiento de los agentes</td><td>¿Cada agente hace mejor su trabajo?</td></tr></tbody></table></div></div><figure class="fig fig-esquema" id="02-diagrama-5"><div class="lienzo"><svg viewBox="0 0 900 480" style="min-width:700px" role="img" aria-label="Diagrama de los seis planos y los tres ciclos: los cuatro planos de la arquitectura más los dos que se agregan al final. A la izquierda, de arriba abajo: el plano de aprendizaje del comportamiento y el de mejora continua, que se agregan; el plano de control; los planos de trabajo y de administración; y el plano de recuperación. Los dos planos superiores observan a los demás y proponen cambios, que pasan por Git, políticas y aprobaciones. A la derecha, los tres ciclos: operacional, que cuida disponibilidad y funcionamiento; de producto, que cuida capacidades y valor; y de aprendizaje del comportamiento, que cuida la competencia de los agentes. Abajo a la derecha, el principio: ningún agente sin un mecanismo para evaluar y mejorar su trabajo.">
+  <defs><marker id="e5-m-s-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-apl"/></marker><marker id="e5-m-s-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-fis"/></marker></defs>
+<rect x="30" y="14" width="540" height="66" rx="12" class="c-apl" />
+  <text x="300.0" y="43.5" class="t t-b k-apl" text-anchor="middle">Plano de aprendizaje del comportamiento</text>
+  <text x="300.0" y="59.5" class="t t-s" text-anchor="middle">evalúa lo que hizo cada agente · capítulos 22 y 23</text>
+  <rect x="30" y="100" width="540" height="66" rx="12" class="c-fis" />
+  <text x="300.0" y="129.5" class="t t-b k-fis" text-anchor="middle">Plano de mejora continua</text>
+  <text x="300.0" y="145.5" class="t t-s" text-anchor="middle">observar · analizar · planificar · ejecutar · validar · aprender · capítulo 21</text>
+  <rect x="175" y="214" width="250" height="62" rx="10" class="c-red" />
+  <text x="300.0" y="241.5" class="t t-b k-red" text-anchor="middle">Plano de control</text>
+  <text x="300.0" y="257.5" class="t t-s" text-anchor="middle">registros y políticas</text>
+  <rect x="30" y="300" width="255" height="82" rx="10" class="c-enl" />
+  <text x="157.5" y="337.5" class="t t-b k-enl" text-anchor="middle">Plano de trabajo</text>
+  <text x="157.5" y="353.5" class="t t-s" text-anchor="middle">lo que usan los empleados</text>
+  <rect x="315" y="300" width="255" height="82" rx="10" class="c-apl" />
+  <text x="442.5" y="337.5" class="t t-b k-apl" text-anchor="middle">Plano de administración</text>
+  <text x="442.5" y="353.5" class="t t-s" text-anchor="middle">agentes, GitOps y aprobaciones</text>
+  <rect x="30" y="408" width="540" height="56" rx="10" class="c-fis" />
+  <text x="300.0" y="432.5" class="t t-b k-fis" text-anchor="middle">Plano de recuperación</text>
+  <text x="300.0" y="448.5" class="t t-s" text-anchor="middle">independiente: acceso humano, respaldos y monitoreo</text>
+  <path d="M120 80 V100" class="ln s-apl ln-d" style="stroke-width:1.8" marker-end="url(#e5-m-s-apl)" fill="none"/>
+  <line x1="100" y1="166" x2="100" y2="298" class="ln s-fis ln-d" style="stroke-width:1.6" marker-end="url(#e5-m-s-fis)"/>
+  <line x1="300" y1="166" x2="300" y2="212" class="ln s-fis ln-d" style="stroke-width:1.6" marker-end="url(#e5-m-s-fis)"/>
+  <line x1="480" y1="166" x2="480" y2="298" class="ln s-fis ln-d" style="stroke-width:1.6" marker-end="url(#e5-m-s-fis)"/>
+  <text x="114" y="196" class="t t-s">observan y proponen</text>
+  <text x="310" y="296" class="t"></text>
+  <rect x="610" y="14" width="280" height="340" rx="12" class="caja" />
+  <text x="626" y="36" class="t t-xs t-b t-m">TRES CICLOS</text>
+  <rect x="626" y="50" width="248" height="88" rx="10" class="c-enl" />
+  <text x="750.0" y="82.5" class="t t-b k-enl" text-anchor="middle">Operacional</text>
+  <text x="750.0" y="98.5" class="t t-s" text-anchor="middle">cuida: disponibilidad</text>
+  <text x="750.0" y="114.5" class="t t-s" text-anchor="middle">¿la plataforma funciona?</text>
+  <rect x="626" y="150" width="248" height="88" rx="10" class="c-red" />
+  <text x="750.0" y="182.5" class="t t-b k-red" text-anchor="middle">De producto</text>
+  <text x="750.0" y="198.5" class="t t-s" text-anchor="middle">cuida: capacidades y valor</text>
+  <text x="750.0" y="214.5" class="t t-s" text-anchor="middle">¿entrega lo que se necesita?</text>
+  <rect x="626" y="250" width="248" height="88" rx="10" class="c-apl" />
+  <text x="750.0" y="282.5" class="t t-b k-apl" text-anchor="middle">De comportamiento</text>
+  <text x="750.0" y="298.5" class="t t-s" text-anchor="middle">cuida: competencia de agentes</text>
+  <text x="750.0" y="314.5" class="t t-s" text-anchor="middle">¿cada agente lo hace mejor?</text>
+  <rect x="610" y="380" width="280" height="84" rx="10" class="d-sis" />
+  <text x="750.0" y="410.5" class="t t-b k-sis" text-anchor="middle">El principio</text>
+  <text x="750.0" y="426.5" class="t t-s" text-anchor="middle">ningún agente sin un mecanismo</text>
+  <text x="750.0" y="442.5" class="t t-s" text-anchor="middle">que evalúe y mejore su trabajo</text>
+</svg></div><figcaption><b>Los seis planos y los tres ciclos: los cuatro de la arquitectura más los dos que se agregan al final.</b> A la izquierda, los cuatro planos de la arquitectura (trabajo, administración, control y recuperación). Sobre ellos, con línea punteada, los dos planos que se agregan: el de mejora continua, que mira a los tres, y el de aprendizaje del comportamiento, que mira sobre todo a los agentes de trabajo y de administración y alimenta al de mejora continua. A la derecha, los tres ciclos y la pieza que cada uno cuida. La línea punteada indica que estos planos proponen cambios y no ejecutan: sus propuestas pasan por Git, las políticas y las aprobaciones del plano de administración.</figcaption></figure><div class="prose"><p>El principio que cierra la arquitectura es una exigencia de diseño: ningún agente de la empresa debería existir sin un mecanismo para evaluar su trabajo y mejorar su comportamiento de forma controlada. Antes de llegar a ese punto, hay que dominar los cuatro planos de este capítulo.</p><p>Un laboratorio final recorre una petición por las puertas. Elige quién la hace y mira por qué piezas pasa y qué credencial circula en cada tramo, y qué cambia si la puerta de modelos está caída.</p></div><div class="lab" id="02-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Sigue una petición: por qué puertas pasa</h3></div><p class="hint">Elige quién hace la petición (un empleado, un agente de negocio o un agente administrativo) y cuál. Se dibuja el recorrido pieza por pieza, con la puerta, la credencial y quién decide en cada tramo. Activa «Puerta de modelos caída» para ver hasta dónde llega la petición y qué camino queda.</p><style>
+[id="02-lab-2"] .c2l2-rot{font:700 .7rem var(--f-display);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:6px}
+[id="02-lab-2"] .c2l2-puertas{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+[id="02-lab-2"] .c2l2-pu{font:700 .72rem var(--f-display);padding:3px 9px;border-radius:999px;border:1.5px solid var(--line);color:var(--muted);background:var(--card)}
+[id="02-lab-2"] .c2l2-pu.si{background:var(--accent-soft);border-color:var(--accent);color:var(--ink)}
+[id="02-lab-2"] .c2l2-ol{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+[id="02-lab-2"] .c2l2-ol li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:2px 10px;padding:8px 10px;border:1px solid var(--line);border-left-width:5px;border-radius:8px;background:var(--card)}
+[id="02-lab-2"] .c2l2-ol .n{font:700 .78rem var(--f-mono);color:var(--muted);grid-row:1/3}
+[id="02-lab-2"] .c2l2-ol b{font:700 .86rem var(--f-display)}
+[id="02-lab-2"] .c2l2-ol span.t{font:500 .82rem/1.4 var(--f-body);color:var(--muted)}
+[id="02-lab-2"] .c2l2-ol li.fuera{opacity:.4;border-style:dashed}
+[id="02-lab-2"] .c2l2-ol li.alt{background:var(--good-soft)}
+</style>
+<span class="c2l2-rot">Quién hace la petición</span>
+<div class="btns" id="c2l2-act" role="group" aria-label="Quién hace la petición">
+  <button type="button" data-a="0" aria-pressed="true">Empleado</button>
+  <button type="button" data-a="1" aria-pressed="false">Agente de negocio</button>
+  <button type="button" data-a="2" aria-pressed="false">Agente administrativo</button>
+</div>
+<span class="c2l2-rot">Qué pide</span>
+<div class="btns" id="c2l2-req" role="group" aria-label="Qué pide"></div>
+<div class="btns"><button type="button" id="c2l2-cae" aria-pressed="false">Puerta de modelos caída</button></div>
+<div class="c2l2-puertas" id="c2l2-pu" aria-live="polite"></div>
+<ol class="c2l2-ol" id="c2l2-ol"></ol>
+<div class="readout texto" id="c2l2-out" aria-live="polite"></div></div><div class="prose"><p>Con este mapa en la mano, los capítulos siguientes no agregan piezas al azar: cada una ocupa un lugar en un plano y se conecta con las demás por una puerta o por lo transversal. El siguiente capítulo ayuda a decidir qué tecnología ocupa cada lugar.</p></div></section>
+<section><h2>El principio</h2><div class="prose"><p><b>Planos separados: lo que se administra no puede ser lo único que permite administrarlo.</b></p><p>Cada plano tiene su público, su riesgo y su camino de reparación, y las piezas transversales (identidad, secretos, auditoría) se comparten para que haya un solo lugar donde revocar y reconstruir. Si el agente que repara la plataforma depende de la pieza que se cayó, no hay reparación posible; por eso siempre existe un camino humano y convencional. El capítulo 3 ayuda a decidir qué tecnología ocupa cada lugar del mapa.</p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>¿Qué diferencia hay entre el plano de trabajo y el de administración?</summary><p>El de trabajo es lo que usan los empleados para hacer su trabajo con IA (clientes, puertas, skills instalados); el de administración es donde se cambia la plataforma (publicar un skill, cambiar un presupuesto), con agentes administrativos, su puerta separada, Git y aprobaciones.</p></details><details><summary>¿Qué significa «plano de control» en este curso y en qué se distingue del de Kubernetes?</summary><p>Aquí es el conjunto de registros y políticas que declaran qué existe y quién lo usa (el catastro de la plataforma). En Kubernetes y redes designa el componente que programa o enruta el tráfico. El de la plataforma no ejecuta nada: solo dice qué hay.</p></details><details><summary>¿Cuáles son las tres puertas y qué protege cada una?</summary><p>La de modelos (los modelos de lenguaje, con alias, cuotas y presupuestos), la de herramientas de negocio (las APIs de los sistemas, con autorización en cada llamada) y la de conocimiento (los documentos, respetando los permisos originales).</p></details><details><summary>¿Por qué la identidad, los secretos y la auditoría son transversales y no se duplican por plano?</summary><p>Porque si cada plano tuviera su propia identidad habría dos formas de dar de baja a alguien y una se olvidaría; una sola identidad y un solo registro dan un solo lugar para revocar y para reconstruir lo que pasó.</p></details><details><summary>Describe la dependencia circular del plano de administración.</summary><p>Los agentes administrativos razonan con un modelo que se pide a la puerta de modelos; si la puerta cae, el agente que debería repararla no puede pensar. Se rompe lo único que permitía arreglarlo.</p></details><details><summary>¿Qué tres capas evitan esa dependencia circular?</summary><p>El plano de recuperación (acceso humano de emergencia, scripts convencionales y respaldos), la separación de credenciales y red entre las puertas de negocio y administración, y, opcionalmente, un camino alterno a un modelo para los agentes administrativos.</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es el reparto de secretos de Shamir y por qué lo usan las bóvedas para la «doble custodia» de las claves de emergencia?<small>Pista: busca «Shamir secret sharing vault unseal».</small></li><li>¿Qué significa que un registro de auditoría sea «inalterable» y cómo se logra técnicamente?<small>Pista: busca «append-only log WORM audit».</small></li><li>¿Qué es un plano de datos y qué relación tiene con los planos de control y de gestión en redes (por ejemplo, SDN)?<small>Pista: busca «data plane control plane management plane SDN».</small></li><li>¿Qué transportes define MCP (stdio y HTTP) y en qué se diferencian?<small>Pista: busca «MCP transports stdio streamable HTTP».</small></li><li>¿Cómo se aplica el ciclo MAPE-K en sistemas autoadaptativos reales y qué límites tiene frente a un operador humano?<small>Pista: busca «MAPE-K self-adaptive systems limitations».</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://modelcontextprotocol.io/" target="_blank" rel="noopener">Model Context Protocol <small>el estándar con que los agentes descubren y llaman herramientas, en inglés</small></a><a class="vid" href="https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-207.pdf" target="_blank" rel="noopener">NIST SP 800-207: Zero Trust Architecture <small>definición de referencia de la arquitectura de confianza cero, en inglés</small></a><a class="vid" href="https://tag-app-delivery.cncf.io/whitepapers/platforms/" target="_blank" rel="noopener">CNCF Platforms White Paper <small>capacidades de una plataforma interna, en inglés</small></a><a class="vid" href="https://www.keycloak.org/" target="_blank" rel="noopener">Keycloak <small>ejemplo de proveedor de identidad de código abierto, en inglés</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const $=s=>document.querySelector(s);
+  const Z={trabajo:['Trabajo','--c-enl'],administracion:['Administración','--c-apl'],control:['Control','--c-red'],recuperacion:['Recuperación','--c-fis'],transversal:['Transversal','--d-inet']};
+  const P=[
+    ['opencode','Cliente de código (OpenCode)','trabajo','es lo que usa el empleado para trabajar'],
+    ['libre','Chat empresarial (LibreChat)','trabajo','es un cliente del empleado'],
+    ['pmod','Puerta de modelos','trabajo','toda petición de un empleado a un modelo pasa por ella'],
+    ['pher','Puerta de herramientas de negocio','trabajo','la usan los empleados y sus agentes, no los administradores'],
+    ['pcon','Puerta de conocimiento','trabajo','sirve a los empleados, respetando los permisos originales'],
+    ['agneg','Agentes de negocio','trabajo','generan valor para los empleados'],
+    ['reg','Registros (modelos, skills, agentes…)','control','declaran qué existe y quién lo usa'],
+    ['pol','Políticas (OPA)','control','dicen quién puede qué; las puertas las consultan'],
+    ['agadm','Agentes administrativos','administracion','administran la plataforma, no hacen el trabajo del empleado'],
+    ['padm','Puerta MCP de administración','administracion','separada de la de negocio: otra red y otras credenciales'],
+    ['gitops','GitOps (Argo CD)','administracion','aplica los cambios de forma determinista'],
+    ['apro','Aprobaciones humanas','administracion','validan los cambios críticos antes de aplicarlos'],
+    ['emer','Acceso de emergencia (break-glass)','recuperacion','es el camino humano cuando todo lo demás falla'],
+    ['resp','Respaldos probados','recuperacion','permiten reconstruir sin depender de la IA'],
+    ['moni','Monitoreo externo','recuperacion','debe avisar aunque la plataforma entera esté caída'],
+    ['ident','Identidad (Keycloak)','transversal','la usan todos los planos'],
+    ['boveda','Bóveda de secretos (OpenBao)','transversal','la usan todos los planos'],
+    ['audit','Auditoría','transversal','la usan todos los planos']
+  ];
+  const F=[
+    ['Un empleado pide una respuesta a un modelo',['opencode','ident','pmod','boveda','audit','reg']],
+    ['Un agente de negocio usa una herramienta',['agneg','pher','pol','ident','boveda','audit']],
+    ['Una consulta de conocimiento respeta permisos',['libre','pcon','ident','reg','audit']],
+    ['Un agente administrativo cambia un presupuesto',['agadm','padm','pol','apro','gitops','reg','audit']],
+    ['Volver a operar cuando cae la puerta de modelos',['emer','resp','moni']]
+  ];
+  const PD=Object.fromEntries(P.map(p=>[p[0],{n:p[1],z:p[2],w:p[3]}]));
+  const lug={};P.forEach(p=>lug[p[0]]=null);
+  let sel=null;
+  const pool=$('#c2l1-pool'),zs=$('#c2l1-zs');
+  Object.entries(Z).forEach(([k,[n,col]])=>{
+    const z=document.createElement('div');z.className='c2l1-z';z.dataset.z=k;z.style.borderLeft='5px solid var('+col+')';
+    z.innerHTML=`<header><b>${n}</b><button type="button" data-ir="${k}">Colocar aquí</button></header><div class="c2l1-c"></div>`;
+    z.addEventListener('dragover',e=>{e.preventDefault();z.classList.add('sobre');});
+    z.addEventListener('dragleave',()=>z.classList.remove('sobre'));
+    z.addEventListener('drop',e=>{e.preventDefault();z.classList.remove('sobre');const id=e.dataTransfer.getData('text/plain');if(PD[id]){lug[id]=k;sel=null;pintar();}});
+    z.querySelector('button').addEventListener('click',()=>{if(sel){lug[sel]=k;sel=null;pintar();}});
+    zs.appendChild(z);
+  });
+  pool.addEventListener('dragover',e=>e.preventDefault());
+  pool.addEventListener('drop',e=>{e.preventDefault();const id=e.dataTransfer.getData('text/plain');if(PD[id]){lug[id]=null;pintar();}});
+  $('#c2l1-sol').addEventListener('click',()=>{P.forEach(p=>lug[p[0]]=p[2]);sel=null;pintar();});
+  $('#c2l1-vac').addEventListener('click',()=>{P.forEach(p=>lug[p[0]]=null);sel=null;pintar();});
+  function chip(id){
+    const b=document.createElement('button');b.type='button';b.className='c2l1-chip'+(lug[id]&&lug[id]!==PD[id].z?' mal':'');
+    b.textContent=PD[id].n;b.draggable=true;b.setAttribute('aria-pressed',sel===id?'true':'false');
+    b.addEventListener('click',()=>{sel=sel===id?null:id;pintar();});
+    b.addEventListener('dragstart',e=>{e.dataTransfer.setData('text/plain',id);sel=id;});
+    return b;
+  }
+  function pintar(){
+    pool.innerHTML='';zs.querySelectorAll('.c2l1-c').forEach(c=>c.innerHTML='');
+    P.forEach(([id])=>{const c=chip(id);if(lug[id])zs.querySelector(`[data-z="${lug[id]}"] .c2l1-c`).appendChild(c);else pool.appendChild(c);});
+    if(!pool.children.length)pool.innerHTML='<span style="font:500 .8rem var(--f-body);color:var(--muted)">Todas las piezas están ubicadas.</span>';
+    $('#c2l1-sel').textContent=sel?'Elegida: '+PD[sel].n+'. Ahora elige el plano.':'Piezas sin ubicar (elige una)';
+    let ok=0,col=0,mal=[];
+    P.forEach(([id,,z])=>{if(lug[id]){col++;if(lug[id]===z)ok++;else mal.push(id);}});
+    let h='';let rotos=0,ubic=0;
+    F.forEach(([n,ids])=>{
+      const falta=ids.filter(i=>!lug[i]),malas=ids.filter(i=>lug[i]&&lug[i]!==PD[i].z);
+      let st,c,d;
+      if(!falta.length&&!malas.length){st='completo';c='--good';d='Todas las piezas del flujo están en su plano.';}
+      else if(falta.length){st='roto';c='--warm';d='Falta ubicar: '+falta.map(i=>PD[i].n).join(', ')+'. Sin ellas, el flujo no tiene por dónde pasar.';rotos++;}
+      else{st='mal ubicado';c='--c-fis';d='Fuera de su plano: '+malas.map(i=>PD[i].n+' (va en '+Z[PD[i].z][0]+')').join(', ')+'.';ubic++;}
+      h+=`<li class="${st==='completo'?'':'no'}"><span>${n}</span><span class="c2l1-tag" style="background:var(${c})">${st}</span><span class="d">${d}</span></li>`;
+    });
+    $('#c2l1-fl').innerHTML=h;
+    let o=`<span class="big">${col} de ${P.length} piezas ubicadas · ${ok} en su plano</span>`;
+    if(mal.length){const id=mal[0];o+=`<span class="warn">${PD[id].n} no va en ${Z[lug[id]][0]}: ${PD[id].w}. Va en ${Z[PD[id].z][0]}.</span>`;}
+    if(col===P.length&&!mal.length)o+='<span class="ok">Arquitectura completa: cada pieza en su plano y los cinco flujos completos.</span><span>Observa que Auditoría, Identidad y Bóveda están en cinco de los seis flujos: por eso son transversales y no pertenecen a un solo plano.</span>';
+    else if(!col)o+='<span>Elige una pieza y luego el plano donde va. Los flujos de abajo se completan a medida que ubicas sus piezas.</span>';
+    else o+=`<span>${rotos} flujo(s) roto(s) por piezas sin ubicar y ${ubic} con piezas en el plano equivocado.</span>`;
+    $('#c2l1-out').innerHTML=o;
+  }
+  pintar();
+})();
+</script>
+<script>
+(function(){
+  const $=s=>document.querySelector(s);
+  const C={trabajo:'--c-enl',transversal:'--d-inet',administracion:'--c-apl',recuperacion:'--c-fis'};
+  const A=[
+    {n:'Empleado',q:[
+      {t:'Adrián pide una revisión de arquitectura',who:'Adrián (acuellar) con OpenCode',puertas:['Modelos','Herramientas'],cred:'token de identidad → clave virtual → token de herramientas → credencial corta del repositorio',dec:'La puerta de modelos decide el alias y el presupuesto; la política decide cada herramienta.',h:[
+        ['OpenCode','trabajo','Envía la petición con el token de identidad de Adrián.'],
+        ['Identidad','transversal','Valida emisor, audiencia y expiración del token.'],
+        ['Puerta de modelos','trabajo','Aplica la clave virtual de Adrián: alias enterprise-code, cuota y presupuesto de 50 USD al mes.',1],
+        ['Puerta de herramientas','trabajo','El skill pide repository_read: la política comprueba persona, recurso y operación.'],
+        ['Bóveda y broker','transversal','Resuelve una credencial corta para el repositorio; el agente no la ve.'],
+        ['Auditoría','transversal','Un evento por puerta, unidos por el identificador de ejecución.']]},
+      {t:'Adrián pregunta por una política interna',who:'Adrián (acuellar) con OpenCode',puertas:['Conocimiento','Modelos'],cred:'token de identidad → permisos del usuario sobre cada documento → clave virtual',dec:'La puerta de conocimiento filtra por permisos; después la de modelos aplica la cuota.',h:[
+        ['OpenCode','trabajo','Envía la pregunta con el token de identidad de Adrián.'],
+        ['Identidad','transversal','Valida el token y trae los grupos de Adrián.'],
+        ['Puerta de conocimiento','trabajo','Busca solo entre los documentos que Adrián puede abrir, según la lista de control de acceso de cada uno.'],
+        ['Puerta de modelos','trabajo','Redacta la respuesta con enterprise-fast y los fragmentos permitidos.',1],
+        ['Auditoría','transversal','Registra qué fuentes se consultaron y cuántos tokens se usaron.']]}]},
+    {n:'Agente de negocio',q:[
+      {t:'agente-atencion resume los tickets de un cliente',who:'Celia (cbastidas) con agente-atencion en LibreChat',puertas:['Modelos','Herramientas'],cred:'token de identidad de Celia → clave virtual de grp-atencion → credencial corta del sistema de tickets',dec:'La puerta de modelos limita a enterprise-fast y 15 USD; la política deja leer tickets y CRM, no modificarlos.',h:[
+        ['LibreChat','trabajo','El agente actúa con la identidad de Celia, no con una cuenta propia.'],
+        ['Identidad','transversal','Valida el token y resuelve el grupo grp-atencion.'],
+        ['Puerta de modelos','trabajo','Solo permite enterprise-fast para ese grupo.',1],
+        ['Puerta de herramientas','trabajo','Permite ticket_search y crm_customer_read; niega ticket_create si la política no lo concede.'],
+        ['Bóveda y broker','transversal','Entrega una credencial corta de solo lectura al sistema de tickets.'],
+        ['Auditoría','transversal','Deja el evento con persona, agente, versión y herramienta.']]},
+      {t:'agente-atencion responde con el manual del servicio',who:'Celia (cbastidas) con agente-atencion en LibreChat',puertas:['Conocimiento','Modelos'],cred:'token de identidad de Celia → permisos sobre cada documento → clave virtual de grp-atencion',dec:'La puerta de conocimiento decide qué fragmentos ve Celia; la de modelos, cuánto puede gastar.',h:[
+        ['LibreChat','trabajo','Envía la pregunta con la identidad de Celia.'],
+        ['Identidad','transversal','Valida el token y trae los grupos.'],
+        ['Puerta de conocimiento','trabajo','Recupera fragmentos del manual y descarta los que Celia no puede abrir.'],
+        ['Puerta de modelos','trabajo','Redacta la respuesta con enterprise-fast.',1],
+        ['Auditoría','transversal','Registra las fuentes usadas.']]}]},
+    {n:'Agente administrativo',q:[
+      {t:'finops-manager lee el consumo del mes',who:'finops-manager (identidad de servicio, dueño: Matías)',puertas:['Modelos','Administración'],cred:'identidad de servicio del agente → clave virtual del agente → credencial de solo lectura',dec:'La política de administración solo concede herramientas de lectura a este agente.',h:[
+        ['finops-manager','administracion','Se ejecuta con identidad de servicio propia, un dueño humano y presupuesto propio.'],
+        ['Identidad','transversal','Valida la identidad de servicio del agente.'],
+        ['Puerta de modelos','trabajo','Piensa con enterprise-reasoning dentro del presupuesto del agente.',1],
+        ['Puerta MCP de administración','administracion','Otra red y otras credenciales; la política concede solo lectura.'],
+        ['Auditoría','transversal','Registra cada consulta del agente.']]},
+      {t:'finops-manager propone subir el presupuesto de grp-atencion',who:'finops-manager (identidad de servicio, dueño: Matías)',puertas:['Modelos','Administración'],cred:'identidad de servicio → clave virtual del agente → aprobación atada al cambio concreto',dec:'La política responde «requiere aprobación»: el agente solo propone; decide una persona y aplica un ejecutor.',h:[
+        ['finops-manager','administracion','Detecta que grp-atencion llega al límite y prepara la propuesta.'],
+        ['Identidad','transversal','Valida la identidad de servicio.'],
+        ['Puerta de modelos','trabajo','Analiza el consumo con enterprise-reasoning.',1],
+        ['Puerta MCP de administración','administracion','Recibe la solicitud budgets_update: la política contesta «requiere aprobación».'],
+        ['Aprobación humana','administracion','Matías aprueba ese cambio, con esos parámetros y un vencimiento.'],
+        ['GitOps','administracion','El cambio entra por Git y lo aplica un ejecutor automático.'],
+        ['Auditoría','transversal','Registra propuesta, aprobación y aplicación.']]}]}
+  ];
+  let a=0,r=0;
+  const bA=document.querySelectorAll('[id="02-lab-2"] [data-a]');
+  bA.forEach(b=>b.addEventListener('click',()=>{a=+b.dataset.a;r=0;pintar();}));
+  $('#c2l2-cae').addEventListener('click',()=>{const b=$('#c2l2-cae');b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true');pintar();});
+  function pintar(){
+    bA.forEach(b=>b.setAttribute('aria-pressed',+b.dataset.a===a?'true':'false'));
+    const rq=$('#c2l2-req');rq.innerHTML='';
+    A[a].q.forEach((q,i)=>{const b=document.createElement('button');b.type='button';b.textContent=q.t;b.setAttribute('aria-pressed',i===r?'true':'false');b.addEventListener('click',()=>{r=i;pintar();});rq.appendChild(b);});
+    const q=A[a].q[r],cae=$('#c2l2-cae').getAttribute('aria-pressed')==='true';
+    const todas=['Modelos','Herramientas','Conocimiento','Administración'];
+    $('#c2l2-pu').innerHTML='<span class="c2l2-rot" style="margin:0">Puertas que cruza</span>'+todas.map(p=>`<span class="c2l2-pu ${q.puertas.includes(p)?'si':''}">${p}</span>`).join('');
+    let corte=false,h='';
+    q.h.forEach((x,i)=>{
+      const fuera=corte;
+      h+=`<li class="${fuera?'fuera':''}" style="border-left-color:var(${C[x[1]]})"><span class="n">${i+1}</span><b>${x[0]}</b><span class="t">${fuera?'No se alcanza: la petición se detuvo antes.':x[2]}</span></li>`;
+      if(cae&&x[3])corte=true;
+    });
+    if(cae&&a===2)h+=`<li class="alt" style="border-left-color:var(--c-fis)"><span class="n">▶</span><b>Ruta de recuperación</b><span class="t">Un humano de guardia entra con acceso de emergencia, usa scripts y respaldos, y repara la puerta sin pasar por el agente ni por ella.</span></li>`;
+    $('#c2l2-ol').innerHTML=h;
+    let o=`<span class="big">${q.who}</span><span><b>Credenciales que circulan:</b> ${q.cred}.</span><span><b>Quién decide:</b> ${q.dec}</span>`;
+    if(cae&&a===2)o+='<span class="warn">Con la puerta de modelos caída, el agente administrativo tampoco puede pensar. Por eso el plano de recuperación no usa agentes: la reparación llega por una ruta humana y convencional.</span>';
+    else if(cae)o+='<span class="warn">Sin la puerta de modelos el cliente no puede razonar y la petición se detiene en ese tramo. Nada se corrompe, pero el trabajo con IA queda sin servicio hasta que se repare; el monitoreo externo debe avisar.</span>';
+    else o+='<span>Observa que todas las peticiones pasan por identidad y auditoría, aunque cruzan puertas distintas.</span>';
+    $('#c2l2-out').innerHTML=o;
+  }
+  pintar();
+})();
+</script>
+</body>
+</html>

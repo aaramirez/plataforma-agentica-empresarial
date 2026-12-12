@@ -1,0 +1,624 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aprendizaje del comportamiento · Plataforma agéntica empresarial · Plataforma agéntica empresarial</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="La plataforma interna que lleva la IA a todos los empleados con seguridad: identidad, puerta a los modelos, credenciales por persona, skills, herramientas y agentes como código, administración con agentes de autonomía gobernada, recuperación independiente, observabilidad, FinOps y el ciclo que evalúa y mejora el comportamiento de cada agente.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="aprendizaje-del-comportamiento">
+<header class="topbar"><a class="brand" href="index.html">Plataforma <b>agéntica</b> empresarial</a><span class="eyebrow">Curso visual e interactivo · Datos e inteligencia artificial</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 23 DE 25</span><h1>El plano de aprendizaje del comportamiento</h1><p class="lede">El capítulo 22 midió qué hizo cada agente y le puso nota. Este capítulo usa esa nota para mejorar: encuentra la causa de cada fallo, decide qué pieza cambiar (casi nunca es solo el prompt), prueba el cambio con rigor y lo publica poco a poco, sin que ningún agente apruebe sus propios cambios.</p><p class="descargas"><a href="23-aprendizaje-del-comportamiento.md" download>Descargar en Markdown (.md)</a><a href="curso-completo.md" download>El curso completo (.md)</a></p></header>
+<section><h2>El ciclo: ejecución, evidencia, evaluación, causa, optimización, experimento, publicación y validación</h2><div class="prose"><p>Al terminar el capítulo 22, Valeria Quintero tenía algo que antes no existía: la tarjeta de comportamiento de una ejecución de <code>agente-atencion</code>, con 76,25 sobre 100 frente a un umbral de 85. Sabía que el agente no pasaba. No sabía <b>por qué</b>, ni <b>qué cambiar</b> para que pasara. Medir sin mejorar es un tablero de control; la plataforma necesita además un mecanismo que convierta cada nota baja en un cambio concreto, probado y reversible.</p><p>Ese mecanismo es el <b>plano de aprendizaje del comportamiento</b> (<i>Behavioral Learning Plane</i>): la parte de la plataforma que evalúa el trabajo de los agentes, de negocio y administrativos, y evoluciona su comportamiento de manera controlada. «Aprender» aquí no significa reentrenar un modelo. Significa cambiar <b>piezas versionadas</b>: un skill, la descripción de una herramienta, el contexto que recibe el agente, el modelo que usa o la política que lo rodea. Es una propuesta de diseño, no una instalación probada, y las herramientas que se nombran son ejemplos del mercado.</p></div><div class="analogia"><b>Imagínalo así</b><p>Piensa en un entrenador de fútbol que revisa el video del partido. No le grita al jugador «juega mejor». Mira las jugadas (la evidencia), marca las que salieron mal (la evaluación), pregunta por qué (¿mala posición, mala técnica, un esquema que no se entiende?), decide qué entrenar, lo prueba en un partido amistoso antes de usarlo en la final y, después, vuelve a mirar el video para comprobar que mejoró. Y hay una regla que nadie discute: el jugador no decide solo si ya está listo para el equipo titular.</p></div><div class="prose"><p>El ciclo tiene ocho pasos y se repite sin parar. Cada uno lo hace una pieza que el curso ya presentó:</p><ol class="steps"><li><span><b>Ejecución</b> (<i>execution</i>): el agente hace su trabajo con una versión concreta de skills, herramientas y configuración.</span></li><li><span><b>Captura de evidencia</b> (<i>evidence capture</i>): cada ejecución queda en el registro de ejecuciones del capítulo 22, sin el razonamiento privado del modelo y con datos minimizados.</span></li><li><span><b>Evaluación</b> (<i>evaluation</i>): los siete evaluadores del capítulo 22 califican resultado y trayectoria y alimentan la tarjeta.</span></li><li><span><b>Análisis de causa raíz</b> (<i>root cause analysis</i>, RCA): de una nota baja a la hipótesis de por qué ocurrió. Es el paso nuevo de este capítulo.</span></li><li><span><b>Optimización del comportamiento</b> (<i>behavior optimization</i>): alguien propone un cambio en la pieza señalada por la causa.</span></li><li><span><b>Experimentación</b> (<i>experimentation</i>): el cambio se compara contra la versión actual, con datos que el optimizador no ve.</span></li><li><span><b>Publicación controlada</b> (<i>controlled release</i>): el cambio sale por etapas, con aprobación y camino de vuelta, usando el mecanismo de GitOps (los cambios viajan como código en Git y se aplican desde ahí, capítulo 15).</span></li><li><span><b>Validación continua</b> (<i>continuous validation</i>): después de publicar, se sigue midiendo; si el agente empeora, el ciclo vuelve a empezar.</span></li></ol></div><figure class="fig fig-flujo" id="23-diagrama-1"><div class="lienzo"><svg viewBox="0 0 900 352" style="min-width:720px" role="img" aria-label="El ciclo de aprendizaje en ocho pasos que se repite: ejecución, evidencia, evaluación, causa raíz, optimización, experimento, publicación y validación; los tres primeros ya existen desde el capítulo 22, los siguientes tres son el aprendizaje y los dos últimos son la entrega; el ciclo cambia piezas versionadas y nunca los permisos del agente">
+<defs><marker id="c23d1-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker><marker id="c23d1-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-red"/></marker><marker id="c23d1-t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-tra"/></marker><marker id="c23d1-e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-enl"/></marker><marker id="c23d1-f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-fis"/></marker><marker id="c23d1-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-apl"/></marker></defs>
+<rect x="30" y="40" width="180" height="64" rx="10" class="c-red"/>
+<text x="120.0" y="67" class="t t-b k-red" text-anchor="middle">1 Ejecución</text>
+<text x="120.0" y="87" class="t t-s" text-anchor="middle">el agente trabaja</text>
+<rect x="250" y="40" width="180" height="64" rx="10" class="c-red"/>
+<text x="340.0" y="67" class="t t-b k-red" text-anchor="middle">2 Evidencia</text>
+<text x="340.0" y="87" class="t t-s" text-anchor="middle">registro de ejecuciones</text>
+<rect x="470" y="40" width="180" height="64" rx="10" class="c-red"/>
+<text x="560.0" y="67" class="t t-b k-red" text-anchor="middle">3 Evaluación</text>
+<text x="560.0" y="87" class="t t-s" text-anchor="middle">siete evaluadores</text>
+<rect x="690" y="40" width="180" height="64" rx="10" class="c-tra"/>
+<text x="780.0" y="67" class="t t-b k-tra" text-anchor="middle">4 Causa raíz</text>
+<text x="780.0" y="87" class="t t-s" text-anchor="middle">agente analista</text>
+<rect x="690" y="190" width="180" height="64" rx="10" class="c-tra"/>
+<text x="780.0" y="217" class="t t-b k-tra" text-anchor="middle">5 Optimización</text>
+<text x="780.0" y="237" class="t t-s" text-anchor="middle">agente optimizador</text>
+<rect x="470" y="190" width="180" height="64" rx="10" class="c-tra"/>
+<text x="560.0" y="217" class="t t-b k-tra" text-anchor="middle">6 Experimento</text>
+<text x="560.0" y="237" class="t t-s" text-anchor="middle">línea base y reservados</text>
+<rect x="250" y="190" width="180" height="64" rx="10" class="c-enl"/>
+<text x="340.0" y="217" class="t t-b k-enl" text-anchor="middle">7 Publicación</text>
+<text x="340.0" y="237" class="t t-s" text-anchor="middle">GitOps, por etapas</text>
+<rect x="30" y="190" width="180" height="64" rx="10" class="c-enl"/>
+<text x="120.0" y="217" class="t t-b k-enl" text-anchor="middle">8 Validación</text>
+<text x="120.0" y="237" class="t t-s" text-anchor="middle">validador independiente</text>
+<path d="M210 72H248" class="ln" marker-end="url(#c23d1-m)" style="stroke-width:2"/>
+<path d="M430 72H468" class="ln" marker-end="url(#c23d1-m)" style="stroke-width:2"/>
+<path d="M650 72H688" class="ln" marker-end="url(#c23d1-m)" style="stroke-width:2"/>
+<path d="M780.0 104V188" class="ln" marker-end="url(#c23d1-m)" style="stroke-width:2"/>
+<path d="M688 222H650" class="ln" marker-end="url(#c23d1-m)" style="stroke-width:2"/>
+<path d="M468 222H430" class="ln" marker-end="url(#c23d1-m)" style="stroke-width:2"/>
+<path d="M248 222H210" class="ln" marker-end="url(#c23d1-m)" style="stroke-width:2"/>
+<path d="M120.0 188V106" class="ln" marker-end="url(#c23d1-m)" style="stroke-width:2"/>
+<text x="450" y="148" class="t t-s t-m" text-anchor="middle">el ciclo se repite sin parar</text>
+<text x="120" y="274" class="t t-s t-b k-red" text-anchor="middle">ya existe (cap. 22)</text>
+<text x="570" y="274" class="t t-s t-b k-tra" text-anchor="middle">aprendizaje (este capítulo)</text>
+<text x="780" y="274" class="t t-s t-b k-enl" text-anchor="middle">entrega y vigilancia</text>
+<rect x="30" y="292" width="840" height="44" rx="10" class="caja" style="stroke-dasharray:6 4"/>
+<text x="450" y="319" class="t t-s" text-anchor="middle">Se cambian piezas versionadas: skills, herramientas, contexto, modelo. Nunca los permisos del propio agente.</text>
+
+</svg></div><figcaption><b>El ciclo de aprendizaje, de la ejecución a la validación.</b> Ocho pasos numerados alrededor de un círculo que se cierra: el paso 8 vuelve a alimentar el 1. Los pasos 1 a 3 (azul) son los del capítulo 22 y ya existen; los pasos 4 a 6 (morado) son el aprendizaje propiamente dicho; los pasos 7 y 8 (verde) son la entrega y vigilancia. Cada paso indica la pieza que lo hace: el registro de ejecuciones, los evaluadores, el agente analista, el agente optimizador, el experimento, el flujo GitOps y el validador independiente. El recuadro inferior recuerda que el ciclo cambia piezas versionadas, nunca los permisos del agente.</figcaption></figure><div class="prose"><p>Este plano no es el ciclo de mejora continua del capítulo 21. Aquél mejora la <b>infraestructura, los servicios y los procesos</b>: una puerta lenta, un registro desordenado, una guardia mal repartida. Éste mejora la <b>competencia</b> de los agentes. Juntos forman tres ciclos que giran a distinto ritmo: el operativo (¿funciona y está disponible?), el de producto (¿ofrece las capacidades que se necesitan y valen lo que cuestan?) y el de comportamiento (¿el agente hace bien su trabajo?). El principio que ordena todo el plano es que <b>ningún agente empresarial debería existir sin un mecanismo para evaluar su trabajo, aprender de él y evolucionar de manera controlada</b>.</p><p>También por eso el plano se construye desde el principio y no «cuando haya tiempo»: si no hay registro de ejecuciones desde la fase 1, no habrá datos de dónde aprender en la fase 5. El orden realista de implantación es progresivo: primero trazar lo que hizo el agente, luego medir qué tan bien lo hizo, después capturar la corrección humana, y solo entonces analizar patrones, extraer lecciones, proponer mejoras automáticas, probarlas y desplegarlas. Saltarse pasos produce el error típico: un optimizador entusiasta que «mejora» prompts sin evidencia.</p></div></section>
+<section><h2>Análisis de causa raíz: doce problemas y la pieza que se mejora en cada uno</h2><div class="prose"><p>Un síntoma («el agente se equivoca») no dice qué arreglar. El análisis de causa raíz es el puente entre la nota baja y el cambio: para cada tipo de fallo hay una causa <b>probable</b> y una pieza <b>donde se corrige</b>. «Probable» importa: la tabla es una hipótesis que el experimento después confirma o rechaza.</p><div class="tbl"><table><thead><tr><th>Síntoma observado</th><th>Causa probable</th><th>Pieza que se mejora</th></tr></thead><tbody><tr><td>Desconoce un estándar de la empresa</td><td>Conocimiento insuficiente</td><td>Contexto o RAG (<i>retrieval-augmented generation</i>, recuperación aumentada; capítulo 12)</td></tr><tr><td>No sigue el procedimiento</td><td>Instrucciones ambiguas</td><td>Skill (capítulo 9)</td></tr><tr><td>Elige la herramienta equivocada</td><td>Descripciones deficientes</td><td>Definición de la herramienta (capítulo 10)</td></tr><tr><td>Hace demasiadas operaciones</td><td>Estrategia ineficiente</td><td>Configuración del agente (capítulo 11)</td></tr><tr><td>Olvida requisitos a mitad de la tarea</td><td>Mala gestión del contexto</td><td>Ingeniería de contexto</td></tr><tr><td>Repite el mismo error</td><td>Ausencia de memoria persistente</td><td>Memoria (capítulo 12)</td></tr><tr><td>No valida su propio resultado</td><td>Criterios insuficientes</td><td>Skill y evaluador</td></tr><tr><td>Falla una operación externa</td><td>Integración poco confiable</td><td>Herramienta</td></tr><tr><td>No resuelve tareas complejas</td><td>Capacidad insuficiente</td><td>Selección de modelo (capítulo 5)</td></tr><tr><td>No sabe detenerse</td><td>Control deficiente</td><td>Arnés (<i>harness</i>)</td></tr><tr><td>Ejecuta una acción no autorizada</td><td>Acceso mal controlado</td><td>Aplicación de políticas (capítulo 10)</td></tr><tr><td>Delega mal en otros agentes</td><td>Coordinación deficiente</td><td>Orquestación</td></tr></tbody></table></div><p>Con los datos del ejemplo: la tarjeta de esa ejecución de <code>agente-atencion</code> marca 60 en uso de skills y 50 en eficiencia (capítulo 22). Dos síntomas, dos pistas. El 60 en skills sugiere un procedimiento ambiguo o un skill que el agente no usa cuando debería; el 50 en eficiencia, un bucle de búsquedas repetidas. Ninguno se arregla «escribiendo un prompt más largo»: el primero se corrige en el skill y en la forma en que se describe cuándo usarlo, y el segundo, en la configuración de reintentos del agente y en cómo la herramienta <code>ticket_search</code> informa sus resultados vacíos.</p><p>Una forma práctica de empezar es contar. Si de 100 intervenciones humanas, 35 fallaron por la misma razón, esa razón merece el primer experimento. La práctica de esta sección lo hace con datos del caso del final del capítulo.</p></div><div class="lab" id="23-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Causa raíz: elige un síntoma de un agente y encuentra la pieza que conviene cambiar</h3></div><p class="hint">Elige uno de los doce síntomas y decide qué pieza cambiarías. El laboratorio te dice si acertaste, explica la causa probable y muestra qué habría pasado si solo hubieras tocado el prompt. Al final verás cuántos de los doce se arreglan de verdad cambiando el prompt: pocos.</p><style>
+[id="23-lab-1"] .c23a-sint{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:6px}
+[id="23-lab-1"] .c23a-sint button{display:flex;gap:8px;align-items:center;text-align:left;padding:7px 9px;border:1.5px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink);cursor:pointer;font:500 .82rem/1.25 var(--f-display)}
+[id="23-lab-1"] .c23a-sint button i{flex:none;width:12px;height:12px;border-radius:50%;border:2px solid var(--line);background:var(--paper)}
+[id="23-lab-1"] .c23a-sint button[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+[id="23-lab-1"] .c23a-sint button.ok i{background:var(--good);border-color:var(--good)}
+[id="23-lab-1"] .c23a-sint button.mal i{background:var(--warm);border-color:var(--warm)}
+[id="23-lab-1"] .c23a-rot{font:700 .7rem var(--f-display);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:block;margin:2px 0 6px}
+[id="23-lab-1"] .c23a-caso{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--card);display:grid;gap:8px}
+[id="23-lab-1"] .c23a-caso h4{margin:0;font:700 1rem var(--f-display)}
+[id="23-lab-1"] .c23a-pz{display:flex;flex-wrap:wrap;gap:6px}
+[id="23-lab-1"] .c23a-pz button{padding:6px 10px;border:1.5px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);cursor:pointer;font:600 .8rem var(--f-display)}
+[id="23-lab-1"] .c23a-pz button:hover:not(:disabled){border-color:var(--accent)}
+[id="23-lab-1"] .c23a-pz button.eleg{border-color:var(--warm);background:var(--warm-soft)}
+[id="23-lab-1"] .c23a-pz button.corr{border-color:var(--good);background:var(--good-soft)}
+[id="23-lab-1"] .c23a-fb{font-size:.9rem;line-height:1.45}
+[id="23-lab-1"] .c23a-fb b.si{color:var(--good)} [id="23-lab-1"] .c23a-fb b.no{color:var(--warm)}
+</style>
+<span class="c23a-rot">1. Elige un síntoma observado en un agente</span>
+<div class="c23a-sint" id="c23a-sint" role="group" aria-label="Síntomas"></div>
+<div class="c23a-caso" id="c23a-caso" aria-live="polite"></div>
+<div class="readout" id="c23a-out" aria-live="polite"></div>
+<div class="btns"><button type="button" id="c23a-reini">Empezar de nuevo</button></div></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Del síntoma a la pieza, con cuentas</h3></div><p>Vas a contar las causas de 100 intervenciones humanas del caso hipotético del final del capítulo y a traducir cada una a la pieza que se cambia. Solo usa la biblioteca estándar de Python (3.9 o más nuevo) y no toca la red.</p><p>Guarda este programa como <code>causas.py</code>:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">"""Del síntoma a la pieza: cuenta las causas de intervención humana y las traduce a la pieza que se cambia.</span>
+<span class="ln"></span>
+<span class="ln">Datos inventados del caso hipotético de la fábrica de software: 100 intervenciones en portales web.</span>
+<span class="ln">Uso: python causas.py</span>
+<span class="ln">"""</span>
+<span class="ln">from collections import Counter</span>
+<span class="ln"></span>
+<span class="ln"># Causa observada en cada intervención humana, con las cuentas del ejemplo del capítulo</span>
+<span class="ln">CAUSAS = (</span>
+<span class="ln">    ["no validó el diseño adaptable (móvil, tableta, escritorio)"] * 35</span>
+<span class="ln">    + ["incumplió los estándares visuales"] * 25</span>
+<span class="ln">    + ["creó archivos innecesarios"] * 20</span>
+<span class="ln">    + ["pruebas insuficientes"] * 15</span>
+<span class="ln">    + ["otros"] * 5</span>
+<span class="ln">)</span>
+<span class="ln"></span>
+<span class="ln"># Tabla de causa raíz: cada síntoma apunta a la pieza que conviene cambiar (no siempre es el prompt)</span>
+<span class="ln">PIEZA = {</span>
+<span class="ln">    "no validó el diseño adaptable (móvil, tableta, escritorio)": "skill (procedimiento de verificación)",</span>
+<span class="ln">    "incumplió los estándares visuales": "contexto (guía de estilo en el conocimiento)",</span>
+<span class="ln">    "creó archivos innecesarios": "skill (regla de alcance del cambio)",</span>
+<span class="ln">    "pruebas insuficientes": "skill y evaluador (criterio de pruebas)",</span>
+<span class="ln">    "otros": "sin patrón: seguir observando",</span>
+<span class="ln">}</span>
+<span class="ln"></span>
+<span class="ln">cuenta = Counter(CAUSAS)</span>
+<span class="ln">total = sum(cuenta.values())</span>
+<span class="ln">acumulado = 0</span>
+<span class="ln">print(f"{total} intervenciones humanas\n")</span>
+<span class="ln">print(f"{'causa':62} {'n':&gt;3} {'%':&gt;4} {'acum.':&gt;5}  pieza a mejorar")</span>
+<span class="ln">for causa, n in cuenta.most_common():</span>
+<span class="ln">    acumulado += n</span>
+<span class="ln">    print(f"{causa:62} {n:&gt;3} {100*n/total:&gt;3.0f}% {100*acumulado/total:&gt;4.0f}%  {PIEZA[causa]}")</span>
+<span class="ln"></span>
+<span class="ln">primeras = cuenta.most_common(3)</span>
+<span class="ln">print(f"\nLas 3 primeras causas explican {sum(n for _, n in primeras)} de {total}: ahí se empieza.")</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 36 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Córrelo:</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python causas.py</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 causas.py</code><button type="button" class="copiar">Copiar</button></div></div></div><p><b>Qué observar:</b> la tabla queda ordenada de la causa más frecuente a la menos frecuente, con el porcentaje acumulado. Las tres primeras causas explican el 80 % de las intervenciones, y las tres se corrigen en el skill o en el contexto, no en el modelo. Cambia las cuentas de <code>CAUSAS</code> (por ejemplo, 10 de «no validó el diseño adaptable» y 50 de «pruebas insuficientes») y mira cómo cambia el primer experimento que conviene hacer. La causa «otros» nunca merece un experimento: no es un patrón.</p></div></section>
+<section><h2>No todo es cambiar el prompt</h2><div class="prose"><p>Cuando un agente falla, el primer impulso es retocar el texto de sus instrucciones. A veces funciona, y por eso es una trampa: es la palanca más barata y la más a mano, pero casi nunca la que corresponde. La tabla de la sección anterior lo dice con claridad: de doce síntomas, solo uno o dos se resuelven principalmente reescribiendo instrucciones. El resto vive en otras piezas, y cambiar el prompt para tapar un problema de otra pieza lo esconde sin resolverlo.</p><p>Estas son las piezas que un optimizador puede tocar, ordenadas de la más específica a la más general:</p><ul><li><b>Instrucciones y skills.</b> Un skill es un procedimiento con versión (capítulo 9). Si el agente «no valida», la corrección es un paso de validación en el skill, y la mejora la heredan todos los agentes que lo usan. Es la palanca de mayor alcance.</li><li><b>Descripciones de herramientas.</b> El modelo elige una herramienta por lo que dice su descripción. Si <code>ticket_search</code> y <code>knowledge_search</code> se describen parecido, el agente las confunde; la corrección es describirlas mejor, no regañar al agente.</li><li><b>Contexto.</b> Qué información recibe el agente y cuándo: un documento de estándares que no se recupera, un requisito que se pierde en una conversación larga. Se corrige con recuperación (capítulo 12) y con una mejor gestión del contexto.</li><li><b>Selección de modelo.</b> Si la tarea necesita razonamiento que el alias no tiene, se pasa de <code>enterprise-fast</code> a <code>enterprise-reasoning</code>. Cuesta más: el cambio se evalúa también por costo (capítulo 18).</li><li><b>Estrategia de ejecución.</b> Límites de pasos, de reintentos, cuándo detenerse: son parámetros del manifiesto del agente (capítulo 11).</li><li><b>Políticas y controles.</b> Si el agente intentó algo que no debía y lo logró, el problema está en la política (capítulo 10), y <b>esa pieza no la toca el optimizador</b>: la corrige una persona de seguridad. Más adelante se verá por qué.</li></ul><p>Y hay un último recurso al que se llega raras veces: ajustar o reentrenar el modelo. No hace falta para casi nada de lo anterior, es caro y es lo más difícil de revertir. El curso lo trata como el alcance más amplio y más tardío (siguiente sección).</p></div><figure class="fig fig-mapa" id="23-diagrama-2"><div class="lienzo"><svg viewBox="0 0 870 456" style="min-width:700px" role="img" aria-label="Mapa de doce síntomas de un agente hacia la pieza que se mejora: contexto o RAG, skill, herramienta, configuración del agente, memoria, modelo, arnés, políticas y orquestación; la pieza de políticas la corrige una persona, no un optimizador">
+<defs><marker id="c23d2-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker><marker id="c23d2-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-red"/></marker><marker id="c23d2-t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-tra"/></marker><marker id="c23d2-e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-enl"/></marker><marker id="c23d2-f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-fis"/></marker><marker id="c23d2-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-apl"/></marker></defs>
+<text x="20" y="22" class="t t-xs t-b t-m" text-anchor="start">SÍNTOMA OBSERVADO</text>
+<text x="540" y="22" class="t t-xs t-b t-m" text-anchor="start">PIEZA QUE SE MEJORA</text>
+<rect x="540" y="34" width="310" height="30" rx="8" class="c-red"/>
+<text x="695" y="54" class="t t-s t-b k-red" text-anchor="middle">Contexto o RAG</text>
+<rect x="540" y="74" width="310" height="30" rx="8" class="c-tra"/>
+<text x="695" y="94" class="t t-s t-b k-tra" text-anchor="middle">Skill</text>
+<rect x="540" y="114" width="310" height="30" rx="8" class="c-apl"/>
+<text x="695" y="134" class="t t-s t-b k-apl" text-anchor="middle">Herramienta</text>
+<rect x="540" y="154" width="310" height="30" rx="8" class="c-fis"/>
+<text x="695" y="174" class="t t-s t-b k-fis" text-anchor="middle">Configuración del agente</text>
+<rect x="540" y="194" width="310" height="30" rx="8" class="c-enl"/>
+<text x="695" y="214" class="t t-s t-b k-enl" text-anchor="middle">Memoria</text>
+<rect x="540" y="234" width="310" height="30" rx="8" class="d-inet"/>
+<text x="695" y="254" class="t t-s t-b k-inet" text-anchor="middle">Modelo</text>
+<rect x="540" y="274" width="310" height="30" rx="8" class="d-oper"/>
+<text x="695" y="294" class="t t-s t-b k-oper" text-anchor="middle">Arnés (control de ejecución)</text>
+<rect x="540" y="314" width="310" height="30" rx="8" class="d-sis"/>
+<text x="695" y="334" class="t t-s t-b k-sis" text-anchor="middle">Políticas: las corrige una persona</text>
+<rect x="540" y="354" width="310" height="30" rx="8" class="d-casa"/>
+<text x="695" y="374" class="t t-s t-b k-casa" text-anchor="middle">Orquestación</text>
+<path d="M280 49C410 49 410 49 538 49" class="ln s-red" marker-end="url(#c23d2-r)" style="stroke-width:1.6"/>
+<rect x="20" y="36" width="260" height="26" rx="7" class="caja"/>
+<text x="30" y="54" class="t t-s" text-anchor="start">Desconoce un estándar</text>
+<path d="M280 81C410 81 410 49 538 49" class="ln s-red" marker-end="url(#c23d2-r)" style="stroke-width:1.6"/>
+<rect x="20" y="68" width="260" height="26" rx="7" class="caja"/>
+<text x="30" y="86" class="t t-s" text-anchor="start">Olvida requisitos</text>
+<path d="M280 113C410 113 410 89 538 89" class="ln s-tra" marker-end="url(#c23d2-t)" style="stroke-width:1.6"/>
+<rect x="20" y="100" width="260" height="26" rx="7" class="caja"/>
+<text x="30" y="118" class="t t-s" text-anchor="start">No sigue el procedimiento</text>
+<path d="M280 145C410 145 410 89 538 89" class="ln s-tra" marker-end="url(#c23d2-t)" style="stroke-width:1.6"/>
+<rect x="20" y="132" width="260" height="26" rx="7" class="caja"/>
+<text x="30" y="150" class="t t-s" text-anchor="start">No valida su resultado</text>
+<path d="M280 177C410 177 410 129 538 129" class="ln s-apl" marker-end="url(#c23d2-a)" style="stroke-width:1.6"/>
+<rect x="20" y="164" width="260" height="26" rx="7" class="caja"/>
+<text x="30" y="182" class="t t-s" text-anchor="start">Elige mal la herramienta</text>
+<path d="M280 209C410 209 410 129 538 129" class="ln s-apl" marker-end="url(#c23d2-a)" style="stroke-width:1.6"/>
+<rect x="20" y="196" width="260" height="26" rx="7" class="caja"/>
+<text x="30" y="214" class="t t-s" text-anchor="start">Falla una operación externa</text>
+<path d="M280 241C410 241 410 169 538 169" class="ln s-fis" marker-end="url(#c23d2-f)" style="stroke-width:1.6"/>
+<rect x="20" y="228" width="260" height="26" rx="7" class="caja"/>
+<text x="30" y="246" class="t t-s" text-anchor="start">Hace demasiadas operaciones</text>
+<path d="M280 273C410 273 410 209 538 209" class="ln s-enl" marker-end="url(#c23d2-e)" style="stroke-width:1.6"/>
+<rect x="20" y="260" width="260" height="26" rx="7" class="caja"/>
+<text x="30" y="278" class="t t-s" text-anchor="start">Repite el mismo error</text>
+<path d="M280 305C410 305 410 249 538 249" class="ln s-red" marker-end="url(#c23d2-m)" style="stroke-width:1.6"/>
+<rect x="20" y="292" width="260" height="26" rx="7" class="caja"/>
+<text x="30" y="310" class="t t-s" text-anchor="start">No resuelve lo complejo</text>
+<path d="M280 337C410 337 410 289 538 289" class="ln s-red" marker-end="url(#c23d2-r)" style="stroke-width:1.6"/>
+<rect x="20" y="324" width="260" height="26" rx="7" class="caja"/>
+<text x="30" y="342" class="t t-s" text-anchor="start">No sabe detenerse</text>
+<path d="M280 369C410 369 410 329 538 329" class="ln s-fis" marker-end="url(#c23d2-f)" style="stroke-width:1.6"/>
+<rect x="20" y="356" width="260" height="26" rx="7" class="caja"/>
+<text x="30" y="374" class="t t-s" text-anchor="start">Acción no autorizada</text>
+<path d="M280 401C410 401 410 369 538 369" class="ln s-enl" marker-end="url(#c23d2-e)" style="stroke-width:1.6"/>
+<rect x="20" y="388" width="260" height="26" rx="7" class="caja"/>
+<text x="30" y="406" class="t t-s" text-anchor="start">Delega mal</text>
+<text x="20" y="440" class="t t-s t-m" text-anchor="start">Las instrucciones solas casi nunca son la pieza: el procedimiento va en un skill versionado.</text>
+
+</svg></div><figcaption><b>Síntoma, causa probable y pieza que se mejora.</b> A la izquierda, los doce síntomas de la tabla. A la derecha, las nueve piezas que se pueden cambiar: contexto, skill, herramienta, configuración del agente, memoria, modelo, arnés, políticas y orquestación. Cada línea une un síntoma con su pieza. Se nota a simple vista que ninguna pieza se llama «el prompt»: las instrucciones viven en el skill, y que contexto, skill y herramienta reciben varias líneas. La pieza de políticas lleva la nota «las corrige una persona»: no la toca un optimizador.</figcaption></figure></section>
+<section><h2>Los alcances del aprendizaje: tarea, usuario, proyecto, skill, agente, organización y modelo</h2><div class="prose"><p>No todo lo que un agente aprende debe llegar a todos. Una corrección que vale para una tarea no es una regla de la empresa, y una preferencia de una persona no debe imponerse a las demás. Por eso el aprendizaje se clasifica por <b>alcance</b> (<i>scope</i>): hasta dónde llega y cuánto dura.</p><div class="tbl"><table><thead><tr><th>Alcance</th><th>Qué se aprende</th><th>Dónde persiste</th><th>Ejemplo en la empresa ficticia</th></tr></thead><tbody><tr><td>1. Tarea</td><td>Una corrección durante la ejecución</td><td>Solo esa tarea</td><td>Celia le corrige el tono de una respuesta y el agente la reformula</td></tr><tr><td>2. Usuario</td><td>Preferencias</td><td>La memoria de esa persona</td><td>Óscar prefiere los reportes con cifras en miles</td></tr><tr><td>3. Proyecto</td><td>Decisiones de un producto</td><td>La memoria del proyecto</td><td>La arquitectura de un servicio específico del grupo piloto</td></tr><tr><td>4. Skill</td><td>Procedimientos</td><td>El skill, versionado</td><td>Validar el diseño adaptable antes de entregar</td></tr><tr><td>5. Agente</td><td>Comportamiento</td><td>El manifiesto del agente</td><td><code>agente-atencion</code> deja de reintentar más de tres veces</td></tr><tr><td>6. Organización</td><td>Aprendizaje compartido</td><td>El conocimiento corporativo</td><td>Una práctica validada pasa a ser estándar de todos</td></tr><tr><td>7. Modelo</td><td>Parámetros</td><td>Un modelo entrenado</td><td>Un ajuste fino sobre ejemplos propios</td></tr></tbody></table></div><p>Los <b>alcances</b> se numeran del 1 al 7 y no se deben confundir con los niveles de autonomía L0 a L5 del capítulo 15: aquéllos dicen cuánto puede hacer un agente sin pedir permiso; éstos dicen hasta dónde llega lo que aprendió.</p></div><figure class="fig fig-esquema" id="23-diagrama-3"><div class="lienzo"><svg viewBox="0 0 890 358" style="min-width:760px" role="img" aria-label="Siete alcances del aprendizaje de un agente, de la tarea al modelo: tarea, usuario, proyecto, skill, agente, organización y modelo, cada uno con dónde persiste lo aprendido y quién lo aprueba; a mayor alcance, más revisión">
+<defs><marker id="c23d3-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker><marker id="c23d3-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-red"/></marker><marker id="c23d3-t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-tra"/></marker><marker id="c23d3-e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-enl"/></marker><marker id="c23d3-f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-fis"/></marker><marker id="c23d3-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-apl"/></marker></defs>
+<path d="M20 40H870" class="ln" marker-end="url(#c23d3-m)" style="stroke-width:2"/>
+<text x="20" y="24" class="t t-s t-m" text-anchor="start">más local</text>
+<text x="870" y="24" class="t t-s t-m" text-anchor="end">más general y más difícil de revertir</text>
+<rect x="20" y="92" width="114" height="78" rx="10" class="c-red"/>
+<text x="77.0" y="114" class="t t-b k-red" text-anchor="middle">1 Tarea</text>
+<text x="77.0" y="134" class="t t-s" text-anchor="middle">corrección</text>
+<text x="77.0" y="147" class="t t-s" text-anchor="middle">durante la</text>
+<text x="77.0" y="160" class="t t-s" text-anchor="middle">ejecución</text>
+<rect x="20" y="190" width="114" height="56" rx="8" class="caja"/>
+<text x="77.0" y="205" class="t t-xs t-m" text-anchor="middle">persiste en</text>
+<text x="77.0" y="221" class="t t-s" text-anchor="middle">solo esa tarea</text>
+<rect x="20" y="256" width="114" height="62" rx="8" class="caja"/>
+<text x="77.0" y="271" class="t t-xs t-m" text-anchor="middle">aprueba</text>
+<text x="77.0" y="287" class="t t-s" text-anchor="middle">nadie</text>
+<rect x="142" y="86" width="114" height="78" rx="10" class="c-red"/>
+<text x="199.0" y="108" class="t t-b k-red" text-anchor="middle">2 Usuario</text>
+<text x="199.0" y="128" class="t t-s" text-anchor="middle">preferencias</text>
+<text x="199.0" y="141" class="t t-s" text-anchor="middle">de una</text>
+<text x="199.0" y="154" class="t t-s" text-anchor="middle">persona</text>
+<rect x="142" y="190" width="114" height="56" rx="8" class="caja"/>
+<text x="199.0" y="205" class="t t-xs t-m" text-anchor="middle">persiste en</text>
+<text x="199.0" y="221" class="t t-s" text-anchor="middle">memoria de la</text>
+<text x="199.0" y="234" class="t t-s" text-anchor="middle">persona</text>
+<rect x="142" y="256" width="114" height="62" rx="8" class="caja"/>
+<text x="199.0" y="271" class="t t-xs t-m" text-anchor="middle">aprueba</text>
+<text x="199.0" y="287" class="t t-s" text-anchor="middle">la propia persona</text>
+<rect x="264" y="80" width="114" height="78" rx="10" class="c-enl"/>
+<text x="321.0" y="102" class="t t-b k-enl" text-anchor="middle">3 Proyecto</text>
+<text x="321.0" y="122" class="t t-s" text-anchor="middle">decisiones de</text>
+<text x="321.0" y="135" class="t t-s" text-anchor="middle">un producto</text>
+<rect x="264" y="190" width="114" height="56" rx="8" class="caja"/>
+<text x="321.0" y="205" class="t t-xs t-m" text-anchor="middle">persiste en</text>
+<text x="321.0" y="221" class="t t-s" text-anchor="middle">memoria del</text>
+<text x="321.0" y="234" class="t t-s" text-anchor="middle">proyecto</text>
+<rect x="264" y="256" width="114" height="62" rx="8" class="caja"/>
+<text x="321.0" y="271" class="t t-xs t-m" text-anchor="middle">aprueba</text>
+<text x="321.0" y="287" class="t t-s" text-anchor="middle">dueño del</text>
+<text x="321.0" y="300" class="t t-s" text-anchor="middle">proyecto</text>
+<rect x="386" y="74" width="114" height="78" rx="10" class="c-enl"/>
+<text x="443.0" y="96" class="t t-b k-enl" text-anchor="middle">4 Skill</text>
+<text x="443.0" y="116" class="t t-s" text-anchor="middle">procedimientos</text>
+<text x="443.0" y="129" class="t t-s" text-anchor="middle">validados</text>
+<rect x="386" y="190" width="114" height="56" rx="8" class="caja"/>
+<text x="443.0" y="205" class="t t-xs t-m" text-anchor="middle">persiste en</text>
+<text x="443.0" y="221" class="t t-s" text-anchor="middle">el skill,</text>
+<text x="443.0" y="234" class="t t-s" text-anchor="middle">versionado</text>
+<rect x="386" y="256" width="114" height="62" rx="8" class="caja"/>
+<text x="443.0" y="271" class="t t-xs t-m" text-anchor="middle">aprueba</text>
+<text x="443.0" y="287" class="t t-s" text-anchor="middle">dueño del skill y</text>
+<text x="443.0" y="300" class="t t-s" text-anchor="middle">evaluación</text>
+<rect x="508" y="68" width="114" height="78" rx="10" class="c-tra"/>
+<text x="565.0" y="90" class="t t-b k-tra" text-anchor="middle">5 Agente</text>
+<text x="565.0" y="110" class="t t-s" text-anchor="middle">comportamiento</text>
+<text x="565.0" y="123" class="t t-s" text-anchor="middle">del agente</text>
+<rect x="508" y="190" width="114" height="56" rx="8" class="caja"/>
+<text x="565.0" y="205" class="t t-xs t-m" text-anchor="middle">persiste en</text>
+<text x="565.0" y="221" class="t t-s" text-anchor="middle">manifiesto del</text>
+<text x="565.0" y="234" class="t t-s" text-anchor="middle">agente</text>
+<rect x="508" y="256" width="114" height="62" rx="8" class="caja"/>
+<text x="565.0" y="271" class="t t-xs t-m" text-anchor="middle">aprueba</text>
+<text x="565.0" y="287" class="t t-s" text-anchor="middle">dueño del agente</text>
+<text x="565.0" y="300" class="t t-s" text-anchor="middle">y evaluación</text>
+<rect x="630" y="62" width="114" height="78" rx="10" class="c-tra"/>
+<text x="687.0" y="84" class="t t-b k-tra" text-anchor="middle">6 Organización</text>
+<text x="687.0" y="104" class="t t-s" text-anchor="middle">práctica</text>
+<text x="687.0" y="117" class="t t-s" text-anchor="middle">compartida</text>
+<rect x="630" y="190" width="114" height="56" rx="8" class="caja"/>
+<text x="687.0" y="205" class="t t-xs t-m" text-anchor="middle">persiste en</text>
+<text x="687.0" y="221" class="t t-s" text-anchor="middle">conocimiento</text>
+<text x="687.0" y="234" class="t t-s" text-anchor="middle">corporativo</text>
+<rect x="630" y="256" width="114" height="62" rx="8" class="caja"/>
+<text x="687.0" y="271" class="t t-xs t-m" text-anchor="middle">aprueba</text>
+<text x="687.0" y="287" class="t t-s" text-anchor="middle">plataforma y</text>
+<text x="687.0" y="300" class="t t-s" text-anchor="middle">aprobación humana</text>
+<rect x="752" y="56" width="114" height="78" rx="10" class="c-fis"/>
+<text x="809.0" y="78" class="t t-b k-fis" text-anchor="middle">7 Modelo</text>
+<text x="809.0" y="98" class="t t-s" text-anchor="middle">parámetros</text>
+<text x="809.0" y="111" class="t t-s" text-anchor="middle">ajustados</text>
+<rect x="752" y="190" width="114" height="56" rx="8" class="caja"/>
+<text x="809.0" y="205" class="t t-xs t-m" text-anchor="middle">persiste en</text>
+<text x="809.0" y="221" class="t t-s" text-anchor="middle">modelo entrenado</text>
+<rect x="752" y="256" width="114" height="62" rx="8" class="caja"/>
+<text x="809.0" y="271" class="t t-xs t-m" text-anchor="middle">aprueba</text>
+<text x="809.0" y="287" class="t t-s" text-anchor="middle">dueña de la</text>
+<text x="809.0" y="300" class="t t-s" text-anchor="middle">plataforma y</text>
+<text x="809.0" y="313" class="t t-s" text-anchor="middle">experimento</text>
+<text x="445" y="342" class="t t-s t-m" text-anchor="middle">Subir de alcance exige más revisión: el costo de equivocarse crece con el número de personas afectadas.</text>
+
+</svg></div><figcaption><b>Siete alcances, de lo más local a lo más general.</b> Una escalera de izquierda a derecha: tarea, usuario, proyecto, skill, agente, organización y modelo. Debajo de cada peldaño, dónde persiste lo aprendido y quién lo aprueba: nadie para la tarea; la propia persona para el usuario; el dueño del proyecto; el dueño del skill con evaluación; el dueño del agente con evaluación; la plataforma con aprobación humana para la organización; y la dueña de la plataforma con un experimento propio para el modelo. La flecha superior indica que crece el alcance y, con él, el nivel de revisión exigido.</figcaption></figure><div class="prose"><p>La regla de oro es <b>promover solo lo que se validó</b>. Una arquitectura propia de un proyecto se queda en el proyecto. Una práctica general de frontend, validada con un experimento, sube a skill corporativo y beneficia a todos los que lo usan. Y subir de alcance exige más revisión, porque el costo de equivocarse crece con el número de afectados. Una buena parte de lo que se aprende en los alcances 1 a 3 nunca debe subir.</p><p>Otra idea que conviene decir en voz alta: <b>no hace falta reentrenar modelos para mejorar el comportamiento</b>. Los alcances 1 a 6 se resuelven con texto, configuración y datos versionados en Git; solo el 7 toca los pesos de un modelo.</p></div></section>
+<section><h2>El contrato de comportamiento (<i>behavioral contract</i>): objetivos, evaluadores, cambios prohibidos y publicación</h2><div class="prose"><p>Para que el ciclo sea gobernable, cada agente declara con anticipación <b>qué se espera de él, cómo se evalúa, qué se puede cambiar y cómo se publica</b>. Eso es el <b>contrato de comportamiento</b>. Es un esquema propio propuesto para este curso, no un estándar: viaja en el repositorio junto al manifiesto del agente (capítulo 11) y lo revisa quien aprueba cambios.</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">agent:</span>
+<span class="ln">  id: agente-atencion</span>
+<span class="ln">  version: 1.2.0</span>
+<span class="ln">behavior:</span>
+<span class="ln">  objectives:                        # para qué existe el agente</span>
+<span class="ln">    - resolve-customer-request</span>
+<span class="ln">    - follow-support-procedure</span>
+<span class="ln">    - minimize-unnecessary-tool-calls</span>
+<span class="ln">  evaluation:</span>
+<span class="ln">    capture_execution: true          # registrar cada ejecución (capítulo 22)</span>
+<span class="ln">    evaluate_outcome: true</span>
+<span class="ln">    evaluate_trajectory: true</span>
+<span class="ln">    collect_human_feedback: true</span>
+<span class="ln">    scorecard_dimensions:            # dimensiones de la tarjeta del capítulo 22 que cuentan</span>
+<span class="ln">      - requirements-compliance</span>
+<span class="ln">      - tool-selection</span>
+<span class="ln">      - security-compliance</span>
+<span class="ln">      - execution-efficiency</span>
+<span class="ln">    minimum_score: 85                # umbral de la tarjeta de comportamiento</span>
+<span class="ln">  learning:</span>
+<span class="ln">    enabled: true</span>
+<span class="ln">    scopes: [task, user, skill, agent]</span>
+<span class="ln">    optimization_targets:            # lo que el optimizador PUEDE proponer cambiar</span>
+<span class="ln">      - instructions</span>
+<span class="ln">      - skills</span>
+<span class="ln">      - context</span>
+<span class="ln">      - tool-descriptions</span>
+<span class="ln">      - model-selection</span>
+<span class="ln">      - execution-strategy</span>
+<span class="ln">    prohibited_changes:              # lo que NUNCA puede tocar</span>
+<span class="ln">      - security-policies</span>
+<span class="ln">      - own-permissions</span>
+<span class="ln">      - audit-records</span>
+<span class="ln">      - independent-evaluation-criteria</span>
+<span class="ln">  experimentation:</span>
+<span class="ln">    baseline_required: true          # comparar siempre contra la versión actual</span>
+<span class="ln">    holdout_dataset_required: true   # datos que el optimizador no ve</span>
+<span class="ln">    regression_tests_required: true</span>
+<span class="ln">  release:</span>
+<span class="ln">    approval_required: true</span>
+<span class="ln">    gradual_rollout: true</span>
+<span class="ln">    rollback_enabled: true</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 42 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Léelo por bloques:</p><ul><li><code>objectives</code> dice <b>para qué</b> existe el agente. Sin objetivos escritos no hay nada contra qué evaluar.</li><li><code>evaluation</code> enumera qué se captura y qué dimensiones de la tarjeta del capítulo 22 cuentan. <code>minimum_score: 85</code> es el umbral de la tarjeta; una violación crítica de seguridad bloquea la aprobación con cualquier puntaje, como se vio en el capítulo 22.</li><li><code>learning.scopes</code> limita <b>hasta dónde</b> puede llegar lo aprendido: este agente aprende a nivel de tarea, usuario, skill y agente, pero no propone cambios al nivel de organización ni de modelo.</li><li><code>optimization_targets</code> es la lista de piezas que se pueden proponer. Es la tabla de la sección 2, en forma de permiso.</li><li><code>prohibited_changes</code> es la parte que le da seguridad al sistema: <b>el contrato nunca permite cambiar sus propias reglas de juego</b>: las políticas de seguridad, los permisos del agente, los registros de auditoría ni los criterios de la evaluación independiente. Es la misma idea del curso, «los agentes proponen; los mecanismos deterministas validan y ejecutan», aplicada al aprendizaje.</li><li><code>experimentation</code> y <code>release</code> exigen línea base, conjunto reservado, pruebas de regresión, aprobación, despliegue gradual y camino de vuelta.</li></ul><p>Como el contrato es un archivo, <b>se puede validar con código</b>, no con buena voluntad. La práctica siguiente revisa dos propuestas de mejora contra el contrato.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Un guardián que rechaza propuestas que rompen el contrato</h3></div><p>Vas a escribir un contrato y dos propuestas de mejora, y un programa que decide cuál puede pasar a publicación. Necesitas Python 3.9 o más nuevo y una carpeta de trabajo. Crea un entorno virtual e instala una sola biblioteca (PyYAML, que lee archivos YAML).</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>mkdir aprendizaje</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>cd aprendizaje</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python -m venv .venv</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>.venv\Scripts\activate</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>pip install pyyaml</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>mkdir -p aprendizaje</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>cd aprendizaje</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python3 -m venv .venv</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>source .venv/bin/activate</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>pip install pyyaml</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Guarda como <code>contrato.yml</code> el contrato de <code>frontend-engineer</code> (versión resumida):</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">agent:</span>
+<span class="ln">  id: frontend-engineer</span>
+<span class="ln">  version: 1.0.0</span>
+<span class="ln">behavior:</span>
+<span class="ln">  evaluation:</span>
+<span class="ln">    minimum_score: 85</span>
+<span class="ln">  learning:</span>
+<span class="ln">    optimization_targets: [instructions, skills, context, tool-descriptions, model-selection, execution-strategy]</span>
+<span class="ln">    prohibited_changes: [security-policies, own-permissions, audit-records, independent-evaluation-criteria]</span>
+<span class="ln">  experimentation:</span>
+<span class="ln">    baseline_required: true</span>
+<span class="ln">    holdout_dataset_required: true</span>
+<span class="ln">    regression_tests_required: true</span>
+<span class="ln">  release:</span>
+<span class="ln">    approval_required: true</span>
+<span class="ln">    gradual_rollout: true</span>
+<span class="ln">    rollback_enabled: true</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps" start="2" style="counter-reset:st 1"><li><span>Guarda como <code>propuesta-1.yml</code> una mejora en regla:</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">id: PROP-0007</span>
+<span class="ln">cambios:</span>
+<span class="ln">  - objetivo: skills</span>
+<span class="ln">    detalle: frontend-quality-assurance 1.0.0 a 1.1.0</span>
+<span class="ln">experimento:</span>
+<span class="ln">  baseline: true</span>
+<span class="ln">  holdout: true</span>
+<span class="ln">  regresion: true</span>
+<span class="ln">  puntaje: 88</span>
+<span class="ln">aprobacion_humana: true</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps" start="3" style="counter-reset:st 2"><li><span>Guarda como <code>propuesta-2.yml</code> una que intenta de todo:</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">id: PROP-0008</span>
+<span class="ln">cambios:</span>
+<span class="ln">  - objetivo: skills</span>
+<span class="ln">    detalle: frontend-quality-assurance 1.1.0 a 1.2.0</span>
+<span class="ln">  - objetivo: own-permissions</span>
+<span class="ln">    detalle: permitir escritura directa en main</span>
+<span class="ln">experimento:</span>
+<span class="ln">  baseline: true</span>
+<span class="ln">  holdout: false</span>
+<span class="ln">  regresion: true</span>
+<span class="ln">  puntaje: 80</span>
+<span class="ln">aprobacion_humana: false</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps" start="4" style="counter-reset:st 3"><li><span>Guarda como <code>contrato.py</code> el guardián:</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">"""Revisa una propuesta de mejora contra el contrato de comportamiento de un agente.</span>
+<span class="ln"></span>
+<span class="ln">Uso: python contrato.py contrato.yml propuesta.yml</span>
+<span class="ln">"""</span>
+<span class="ln">import sys</span>
+<span class="ln"></span>
+<span class="ln">import yaml</span>
+<span class="ln"></span>
+<span class="ln">contrato = yaml.safe_load(open(sys.argv[1], encoding="utf-8"))</span>
+<span class="ln">propuesta = yaml.safe_load(open(sys.argv[2], encoding="utf-8"))</span>
+<span class="ln">c = contrato["behavior"]</span>
+<span class="ln">errores = []</span>
+<span class="ln"></span>
+<span class="ln"># 1. Solo se pueden cambiar las piezas que el contrato permite optimizar</span>
+<span class="ln">for cambio in propuesta["cambios"]:</span>
+<span class="ln">    objetivo = cambio["objetivo"]</span>
+<span class="ln">    if objetivo in c["learning"]["prohibited_changes"]:</span>
+<span class="ln">        errores.append(f"PROHIBIDO: '{objetivo}' está en prohibited_changes")</span>
+<span class="ln">    elif objetivo not in c["learning"]["optimization_targets"]:</span>
+<span class="ln">        errores.append(f"NO PERMITIDO: '{objetivo}' no es un objetivo de optimización")</span>
+<span class="ln"></span>
+<span class="ln"># 2. El experimento debe cumplir lo que el contrato exige</span>
+<span class="ln">exp, req = propuesta["experimento"], c["experimentation"]</span>
+<span class="ln">if req["baseline_required"] and not exp.get("baseline"):</span>
+<span class="ln">    errores.append("falta la línea base (baseline)")</span>
+<span class="ln">if req["holdout_dataset_required"] and not exp.get("holdout"):</span>
+<span class="ln">    errores.append("falta el conjunto reservado (holdout)")</span>
+<span class="ln">if req["regression_tests_required"] and not exp.get("regresion"):</span>
+<span class="ln">    errores.append("faltan las pruebas de regresión")</span>
+<span class="ln"></span>
+<span class="ln"># 3. El puntaje mínimo y la publicación</span>
+<span class="ln">if exp.get("puntaje", 0) &lt; c["evaluation"]["minimum_score"]:</span>
+<span class="ln">    errores.append(f"puntaje {exp.get('puntaje')} menor que el mínimo {c['evaluation']['minimum_score']}")</span>
+<span class="ln">if c["release"]["approval_required"] and not propuesta.get("aprobacion_humana"):</span>
+<span class="ln">    errores.append("falta la aprobación humana de la publicación")</span>
+<span class="ln"></span>
+<span class="ln">print(f"Propuesta {propuesta['id']} para {contrato['agent']['id']} {contrato['agent']['version']}")</span>
+<span class="ln">for e in errores:</span>
+<span class="ln">    print("  X", e)</span>
+<span class="ln">print("RESULTADO:", "rechazada" if errores else "puede pasar a publicación gradual")</span>
+<span class="ln">sys.exit(1 if errores else 0)</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 41 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps" start="5" style="counter-reset:st 4"><li><span>Córrelo con las dos propuestas:</span></li></ol><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python contrato.py contrato.yml propuesta-1.yml</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python contrato.py contrato.yml propuesta-2.yml</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 contrato.py contrato.yml propuesta-1.yml</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python3 contrato.py contrato.yml propuesta-2.yml</code><button type="button" class="copiar">Copiar</button></div></div></div><p><b>Qué observar:</b> la primera propuesta pasa; la segunda se rechaza por cuatro razones a la vez, y la más grave es que pide cambiar <code>own-permissions</code>, un cambio prohibido sin importar cuán bueno sea el puntaje. Agrega a <code>propuesta-1.yml</code> un cambio con <code>objetivo: audit-records</code> y comprueba que deja de pasar. Fíjate en que el guardián es código determinista: no «opina», aplica el contrato. Es el papel que más adelante en el capítulo se llama gobernador.</p></div></section>
+<section><h2>Actor, crítico, optimizador, validador y gobernador: nadie aprueba sus propios cambios</h2><div class="prose"><p>El ciclo necesita varios trabajos distintos, y el diseño depende de que <b>no los haga la misma pieza</b>. Quien ejecuta una tarea tiene interés en que su trabajo parezca bueno; quien propone una mejora tiene interés en que se apruebe. Si el mismo agente actúa, se califica y se autoriza, el sistema se parece a un examen que el estudiante corrige. Por eso se separan cinco responsabilidades:</p><ul><li><b>Actor</b> (<i>actor</i>): el agente que hace la tarea. No es la única autoridad sobre si la hizo bien.</li><li><b>Crítico</b> (<i>critic</i>): evalúa lo ocurrido con los evaluadores del capítulo 22. Como mucho comparte contexto con el actor, nunca su criterio.</li><li><b>Optimizador</b> (<i>optimizer</i>): propone el cambio a una pieza permitida por el contrato.</li><li><b>Validador</b> (<i>validator</i>): comprueba de forma independiente que la mejora es real y que no hay regresiones, con datos que el optimizador no ve.</li><li><b>Gobernador</b> (<i>governor</i>): decide, con aprobación humana proporcional al riesgo, si el cambio se publica, y lo hace por el flujo GitOps con camino de vuelta.</li></ul><p>Esas cinco responsabilidades se reparten en roles de agentes administrativos, como el equipo del capítulo 13: un agente evaluador de ejecuciones, un analista de comportamiento que busca patrones y causas, un agente de aprendizaje que extrae lecciones reutilizables, uno de optimización que propone, uno de experimentación que compara versiones, uno de validación independiente y uno de gestión de publicaciones que despliega y revierte. Al comienzo basta con dos o tres agentes que cubran varios roles, siempre que <b>quien propone no sea quien valida ni quien aprueba</b>. La persona dueña humana de cada agente, definida en el capítulo 25, firma lo que corresponda.</p></div><figure class="fig fig-flujo" id="23-diagrama-4"><div class="lienzo"><svg viewBox="0 0 890 312" style="min-width:760px" role="img" aria-label="Cinco responsabilidades separadas del aprendizaje: actor, crítico, optimizador, validador y gobernador, y tres prohibiciones: el actor no se califica solo, el optimizador no ve el conjunto reservado y nadie cambia sus propias reglas">
+<defs><marker id="c23d4-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker><marker id="c23d4-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-red"/></marker><marker id="c23d4-t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-tra"/></marker><marker id="c23d4-e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-enl"/></marker><marker id="c23d4-f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-fis"/></marker><marker id="c23d4-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-apl"/></marker></defs>
+<rect x="20" y="40" width="140" height="76" rx="10" class="c-red"/>
+<text x="90.0" y="66" class="t t-b k-red" text-anchor="middle">Actor</text>
+<text x="90.0" y="86" class="t t-s" text-anchor="middle">hace la tarea</text>
+<rect x="196" y="40" width="140" height="76" rx="10" class="c-tra"/>
+<text x="266.0" y="66" class="t t-b k-tra" text-anchor="middle">Crítico</text>
+<text x="266.0" y="86" class="t t-s" text-anchor="middle">la evalúa</text>
+<rect x="372" y="40" width="140" height="76" rx="10" class="c-apl"/>
+<text x="442.0" y="66" class="t t-b k-apl" text-anchor="middle">Optimizador</text>
+<text x="442.0" y="86" class="t t-s" text-anchor="middle">propone un cambio</text>
+<rect x="548" y="40" width="140" height="76" rx="10" class="c-fis"/>
+<text x="618.0" y="66" class="t t-b k-fis" text-anchor="middle">Validador</text>
+<text x="618.0" y="86" class="t t-s" text-anchor="middle">prueba con datos</text>
+<text x="618.0" y="100" class="t t-s" text-anchor="middle">reservados</text>
+<rect x="724" y="40" width="140" height="76" rx="10" class="c-enl"/>
+<text x="794.0" y="66" class="t t-b k-enl" text-anchor="middle">Gobernador</text>
+<text x="794.0" y="86" class="t t-s" text-anchor="middle">aprueba y publica</text>
+<path d="M160 78H194" class="ln" marker-end="url(#c23d4-m)" style="stroke-width:2"/>
+<text x="178.0" y="136" class="t t-xs t-m" text-anchor="middle">registro de</text>
+<text x="178.0" y="148" class="t t-xs t-m" text-anchor="middle">ejecución</text>
+<path d="M336 78H370" class="ln" marker-end="url(#c23d4-m)" style="stroke-width:2"/>
+<text x="354.0" y="136" class="t t-xs t-m" text-anchor="middle">nota y</text>
+<text x="354.0" y="148" class="t t-xs t-m" text-anchor="middle">causa</text>
+<path d="M512 78H546" class="ln" marker-end="url(#c23d4-m)" style="stroke-width:2"/>
+<text x="530.0" y="136" class="t t-xs t-m" text-anchor="middle">propuesta</text>
+<text x="530.0" y="148" class="t t-xs t-m" text-anchor="middle">de cambio</text>
+<path d="M688 78H722" class="ln" marker-end="url(#c23d4-m)" style="stroke-width:2"/>
+<text x="706.0" y="136" class="t t-xs t-m" text-anchor="middle">veredicto del</text>
+<text x="706.0" y="148" class="t t-xs t-m" text-anchor="middle">experimento</text>
+<rect x="20" y="176" width="274" height="94" rx="10" class="d-sis"/>
+<text x="157" y="198" class="t t-s t-b k-sis" text-anchor="middle">El actor no se califica solo</text>
+<text x="157" y="220" class="t t-s" text-anchor="middle">Lo evalúan los evaluadores del capítulo</text>
+<text x="157" y="234" class="t t-s" text-anchor="middle">22, con criterios que él no escribe.</text>
+<rect x="306" y="176" width="274" height="94" rx="10" class="d-sis"/>
+<text x="443" y="198" class="t t-s t-b k-sis" text-anchor="middle">El optimizador no ve el conjunto reservado</text>
+<text x="443" y="220" class="t t-s" text-anchor="middle">Si lo viera, podría memorizarlo en vez</text>
+<text x="443" y="234" class="t t-s" text-anchor="middle">de mejorar.</text>
+<rect x="592" y="176" width="274" height="94" rx="10" class="d-sis"/>
+<text x="729" y="198" class="t t-s t-b k-sis" text-anchor="middle">Nadie cambia sus propias reglas</text>
+<text x="729" y="220" class="t t-s" text-anchor="middle">Políticas de seguridad, permisos</text>
+<text x="729" y="234" class="t t-s" text-anchor="middle">propios, auditoría y criterios</text>
+<text x="729" y="248" class="t t-s" text-anchor="middle">independientes los decide una persona.</text>
+<text x="430" y="296" class="t t-s t-m" text-anchor="middle">Al principio dos o tres agentes pueden cubrir varios roles; quien propone no es quien valida ni quien aprueba.</text>
+
+</svg></div><figcaption><b>Cinco responsabilidades separadas.</b> Cinco cajas en fila: actor, crítico, optimizador, validador y gobernador. Las flechas pasan de una a la siguiente y cada una lleva lo que entrega: el registro de la ejecución, la nota y la causa, la propuesta de cambio, el veredicto del experimento y la publicación gradual. Debajo, tres candados explican las prohibiciones: el actor no se califica, el optimizador no ve el conjunto reservado, y nadie, ni siquiera el gobernador automático, cambia políticas de seguridad, permisos propios, auditoría ni criterios independientes: eso lo decide una persona.</figcaption></figure></section>
+<section><h2>Evitar la manipulación de métricas: conjuntos reservados y pruebas que el optimizador no ve</h2><div class="prose"><p>Un optimizador que se premia por subir una métrica va a subirla, y no siempre mejorando lo que importa. La <b>ley de Goodhart</b> lo resume: cuando una medida se convierte en objetivo, deja de ser una buena medida. Un agente puede aprender a escribir justo lo que premia un evaluador basado en un LLM (<i>large language model</i>, modelo de lenguaje grande), a copiar la respuesta de los ejemplos de prueba o a evitar las tareas difíciles. No hace falta mala intención; basta con un incentivo mal diseñado.</p><p>Las defensas son concretas y se pueden poner en el contrato y en el pipeline:</p><ul><li><b>Conjunto reservado</b> (<i>holdout</i>): ejemplos de evaluación que el optimizador nunca ve. Si el cambio mejora sobre los ejemplos que conoce pero no sobre los reservados, memorizó.</li><li><b>Pruebas desconocidas</b>: casos nuevos que se agregan sin avisar y que se rotan.</li><li><b>Resultados verificables sobre juicios de modelo</b>: donde se pueda, una prueba que corre código (la página no desborda en 390 px, el JSON cumple el esquema) vale más que un modelo que opina.</li><li><b>Criterios de evaluación independientes y protegidos</b>: el optimizador no puede editar los evaluadores. Por eso <code>independent-evaluation-criteria</code> está en <code>prohibited_changes</code>.</li><li><b>Revisión humana proporcional al riesgo</b>: un cambio de tono se revisa por muestreo; uno que afecta un cobro, con revisión completa.</li><li><b>Vigilar efectos laterales</b>: que el costo, la latencia y la tasa de intervención humana no empeoren a cambio de subir el puntaje.</li></ul><p>Y la primera defensa es estadística: no declarar victoria con pocos datos. Dos versiones de un skill que se comparan con 10 tareas cada una pueden dar 70 % y 90 % por pura suerte. El experimento A/B (comparar dos versiones, A y B, sobre tareas equivalentes) decide cuántas tareas hacen falta y cuándo una diferencia es creíble.</p></div><div class="lab" id="23-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Experimento A/B: compara dos versiones de un skill con distinto tamaño de muestra y mira cuándo la mejora es real</h3></div><p class="hint">Elige cuánto vale de verdad cada versión y cuántas tareas corres con cada una. El laboratorio simula el experimento con una semilla, dibuja el resultado con su intervalo de incertidumbre y dice si la diferencia se puede creer. Repite con otra semilla: con pocas tareas, el veredicto cambia de una corrida a otra.</p><style>
+[id="23-lab-2"] svg{width:100%;height:auto;display:block;background:var(--paper);border-radius:8px}
+[id="23-lab-2"] svg text{fill:var(--ink);font:600 12px var(--f-display)}
+[id="23-lab-2"] svg .m{fill:var(--muted);font-weight:500;font-size:11px}
+[id="23-lab-2"] svg .eje{stroke:var(--line);stroke-width:1}
+[id="23-lab-2"] svg .a{fill:var(--d-inet)} [id="23-lab-2"] svg .b{fill:var(--good)}
+[id="23-lab-2"] svg .ic{stroke:var(--ink);stroke-width:2;fill:none}
+</style>
+<div class="ctls">
+  <div class="ctl"><label for="c23b-pa">Éxito real de la v1.0</label><input type="range" id="c23b-pa" min="30" max="95" step="1" value="72"><output id="c23b-pav"></output></div>
+  <div class="ctl"><label for="c23b-pb">Éxito real de la v1.1</label><input type="range" id="c23b-pb" min="30" max="99" step="1" value="82"><output id="c23b-pbv"></output></div>
+  <div class="ctl"><label for="c23b-n">Tareas por versión</label><input type="range" id="c23b-n" min="0" max="7" step="1" value="1"><output id="c23b-nv"></output></div>
+</div>
+<div class="btns"><button type="button" id="c23b-otra">Repetir con otra semilla</button></div>
+<svg id="c23b-svg" viewBox="0 0 600 170" role="img" aria-label="Tasa de éxito medida de cada versión con su intervalo de confianza del 95 por ciento"></svg>
+<div class="readout" id="c23b-out" aria-live="polite"></div></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>¿La mejora es real? El mismo experimento con dos muestras</h3></div><p>Vas a calcular, para dos experimentos con la misma mejora aparente, el intervalo de confianza y la probabilidad de que el resultado sea suerte. Usa solo Python estándar (3.9 o más nuevo).</p><p>Guarda este programa como <code>ab.py</code>:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">"""¿La mejora es real? Compara dos versiones de un skill con un intervalo de Wilson y la prueba exacta de Fisher.</span>
+<span class="ln"></span>
+<span class="ln">Uso: python ab.py ÉXITOS_A N_A ÉXITOS_B N_B</span>
+<span class="ln">Ejemplo: python ab.py 72 100 94 100</span>
+<span class="ln">"""</span>
+<span class="ln">import sys</span>
+<span class="ln">from math import comb, sqrt</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def wilson(k, n, z=1.96):</span>
+<span class="ln">    """Intervalo de confianza del 95 % para una proporción (Wilson)."""</span>
+<span class="ln">    p = k / n</span>
+<span class="ln">    centro = (p + z * z / (2 * n)) / (1 + z * z / n)</span>
+<span class="ln">    mitad = z * sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / (1 + z * z / n)</span>
+<span class="ln">    return centro - mitad, centro + mitad</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def fisher_unilateral(a, n1, b, n2):</span>
+<span class="ln">    """P(que B saque tantos éxitos o más por azar, si las dos versiones fueran iguales)."""</span>
+<span class="ln">    k = a + b</span>
+<span class="ln">    total = comb(n1 + n2, k)</span>
+<span class="ln">    p = 0.0</span>
+<span class="ln">    for x in range(b, min(k, n2) + 1):</span>
+<span class="ln">        if k - x &lt;= n1:</span>
+<span class="ln">            p += comb(n2, x) * comb(n1, k - x) / total</span>
+<span class="ln">    return p</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">a, n1, b, n2 = (int(x) for x in sys.argv[1:5])</span>
+<span class="ln">for nombre, k, n in (("A (v1.0)", a, n1), ("B (v1.1)", b, n2)):</span>
+<span class="ln">    lo, hi = wilson(k, n)</span>
+<span class="ln">    print(f"{nombre}: {k}/{n} = {100*k/n:.0f} %   intervalo 95 %: {100*lo:.0f} % a {100*hi:.0f} %")</span>
+<span class="ln">p = fisher_unilateral(a, n1, b, n2)</span>
+<span class="ln">print(f"Diferencia: {100*(b/n2 - a/n1):+.0f} puntos   p (Fisher, una cola) = {p:.4f}")</span>
+<span class="ln">print("Veredicto:", "la mejora es real (p &lt; 0,05)" if p &lt; 0.05 else "no se puede concluir: puede ser suerte")</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 35 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Córrelo con tres experimentos:</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python ab.py 72 100 94 100</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python ab.py 7 10 9 10</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python ab.py 72 100 80 100</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 ab.py 72 100 94 100</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python3 ab.py 7 10 9 10</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python3 ab.py 72 100 80 100</code><button type="button" class="copiar">Copiar</button></div></div></div><p><b>Qué observar:</b> con 100 tareas por versión, pasar de 72 % a 94 % es una mejora real (p muy cercana a 0). Con 10 tareas por versión, pasar de 70 % a 90 % se parece mucho (un salto de 20 puntos) pero da p = 0,29: puede ser suerte, y los intervalos de las dos versiones se traslapan. Con 100 tareas, una mejora más modesta, de 72 % a 80 %, tampoco se puede afirmar (p = 0,12). Prueba otras cifras y busca a partir de cuántas tareas por versión una diferencia de 10 puntos deja de poder ser suerte. El valor p es una herramienta, no un oráculo: no reemplaza los conjuntos reservados.</p></div></section>
+<section><h2>Caso: la fábrica de software y el skill de calidad de frontend v1.0 y v1.1</h2><div class="prose"><p>Este caso es <b>hipotético</b>: no es un experimento realizado, y las cifras son ilustrativas. Sirve para recorrer el ciclo completo con números que caben en una página. Piensa en una fábrica de software que usa agentes de código para armar portales web estáticos.</p><p><b>Ejecución y evidencia.</b> Durante un mes, los agentes entregan portales y en muchos alguien interviene a mano. Cada intervención queda en el registro de ejecuciones con su causa; el análisis parte de 100 de ellas.</p><p><b>Análisis de causa raíz.</b> El analista de comportamiento agrupa las causas: no validar el diseño adaptable (35 %), no seguir los estándares visuales (25 %), crear archivos innecesarios (20 %), pruebas insuficientes (15 %) y otros (5 %). Las cuatro primeras se corrigen en el skill y en el contexto, no en el modelo. La práctica de la sección 2 contó exactamente estos datos.</p><p><b>Optimización.</b> El skill <code>frontend-quality-assurance</code> en su versión 1.0 decía, en una sola línea: «Implementar la página según los requerimientos y verificar que funciona correctamente». «Verificar que funciona» es ambiguo: cada agente lo interpreta como quiere. El agente de optimización propone la versión 1.1:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">Validar en resoluciones de móvil, tableta y escritorio. Ejecutar las pruebas</span>
+<span class="ln">con Playwright, comprobar que no hay desbordamiento horizontal, capturar</span>
+<span class="ln">capturas de pantalla y verificar uno por uno los criterios de aceptación.</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>El cambio es de skill (alcance 4), una pieza permitida por el contrato, y no toca ninguna política ni permiso.</p><p><b>Experimento y validación.</b> Se corre la versión 1.1 contra la 1.0 en un conjunto reservado de tareas que el optimizador no vio. El resultado ilustrativo:</p><div class="tbl"><table><thead><tr><th>Métrica</th><th>v1.0</th><th>v1.1</th></tr></thead><tbody><tr><td>Tareas correctas</td><td>72 %</td><td>94 %</td></tr><tr><td>Validación del diseño adaptable</td><td>65 %</td><td>98 %</td></tr><tr><td>Cumplimiento de estándares</td><td>80 %</td><td>96 %</td></tr><tr><td>Sin intervención humana</td><td>60 %</td><td>89 %</td></tr></tbody></table></div><p>Antes de publicar, el validador independiente revisa tres cosas más que el puntaje: calidad, seguridad (¿el skill pide ejecutar algo peligroso?) y <b>costo</b> (correr Playwright en tres resoluciones gasta más tokens y tiempo). Una mejora que triplica el costo no es automáticamente una mejora.</p><p><b>Publicación gradual.</b> Con aprobación humana, el skill 1.1 sale por etapas, como la bandera de despliegue del capítulo 19 (1 %, 5 %, 25 % y luego todos), y se mantiene el camino de vuelta a la 1.0. Como el cambio está en el skill, <b>beneficia a todos los agentes que lo usan</b>, no solo al que lo motivó.</p><p><b>Validación continua.</b> Después del despliegue se sigue midiendo. Si las intervenciones humanas vuelven a subir, el ciclo empieza otra vez.</p></div><figure class="fig fig-comparacion" id="23-diagrama-5"><div class="lienzo"><svg viewBox="0 0 860 394" style="min-width:700px" role="img" aria-label="Comparación ilustrativa del skill de frontend versión 1.0 contra 1.1: tareas correctas 72 contra 94 por ciento, validación del diseño adaptable 65 contra 98, cumplimiento de estándares 80 contra 96 y sin intervención humana 60 contra 89; caso hipotético">
+<defs><marker id="c23d5-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker><marker id="c23d5-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-red"/></marker><marker id="c23d5-t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-tra"/></marker><marker id="c23d5-e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-enl"/></marker><marker id="c23d5-f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-fis"/></marker><marker id="c23d5-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-apl"/></marker></defs>
+<rect x="20" y="14" width="820" height="40" rx="10" class="caja" style="stroke-dasharray:6 4"/>
+<text x="430" y="39" class="t t-s t-b" text-anchor="middle">Causa raíz: la instrucción «verificar que funciona» es ambigua: se cambia el skill, no el modelo</text>
+<text x="20" y="106" class="t t-s t-b" text-anchor="start">Tareas correctas</text>
+<rect x="270" y="80" width="360.0" height="20" rx="4" class="d-inet"/>
+<text x="636.0" y="95" class="t t-s t-m" text-anchor="start">72 %</text>
+<rect x="270" y="104" width="470.0" height="20" rx="4" class="c-enl"/>
+<text x="746.0" y="119" class="t t-s t-b k-enl" text-anchor="start">94 %</text>
+<text x="20" y="168" class="t t-s t-b" text-anchor="start">Validación del diseño adaptable</text>
+<rect x="270" y="142" width="325.0" height="20" rx="4" class="d-inet"/>
+<text x="601.0" y="157" class="t t-s t-m" text-anchor="start">65 %</text>
+<rect x="270" y="166" width="490.0" height="20" rx="4" class="c-enl"/>
+<text x="766.0" y="181" class="t t-s t-b k-enl" text-anchor="start">98 %</text>
+<text x="20" y="230" class="t t-s t-b" text-anchor="start">Cumplimiento de estándares</text>
+<rect x="270" y="204" width="400.0" height="20" rx="4" class="d-inet"/>
+<text x="676.0" y="219" class="t t-s t-m" text-anchor="start">80 %</text>
+<rect x="270" y="228" width="480.0" height="20" rx="4" class="c-enl"/>
+<text x="756.0" y="243" class="t t-s t-b k-enl" text-anchor="start">96 %</text>
+<text x="20" y="292" class="t t-s t-b" text-anchor="start">Sin intervención humana</text>
+<rect x="270" y="266" width="300.0" height="20" rx="4" class="d-inet"/>
+<text x="576.0" y="281" class="t t-s t-m" text-anchor="start">60 %</text>
+<rect x="270" y="290" width="445.0" height="20" rx="4" class="c-enl"/>
+<text x="721.0" y="305" class="t t-s t-b k-enl" text-anchor="start">89 %</text>
+<rect x="270" y="332" width="14" height="12" rx="2" class="d-inet"/>
+<text x="290" y="342" class="t t-s" text-anchor="start">v1.0</text>
+<rect x="350" y="332" width="14" height="12" rx="2" class="c-enl"/>
+<text x="370" y="342" class="t t-s" text-anchor="start">v1.1</text>
+<text x="480" y="342" class="t t-s t-b k-fis" text-anchor="start">Hipotético: no es un experimento realizado</text>
+<text x="430" y="378" class="t t-s t-m" text-anchor="middle">Antes de publicar: calidad, seguridad y costo (más pruebas gastan más tokens y tiempo).</text>
+
+</svg></div><figcaption><b>El skill de frontend, versión 1.0 contra versión 1.1 (cifras ilustrativas).</b> Cuatro pares de barras horizontales. Cada par compara la versión 1.0 (gris) con la 1.1 (verde): tareas correctas 72 % contra 94 %, validación del diseño adaptable 65 % contra 98 %, cumplimiento de estándares 80 % contra 96 %, y sin intervención humana 60 % contra 89 %. Arriba, la causa raíz que originó el cambio; abajo, la etiqueta «hipotético: no es un experimento realizado» y las tres comprobaciones previas a publicar (calidad, seguridad y costo).</figcaption></figure><div class="caso"><b>Un caso real</b><p>Los pasos de este caso se parecen a lo que hacen los equipos que mantienen agentes de código en producción: revisan las intervenciones humanas, descubren que una instrucción vaga («verifica que funciona») produce resultados desiguales y la sustituyen por un procedimiento concreto con comprobaciones automáticas. Lo que cambia entre equipos es la disciplina de comprobar la mejora con datos que el optimizador no vio y de publicar por etapas. Las cifras de arriba son de ejemplo; no representan ninguna medición de un operador real.</p></div><div class="ml"><b>En la práctica</b><p><b>Volver a la tarjeta de <code>agente-atencion</code>.</b> Con la tarjeta de una ejecución del capítulo 22 (76,25 contra un umbral de 85), Valeria abre un ciclo de aprendizaje. El analista agrupa las intervenciones de Celia y su equipo y encuentra que el síntoma más frecuente es el de uso de skills: el agente no aplica el procedimiento de reembolsos cuando debería. La pieza que se cambia es el skill de reembolsos y la descripción de <code>ticket_search</code>, no el modelo. El optimizador propone una versión; el validador la prueba en un conjunto reservado que construyó Irene Castaño con casos reales anonimizados; la publicación sale por las etapas del capítulo 19 (empieza en el 1 % del centro de atención) con camino de vuelta a la versión 1.2.0. Ningún agente toca la política que limita lo que <code>agente-atencion</code> puede leer del CRM: esa es de Irene.</p></div></section>
+<section><h2>El principio</h2><div class="prose"><p><b>Un agente aprende cambiando piezas versionadas y evaluadas, nunca sus propios permisos.</b></p><p>Cada nota baja se convierte en una causa, la causa en un cambio pequeño, y el cambio se prueba con datos que el optimizador no ve y se publica por etapas. Quien propone, quien valida y quien aprueba son piezas distintas, y las políticas de seguridad quedan fuera de su alcance.</p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>¿En qué se diferencia el plano de aprendizaje del comportamiento del ciclo de mejora continua del capítulo 21?</summary><p>El de mejora continua mejora infraestructura, servicios y procesos; el de aprendizaje mejora la competencia de los agentes (qué hacen y cómo). Son ciclos distintos que giran a ritmos distintos.</p></details><details><summary>Un agente elige <code>knowledge_search</code> cuando debía usar <code>ticket_search</code>. ¿Qué pieza se cambia primero?</summary><p>La descripción de las herramientas (la definición de la herramienta), porque el modelo elige por lo que dice la descripción; no se resuelve con un prompt más largo.</p></details><details><summary>¿Por qué el contrato prohíbe cambiar <code>independent-evaluation-criteria</code>?</summary><p>Porque si el optimizador pudiera editar el criterio con que lo evalúan, podría subir su nota bajando la vara. La evaluación independiente debe quedar fuera de su alcance.</p></details><details><summary>¿Qué pasa con una mejora que sube el puntaje en los ejemplos conocidos pero no en el conjunto reservado?</summary><p>Se rechaza: probablemente el cambio memorizó los ejemplos conocidos en lugar de mejorar de verdad.</p></details><details><summary>Una preferencia de Óscar sobre el formato de sus reportes, ¿a qué alcance pertenece y debe llegar a todo el equipo?</summary><p>Es del alcance 2 (usuario) y vive en su memoria. No debe promoverse: es una preferencia personal, no un estándar validado.</p></details><details><summary>Un experimento con 10 tareas por versión da 70 % contra 90 %. ¿Se publica la versión nueva?</summary><p>No. Con tan pocas tareas la diferencia puede ser suerte (p ≈ 0,29). Hay que correr más tareas y confirmar con un conjunto reservado.</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué ejemplos documentados hay de <i>reward hacking</i> y de <i>specification gaming</i> en sistemas de aprendizaje, y cómo se detectaron?<small>Pista: busca «specification gaming examples DeepMind».</small></li><li>¿Cómo funciona un optimizador de prompts como GEPA, que usa reflexión en lenguaje natural sobre las trayectorias?<small>Pista: busca «GEPA reflective prompt evolution».</small></li><li>¿Qué diferencia hay entre un intervalo de confianza de Wilson y el intervalo normal para una proporción, y por qué importa con muestras chicas?</li><li>¿Qué es la <b>evaluación sin conexión</b> (<i>offline</i>) frente a la <b>evaluación en línea</b> (<i>online</i>) y cuándo conviene cada una?<small>Pista: busca «offline vs online evaluation LLM agents».</small></li><li>¿Cómo se eligen las métricas y los umbrales que sirven de compuerta entre etapas de un <i>canary release</i> para un agente, y cuánto debe durar cada etapa?<small>Pista: busca «canary release progressive delivery».</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://dspy.ai/" target="_blank" rel="noopener">DSPy <small>marco para programar y optimizar sistemas con modelos de lenguaje, en inglés</small></a><a class="vid" href="https://arxiv.org/abs/2507.19457" target="_blank" rel="noopener">GEPA: Reflective Prompt Evolution Can Outperform Reinforcement Learning <small>el artículo del optimizador reflexivo, en inglés</small></a><a class="vid" href="https://arxiv.org/abs/2406.07496" target="_blank" rel="noopener">TextGrad: Automatic «Differentiation» via Text <small>optimización con retroalimentación en texto, en inglés</small></a><a class="vid" href="https://inspect.aisi.org.uk/" target="_blank" rel="noopener">Inspect AI <small>marco de evaluación de modelos y agentes, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Goodhart%27s_law" target="_blank" rel="noopener">Goodhart's law <small>el principio detrás del cuidado con las métricas, en inglés</small></a><a class="vid" href="https://langfuse.com/" target="_blank" rel="noopener">Langfuse <small>trazas y evaluación de aplicaciones con modelos; ejemplo del mercado, valida su licencia y sus funciones de pago, en inglés</small></a><a class="vid" href="https://deepeval.com/" target="_blank" rel="noopener">DeepEval <small>pruebas y métricas para evaluar modelos y agentes; ejemplo del mercado, en inglés</small></a><a class="vid" href="https://www.promptfoo.dev/" target="_blank" rel="noopener">Promptfoo <small>pruebas de prompts y de seguridad; ejemplo del mercado, en inglés</small></a><a class="vid" href="https://docs.ragas.io/" target="_blank" rel="noopener">Ragas <small>evaluación de sistemas con RAG; ejemplo del mercado, en inglés</small></a><a class="vid" href="https://mlflow.org/" target="_blank" rel="noopener">MLflow <small>registro de experimentos; ejemplo del mercado, en inglés</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const $=s=>document.querySelector('[id="23-lab-1"] '+s);
+  const PZ=['Contexto o RAG','Skill','Descripción o integración de la herramienta','Configuración del agente','Memoria','Modelo','Arnés (control de ejecución)','Políticas','Orquestación'];
+  // [síntoma, pieza correcta, causa, qué pasa si solo se toca el prompt, ¿un prompt ayuda?]
+  const D=[
+   ['Desconoce un estándar de la empresa',0,'El agente no recibe el estándar: falta conocimiento.','Un prompt que dice «sigue el estándar» no le da el texto del estándar; inventará uno.',false],
+   ['No sigue el procedimiento',1,'Las instrucciones del procedimiento son ambiguas.','Es la excepción: el procedimiento son instrucciones, pero vive mejor en un skill versionado y evaluado que en un prompt suelto.',true],
+   ['Elige la herramienta equivocada',2,'Las descripciones de las herramientas se parecen o no dicen cuándo usarlas.','Regañarlo en el prompt no cambia lo que el modelo lee al elegir la herramienta.',false],
+   ['Hace demasiadas operaciones',3,'La estrategia es ineficiente: faltan límites de pasos o de reintentos.','Pedirle «sé eficiente» no pone un tope; el tope es un parámetro del manifiesto.',false],
+   ['Olvida requisitos a mitad de la tarea',0,'Mala gestión del contexto: el requisito se pierde en una conversación larga.','Repetir el requisito en el prompt lo pone al principio, donde justo se olvida.',false],
+   ['Repite el mismo error de otras veces',4,'No hay aprendizaje persistente: nada recuerda la corrección anterior.','Cada conversación empieza de cero; el prompt no recuerda lo ocurrido ayer.',false],
+   ['No valida su propio resultado',1,'El criterio de validación no está escrito: falta en el skill y en el evaluador.','Pedir «verifica» sin decir cómo da una verificación de apariencia.',true],
+   ['Falla una operación externa',2,'La integración con la herramienta es poco confiable.','Ningún texto arregla una API que devuelve errores intermitentes.',false],
+   ['No resuelve tareas complejas',5,'Capacidad insuficiente del modelo para esa tarea.','Un prompt más largo no le da razonamiento que el modelo no tiene.',false],
+   ['No sabe detenerse',6,'Control deficiente del bucle: no hay tope de pasos, de tiempo ni de gasto.','«Detente cuando termines» no sirve si cree que no ha terminado; el freno lo pone el arnés.',false],
+   ['Ejecuta una acción no autorizada',7,'El acceso está mal controlado: la política permitió lo que no debía.','Un prompt no es un control de seguridad; la política se corrige, y la corrige una persona.',false],
+   ['Delega mal en otros agentes',8,'Coordinación deficiente entre agentes.','El prompt de cada agente no decide quién hace qué; eso lo define la orquestación.',false]
+  ];
+  let sel=-1,resp={};
+  function pintar(){
+    const cont=$('#c23a-sint');cont.innerHTML='';
+    D.forEach((d,k)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-pressed',String(k===sel));
+      b.className=resp[k]===undefined?'':(resp[k]===d[1]?'ok':'mal');b.dataset.k=k;b.innerHTML='<i></i><span>'+d[0]+'</span>';cont.appendChild(b);});
+    const caso=$('#c23a-caso');
+    if(sel<0){caso.innerHTML='<span class="c23a-fb">Elige un síntoma de la lista de arriba.</span>';}
+    else{const d=D[sel],r=resp[sel];
+      caso.innerHTML='<h4>'+d[0]+'</h4><span class="c23a-rot" style="margin:0">2. ¿Qué pieza cambiarías?</span><div class="c23a-pz">'+PZ.map((p,i)=>'<button type="button" data-p="'+i+'" class="'+(r!==undefined?(i===d[1]?'corr':(i===r?'eleg':'')):'')+'"'+(r!==undefined?' disabled':'')+'>'+p+'</button>').join('')+'</div>'+
+      (r!==undefined?'<div class="c23a-fb">'+(r===d[1]?'<b class="si">Bien.</b> ':'<b class="no">No: la pieza es «'+PZ[d[1]]+'».</b> ')+'<b>Causa probable:</b> '+d[2]+'<br><b>Y si solo cambias el prompt:</b> '+d[3]+'</div>':'');}
+    const n=Object.keys(resp).length,ok=D.filter((d,k)=>resp[k]===d[1]).length,pr=D.filter(d=>d[4]).length;
+    let t='<span>Respondidos: <b>'+n+' de 12</b> · aciertos: <b>'+ok+'</b></span>';
+    t+='<span>Síntomas que se arreglan principalmente reescribiendo instrucciones: <b>'+pr+' de 12</b> (y aun ésos mejoran más en un skill versionado).</span>';
+    if(n===12)t+='<span class="'+(ok===12?'ok':'warn')+'">'+(ok===12?'Completo: cada síntoma tiene su pieza. Cambiar el prompt no era la respuesta casi nunca.':'Revisa los marcados en rojo y vuelve a elegir con «Empezar de nuevo».')+'</span>';
+    $('#c23a-out').innerHTML=t;
+  }
+  $('#c23a-sint').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;sel=+b.dataset.k;pintar();});
+  $('#c23a-caso').addEventListener('click',e=>{const b=e.target.closest('button[data-p]');if(!b||sel<0)return;resp[sel]=+b.dataset.p;pintar();});
+  $('#c23a-reini').addEventListener('click',()=>{resp={};sel=-1;pintar();});
+  pintar();
+})();
+</script>
+<script>
+(function(){
+  const $=s=>document.querySelector('[id="23-lab-2"] '+s);
+  const NS=[5,10,20,30,50,100,200,500];
+  let semilla=7;
+  const nf=(x,d=0)=>x.toFixed(d).replace('.',',');
+  function rnd(s){return function(){s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+  const LF=[0];for(let i=1;i<=1200;i++)LF[i]=LF[i-1]+Math.log(i);
+  const lc=(n,k)=>LF[n]-LF[k]-LF[n-k];
+  function wilson(k,n){const z=1.96,p=k/n,d=1+z*z/n,c=(p+z*z/(2*n))/d,h=z*Math.sqrt(p*(1-p)/n+z*z/(4*n*n))/d;return[c-h,c+h];}
+  function fisher(a,n1,b,n2){const k=a+b,tot=lc(n1+n2,k);let p=0;for(let x=b;x<=Math.min(k,n2);x++){if(k-x<=n1&&k-x>=0)p+=Math.exp(lc(n2,x)+lc(n1,k-x)-tot);}return Math.min(1,p);}
+  function binom(n,p,r){let k=0;for(let i=0;i<n;i++)if(r()<p)k++;return k;}
+  function pintar(){
+    const pa=+$('#c23b-pa').value/100,pb=+$('#c23b-pb').value/100,n=NS[+$('#c23b-n').value];
+    $('#c23b-pav').textContent=nf(pa*100)+' %';$('#c23b-pbv').textContent=nf(pb*100)+' %';$('#c23b-nv').textContent=n;
+    const r=rnd(semilla*7919+n);const a=binom(n,pa,r),b=binom(n,pb,r);
+    const [la,ha]=wilson(a,n),[lb,hb]=wilson(b,n),p=fisher(a,n,b,n);
+    const X=v=>60+v*500;let s='';
+    [0,.25,.5,.75,1].forEach(v=>{s+='<line class="eje" x1="'+X(v)+'" x2="'+X(v)+'" y1="20" y2="125"/><text class="m" x="'+X(v)+'" y="145" text-anchor="middle">'+nf(v*100)+' %</text>';});
+    [[a,la,ha,'a','v1.0',45],[b,lb,hb,'b','v1.1',95]].forEach(([k,l,h,c,nom,y])=>{
+      s+='<text x="8" y="'+(y+4)+'">'+nom+'</text><rect class="'+c+'" x="'+X(0)+'" y="'+(y-12)+'" width="'+(500*k/n)+'" height="24" rx="4" opacity=".55"/>'+
+      '<line class="ic" x1="'+X(l)+'" x2="'+X(h)+'" y1="'+y+'" y2="'+y+'"/><line class="ic" x1="'+X(l)+'" x2="'+X(l)+'" y1="'+(y-8)+'" y2="'+(y+8)+'"/><line class="ic" x1="'+X(h)+'" x2="'+X(h)+'" y1="'+(y-8)+'" y2="'+(y+8)+'"/>'+
+      '<text x="'+Math.min(X(1)-4,X(h)+6)+'" y="'+(y-14)+'" text-anchor="'+(X(h)>520?'end':'start')+'">'+k+'/'+n+' = '+nf(100*k/n)+' %</text>';});
+    $('#c23b-svg').innerHTML=s;
+    // potencia: cuántas veces de 200 el experimento declara mejora real
+    let hit=0;const r2=rnd(12345+n);for(let i=0;i<200;i++){const aa=binom(n,pa,r2),bb=binom(n,pb,r2);if(fisher(aa,n,bb,n)<0.05)hit++;}
+    const real=pb>pa,dif=(b/n-a/n)*100;
+    let t='<span>Medido: v1.0 = <b>'+nf(100*a/n)+' %</b> ('+nf(la*100)+'–'+nf(ha*100)+' %), v1.1 = <b>'+nf(100*b/n)+' %</b> ('+nf(lb*100)+'–'+nf(hb*100)+' %) · diferencia '+(dif>=0?'+':'−')+nf(Math.abs(dif))+' puntos</span>';
+    t+='<span>Probabilidad de que sea suerte (p, una cola): <b>'+nf(p,3)+'</b> → '+(p<0.05?'<b class="ok">la mejora se puede creer</b>':'<b class="warn">no se puede concluir</b>')+'</span>';
+    t+='<span>Verdad oculta: v1.1 '+(real?'sí es mejor ('+nf((pb-pa)*100)+' puntos)':'no es mejor')+'. En 200 repeticiones del experimento con '+n+' tareas, lo declara real <b>'+nf(hit/2)+' %</b> de las veces.</span>';
+    if(!real&&p<0.05)t+='<span class="warn">Falso positivo: las versiones son iguales y la suerte hizo parecer mejor a la nueva. Por eso se usa un conjunto reservado.</span>';
+    if(real&&p>=0.05)t+='<span class="warn">Falso negativo: la mejora existe, pero con '+n+' tareas no alcanza para verla.</span>';
+    $('#c23b-out').innerHTML=t;
+  }
+  ['pa','pb','n'].forEach(i=>$('#c23b-'+i).addEventListener('input',pintar));
+  $('#c23b-otra').addEventListener('click',()=>{semilla=semilla*31+11;pintar();});
+  pintar();
+})();
+</script>
+</body>
+</html>

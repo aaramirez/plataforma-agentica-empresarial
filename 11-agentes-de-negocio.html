@@ -1,0 +1,546 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Agentes de negocio · Plataforma agéntica empresarial · Plataforma agéntica empresarial</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="La plataforma interna que lleva la IA a todos los empleados con seguridad: identidad, puerta a los modelos, credenciales por persona, skills, herramientas y agentes como código, administración con agentes de autonomía gobernada, recuperación independiente, observabilidad, FinOps y el ciclo que evalúa y mejora el comportamiento de cada agente.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="agentes-de-negocio">
+<header class="topbar"><a class="brand" href="index.html">Plataforma <b>agéntica</b> empresarial</a><span class="eyebrow">Curso visual e interactivo · Datos e inteligencia artificial</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 11 DE 25</span><h1>Agentes de negocio: composición, manifiesto y asignación por rol</h1><p class="lede">Un agente no es una conversación guardada: es una receta con dueño. Dice qué modelo usa, qué skills trae, qué herramientas puede pedir, cuánto puede gastar y a quién se le entrega. Este capítulo escribe esa receta, la valida contra los registros y la asigna a los empleados de la empresa ficticia.</p><p class="descargas"><a href="11-agentes-de-negocio.md" download>Descargar en Markdown (.md)</a><a href="curso-completo.md" download>El curso completo (.md)</a></p></header>
+<section><h2>Agentes de negocio frente a agentes administrativos</h2><div class="prose"><p>Hasta aquí la plataforma de la empresa ficticia tiene piezas sueltas: una puerta a los modelos (capítulo 5), skills firmados (capítulo 9) y una puerta de herramientas que decide llamada por llamada (capítulo 10). Falta lo que las junta para que Celia Bastidas, supervisora del centro de atención, abra LibreChat y encuentre algo que ya sabe atender un reclamo. Ese algo es un <b>agente</b> (<i>agent</i>): un modelo de lenguaje que, dentro de un ciclo, decide qué herramienta pedir, lee el resultado y sigue hasta terminar la tarea o toparse con un límite.</p></div><div class="analogia"><b>Imagínalo así</b><p>Piensa en el puesto de «cajero» de un banco. El puesto no es la persona: es una descripción que dice qué ventanilla ocupa, qué operaciones puede hacer, hasta qué monto sin pedir firma y a quién reporta. Quien se sienta ahí cambia, el puesto sigue. Un agente de la plataforma es ese puesto escrito: cualquiera que reciba el agente recibe también todo lo que el puesto permite y todo lo que prohíbe.</p></div><div class="prose"><p>La plataforma distingue dos familias, y no se mezclan. Los <b>agentes de negocio</b> (<i>business agents</i>) trabajan para un empleado: atienden reclamos, resumen órdenes de trabajo, concilian facturas, escriben código. Los <b>agentes administrativos</b> (<i>management agents</i>) trabajan para la plataforma: publican skills, vigilan costos, rotan credenciales. Los primeros se explican en este capítulo; los segundos, con su identidad de servicio y su puerta separada, en el capítulo 13.</p></div><figure class="fig fig-comparacion" id="11-diagrama-1"><div class="lienzo"><svg viewBox="0 0 760 450" style="min-width:700px" role="img" aria-label="Comparación entre agentes de negocio y agentes administrativos en siete filas: para quién trabajan, identidad, puerta MCP, herramientas, dueño, quién confirma y ejemplo. Los de negocio trabajan para un empleado con su identidad y pasan por la puerta de negocio; los administrativos trabajan para la plataforma con identidad de servicio propia y pasan por la puerta de administración">
+
+<text x="14" y="24" class="t t-xs t-b t-m">DOS FAMILIAS DE AGENTES, DOS MUNDOS SEPARADOS</text>
+<rect x="154" y="36" width="290" height="36" rx="8" class="d-casa"/>
+<text x="299.0" y="58.0" class="t t-b k-casa" text-anchor="middle">Agente de negocio</text>
+<rect x="454" y="36" width="290" height="36" rx="8" class="d-oper"/>
+<text x="599.0" y="58.0" class="t t-b k-oper" text-anchor="middle">Agente administrativo</text>
+<rect x="14" y="82" width="130" height="44" rx="8" class="caja"/>
+<text x="79.0" y="108.0" class="t t-s t-b" text-anchor="middle">Para quién trabaja</text>
+<rect x="154" y="82" width="290" height="44" rx="8" class="caja"/>
+<text x="299.0" y="100.0" class="t t-s" text-anchor="middle">Un empleado o un área</text>
+<text x="299.0" y="116.0" class="t t-s" text-anchor="middle">genera valor en su trabajo</text>
+<rect x="454" y="82" width="290" height="44" rx="8" class="caja"/>
+<text x="599.0" y="100.0" class="t t-s" text-anchor="middle">La propia plataforma</text>
+<text x="599.0" y="116.0" class="t t-s" text-anchor="middle">la administra y la cuida</text>
+<rect x="14" y="131" width="130" height="44" rx="8" class="caja"/>
+<text x="79.0" y="157.0" class="t t-s t-b" text-anchor="middle">Identidad</text>
+<rect x="154" y="131" width="290" height="44" rx="8" class="caja"/>
+<text x="299.0" y="149.0" class="t t-s" text-anchor="middle">La del empleado que lo usa</text>
+<text x="299.0" y="165.0" class="t t-s" text-anchor="middle">(token de identidad, capítulo 4)</text>
+<rect x="454" y="131" width="290" height="44" rx="8" class="caja"/>
+<text x="599.0" y="149.0" class="t t-s" text-anchor="middle">Identidad de servicio propia,</text>
+<text x="599.0" y="165.0" class="t t-s" text-anchor="middle">una por agente</text>
+<rect x="14" y="180" width="130" height="44" rx="8" class="caja"/>
+<text x="79.0" y="206.0" class="t t-s t-b" text-anchor="middle">Puerta</text>
+<rect x="154" y="180" width="290" height="44" rx="8" class="caja"/>
+<text x="299.0" y="198.0" class="t t-s" text-anchor="middle">Puerta MCP de negocio</text>
+<text x="299.0" y="214.0" class="t t-s" text-anchor="middle">mcp.empresa.ejemplo</text>
+<rect x="454" y="180" width="290" height="44" rx="8" class="caja"/>
+<text x="599.0" y="198.0" class="t t-s" text-anchor="middle">Puerta MCP de administración</text>
+<text x="599.0" y="214.0" class="t t-s" text-anchor="middle">admin-mcp.empresa.ejemplo</text>
+<rect x="14" y="229" width="130" height="44" rx="8" class="caja"/>
+<text x="79.0" y="255.0" class="t t-s t-b" text-anchor="middle">Herramientas</text>
+<rect x="154" y="229" width="290" height="44" rx="8" class="caja"/>
+<text x="299.0" y="247.0" class="t t-s" text-anchor="middle">tickets, datos de clientes,</text>
+<text x="299.0" y="263.0" class="t t-s" text-anchor="middle">facturación, documentos, conocimiento</text>
+<rect x="454" y="229" width="290" height="44" rx="8" class="caja"/>
+<text x="599.0" y="247.0" class="t t-s" text-anchor="middle">skills, agentes, usuarios, modelos,</text>
+<text x="599.0" y="263.0" class="t t-s" text-anchor="middle">presupuestos, servicios</text>
+<rect x="14" y="278" width="130" height="44" rx="8" class="caja"/>
+<text x="79.0" y="304.0" class="t t-s t-b" text-anchor="middle">Dueño humano</text>
+<rect x="154" y="278" width="290" height="44" rx="8" class="caja"/>
+<text x="299.0" y="296.0" class="t t-s" text-anchor="middle">Dueño del agente en el área</text>
+<text x="299.0" y="312.0" class="t t-s" text-anchor="middle">(capítulo 25)</text>
+<rect x="454" y="278" width="290" height="44" rx="8" class="caja"/>
+<text x="599.0" y="296.0" class="t t-s" text-anchor="middle">Un integrante del equipo</text>
+<text x="599.0" y="312.0" class="t t-s" text-anchor="middle">de plataforma</text>
+<rect x="14" y="327" width="130" height="44" rx="8" class="caja"/>
+<text x="79.0" y="353.0" class="t t-s t-b" text-anchor="middle">Quién confirma</text>
+<rect x="154" y="327" width="290" height="44" rx="8" class="caja"/>
+<text x="299.0" y="345.0" class="t t-s" text-anchor="middle">La persona que lo usa</text>
+<text x="299.0" y="361.0" class="t t-s" text-anchor="middle">confirma las escrituras</text>
+<rect x="454" y="327" width="290" height="44" rx="8" class="caja"/>
+<text x="599.0" y="345.0" class="t t-s" text-anchor="middle">Un aprobador humano distinto</text>
+<text x="599.0" y="361.0" class="t t-s" text-anchor="middle">del que propone (capítulo 15)</text>
+<rect x="14" y="376" width="130" height="44" rx="8" class="caja"/>
+<text x="79.0" y="402.0" class="t t-s t-b" text-anchor="middle">Ejemplo</text>
+<rect x="154" y="376" width="290" height="44" rx="8" class="caja"/>
+<text x="299.0" y="394.0" class="t t-s" text-anchor="middle">agente-atencion 1.2.0</text>
+<text x="299.0" y="410.0" class="t t-s" text-anchor="middle">para grp-atencion</text>
+<rect x="454" y="376" width="290" height="44" rx="8" class="caja"/>
+<text x="599.0" y="394.0" class="t t-s" text-anchor="middle">finops-manager</text>
+<text x="599.0" y="410.0" class="t t-s" text-anchor="middle">el primero que se crea</text>
+<text x="380" y="437" class="t t-s t-m" text-anchor="middle">Misma plataforma, pero lo que uno puede hacer nunca se hereda al otro.</text>
+</svg></div><figcaption><b>Dos familias de agentes, dos mundos separados.</b> Las dos columnas comparan, fila por fila, para quién trabaja cada agente, con qué identidad, por qué puerta (las puertas MCP, de <i>Model Context Protocol</i>, son las que reciben las llamadas a herramientas; capítulo 10), qué herramientas ve, quién es su dueño humano y quién confirma. El agente de negocio actúa con la identidad de la persona que lo usa; el administrativo, con una identidad de servicio propia. Lo que uno puede hacer nunca se hereda al otro.</figcaption></figure><div class="prose"><p>La diferencia de fondo es de quién es la autoridad. Un agente de negocio nunca tiene más poder que la persona que lo usa: si Óscar no puede abrir la ficha de contacto de un cliente en el CRM (<i>customer relationship management</i>, el sistema donde se guardan los datos de los clientes), su agente tampoco. Un agente administrativo, en cambio, tiene permisos propios, porque no actúa en nombre de nadie, y por eso mismo sus permisos son mínimos y están separados. Mezclarlos, por ejemplo con un agente de atención que también pueda reiniciar servicios «por si acaso», es la forma más rápida de convertir un error de redacción en un incidente.</p></div></section>
+<section><h2>El manifiesto de un agente: modelo, skills, herramientas, permisos, disparadores y límites</h2><div class="prose"><p>El <b>manifiesto</b> (<i>manifest</i>) es el archivo que declara el agente. Vive en el repositorio de la plataforma, junto a los demás artefactos de negocio (<code>business/agents/</code>, capítulo 8), y el registro de agentes lo publica con versión, como cualquier otra capacidad. Es un <b>formato corporativo propuesto, no un estándar</b>: cada herramienta del mercado tiene su propio formato de agente, y la plataforma traduce el manifiesto a cada una. Este es el de <code>agente-atencion</code>, versión <code>1.2.0</code>:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">agent:</span>
+<span class="ln">  id: agente-atencion</span>
+<span class="ln">  version: 1.2.0</span>
+<span class="ln">  type: business</span>
+<span class="ln">  owner: cbastidas</span>
+<span class="ln">  channel: librechat</span>
+<span class="ln">  assigned_to: [grp-atencion]</span>
+<span class="ln">  model: enterprise-fast</span>
+<span class="ln">  skills: [ticket-triage, refund-policy-guide]</span>
+<span class="ln">  tools: [ticket_search, ticket_create, crm_customer_read, knowledge_search]</span>
+<span class="ln">  confirm: [ticket_create]</span>
+<span class="ln">  triggers: [user_message]</span>
+<span class="ln">  limits:</span>
+<span class="ln">    max_steps: 12</span>
+<span class="ln">    max_seconds: 90</span>
+<span class="ln">    max_tool_calls: 20</span>
+<span class="ln">    max_cost_usd: 0.05</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Se lee línea por línea:</p><ul><li><code>id</code> y <code>version</code>: el nombre estable del agente y su versión semántica (<i>semantic versioning</i>: tres números, mayor.menor.parche). Un cambio de instrucciones o de herramientas es una versión nueva; la <code>1.2.0</code> sigue existiendo cuando sale la <code>1.3.0</code>, y por eso se puede volver a ella.</li><li><code>owner</code>: una persona, no un equipo ni un correo compartido. <code>cbastidas</code> responde por lo que el agente hace y decide cuándo cambiarlo. El dueño de agente (<i>Agent Owner</i>) es un rol del modelo operativo (capítulo 25).</li><li><code>assigned_to</code>: los grupos corporativos que reciben el agente. Son los del capítulo 4: la pertenencia a <code>grp-atencion</code> es lo que hace que el agente aparezca en el cliente de Celia.</li><li><code>model</code>: un <b>alias</b> del capítulo 5, nunca el nombre de un proveedor. La plataforma comprueba que los grupos del agente tengan ese alias autorizado.</li><li><code>skills</code>: los procedimientos que el agente puede cargar. <code>ticket-triage</code> clasifica y registra un reclamo, y depende de <code>ticket_search</code> y <code>ticket_create</code>; el registro lo resuelve a la versión <code>1.1.0</code> para <code>agente-atencion</code> <code>1.2.0</code>; <code>refund-policy-guide</code> consulta la política antes de prometer un reembolso.</li><li><code>tools</code>: las herramientas de negocio que puede pedir a la puerta MCP del capítulo 10. Aquí solo se declaran; quién las puede usar de verdad lo decide la política de la puerta en cada llamada.</li><li><code>confirm</code>: las herramientas que escriben (<code>ticket_create</code>) y que, por eso, requieren que la persona confirme antes de ejecutarse.</li><li><code>triggers</code>: qué lo pone en marcha. <code>user_message</code> significa que solo responde cuando alguien le escribe; un agente puede tener también un horario o un evento, pero cada disparador automático agrega riesgo y se justifica aparte.</li><li><code>limits</code>: el sobre dentro del que corre, que es el tema de la siguiente sección.</li></ul></div><figure class="fig fig-esquema" id="11-diagrama-2"><div class="lienzo"><svg viewBox="0 0 760 430" style="min-width:700px" role="img" aria-label="Un manifiesto de agente en YAML a la izquierda, con sus campos conectados a la derecha con el registro que cada uno consulta: el modelo con el registro de modelos, los skills con el de skills, las herramientas con el de herramientas, assigned_to con los grupos corporativos y los límites con el arnés que los aplica">
+<defs><marker id="c11d2-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-apl)"/></marker><marker id="c11d2-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-enl)"/></marker><marker id="c11d2-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-fis)"/></marker><marker id="c11d2-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-red)"/></marker><marker id="c11d2-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-tra)"/></marker></defs>
+<text x="14" y="24" class="t t-xs t-b t-m">EL MANIFIESTO DECLARA; LOS REGISTROS DICEN SI ES VÁLIDO</text>
+<rect x="14" y="38" width="360" height="376" rx="8" class="caja"/>
+<text x="26" y="62" class="t t-s t-mono" style="white-space:pre">agent:</text>
+<text x="26" y="84" class="t t-s t-mono" style="white-space:pre">  id: agente-atencion</text>
+<text x="26" y="106" class="t t-s t-mono" style="white-space:pre">  version: 1.2.0</text>
+<text x="26" y="128" class="t t-s t-mono" style="white-space:pre">  owner: cbastidas</text>
+<text x="26" y="150" class="t t-s t-mono" style="white-space:pre">  assigned_to: [grp-atencion]</text>
+<text x="26" y="172" class="t t-s t-mono" style="white-space:pre">  model: enterprise-fast</text>
+<text x="26" y="194" class="t t-s t-mono" style="white-space:pre">  skills: [ticket-triage,</text>
+<text x="26" y="216" class="t t-s t-mono" style="white-space:pre">          refund-policy-guide]</text>
+<text x="26" y="238" class="t t-s t-mono" style="white-space:pre">  tools: [ticket_search, ticket_create,</text>
+<text x="26" y="260" class="t t-s t-mono" style="white-space:pre">          crm_customer_read,</text>
+<text x="26" y="282" class="t t-s t-mono" style="white-space:pre">          knowledge_search]</text>
+<text x="26" y="304" class="t t-s t-mono" style="white-space:pre">  confirm: [ticket_create]</text>
+<text x="26" y="326" class="t t-s t-mono" style="white-space:pre">  limits:</text>
+<text x="26" y="348" class="t t-s t-mono" style="white-space:pre">    max_steps: 12</text>
+<text x="26" y="370" class="t t-s t-mono" style="white-space:pre">    max_tool_calls: 20</text>
+<text x="26" y="392" class="t t-s t-mono" style="white-space:pre">    max_cost_usd: 0.05</text>
+<rect x="470" y="48" width="274" height="56" rx="8" class="c-enl"/>
+<text x="607.0" y="72.0" class="t t-b k-enl" text-anchor="middle">Grupos corporativos</text>
+<text x="607.0" y="88.0" class="t t-s" text-anchor="middle">quién recibe el agente (capítulo 4)</text>
+<path d="M374 146L470 76" class="ln" style="stroke-width:1.5" marker-end="url(#c11d2-enl)"/>
+<rect x="470" y="120" width="274" height="56" rx="8" class="c-tra"/>
+<text x="607.0" y="144.0" class="t t-b k-tra" text-anchor="middle">Registro de modelos</text>
+<text x="607.0" y="160.0" class="t t-s" text-anchor="middle">el alias existe y el grupo lo tiene</text>
+<path d="M374 168L470 148" class="ln" style="stroke-width:1.5" marker-end="url(#c11d2-tra)"/>
+<rect x="470" y="192" width="274" height="56" rx="8" class="c-apl"/>
+<text x="607.0" y="216.0" class="t t-b k-apl" text-anchor="middle">Registro de skills</text>
+<text x="607.0" y="232.0" class="t t-s" text-anchor="middle">existen, con versión y firma (cap. 9)</text>
+<path d="M374 201L470 220" class="ln" style="stroke-width:1.5" marker-end="url(#c11d2-apl)"/>
+<rect x="470" y="264" width="274" height="56" rx="8" class="c-fis"/>
+<text x="607.0" y="288.0" class="t t-b k-fis" text-anchor="middle">Registro de herramientas</text>
+<text x="607.0" y="304.0" class="t t-s" text-anchor="middle">existen; las que escriben piden confirmar</text>
+<path d="M374 267L470 292" class="ln" style="stroke-width:1.5" marker-end="url(#c11d2-fis)"/>
+<rect x="470" y="336" width="274" height="56" rx="8" class="c-red"/>
+<text x="607.0" y="360.0" class="t t-b k-red" text-anchor="middle">El arnés</text>
+<text x="607.0" y="376.0" class="t t-s" text-anchor="middle">ejecuta el agente, cuenta y corta</text>
+<path d="M374 355L470 364" class="ln" style="stroke-width:1.5" marker-end="url(#c11d2-red)"/>
+</svg></div><figcaption><b>El manifiesto declara; los registros dicen si es válido.</b> A la izquierda, el YAML de <code>agente-atencion</code>; a la derecha, cada campo conectado con el registro que lo comprueba: los grupos corporativos, el registro de modelos, el de skills, el de herramientas y el arnés (<i>harness</i>, el programa que ejecuta el ciclo del agente y cuenta sus límites). Si un campo apunta a algo que no existe o que el grupo no tiene, el manifiesto se rechaza antes de publicarse.</figcaption></figure><div class="prose"><p>Dos reglas de coherencia convierten el manifiesto en algo más que documentación. La primera: cada skill declara qué herramientas necesita, y el manifiesto debe incluirlas todas; un skill de triage sin <code>ticket_create</code> fallaría a la mitad de una tarea. La segunda: toda herramienta que escribe debe aparecer en <code>confirm</code>. Ambas se verifican en la cadena de publicación, no a ojo.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Validar el manifiesto de un agente contra el esquema y el registro</h3></div><p>Vas a escribir el manifiesto de <code>agente-atencion</code> y un validador pequeño en Python que lo comprueba contra un registro de juguete (modelos, herramientas, skills y grupos) y calcula su costo máximo por ejecución. No usa red ni claves. Crea una carpeta y un entorno virtual:</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>mkdir agentes-practica</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>cd agentes-practica</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python -m venv .venv</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>.venv\Scripts\activate</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>pip install pyyaml jsonschema</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>mkdir agentes-practica</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>cd agentes-practica</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python3 -m venv .venv</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>source .venv/bin/activate</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>pip install pyyaml jsonschema</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Guarda el manifiesto de arriba como <code>agente-atencion.yaml</code>, en esa carpeta.</span></li><li><span>Guarda este programa como <code>validar_agente.py</code>:</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">"""Valida el manifiesto de un agente de negocio contra el esquema y contra un registro de ejemplo."""</span>
+<span class="ln">import sys</span>
+<span class="ln">import yaml</span>
+<span class="ln">from jsonschema import Draft202012Validator</span>
+<span class="ln"></span>
+<span class="ln"># Un registro de juguete: lo que en la plataforma vive en el plano de control (capitulo 8).</span>
+<span class="ln">MODELOS = {  # USD por millon de tokens (entrada, salida), precios del curso</span>
+<span class="ln">    "enterprise-fast": (0.20, 0.80),</span>
+<span class="ln">    "enterprise-code": (3.00, 15.00),</span>
+<span class="ln">    "enterprise-reasoning": (5.00, 25.00),</span>
+<span class="ln">}</span>
+<span class="ln">HERRAMIENTAS = {  # nombre: "read" o "write"</span>
+<span class="ln">    "ticket_search": "read", "ticket_create": "write", "crm_customer_read": "read",</span>
+<span class="ln">    "workorder_read": "read", "billing_invoice_read": "read", "knowledge_search": "read",</span>
+<span class="ln">    "repository_read": "read", "document_create": "write",</span>
+<span class="ln">}</span>
+<span class="ln">SKILLS = {  # nombre: herramientas que necesita para funcionar</span>
+<span class="ln">    "ticket-triage": ["ticket_search", "ticket_create"],</span>
+<span class="ln">    "refund-policy-guide": ["knowledge_search"],</span>
+<span class="ln">    "workorder-summary": ["workorder_read"],</span>
+<span class="ln">    "invoice-reconciliation": ["billing_invoice_read", "document_create"],</span>
+<span class="ln">}</span>
+<span class="ln">GRUPOS = {  # grupo: modelos autorizados</span>
+<span class="ln">    "grp-atencion": ["enterprise-fast"],</span>
+<span class="ln">    "grp-tecnicos": ["enterprise-fast"],</span>
+<span class="ln">    "grp-finanzas": ["enterprise-fast", "enterprise-reasoning"],</span>
+<span class="ln">}</span>
+<span class="ln">TOKENS_ENTRADA, TOKENS_SALIDA = 6000, 800  # por paso, cifras ilustrativas</span>
+<span class="ln"></span>
+<span class="ln">ESQUEMA = {</span>
+<span class="ln">    "type": "object", "required": ["agent"],</span>
+<span class="ln">    "properties": {"agent": {</span>
+<span class="ln">        "type": "object", "additionalProperties": False,</span>
+<span class="ln">        "required": ["id", "version", "type", "owner", "assigned_to", "model", "skills", "tools", "limits"],</span>
+<span class="ln">        "properties": {</span>
+<span class="ln">            "id": {"type": "string", "pattern": "^[a-z][a-z0-9-]{2,40}$"},</span>
+<span class="ln">            "version": {"type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$"},</span>
+<span class="ln">            "type": {"enum": ["business"]},</span>
+<span class="ln">            "owner": {"type": "string", "minLength": 3},</span>
+<span class="ln">            "channel": {"type": "string"},</span>
+<span class="ln">            "assigned_to": {"type": "array", "minItems": 1, "items": {"type": "string"}},</span>
+<span class="ln">            "model": {"type": "string"},</span>
+<span class="ln">            "skills": {"type": "array", "items": {"type": "string"}},</span>
+<span class="ln">            "tools": {"type": "array", "items": {"type": "string"}},</span>
+<span class="ln">            "confirm": {"type": "array", "items": {"type": "string"}},</span>
+<span class="ln">            "triggers": {"type": "array", "items": {"type": "string"}},</span>
+<span class="ln">            "limits": {</span>
+<span class="ln">                "type": "object", "additionalProperties": False,</span>
+<span class="ln">                "required": ["max_steps", "max_seconds", "max_tool_calls", "max_cost_usd"],</span>
+<span class="ln">                "properties": {</span>
+<span class="ln">                    "max_steps": {"type": "integer", "minimum": 1, "maximum": 50},</span>
+<span class="ln">                    "max_seconds": {"type": "integer", "minimum": 5, "maximum": 600},</span>
+<span class="ln">                    "max_tool_calls": {"type": "integer", "minimum": 0, "maximum": 100},</span>
+<span class="ln">                    "max_cost_usd": {"type": "number", "exclusiveMinimum": 0, "maximum": 5},</span>
+<span class="ln">                },</span>
+<span class="ln">            },</span>
+<span class="ln">        },</span>
+<span class="ln">    }},</span>
+<span class="ln">}</span>
+<span class="ln"></span>
+<span class="ln">manifiesto = yaml.safe_load(open(sys.argv[1], encoding="utf-8"))</span>
+<span class="ln">errores = [f"esquema: {'/'.join(map(str, e.path)) or '(raiz)'}: {e.message}"</span>
+<span class="ln">           for e in Draft202012Validator(ESQUEMA).iter_errors(manifiesto)]</span>
+<span class="ln"></span>
+<span class="ln">if not errores:</span>
+<span class="ln">    a = manifiesto["agent"]</span>
+<span class="ln">    if a["model"] not in MODELOS:</span>
+<span class="ln">        errores.append(f"el modelo {a['model']} no existe en el registro")</span>
+<span class="ln">    for g in a["assigned_to"]:</span>
+<span class="ln">        if g not in GRUPOS:</span>
+<span class="ln">            errores.append(f"el grupo {g} no existe")</span>
+<span class="ln">        elif a["model"] not in GRUPOS[g]:</span>
+<span class="ln">            errores.append(f"el grupo {g} no tiene autorizado el modelo {a['model']}")</span>
+<span class="ln">    for t in a["tools"]:</span>
+<span class="ln">        if t not in HERRAMIENTAS:</span>
+<span class="ln">            errores.append(f"la herramienta {t} no esta en el registro")</span>
+<span class="ln">        elif HERRAMIENTAS[t] == "write" and t not in a.get("confirm", []):</span>
+<span class="ln">            errores.append(f"{t} escribe y no esta en confirm: el usuario debe confirmarla")</span>
+<span class="ln">    for s in a["skills"]:</span>
+<span class="ln">        if s not in SKILLS:</span>
+<span class="ln">            errores.append(f"el skill {s} no esta en el registro")</span>
+<span class="ln">            continue</span>
+<span class="ln">        for t in SKILLS[s]:</span>
+<span class="ln">            if t not in a["tools"]:</span>
+<span class="ln">                errores.append(f"el skill {s} necesita {t} y el agente no la tiene")</span>
+<span class="ln">    paso_entrada, paso_salida = MODELOS[a["model"]] if a["model"] in MODELOS else (0, 0)</span>
+<span class="ln">    por_paso = (TOKENS_ENTRADA * paso_entrada + TOKENS_SALIDA * paso_salida) / 1_000_000</span>
+<span class="ln">    tope_pasos = a["limits"]["max_steps"] * por_paso</span>
+<span class="ln">    tope = min(tope_pasos, a["limits"]["max_cost_usd"])</span>
+<span class="ln">    print(f"{a['id']} {a['version']}: costo por paso = {por_paso:.5f} USD")</span>
+<span class="ln">    print(f"  tope por pasos = {tope_pasos:.4f} USD | tope declarado = {a['limits']['max_cost_usd']:.4f} USD")</span>
+<span class="ln">    print(f"  costo maximo de una ejecucion = {tope:.4f} USD")</span>
+<span class="ln"></span>
+<span class="ln">if errores:</span>
+<span class="ln">    print(f"\nRECHAZADO: {len(errores)} problema(s)")</span>
+<span class="ln">    for e in errores:</span>
+<span class="ln">        print(" -", e)</span>
+<span class="ln">    sys.exit(1)</span>
+<span class="ln">print("\nACEPTADO: el manifiesto cumple el esquema y el registro")</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 99 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps" start="3" style="counter-reset:st 2"><li><span>Córrelo contra el manifiesto:</span></li></ol><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python validar_agente.py agente-atencion.yaml</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 validar_agente.py agente-atencion.yaml</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps" start="4" style="counter-reset:st 3"><li><span>Rómpelo a propósito, uno por uno, y vuelve a correrlo: cambia <code>model</code> a <code>enterprise-reasoning</code>; quita <code>ticket_create</code> de <code>tools</code> y de <code>confirm</code>; deja <code>ticket_create</code> en <code>tools</code> pero vacía <code>confirm</code>; sube <code>max_steps</code> a 80.</span></li></ol><p><b>Qué observar:</b> el manifiesto válido cuesta como máximo 0,0221 USD por ejecución: 12 pasos de 0,00184 USD cada uno, por debajo del tope declarado de 0,05. Con <code>enterprise-reasoning</code> el validador lo rechaza porque <code>grp-atencion</code> no tiene ese alias, y calcula que 12 pasos costarían 0,60 USD, así que el tope de 0,05 pasaría a ser el que corta. Si quitas <code>ticket_create</code>, el error es del skill <code>ticket-triage</code>, que la necesita. Si vacías <code>confirm</code>, falla la regla de las herramientas que escriben. Con 80 pasos, el esquema rechaza el valor antes de mirar el registro. Los precios y los 6.000 tokens de entrada por paso son cifras ilustrativas del curso.</p></div><div class="lab" id="11-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Compositor de agentes: arma un agente con piezas del registro y mira sus permisos efectivos y su costo máximo</h3></div><p class="hint">Carga <code>agente-atencion</code> y cambia una pieza a la vez: el modelo, un skill, una herramienta, el grupo. Fíjate en tres cosas: los errores que impiden publicar, las herramientas que se tachan porque la política del grupo no las permite, y la barra de costo. Después carga <code>agente-finanzas</code>, cámbiale el grupo a <code>grp-atencion</code> y mira qué se rompe. ¿Qué límite corta primero en cada caso, el de pasos o el de costo?</p><style>
+[id="11-lab-1"] .c11a-chips{display:flex;flex-wrap:wrap;gap:6px}
+[id="11-lab-1"] .c11a-chip{font:500 .78rem var(--f-mono);padding:3px 8px;border-radius:999px;border:1.5px solid var(--line);color:var(--muted);background:var(--card)}
+[id="11-lab-1"] .c11a-chip.ef{border-color:var(--good);background:var(--good-soft);color:var(--ink)}
+[id="11-lab-1"] .c11a-chip.fu{border-color:var(--warm);background:var(--warm-soft);color:var(--ink);text-decoration:line-through}
+[id="11-lab-1"] .c11a-chip.w::after{content:" *"}
+[id="11-lab-1"] .c11a-chk{display:flex;flex-wrap:wrap;gap:4px 14px}
+[id="11-lab-1"] .c11a-chk label{display:flex;gap:6px;align-items:center;font:500 .84rem var(--f-mono)}
+[id="11-lab-1"] .c11a-h{font:700 .72rem var(--f-display);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:2px 0}
+[id="11-lab-1"] .c11a-bar{position:relative;height:22px;border-radius:6px;background:var(--grid);overflow:hidden}
+[id="11-lab-1"] .c11a-bar i{position:absolute;left:0;top:0;bottom:0;background:var(--accent);opacity:.85}
+[id="11-lab-1"] .c11a-bar b{position:absolute;top:0;bottom:0;width:3px;background:var(--warm)}
+[id="11-lab-1"] .c11a-bar span{position:absolute;left:8px;top:2px;font:600 .76rem var(--f-mono);color:var(--ink)}
+[id="11-lab-1"] .c11a-pr button{font-size:.8rem}
+</style>
+<div class="btns c11a-pr">
+  <button type="button" id="c11a-p1">Cargar agente-atencion</button>
+  <button type="button" id="c11a-p2">Cargar agente-finanzas</button>
+  <button type="button" id="c11a-p3">Vaciar</button>
+</div>
+<div class="ctls">
+  <div class="opciones">
+    <label>Grupo al que se asigna
+      <select id="c11a-g"><option value="atencion">grp-atencion</option><option value="tecnicos">grp-tecnicos</option><option value="finanzas">grp-finanzas</option><option value="piloto">grp-ai-piloto</option></select></label>
+    <label>Modelo (alias)
+      <select id="c11a-m"><option value="fast">enterprise-fast (0,20 / 0,80)</option><option value="code">enterprise-code (3 / 15)</option><option value="reasoning">enterprise-reasoning (5 / 25)</option></select></label>
+  </div>
+  <label class="ctl">Máximo de pasos <output id="c11a-sto">12</output><input type="range" id="c11a-st" min="1" max="50" value="12"></label>
+  <label class="ctl">Tope de costo por ejecución <output id="c11a-cto">0,05 USD</output><input type="range" id="c11a-c" min="1" max="200" value="5"></label>
+</div>
+<div><div class="c11a-h">Skills del agente</div><div class="c11a-chk" id="c11a-sk"></div></div>
+<div><div class="c11a-h">Herramientas del agente (* = escribe)</div><div class="c11a-chk" id="c11a-he"></div></div>
+<label style="display:flex;gap:8px;align-items:center;font:500 .88rem var(--f-display)"><input type="checkbox" id="c11a-cf" checked> La persona confirma antes de las herramientas que escriben</label>
+<div class="c11a-h">Permisos efectivos: lo declarado, cruzado con lo que permite la política al grupo</div>
+<div class="c11a-chips" id="c11a-ef" aria-live="polite"></div>
+<div class="c11a-bar" id="c11a-bar" aria-hidden="true"><i></i><b></b><span></span></div>
+<div class="readout texto" id="c11a-out" aria-live="polite"></div></div></section>
+<section><h2>Límites: pasos, tiempo, llamadas a herramientas y costo</h2><div class="prose"><p>Un agente decide solo cuántas veces vuelve a llamar al modelo. Esa libertad es lo que lo hace útil y también lo que lo hace peligroso: un error de redacción en un skill, una herramienta que responde mal o una instrucción ambigua pueden dejarlo dando vueltas. Los <b>límites</b> (<i>limits</i>) son el seguro. Son cuatro y los cuenta el arnés, no el modelo:</p><ul><li><b>pasos</b> (<code>max_steps</code>): cuántas veces se llama al modelo en una ejecución;</li><li><b>tiempo</b> (<code>max_seconds</code>): cuánto reloj puede pasar desde el primer mensaje;</li><li><b>llamadas a herramientas</b> (<code>max_tool_calls</code>): cuántas veces puede tocar un sistema de negocio;</li><li><b>costo</b> (<code>max_cost_usd</code>): cuánto puede gastar, calculado con los precios del alias (capítulo 5).</li></ul></div><figure class="fig fig-flujo" id="11-diagrama-3"><div class="lienzo"><svg viewBox="0 0 760 420" style="min-width:700px" role="img" aria-label="Una ejecución de agente como un ciclo de tres pasos (el modelo decide, el arnés llama la herramienta, el resultado vuelve) con cuatro contadores que lleva el arnés: pasos, segundos, llamadas a herramientas y costo. Si cualquiera llega a su límite, la ejecución se detiene y devuelve lo que alcanzó a hacer">
+<defs><marker id="c11d3-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker></defs>
+<text x="14" y="24" class="t t-xs t-b t-m">CADA EJECUCIÓN CORRE DENTRO DE UN SOBRE CON CUATRO LÍMITES</text>
+<rect x="14" y="44" width="150" height="56" rx="8" class="c-tra"/>
+<text x="89.0" y="68.0" class="t t-b k-tra" text-anchor="middle">El modelo decide</text>
+<text x="89.0" y="84.0" class="t t-s" text-anchor="middle">qué herramienta pedir</text>
+<rect x="214" y="44" width="150" height="56" rx="8" class="c-red"/>
+<text x="289.0" y="68.0" class="t t-b k-red" text-anchor="middle">El arnés llama</text>
+<text x="289.0" y="84.0" class="t t-s" text-anchor="middle">la herramienta</text>
+<rect x="114" y="132" width="150" height="56" rx="8" class="c-fis"/>
+<text x="189.0" y="156.0" class="t t-b k-fis" text-anchor="middle">El resultado vuelve</text>
+<text x="189.0" y="172.0" class="t t-s" text-anchor="middle">al contexto del modelo</text>
+<path d="M164 72L214 72" class="ln" style="stroke-width:1.8" marker-end="url(#c11d3-muted)"/>
+<path d="M289 100L240 132" class="ln" style="stroke-width:1.8" marker-end="url(#c11d3-muted)"/>
+<path d="M114 160C64 160 52 136 60 102" class="ln" style="stroke-width:1.8" marker-end="url(#c11d3-muted)"/>
+<text x="14" y="188" class="t t-s t-m">paso 4 de 12</text>
+<text x="14" y="228" class="t t-s t-m">El arnés cuenta; el modelo no puede saltarse la cuenta.</text>
+<text x="420" y="56" class="t t-xs t-b t-m">CONTADORES (EJECUCIÓN EN CURSO)</text>
+<text x="420" y="84" class="t t-s t-b">Pasos</text>
+<text x="744" y="84" class="t t-s t-m" text-anchor="end">4 de 12</text>
+<rect x="420" y="92" width="324" height="12" rx="6" class="caja"/>
+<rect x="420" y="92" width="108" height="12" rx="6" class="c-tra"/>
+<text x="420" y="136" class="t t-s t-b">Tiempo</text>
+<text x="744" y="136" class="t t-s t-m" text-anchor="end">41 de 90 s</text>
+<rect x="420" y="144" width="324" height="12" rx="6" class="caja"/>
+<rect x="420" y="144" width="148" height="12" rx="6" class="c-red"/>
+<text x="420" y="188" class="t t-s t-b">Llamadas a herramientas</text>
+<text x="744" y="188" class="t t-s t-m" text-anchor="end">6 de 20</text>
+<rect x="420" y="196" width="324" height="12" rx="6" class="caja"/>
+<rect x="420" y="196" width="97" height="12" rx="6" class="c-fis"/>
+<text x="420" y="240" class="t t-s t-b">Costo</text>
+<text x="744" y="240" class="t t-s t-m" text-anchor="end">0,007 de 0,05 USD</text>
+<rect x="420" y="248" width="324" height="12" rx="6" class="caja"/>
+<rect x="420" y="248" width="45" height="12" rx="6" class="c-apl"/>
+<rect x="14" y="292" width="730" height="112" rx="8" class="c-red"/>
+<text x="30" y="316" class="t t-xs t-b k-red">SI CUALQUIER CONTADOR LLEGA A SU LÍMITE</text>
+<text x="30" y="340" class="t t-s">1. El arnés detiene la ejecución, aunque el modelo quiera seguir.</text>
+<text x="30" y="360" class="t t-s">2. Devuelve a la persona lo que alcanzó a hacer y cuál límite se alcanzó.</text>
+<text x="30" y="380" class="t t-s">3. Lo deja en el registro de auditoría con su versión de agente, para que el dueño ajuste límites o instrucciones.</text>
+</svg></div><figcaption><b>Cada ejecución corre dentro de un sobre con cuatro límites.</b> A la izquierda, el ciclo del agente: el modelo decide qué herramienta pedir, el arnés la llama y el resultado vuelve al contexto. A la derecha, los cuatro contadores de una ejecución en curso. Abajo, qué pasa cuando cualquiera llega a su límite: el arnés detiene la ejecución aunque el modelo quiera seguir, devuelve lo que alcanzó a hacer y deja el motivo en el registro.</figcaption></figure><div class="prose"><p>Los cuatro límites no son redundantes: cada uno atrapa un fallo distinto. El de pasos corta los ciclos de razonamiento; el de llamadas corta un bucle que golpea a un sistema externo aunque cada paso sea barato; el de tiempo protege la experiencia de la persona que espera; el de costo es el último seguro cuando los demás están mal calibrados. Con los precios del curso, un paso de <code>enterprise-fast</code> (6.000 tokens de entrada y 800 de salida, cifras ilustrativas) cuesta 0,00184 USD, y uno de <code>enterprise-reasoning</code>, 0,05 USD: veintisiete veces más. El mismo <code>max_steps: 12</code> protege muy distinto según el modelo, y por eso el tope de costo se declara aparte.</p><p>Al cortarse, la ejecución no debe terminar en silencio. El arnés le dice a la persona qué alcanzó a hacer y qué límite se alcanzó, y el registro de auditoría guarda la versión del agente. Así el dueño ve que <code>agente-atencion 1.2.0</code> llegó al tope de llamadas en una fracción de las ejecuciones (digamos, el 3 %, una cifra ilustrativa) y decide si subirlo o arreglar el skill que lo provoca.</p><p>Un límite por ejecución tiene un hueco que conviene conocer. Si la versión <code>1.3.0</code> del agente de atención entra en un bucle de reintentos al buscar tickets, cada ejecución puede quedar dentro de sus topes y aun así el consumo de tokens de toda el área se cuadruplica. Los límites contienen el daño de una ejecución; el que detecta la deriva entre miles de ejecuciones es el agente de FinOps y la observabilidad (capítulos 13 y 18), y el que la corrige es una vuelta atrás aprobada (capítulo 15). El arnés que aplica cada tope dentro de la ejecución se explica en <a href="https://aaramirez.github.io/arneses/temario.html" target="_blank" rel="noopener">Cómo construir un arnés</a>.</p></div></section>
+<section><h2>Asignar por rol: el agente de atención, el de técnicos y el de finanzas de la empresa ficticia</h2><div class="prose"><p>Un agente no se instala persona por persona: se asigna a un <b>grupo corporativo</b> (<i>corporate group</i>), el mismo mecanismo del capítulo 4 que ya decide qué modelos y skills recibe un empleado. La plataforma de la empresa ficticia arranca con cuatro agentes de negocio:</p></div><figure class="fig fig-arquitectura" id="11-diagrama-4"><div class="lienzo"><svg viewBox="0 0 760 420" style="min-width:700px" role="img" aria-label="Cuatro filas de izquierda a derecha, cada una con un grupo corporativo, el agente que recibe con su cliente y su alias de modelo, y sus herramientas de negocio: grp-atencion recibe agente-atencion en LibreChat con enterprise-fast; grp-tecnicos recibe agente-tecnicos con enterprise-fast; grp-finanzas recibe agente-finanzas con enterprise-reasoning; grp-ai-piloto recibe el agente de código en OpenCode con enterprise-code. Las herramientas que escriben llevan asterisco porque las confirma la persona">
+<defs><marker id="c11d4-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker></defs>
+<text x="14" y="24" class="t t-xs t-b t-m">UN GRUPO CORPORATIVO RECIBE UN AGENTE, Y EL AGENTE TRAE SUS PIEZAS</text>
+<text x="14" y="50" class="t t-xs t-b t-m">GRUPO</text>
+<text x="184" y="50" class="t t-xs t-b t-m">AGENTE · CLIENTE · MODELO</text>
+<text x="454" y="50" class="t t-xs t-b t-m">HERRAMIENTAS DE NEGOCIO</text>
+<rect x="14" y="60" width="140" height="70" rx="8" class="caja"/>
+<text x="84.0" y="91.0" class="t t-s t-b" text-anchor="middle">grp-atencion</text>
+<text x="84.0" y="107.0" class="t t-s t-m" text-anchor="middle">Celia y su equipo</text>
+<path d="M154 95L184 95" class="ln" style="stroke-width:1.6" marker-end="url(#c11d4-muted)"/>
+<rect x="184" y="60" width="240" height="70" rx="8" class="c-apl"/>
+<text x="304.0" y="91.0" class="t t-b k-apl" text-anchor="middle">agente-atencion 1.2.0</text>
+<text x="304.0" y="107.0" class="t t-s" text-anchor="middle">LibreChat · enterprise-fast</text>
+<path d="M424 95L454 95" class="ln" style="stroke-width:1.6" marker-end="url(#c11d4-muted)"/>
+<rect x="454" y="60" width="290" height="70" rx="8" class="caja"/>
+<text x="464" y="91.0" class="t t-s t-mono" style="white-space:pre">ticket_search · ticket_create*</text>
+<text x="464" y="107.0" class="t t-s t-mono" style="white-space:pre">crm_customer_read · knowledge_search</text>
+<rect x="14" y="142" width="140" height="70" rx="8" class="caja"/>
+<text x="84.0" y="173.0" class="t t-s t-b" text-anchor="middle">grp-tecnicos</text>
+<text x="84.0" y="189.0" class="t t-s t-m" text-anchor="middle">Germán y los técnicos</text>
+<path d="M154 177L184 177" class="ln" style="stroke-width:1.6" marker-end="url(#c11d4-muted)"/>
+<rect x="184" y="142" width="240" height="70" rx="8" class="c-enl"/>
+<text x="304.0" y="173.0" class="t t-b k-enl" text-anchor="middle">agente-tecnicos</text>
+<text x="304.0" y="189.0" class="t t-s" text-anchor="middle">LibreChat · enterprise-fast</text>
+<path d="M424 177L454 177" class="ln" style="stroke-width:1.6" marker-end="url(#c11d4-muted)"/>
+<rect x="454" y="142" width="290" height="70" rx="8" class="caja"/>
+<text x="464" y="173.0" class="t t-s t-mono" style="white-space:pre">workorder_read · ticket_search</text>
+<text x="464" y="189.0" class="t t-s t-mono" style="white-space:pre">knowledge_search</text>
+<rect x="14" y="224" width="140" height="70" rx="8" class="caja"/>
+<text x="84.0" y="255.0" class="t t-s t-b" text-anchor="middle">grp-finanzas</text>
+<text x="84.0" y="271.0" class="t t-s t-m" text-anchor="middle">Óscar y finanzas</text>
+<path d="M154 259L184 259" class="ln" style="stroke-width:1.6" marker-end="url(#c11d4-muted)"/>
+<rect x="184" y="224" width="240" height="70" rx="8" class="c-fis"/>
+<text x="304.0" y="255.0" class="t t-b k-fis" text-anchor="middle">agente-finanzas</text>
+<text x="304.0" y="271.0" class="t t-s" text-anchor="middle">LibreChat · enterprise-reasoning</text>
+<path d="M424 259L454 259" class="ln" style="stroke-width:1.6" marker-end="url(#c11d4-muted)"/>
+<rect x="454" y="224" width="290" height="70" rx="8" class="caja"/>
+<text x="464" y="255.0" class="t t-s t-mono" style="white-space:pre">billing_invoice_read · crm_customer_read</text>
+<text x="464" y="271.0" class="t t-s t-mono" style="white-space:pre">knowledge_search · document_create*</text>
+<rect x="14" y="306" width="140" height="70" rx="8" class="caja"/>
+<text x="84.0" y="337.0" class="t t-s t-b" text-anchor="middle">grp-ai-piloto</text>
+<text x="84.0" y="353.0" class="t t-s t-m" text-anchor="middle">Adrián y el piloto</text>
+<path d="M154 341L184 341" class="ln" style="stroke-width:1.6" marker-end="url(#c11d4-muted)"/>
+<rect x="184" y="306" width="240" height="70" rx="8" class="c-red"/>
+<text x="304.0" y="337.0" class="t t-b k-red" text-anchor="middle">agente-codigo</text>
+<text x="304.0" y="353.0" class="t t-s" text-anchor="middle">OpenCode · enterprise-code</text>
+<path d="M424 341L454 341" class="ln" style="stroke-width:1.6" marker-end="url(#c11d4-muted)"/>
+<rect x="454" y="306" width="290" height="70" rx="8" class="caja"/>
+<text x="464" y="337.0" class="t t-s t-mono" style="white-space:pre">repository_read · ticket_search</text>
+<text x="464" y="353.0" class="t t-s t-mono" style="white-space:pre">knowledge_search · document_create*</text>
+<text x="14" y="402" class="t t-s t-m">* la herramienta escribe: la persona confirma antes de que se ejecute.</text>
+</svg></div><figcaption><b>Un grupo corporativo recibe un agente, y el agente trae sus piezas.</b> Cada fila une un grupo con el agente que recibe, su cliente y su alias de modelo, y con sus herramientas de negocio. Las que llevan asterisco escriben y por eso la persona las confirma. Los técnicos de Germán Toledo reciben <code>agente-tecnicos</code>; el equipo de Óscar Lizarazo, <code>agente-finanzas</code>; el piloto de Adrián Cuéllar, el agente de código en OpenCode.</figcaption></figure><div class="prose"><p>Tres detalles de la figura importan más que el resto:</p><ol class="steps"><li><span><b>El modelo sigue al rol.</b> Atención y técnicos usan <code>enterprise-fast</code>: resumir un historial y clasificar un reclamo no necesita razonar mucho, y con 15 y 10 USD de presupuesto mensual por persona (capítulo 5) un modelo caro agotaría la cuota en pocos días. Finanzas usa <code>enterprise-reasoning</code> porque conciliar facturas exige comparar y explicar diferencias; su grupo tiene los dos alias, y 30 USD al mes por persona.</span></li><li><span><b>Las herramientas siguen al dato.</b> <code>agente-finanzas</code> lee facturación, no tickets; <code>agente-tecnicos</code> lee órdenes de trabajo, no facturación. Declarar de menos es seguro; declarar de más es una decisión que alguien tiene que firmar.</span></li><li><span><b>El cliente es una decisión aparte.</b> Los tres primeros viven en LibreChat, el chat empresarial, y el de código en OpenCode (capítulo 7). El agente es el mismo artefacto del registro; el cliente solo lo muestra.</span></li></ol><p>Esta asignación es la que el laboratorio siguiente deja mover: el grupo manda, y todo lo demás sale de él.</p></div><div class="lab" id="11-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Un rol, tres agentes: cambia el grupo de un empleado y mira qué agentes recibe y cuáles pierde</h3></div><p class="hint">Elige a Celia y pásala a otra área con el segundo botón: pierde <code>agente-atencion</code> y recibe el del grupo nuevo, con sus modelos. Después marca dos grupos a la vez y mira qué modelos puede pedir. Con Valeria, mira qué da <code>grp-plataforma-admin</code> y qué no. ¿Qué pasa con la persona a la que le quitas todos los grupos?</p><style>
+[id="11-lab-2"] .c11b-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px}
+[id="11-lab-2"] .c11b-card{border:2px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--card);display:grid;gap:3px;font:500 .84rem/1.35 var(--f-display)}
+[id="11-lab-2"] .c11b-card b{font:700 .92rem var(--f-mono)}
+[id="11-lab-2"] .c11b-card .e{font:700 .7rem var(--f-display);letter-spacing:.08em;text-transform:uppercase}
+[id="11-lab-2"] .c11b-card.si{border-color:var(--good);background:var(--good-soft)}
+[id="11-lab-2"] .c11b-card.si .e{color:var(--good)}
+[id="11-lab-2"] .c11b-card.pi{border-color:var(--warm);background:var(--warm-soft)}
+[id="11-lab-2"] .c11b-card.pi .e{color:var(--warm)}
+[id="11-lab-2"] .c11b-card.no{opacity:.6;border-style:dashed}
+[id="11-lab-2"] .c11b-card .m{color:var(--muted);font-size:.78rem}
+[id="11-lab-2"] .c11b-chk{display:flex;flex-wrap:wrap;gap:6px 16px}
+[id="11-lab-2"] .c11b-chk label{display:flex;gap:6px;align-items:center;font:500 .86rem var(--f-mono)}
+</style>
+<div class="ctls">
+  <div class="opciones" style="grid-template-columns:1fr">
+    <label>Empleado
+      <select id="c11b-p">
+        <option value="celia">Celia Bastidas · supervisora de atención</option>
+        <option value="oscar">Óscar Lizarazo · analista de finanzas</option>
+        <option value="german">Germán Toledo · jefe de técnicos</option>
+        <option value="adrian">Adrián Cuéllar · desarrollador del piloto</option>
+        <option value="valeria">Valeria Quintero · dueña de la plataforma</option>
+      </select></label>
+  </div>
+</div>
+<div class="c11b-h" style="font:700 .72rem var(--f-display);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)">Grupos corporativos de la persona (lo que cambia Recursos Humanos o su jefe)</div>
+<div class="c11b-chk" id="c11b-g" role="group" aria-label="Grupos"></div>
+<div class="btns"><button type="button" id="c11b-r">Volver a su grupo original</button><button type="button" id="c11b-x">Pasarla a otra área (quita el original, pone el nuevo)</button><button type="button" id="c11b-q">Quitar todos los grupos</button></div>
+<div class="c11b-cards" id="c11b-c" aria-live="polite"></div>
+<div class="readout texto" id="c11b-out" aria-live="polite"></div></div><div class="prose"><h3>Permisos efectivos</h3><p>Que <code>agente-finanzas</code> declare <code>crm_customer_read</code> no significa que Óscar pueda leer el CRM por medio del agente. En cada llamada, la puerta MCP del capítulo 10 comprueba dos cosas: que la herramienta esté en el manifiesto del agente, y que la política permita esa herramienta a la persona que lo usa. Lo que queda disponible es la intersección.</p></div><figure class="fig fig-esquema" id="11-diagrama-5"><div class="lienzo"><svg viewBox="0 0 760 360" style="min-width:700px" role="img" aria-label="Dos conjuntos que se cruzan: a la izquierda, las herramientas que declara el manifiesto de agente-finanzas; a la derecha, las que la política permite a Óscar. Solo la intersección, billing_invoice_read, knowledge_search y document_create, está disponible: crm_customer_read lo declara el agente pero la política no se lo permite a Óscar, y a la derecha no sobra ninguna: el agente ya declara todo lo que la política permite a su grupo">
+
+<text x="14" y="24" class="t t-xs t-b t-m">PERMISOS EFECTIVOS = LO QUE DECLARA EL AGENTE ∩ LO QUE PERMITE LA POLÍTICA</text>
+<ellipse cx="270" cy="190" rx="200" ry="130" class="c-tra" style="fill-opacity:.55"/>
+<ellipse cx="490" cy="190" rx="200" ry="130" class="c-enl" style="fill-opacity:.55"/>
+<text x="150" y="84" class="t t-s t-b k-tra" text-anchor="middle">El manifiesto de</text>
+<text x="150" y="99" class="t t-s t-b k-tra" text-anchor="middle">agente-finanzas declara</text>
+<text x="610" y="84" class="t t-s t-b k-enl" text-anchor="middle">La política permite</text>
+<text x="610" y="99" class="t t-s t-b k-enl" text-anchor="middle">a Óscar (grp-finanzas)</text>
+<text x="150" y="192" class="t t-s t-mono" text-anchor="middle" style="white-space:pre">crm_customer_read</text>
+<text x="150" y="212" class="t t-s t-m" text-anchor="middle">(finanzas no ve</text>
+<text x="150" y="226" class="t t-s t-m" text-anchor="middle">datos de contacto)</text>
+<text x="610" y="192" class="t t-s t-b" text-anchor="middle">ninguna más</text>
+<text x="610" y="212" class="t t-s t-m" text-anchor="middle">(el agente ya pide todo</text>
+<text x="610" y="226" class="t t-s t-m" text-anchor="middle">lo que el grupo permite)</text>
+<text x="380" y="150" class="t t-s t-mono t-b" text-anchor="middle" style="white-space:pre">billing_invoice_read</text>
+<text x="380" y="180" class="t t-s t-mono t-b" text-anchor="middle" style="white-space:pre">knowledge_search</text>
+<text x="380" y="210" class="t t-s t-mono t-b" text-anchor="middle" style="white-space:pre">document_create*</text>
+<text x="380" y="248" class="t t-s t-b" text-anchor="middle">lo que Óscar puede</text>
+<text x="380" y="263" class="t t-s t-b" text-anchor="middle">hacer con el agente</text>
+<text x="380" y="345" class="t t-s t-m" text-anchor="middle">Ninguno de los dos permisos alcanza solo: se exigen los dos, en cada llamada.</text>
+</svg></div><figcaption><b>Permisos efectivos = lo que declara el agente ∩ lo que permite la política.</b> A la izquierda, lo que declara <code>agente-finanzas</code>; a la derecha, lo que la política permite a Óscar por su grupo. En el centro, lo que de verdad puede hacer. <code>crm_customer_read</code> se pierde porque finanzas no ve datos de contacto; a la derecha no sobra ninguna herramienta, porque el agente ya declara todo lo que el grupo permite. Ninguno de los dos permisos alcanza solo.</figcaption></figure><div class="prose"><p>Esta intersección es lo que impide dos errores opuestos. Un agente demasiado permisivo no puede dar a nadie más de lo que esa persona ya tenía. Una persona con muchos permisos no los trae a un agente estrecho: con <code>agente-atencion</code>, Celia no puede consultar facturas, aunque su cargo lo permitiera en otra herramienta.</p></div></section>
+<section><h2>Entornos de ejecución de agentes (LangGraph, PydanticAI) y constructores visuales, como ejemplos</h2><div class="prose"><p>El manifiesto dice <i>qué</i> es el agente; un <b>entorno de ejecución</b> (<i>agent runtime</i>) es el programa que lo hace correr: mantiene el ciclo, guarda el estado y llama a la puerta de modelos y a la de herramientas. Hay tres caminos, y la plataforma no obliga a elegir uno solo:</p><ul><li><b>El cliente mismo.</b> OpenCode permite definir agentes propios con un archivo Markdown y una ficha (descripción, modo, modelo, permisos y un máximo de pasos), y LibreChat trae su propia función de agentes. Para el piloto es lo más barato: el cliente ya existe y el manifiesto se traduce a su formato.</li><li><b>Una biblioteca de agentes.</b> <a href="https://langchain-ai.github.io/langgraph/" target="_blank" rel="noopener">LangGraph</a>, de licencia MIT, modela el agente como un grafo con estado que puede pausarse y retomarse; <a href="https://ai.pydantic.dev/" target="_blank" rel="noopener">PydanticAI</a>, también MIT, apuesta por agentes con tipos estrictos y salidas validadas. Se justifican cuando el agente corre en un servidor, con disparadores automáticos o con flujos largos.</li><li><b>Un constructor visual.</b> <a href="https://github.com/langflow-ai/langflow" target="_blank" rel="noopener">Langflow</a> (MIT) arma flujos arrastrando bloques. Sirve para prototipar con un área, pero un flujo dibujado a mano que nadie versiona viola el principio de agentes como código: si se usa, su exportación entra al repositorio como cualquier otro manifiesto.</li></ul><p>Son ejemplos del mercado, no recomendaciones; sus licencias y funciones cambian, y conviene revisarlas con el criterio del capítulo 3 antes de adoptar. Una sola regla se mantiene en los tres caminos: el entorno de ejecución no es la frontera de seguridad. Los límites, las credenciales y las políticas viven en el arnés y en las puertas, no en la biblioteca que ejecuta el ciclo.</p></div></section>
+<section><h2>Interoperabilidad entre agentes (A2A): solo cuando hay necesidad real</h2><div class="prose"><p>El <b>protocolo A2A</b> (<i>Agent2Agent</i>) es una especificación abierta, con licencia Apache-2.0, para que agentes hechos por equipos o proveedores distintos se descubran y se pasen tareas. Tiene sentido cuando un agente de una empresa tiene que hablar con el de otra, o con uno de un proveedor que la plataforma no controla.</p><p>Dentro de la plataforma de la empresa ficticia no hace falta. Los cuatro agentes de negocio no se llaman entre sí: cada uno atiende a su rol, con su manifiesto y su política. Agregar un protocolo entre agentes antes de tener esa necesidad suma una superficie nueva de identidad, de autorización y de costo (cada salto es otra llamada que alguien paga), a cambio de un beneficio que nadie pidió. Es la misma regla del capítulo 3: lo que no se introduce sin necesidad demostrada, no se introduce. Si un día un caso real lo pide, la puerta de agentes entra por una decisión escrita, con su registro de decisión de arquitectura (<i>architecture decision record</i>, ADR), como cualquier otra pieza.</p><p>La separación de funciones entre el modelo y el MCP sigue siendo la que se vio en el capítulo 10: A2A conversa entre agentes y MCP conecta a un agente con herramientas; una cosa no sustituye a la otra.</p></div></section>
+<section><h2>El arnés que gobierna cada ejecución está en Cómo construir un arnés</h2><div class="prose"><p>Este capítulo declaró el agente. Lo que lo gobierna mientras corre (el ciclo con sus topes, el motor de políticas por llamada, los validadores de entradas y salidas, la pausa para pedir confirmación a una persona) es un componente de software que merece su propio curso, <a href="https://aaramirez.github.io/arneses/temario.html" target="_blank" rel="noopener">Cómo construir un arnés</a>. La plataforma lo usa sin repetirlo: cada campo de <code>limits</code> y de <code>confirm</code> del manifiesto es una instrucción para ese arnés.</p></div><div class="caso"><b>Un caso real</b><p>Un operador FTTH de la región armó su primer agente de atención como una conversación guardada en una herramienta de chat: un texto largo de instrucciones, copiado a mano por cada supervisor. Cuando cambió la política de reembolsos, tres supervisores actualizaron el texto y dos no. Durante semanas, el mismo reclamo se resolvía de dos maneras según quién lo atendiera. Al pasar el agente a un manifiesto versionado con dueño, la política dejó de estar en cada copia: vivía en un skill con versión, y el cambio llegaba a todos a la vez, con registro de quién lo aprobó.</p></div><div class="ml"><b>En la práctica</b><p><b>Celia recibe su agente.</b> Rubén Aldana publica <code>agente-atencion 1.2.0</code> en el registro y lo asigna a <code>grp-atencion</code>. Celia no instala nada: en su próxima sincronización, el agente aparece en LibreChat. Ella le pide resumir un reclamo por cobro duplicado; el agente busca el ticket, consulta la política de reembolsos y propone crear un ticket para finanzas. Ese último paso escribe, así que LibreChat le pide a Celia que confirme. Cuando Óscar abre su propio chat, ve <code>agente-finanzas</code>, no el de atención. Ninguno de los dos pidió permiso a nadie: el grupo ya lo decía.</p></div></section>
+<section><h2>El principio</h2><div class="prose"><p><b>Un agente es una composición declarada, versionada y con dueño, no una conversación guardada.</b></p><p>Quien recibe el agente recibe también sus límites, y cualquier cambio queda en una versión que se puede revisar y deshacer. Por eso el puesto sigue siendo el mismo aunque cambien las personas que lo ocupan.</p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>¿Qué diferencia hay entre un agente de negocio y uno administrativo?</summary><p>El de negocio trabaja para un empleado, con la identidad de esa persona y por la puerta de negocio; no puede tener más poder que ella. El administrativo trabaja para la plataforma, con identidad de servicio propia y por la puerta de administración.</p></details><details><summary>¿Por qué el manifiesto declara <code>model: enterprise-fast</code> y no el nombre de un proveedor?</summary><p>Porque la plataforma decide qué modelo hay detrás del alias, su cuota y su costo (capítulo 5); cambiar de proveedor no obliga a tocar el manifiesto de ningún agente.</p></details><details><summary>Un manifiesto declara <code>ticket_create</code> en <code>tools</code> pero no en <code>confirm</code>. ¿Por qué lo rechaza la validación?</summary><p>Porque <code>ticket_create</code> escribe y toda herramienta que escribe debe ir en <code>confirm</code>: la persona tiene que confirmarla antes de que se ejecute.</p></details><details><summary>¿Qué cuatro límites tiene una ejecución y qué fallo atrapa cada uno?</summary><p>Pasos (ciclos de razonamiento), tiempo (la espera de la persona), llamadas a herramientas (golpes repetidos a un sistema) y costo (el último seguro cuando los demás están mal calibrados).</p></details><details><summary>Óscar usa <code>agente-finanzas</code>, que declara <code>crm_customer_read</code>, pero su grupo no puede leer el CRM. ¿Qué pasa?</summary><p>La puerta lo niega en cada llamada: el permiso efectivo es la intersección entre lo que declara el agente y lo que la política permite a la persona.</p></details><details><summary>¿Por qué no hace falta A2A entre los cuatro agentes de negocio de la empresa ficticia?</summary><p>Porque ninguno necesita pedirle tareas a otro: cada uno atiende a su rol. Agregarlo suma superficie de identidad, autorización y costo sin una necesidad demostrada.</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es el versionado semántico (<i>semantic versioning</i>) y qué cambio justifica subir el número mayor, el menor o el parche de un agente?<small>Pista: busca «semver.org».</small></li><li>¿Qué es un esquema JSON (<i>JSON Schema</i>) y cómo valida un archivo YAML?<small>Pista: busca «JSON Schema validation YAML».</small></li><li>¿Qué guarda un punto de control (<i>checkpoint</i>) de LangGraph y cómo se retoma un agente desde él?<small>Pista: busca «LangGraph persistence checkpoints».</small></li><li>¿Qué es un <i>token</i> en un modelo de lenguaje y por qué el costo se mide por millón de ellos?<small>Pista: busca «tokenization LLM pricing per million tokens».</small></li><li>¿Cómo se aplica el mínimo privilegio a un agente: cómo se parte un permiso amplio en permisos por tarea y cómo se detectan los que sobran?<small>Pista: busca «least privilege AI agents tool permissions».</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://opencode.ai/docs/agents/" target="_blank" rel="noopener">OpenCode: agents <small>documentación de los agentes del cliente, en inglés</small></a><a class="vid" href="https://langchain-ai.github.io/langgraph/" target="_blank" rel="noopener">LangGraph <small>documentación del entorno de agentes, en inglés</small></a><a class="vid" href="https://ai.pydantic.dev/" target="_blank" rel="noopener">PydanticAI <small>documentación, en inglés</small></a><a class="vid" href="https://a2a-protocol.org/latest/" target="_blank" rel="noopener">Agent2Agent (A2A) Protocol <small>la especificación abierta, en inglés</small></a><a class="vid" href="https://aaramirez.github.io/arneses/temario.html" target="_blank" rel="noopener">Cómo construir un arnés <small>el curso que explica el arnés de cada ejecución</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const $=s=>document.querySelector(s);
+  const MOD={fast:[0.20,0.80,'enterprise-fast'],code:[3,15,'enterprise-code'],reasoning:[5,25,'enterprise-reasoning']};
+  const HER={ticket_search:0,ticket_create:1,crm_customer_read:0,workorder_read:0,billing_invoice_read:0,knowledge_search:0,repository_read:0,document_create:1};
+  const SKI={'ticket-triage':['ticket_search','ticket_create'],'refund-policy-guide':['knowledge_search'],'workorder-summary':['workorder_read'],'invoice-reconciliation':['billing_invoice_read','document_create']};
+  const GRP={
+    atencion:{n:'grp-atencion',m:['fast'],t:['ticket_search','ticket_create','crm_customer_read','knowledge_search']},
+    tecnicos:{n:'grp-tecnicos',m:['fast'],t:['workorder_read','ticket_search','knowledge_search']},
+    finanzas:{n:'grp-finanzas',m:['fast','reasoning'],t:['billing_invoice_read','knowledge_search','document_create']},
+    piloto:{n:'grp-ai-piloto',m:['fast','code','reasoning'],t:['repository_read','ticket_search','knowledge_search','document_create']}};
+  const IN=6000,OUT=800;
+  const f=n=>n.toFixed(n<0.1?4:2).replace('.',',');
+  const sk=$('#c11a-sk'),he=$('#c11a-he');
+  Object.keys(SKI).forEach(k=>{sk.insertAdjacentHTML('beforeend',`<label><input type="checkbox" data-k="${k}">${k}</label>`);});
+  Object.keys(HER).forEach(k=>{he.insertAdjacentHTML('beforeend',`<label><input type="checkbox" data-t="${k}">${k}${HER[k]?' *':''}</label>`);});
+  function set(g,m,st,c,skills,tools){
+    $('#c11a-g').value=g;$('#c11a-m').value=m;$('#c11a-st').value=st;$('#c11a-c').value=c;
+    sk.querySelectorAll('input').forEach(i=>i.checked=skills.includes(i.dataset.k));
+    he.querySelectorAll('input').forEach(i=>i.checked=tools.includes(i.dataset.t));
+    pintar();
+  }
+  $('#c11a-p1').onclick=()=>set('atencion','fast',12,5,['ticket-triage','refund-policy-guide'],['ticket_search','ticket_create','crm_customer_read','knowledge_search']);
+  $('#c11a-p2').onclick=()=>set('finanzas','reasoning',20,100,['invoice-reconciliation'],['billing_invoice_read','crm_customer_read','knowledge_search','document_create']);
+  $('#c11a-p3').onclick=()=>set('atencion','fast',12,5,[],[]);
+  function pintar(){
+    const g=GRP[$('#c11a-g').value],m=$('#c11a-m').value,st=+$('#c11a-st').value,cap=+$('#c11a-c').value/100;
+    $('#c11a-sto').textContent=st;$('#c11a-cto').textContent=f(cap)+' USD';
+    const skills=[...sk.querySelectorAll('input:checked')].map(i=>i.dataset.k);
+    const tools=[...he.querySelectorAll('input:checked')].map(i=>i.dataset.t);
+    const conf=$('#c11a-cf').checked;
+    const err=[],avi=[];
+    if(!g.m.includes(m))err.push(`El grupo ${g.n} no tiene autorizado ${MOD[m][2]}: el agente no podría llamar al modelo.`);
+    skills.forEach(s=>SKI[s].forEach(t=>{if(!tools.includes(t))err.push(`El skill ${s} necesita ${t} y el agente no la declara.`);}));
+    if(!conf&&tools.some(t=>HER[t]))err.push('Hay herramientas que escriben sin confirmación de la persona: la validación del registro rechaza el manifiesto.');
+    const ef=tools.filter(t=>g.t.includes(t)),fu=tools.filter(t=>!g.t.includes(t));
+    if(fu.length)avi.push(`La política no permite a ${g.n}: ${fu.join(', ')}. El manifiesto las declara, pero la puerta las niega en cada llamada.`);
+    if(!tools.length)avi.push('El agente no tiene herramientas: solo conversa.');
+    let h='';
+    const chips=[...ef.map(t=>`<span class="c11a-chip ef${HER[t]?' w':''}">${t}</span>`),...fu.map(t=>`<span class="c11a-chip fu">${t}</span>`)];
+    $('#c11a-ef').innerHTML=chips.length?chips.join(''):'<span class="c11a-chip">sin herramientas</span>';
+    const ps=(IN*MOD[m][0]+OUT*MOD[m][1])/1e6,tp=ps*st,tope=Math.min(tp,cap);
+    const mx=Math.max(tp,cap)*1.1||1;
+    $('#c11a-bar i').style.width=(tope/mx*100)+'%';
+    $('#c11a-bar b').style.left=(cap/mx*100)+'%';
+    $('#c11a-bar span').textContent=`barra: costo máximo ${f(tope)} USD · marca roja: tu tope ${f(cap)} USD`;
+    h+=err.length?`<span class="big warn">No se puede publicar: ${err.length} error${err.length>1?'es':''}</span>`:`<span class="big ok">El manifiesto es válido y se puede publicar</span>`;
+    err.forEach(e=>{h+=`<span class="warn">✗ ${e}</span>`;});
+    avi.forEach(e=>{h+=`<span>! ${e}</span>`;});
+    h+=`<span>Costo por paso: ${f(ps)} USD (6.000 tokens de entrada y 800 de salida, cifras ilustrativas). ${st} pasos costarían hasta ${f(tp)} USD; con tu tope, una ejecución nunca pasa de ${f(tope)} USD.${tp>cap?' El tope corta antes que los pasos.':' Los pasos cortan antes que el tope.'}</span>`;
+    h+=`<span>Permisos efectivos: ${ef.length} de ${tools.length} herramientas declaradas${ef.some(t=>HER[t])?', y las marcadas con * piden confirmación de la persona':''}.</span>`;
+    $('#c11a-out').innerHTML=h;
+  }
+  document.querySelectorAll('[id="11-lab-1"] select, [id="11-lab-1"] input').forEach(e=>e.addEventListener('input',pintar));
+  document.querySelectorAll('[id="11-lab-1"] select, [id="11-lab-1"] input[type=checkbox]').forEach(e=>e.addEventListener('change',pintar));
+  $('#c11a-p1').click();
+})();
+</script>
+<script>
+(function(){
+  const $=s=>document.querySelector(s);
+  const GR=['grp-atencion','grp-tecnicos','grp-finanzas','grp-ai-piloto','grp-plataforma-admin'];
+  const AG=[
+    {id:'agente-atencion',cl:'LibreChat',g:'grp-atencion',mo:'enterprise-fast'},
+    {id:'agente-tecnicos',cl:'LibreChat',g:'grp-tecnicos',mo:'enterprise-fast'},
+    {id:'agente-finanzas',cl:'LibreChat',g:'grp-finanzas',mo:'enterprise-reasoning'},
+    {id:'agente-codigo',cl:'OpenCode',g:'grp-ai-piloto',mo:'enterprise-code'}];
+  const MODG={'grp-atencion':['enterprise-fast'],'grp-tecnicos':['enterprise-fast'],'grp-finanzas':['enterprise-fast','enterprise-reasoning'],'grp-ai-piloto':['enterprise-fast','enterprise-code','enterprise-reasoning'],'grp-plataforma-admin':['enterprise-fast','enterprise-code','enterprise-reasoning']};
+  const BASE={celia:['grp-atencion'],oscar:['grp-finanzas'],german:['grp-tecnicos'],adrian:['grp-ai-piloto'],valeria:['grp-plataforma-admin']};
+  const OTRA={celia:'grp-finanzas',oscar:'grp-atencion',german:'grp-ai-piloto',adrian:'grp-tecnicos',valeria:'grp-atencion'};
+  const box=$('#c11b-g');
+  GR.forEach(g=>box.insertAdjacentHTML('beforeend',`<label><input type="checkbox" value="${g}">${g}</label>`));
+  const cur=()=>[...box.querySelectorAll('input:checked')].map(i=>i.value);
+  const setG=l=>box.querySelectorAll('input').forEach(i=>i.checked=l.includes(i.value));
+  function pintar(){
+    const p=$('#c11b-p').value,base=BASE[p],now=cur();
+    let h='',ganados=0,perdidos=0;
+    $('#c11b-c').innerHTML=AG.map(a=>{
+      const tenia=base.includes(a.g),tiene=now.includes(a.g);
+      let c='no',e='no la recibe';
+      if(tiene&&!tenia){c='si';e='la recibe ahora';ganados++;}
+      else if(tiene){c='si';e='la recibe';}
+      else if(tenia){c='pi';e='la pierde';perdidos++;}
+      return `<div class="c11b-card ${c}"><span class="e">${e}</span><b>${a.id}</b><span class="m">${a.cl} · ${a.mo}</span><span class="m">por pertenecer a ${a.g}</span></div>`;}).join('');
+    const mods=[...new Set(now.flatMap(g=>MODG[g]))];
+    h+=`<span class="big">${ganados||perdidos?`Cambio: ${ganados} agente${ganados===1?'':'s'} nuevo${ganados===1?'':'s'}, ${perdidos} perdido${perdidos===1?'':'s'}`:'Sin cambios respecto de su asignación original'}</span>`;
+    h+=`<span>Modelos que puede pedir: ${mods.length?mods.join(', '):'ninguno'}.</span>`;
+    if(now.includes('grp-plataforma-admin'))h+='<span>grp-plataforma-admin da acceso a los modelos y a la puerta de administración, no recibe los agentes de negocio: administra la plataforma, no los usa para su trabajo.</span>';
+    if(!now.length)h+='<span class="warn">Sin grupos: sin agentes ni modelos. Es el estado de una baja; el orden completo de una baja está en el capítulo 4.</span>';
+    if(ganados||perdidos)h+='<span class="hint">El cambio llega a su cliente en la próxima sincronización (empresa-ai sync); las sesiones abiertas conservan lo que ya cargaron hasta que se renueve su token.</span>';
+    $('#c11b-out').innerHTML=h;
+  }
+  box.addEventListener('change',pintar);
+  $('#c11b-p').addEventListener('change',()=>{setG(BASE[$('#c11b-p').value]);pintar();});
+  $('#c11b-r').addEventListener('click',()=>{setG(BASE[$('#c11b-p').value]);pintar();});
+  $('#c11b-x').addEventListener('click',()=>{setG([OTRA[$('#c11b-p').value]]);pintar();});
+  $('#c11b-q').addEventListener('click',()=>{setG([]);pintar();});
+  setG(BASE.celia);pintar();
+})();
+</script>
+</body>
+</html>

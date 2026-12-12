@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>El plano de recuperación · Plataforma agéntica empresarial · Plataforma agéntica empresarial</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="La plataforma interna que lleva la IA a todos los empleados con seguridad: identidad, puerta a los modelos, credenciales por persona, skills, herramientas y agentes como código, administración con agentes de autonomía gobernada, recuperación independiente, observabilidad, FinOps y el ciclo que evalúa y mejora el comportamiento de cada agente.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="recuperacion">
+<header class="topbar"><a class="brand" href="index.html">Plataforma <b>agéntica</b> empresarial</a><span class="eyebrow">Curso visual e interactivo · Datos e inteligencia artificial</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 16 DE 25</span><h1>El plano de recuperación: cuando la IA no está</h1><p class="lede">Una plataforma que se administra con agentes tiene una trampa: si lo que falla es justo lo que usan los agentes para trabajar, nadie puede arreglarla con ellos. El plano de recuperación es el camino humano y convencional que siempre queda: acceso de emergencia, respaldos probados, monitoreo externo y un interruptor de corte que no depende de ningún agente.</p><p class="descargas"><a href="16-recuperacion.md" download>Descargar en Markdown (.md)</a><a href="curso-completo.md" download>El curso completo (.md)</a></p></header>
+<section><h2>Por qué la recuperación no puede depender de lo que se recupera</h2><div class="prose"><p>Hay una pregunta que conviene hacerse antes de dar la primera atribución administrativa a un agente: <b>¿quién arregla la plataforma cuando el agente que la arregla no puede trabajar?</b> Los agentes administrativos (capítulo 13) razonan con la puerta de modelos, entran con su identidad de servicio, leen secretos de la bóveda y aplican cambios por GitOps. Si la puerta de modelos cae, no razonan. Si la identidad cae, no entran. Si la bóveda se sella, no tienen credenciales. Justo en esos momentos es cuando más se necesita administrar.</p></div><div class="analogia"><b>Imagínalo así</b><p>Los edificios tienen luces de emergencia con su propia batería. No son una lámpara más del sistema eléctrico: existen para cuando el sistema eléctrico falla, y por eso no cuelgan de él. Si las luces de emergencia se alimentaran del mismo cable que las demás, serían inútiles el único día en que importan. El <b>plano de recuperación</b> (<i>recovery plane</i>) es la luz de emergencia de la plataforma.</p></div><div class="prose"><p>El capítulo 2 presentó los planos de la arquitectura. El de recuperación se define por una sola propiedad: <b>no depende de lo que recupera</b>. Eso se traduce en una regla de diseño: todo lo que forma parte de la recuperación usa piezas convencionales y independientes de la IA: cuentas locales, acceso remoto por SSH (<i>Secure Shell</i>, conexión remota cifrada), la consola del proveedor de nube o del centro de datos, un cliente de base de datos, scripts versionados y un teléfono. Nada de agentes, ni de la puerta de modelos, ni de la identidad corporativa como única llave.</p></div><figure class="fig fig-esquema" id="16-diagrama-1"><div class="lienzo"><svg viewBox="0 0 860 420" style="min-width:720px" role="img" aria-label="Esquema del plano de recuperación independiente: a la izquierda los planos que usan IA (trabajo, administración, puerta de modelos y puertas de herramientas); a la derecha el plano de recuperación con acceso humano de emergencia, respaldos, monitoreo externo, interruptor de corte y el repositorio de recuperación, que usa solo piezas convencionales; las flechas van del plano de recuperación hacia los otros, nunca al revés">
+  <defs><marker id="161-ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-red"/></marker><marker id="161-hu" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-fis"/></marker><marker id="161-ej" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-enl"/></marker><marker id="161-po" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-tra"/></marker><marker id="161-al" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-apl"/></marker><marker id="161-re" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-sis"/></marker><marker id="161-in" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-inet"/></marker><marker id="161-ca" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-casa"/></marker><marker id="161-cj" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="t-m"/></marker><marker id="161-oc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-oper"/></marker></defs>
+  <rect x="14" y="30" width="380" height="330" rx="12" class="caja" style="stroke-dasharray:5 4"/>
+  <text x="28" y="24" class="t t-xs t-b t-m">LOS PLANOS QUE USAN IA</text>
+  <rect x="34" y="56" width="160" height="62" rx="8" class="c-red"/>
+  <text x="114.0" y="84.5" class="t-s t-b k-red" text-anchor="middle">Empleados y agentes</text>
+  <text x="114.0" y="97.5" class="t-s k-red" text-anchor="middle">de negocio</text>
+  <rect x="214" y="56" width="160" height="62" rx="8" class="c-red"/>
+  <text x="294.0" y="84.5" class="t-s t-b k-red" text-anchor="middle">Agentes</text>
+  <text x="294.0" y="97.5" class="t-s k-red" text-anchor="middle">administrativos</text>
+  <rect x="34" y="136" width="160" height="62" rx="8" class="d-oper"/>
+  <text x="114.0" y="164.5" class="t-s t-b k-oper" text-anchor="middle">Puerta de modelos</text>
+  <text x="114.0" y="177.5" class="t-s k-oper" text-anchor="middle">(LiteLLM)</text>
+  <rect x="214" y="136" width="160" height="62" rx="8" class="d-oper"/>
+  <text x="294.0" y="164.5" class="t-s t-b k-oper" text-anchor="middle">Puertas MCP y</text>
+  <text x="294.0" y="177.5" class="t-s k-oper" text-anchor="middle">ejecutor GitOps</text>
+  <rect x="34" y="220" width="340" height="120" rx="8" class="caja"/>
+  <text x="204.0" y="264.5" class="t-s t-b" text-anchor="middle">Dependen entre sí:</text>
+  <text x="204.0" y="277.5" class="t-s" text-anchor="middle">si cae la puerta de modelos, los agentes no</text>
+  <text x="204.0" y="290.5" class="t-s" text-anchor="middle">razonan; si caen los agentes, nadie administra</text>
+  <text x="204.0" y="303.5" class="t-s" text-anchor="middle">con ellos. Por eso no pueden ser la salida.</text>
+  <rect x="466" y="30" width="380" height="330" rx="12" class="d-sis" style="stroke-dasharray:5 4;fill:none"/>
+  <text x="480" y="24" class="t t-xs t-b k-sis">EL PLANO DE RECUPERACIÓN (SIN IA)</text>
+  <rect x="486" y="46" width="340" height="52" rx="8" class="c-fis"/>
+  <text x="656.0" y="69.5" class="t-s t-b k-fis" text-anchor="middle">Acceso humano de emergencia</text>
+  <text x="656.0" y="82.5" class="t-s k-fis" text-anchor="middle">(break-glass)</text>
+  <rect x="486" y="108" width="340" height="52" rx="8" class="c-enl"/>
+  <text x="656.0" y="131.5" class="t-s t-b k-enl" text-anchor="middle">Respaldos probados</text>
+  <text x="656.0" y="144.5" class="t-s k-enl" text-anchor="middle">de lo que tiene estado</text>
+  <rect x="486" y="170" width="340" height="52" rx="8" class="d-inet"/>
+  <text x="656.0" y="193.5" class="t-s t-b k-inet" text-anchor="middle">Monitoreo externo</text>
+  <text x="656.0" y="206.5" class="t-s k-inet" text-anchor="middle">e independiente</text>
+  <rect x="486" y="232" width="340" height="52" rx="8" class="c-apl"/>
+  <text x="656.0" y="255.5" class="t-s t-b k-apl" text-anchor="middle">Interruptor de corte</text>
+  <text x="656.0" y="268.5" class="t-s k-apl" text-anchor="middle">y revocación masiva</text>
+  <rect x="486" y="294" width="340" height="52" rx="8" class="caja"/>
+  <text x="656.0" y="317.5" class="t-s t-b" text-anchor="middle">Repositorio recovery/</text>
+  <text x="656.0" y="330.5" class="t-s" text-anchor="middle">scripts y runbooks</text>
+  <line x1="466" y1="150" x2="398" y2="150" class="ln" style="stroke-width:3;stroke:var(--d-sis)" marker-end="url(#161-re)"/>
+  <line x1="466" y1="230" x2="398" y2="230" class="ln" style="stroke-width:3;stroke:var(--d-sis)" marker-end="url(#161-re)"/>
+  <text x="432" y="140" class="t t-s t-b k-sis" text-anchor="middle">actúa</text>
+  <text x="432" y="250" class="t t-s t-b k-sis" text-anchor="middle">restaura</text>
+  <rect x="14" y="372" width="832" height="40" rx="8" class="c-tra"/>
+  <text x="430.0" y="396.0" class="t-s k-tra" text-anchor="middle">Usa solo lo convencional: cuentas locales, SSH, la consola del proveedor, un cliente de base de datos y el teléfono.</text>
+</svg></div><figcaption><b>El plano de recuperación, fuera del alcance de la IA.</b> A la izquierda, los planos que usan IA y que dependen unos de otros. A la derecha, el plano de recuperación, con cinco piezas que usan solo lo convencional. Las flechas van de la recuperación hacia los otros planos (actúa, restaura), nunca al revés: ningún componente de la izquierda es necesario para que funcione el de la derecha.</figcaption></figure><div class="prose"><p>Se puede comprobar esa independencia sobre un diagrama: para cada pieza de recuperación, pregunta «¿qué necesita para funcionar?» y sigue la respuesta. Si en algún punto aparece un agente, la puerta de modelos o el inicio de sesión único como único camino, hay una dependencia circular. El laboratorio siguiente la hace visible: apaga piezas y mira qué sigue funcionando.</p></div><div class="lab" id="16-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Caída de la puerta de modelos y de otras piezas</h3></div><p class="hint">Apaga una o varias piezas de la plataforma y mira qué capacidades siguen en pie y cuáles se caen. Para cada pieza caída, el panel dice cuál es la ruta humana de recuperación. Después desactiva el plano de recuperación y repite: las capacidades que dependían de agentes o de identidad entran en un círculo vicioso.</p><style>
+[id="16-lab-1"] .c16a-g{display:grid;grid-template-columns:1fr;gap:10px}
+@media(min-width:720px){[id="16-lab-1"] .c16a-g{grid-template-columns:1fr 1.3fr}}
+[id="16-lab-1"] .c16a-c{display:grid;gap:6px}
+[id="16-lab-1"] .c16a-c label{display:flex;gap:8px;align-items:center;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);font:500 .86rem var(--f-display);cursor:pointer}
+[id="16-lab-1"] .c16a-c label.caido{border-color:var(--warm);background:var(--warm-soft)}
+[id="16-lab-1"] .c16a-cap{display:grid;gap:5px}
+[id="16-lab-1"] .c16a-k{display:grid;grid-template-columns:1fr auto;gap:2px 8px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);font:500 .84rem var(--f-display)}
+[id="16-lab-1"] .c16a-k .s{font:700 .74rem var(--f-mono)}
+[id="16-lab-1"] .c16a-k.ok{border-color:var(--good)} [id="16-lab-1"] .c16a-k.ok .s{color:var(--good)}
+[id="16-lab-1"] .c16a-k.no{border-color:var(--warm)} [id="16-lab-1"] .c16a-k.no .s{color:var(--warm)}
+[id="16-lab-1"] .c16a-k .d{grid-column:1/-1;font-size:.76rem;color:var(--muted)}
+</style>
+<div class="btns" role="group" aria-label="Diseño de la plataforma"><button type="button" id="c16a-rp" aria-pressed="true">Con plano de recuperación: sí</button></div>
+<div class="c16a-g">
+  <div class="c16a-c" id="c16a-c" role="group" aria-label="Piezas que se apagan"></div>
+  <div class="c16a-cap" id="c16a-cap"></div>
+</div>
+<div class="readout texto" id="c16a-out" aria-live="polite"></div></div><div class="prose"><p>Esta regla no es una invitación a desconfiar de los agentes. Es la condición que hace razonable <b>darles</b> autonomía: se les puede dar más margen cuando un humano siempre puede recuperar el control. Lo dice la idea que ordena todo el curso: los agentes proponen y los mecanismos deterministas ejecutan, y por encima de todo está una salida humana.</p></div></section>
+<section><h2>Acceso de emergencia (<i>break-glass</i>): quién, cómo y con qué registro</h2><div class="prose"><p>En la vida diaria, nadie entra a un servidor con una contraseña local: entra con su identidad corporativa y su inicio de sesión único (capítulo 4). Eso es lo correcto, pero tiene un punto débil: si el proveedor de identidad cae, nadie entra. El <b>acceso de emergencia</b> (<i>break-glass access</i>, «rompa el vidrio en caso de emergencia») es una vía alternativa, deliberadamente incómoda, que solo se usa cuando la normal no está.</p><p>Sus reglas de diseño son estas:</p><ul><li><b>Pocas cuentas, locales, de propósito único.</b> Dos o tres cuentas con permisos de administración sobre los sistemas críticos (bóveda, base de datos, servidor de la puerta de modelos), que no pasan por el proveedor de identidad.</li><li><b>Custodia dividida.</b> Las credenciales no están en la cabeza ni en el gestor de contraseñas de nadie. Están selladas, por ejemplo en una caja fuerte física o en un dispositivo de custodia, y abrirlas requiere <b>dos personas</b>. Una idea relacionada ya está en la bóveda: la clave que abre la bóveda de código abierto OpenBao se reparte con el esquema de <b>Shamir</b> (<i>Shamir's secret sharing</i>), de modo que hacen falta varias partes, en manos de personas distintas, para abrirla. Lo mismo vale para la caja de custodia.</li><li><b>Alarma inmediata.</b> Usar la cuenta dispara un aviso automático a un canal que no depende de la plataforma. Nadie debería poder entrar «sin que se note».</li><li><b>Registro fuera del sistema</b>. Cada acción se copia a un registro que el operador no puede borrar desde la sesión que abrió.</li><li><b>Rotación posterior.</b> Tras usarla, la credencial se renueva y se vuelve a sellar.</li><li><b>Pruebas periódicas.</b> Una credencial de emergencia que nunca se ha probado probablemente no funciona.</li></ul></div><figure class="fig fig-flujo" id="16-diagrama-2"><div class="lienzo"><svg viewBox="0 0 860 560" style="min-width:760px" role="img" aria-label="Diagrama de secuencia del acceso de emergencia break-glass: la persona de guardia declara el incidente, abre con una segunda persona la caja de custodia, recibe la credencial de emergencia, entra con una cuenta local sin inicio de sesión único, el sistema avisa automáticamente y registra fuera de sí cada comando, se ejecuta el runbook de recuperación, se devuelve y rota la credencial y se entrega un informe">
+  <defs><marker id="162-ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-red"/></marker><marker id="162-hu" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-fis"/></marker><marker id="162-ej" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-enl"/></marker><marker id="162-po" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-tra"/></marker><marker id="162-al" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-apl"/></marker><marker id="162-re" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-sis"/></marker><marker id="162-in" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-inet"/></marker><marker id="162-ca" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-casa"/></marker><marker id="162-cj" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="t-m"/></marker><marker id="162-oc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-oper"/></marker></defs>
+  <rect x="6.0" y="14" width="118" height="46" rx="8" class="c-fis"/>
+  <text x="65.0" y="33.5" class="t t-b k-fis" text-anchor="middle">Persona</text>
+  <text x="65.0" y="48.5" class="t k-fis" text-anchor="middle">de guardia</text>
+  <line x1="65" y1="60" x2="65" y2="545" class="vida ln" style="stroke-width:1.4;stroke:var(--line)"/>
+  <rect x="131.0" y="14" width="118" height="46" rx="8" class="c-fis"/>
+  <text x="190.0" y="33.5" class="t t-b k-fis" text-anchor="middle">Segunda</text>
+  <text x="190.0" y="48.5" class="t k-fis" text-anchor="middle">persona</text>
+  <line x1="190" y1="60" x2="190" y2="545" class="vida ln" style="stroke-width:1.4;stroke:var(--line)"/>
+  <rect x="256.0" y="14" width="118" height="46" rx="8" class="caja"/>
+  <text x="315.0" y="33.5" class="t t-b" text-anchor="middle">Caja de</text>
+  <text x="315.0" y="48.5" class="t" text-anchor="middle">custodia</text>
+  <line x1="315" y1="60" x2="315" y2="545" class="vida ln" style="stroke-width:1.4;stroke:var(--line)"/>
+  <rect x="381.0" y="14" width="118" height="46" rx="8" class="d-oper"/>
+  <text x="440.0" y="33.5" class="t t-b k-oper" text-anchor="middle">Sistema</text>
+  <text x="440.0" y="48.5" class="t k-oper" text-anchor="middle">afectado</text>
+  <line x1="440" y1="60" x2="440" y2="545" class="vida ln" style="stroke-width:1.4;stroke:var(--line)"/>
+  <rect x="506.0" y="14" width="118" height="46" rx="8" class="d-inet"/>
+  <text x="565.0" y="33.5" class="t t-b k-inet" text-anchor="middle">Registro</text>
+  <text x="565.0" y="48.5" class="t k-inet" text-anchor="middle">externo</text>
+  <line x1="565" y1="60" x2="565" y2="545" class="vida ln" style="stroke-width:1.4;stroke:var(--line)"/>
+  <rect x="631.0" y="14" width="118" height="46" rx="8" class="c-apl"/>
+  <text x="690.0" y="33.5" class="t t-b k-apl" text-anchor="middle">Canal de</text>
+  <text x="690.0" y="48.5" class="t k-apl" text-anchor="middle">alertas</text>
+  <line x1="690" y1="60" x2="690" y2="545" class="vida ln" style="stroke-width:1.4;stroke:var(--line)"/>
+  <line x1="65" y1="100" x2="188" y2="100" class="ln s-fis" style="stroke-width:2" marker-end="url(#162-hu)"/>
+  <text x="71" y="93" class="t t-s">① declara el incidente y la llama</text>
+  <line x1="65" y1="146" x2="313" y2="146" class="ln s-fis" style="stroke-width:2" marker-end="url(#162-hu)"/>
+  <text x="71" y="139" class="t t-s">② ambas abren el sobre sellado</text>
+  <line x1="315" y1="190" x2="67" y2="190" class="ln" style="stroke-width:2" marker-end="url(#162-cj)"/>
+  <text x="309" y="183" class="t t-s" text-anchor="end">③ entrega la credencial de emergencia</text>
+  <line x1="65" y1="236" x2="438" y2="236" class="ln" style="stroke-width:2;stroke:var(--d-sis)" marker-end="url(#162-re)"/>
+  <text x="71" y="229" class="t t-s">④ entra con la cuenta local, sin SSO</text>
+  <line x1="440" y1="280" x2="688" y2="280" class="ln s-apl" style="stroke-width:2" marker-end="url(#162-al)"/>
+  <text x="446" y="273" class="t t-s">⑤ aviso automático: se usó break-glass</text>
+  <line x1="440" y1="322" x2="563" y2="322" class="ln" style="stroke-width:2;stroke:var(--d-inet)" marker-end="url(#162-in)"/>
+  <text x="446" y="315" class="t t-s">⑥ cada comando se copia fuera del sistema</text>
+  <rect x="434" y="338" width="12" height="56" rx="3" class="d-sis"/>
+  <text x="454" y="362" class="t t-s">⑦ ejecuta el runbook de recuperación</text>
+  <line x1="65" y1="440" x2="313" y2="440" class="ln s-fis" style="stroke-width:2" marker-end="url(#162-hu)"/>
+  <text x="71" y="433" class="t t-s">⑧ devuelve y rota la credencial</text>
+  <line x1="65" y1="490" x2="563" y2="490" class="ln s-fis" style="stroke-width:2" marker-end="url(#162-hu)"/>
+  <text x="71" y="483" class="t t-s">⑨ informe: qué, quién y cuánto tiempo</text>
+</svg></div><figcaption><b>Un acceso de emergencia, de la declaración al informe.</b> La persona de guardia declara el incidente y llama a una segunda persona; juntas abren el sobre de la caja de custodia; entran con la cuenta local, sin inicio de sesión único. El sistema avisa solo y copia cada comando a un registro externo; la persona ejecuta el runbook de recuperación y al final devuelve y rota la credencial y entrega un informe.</figcaption></figure><div class="prose"><p>El registro merece un cuidado especial, porque es lo que distingue un acceso de emergencia de una puerta trasera. Una forma sencilla de que un registro revele cualquier alteración es <b>encadenarlo</b>: cada entrada incluye la huella de la anterior, como los eslabones de una cadena. Quien borre o cambie una entrada rompe la cadena y se nota al verificarla.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Un registro encadenado que delata cualquier alteración</h3></div><p>Vas a escribir un registro de acciones de emergencia en el que cada línea lleva el hash de la anterior, y vas a comprobar qué pasa cuando alguien edita una. Solo Python estándar; no se conecta a nada. Guarda este archivo como <code>cadena.py</code>:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">import hashlib</span>
+<span class="ln">import json</span>
+<span class="ln">import pathlib</span>
+<span class="ln">import sys</span>
+<span class="ln"></span>
+<span class="ln">ARCHIVO = pathlib.Path("break-glass.log")</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def leer():</span>
+<span class="ln">    return [json.loads(x) for x in ARCHIVO.read_text(encoding="utf-8").splitlines()] if ARCHIVO.exists() else []</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def huella(reg):</span>
+<span class="ln">    cuerpo = {k: reg[k] for k in ("n", "quien", "que", "previa")}</span>
+<span class="ln">    return hashlib.sha256(json.dumps(cuerpo, sort_keys=True).encode()).hexdigest()</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def anotar(quien, que):</span>
+<span class="ln">    r = leer()</span>
+<span class="ln">    reg = {"n": len(r) + 1, "quien": quien, "que": que, "previa": r[-1]["hash"] if r else "0" * 64}</span>
+<span class="ln">    reg["hash"] = huella(reg)</span>
+<span class="ln">    with ARCHIVO.open("a", encoding="utf-8") as f:</span>
+<span class="ln">        f.write(json.dumps(reg, ensure_ascii=False) + "\n")</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def verificar():</span>
+<span class="ln">    previa = "0" * 64</span>
+<span class="ln">    for reg in leer():</span>
+<span class="ln">        if reg["previa"] != previa or reg["hash"] != huella(reg):</span>
+<span class="ln">            return f"CADENA ROTA en el registro {reg['n']}"</span>
+<span class="ln">        previa = reg["hash"]</span>
+<span class="ln">    return "cadena íntegra"</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">if sys.argv[1] == "anotar":</span>
+<span class="ln">    anotar(sys.argv[2], sys.argv[3])</span>
+<span class="ln">else:</span>
+<span class="ln">    print(verificar())</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 38 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Anota tres acciones y verifica:</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python cadena.py anotar guardia1 "abre el sobre con guardia2"</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python cadena.py anotar guardia1 "entra al servidor de base de datos"</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python cadena.py anotar guardia1 "restaura el respaldo de las 02:00"</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python cadena.py verificar</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 cadena.py anotar guardia1 "abre el sobre con guardia2"</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python3 cadena.py anotar guardia1 "entra al servidor de base de datos"</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python3 cadena.py anotar guardia1 "restaura el respaldo de las 02:00"</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python3 cadena.py verificar</code><button type="button" class="copiar">Copiar</button></div></div></div><p>Ahora abre <code>break-glass.log</code> con un editor de texto y cambia las palabras de la tercera línea (por ejemplo «restaura el respaldo» por «no hizo nada»). Guarda y verifica otra vez.</p><p><b>Qué observar:</b> la primera verificación dice «cadena íntegra» y la segunda, «CADENA ROTA en el registro 3». Fíjate en que no hace falta ningún servicio para detectarlo: basta recalcular los hashes. Una limitación importante: quien puede reescribir <b>todo el archivo</b> desde la primera línea puede recalcular la cadena completa. Por eso en la práctica el último hash se publica en otro lugar (el registro externo del diagrama) y el archivo vive donde quien lo anota no puede reescribirlo.</p></div><div class="prose"><p>Y un último punto de cultura: el acceso de emergencia no es un permiso permanente más cómodo que el normal. Cada uso se revisa después, con el mismo cuidado que un incidente. Si se usa con frecuencia, es una señal de que el camino normal tiene un problema que hay que arreglar.</p></div></section>
+<section><h2>Respaldos con Velero o Restic como ejemplos: lo que se respalda y lo que no va a Git</h2><div class="prose"><p>Un respaldo (<i>backup</i>) es una copia de datos, separada del original, de la que se puede restaurar. En la plataforma la pregunta práctica es <b>qué</b> respaldar, y la respuesta se divide en tres zonas.</p></div><figure class="fig fig-comparacion" id="16-diagrama-3"><div class="lienzo"><svg viewBox="0 0 860 400" style="min-width:720px" role="img" aria-label="Comparación de tres zonas: lo que vive en Git y se recupera clonando, lo que se respalda porque tiene estado y lo que no se guarda o no va a Git, como secretos en claro, cachés reconstruibles y las claves de cifrado del respaldo junto al propio respaldo">
+  <defs><marker id="163-ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-red"/></marker><marker id="163-hu" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-fis"/></marker><marker id="163-ej" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-enl"/></marker><marker id="163-po" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-tra"/></marker><marker id="163-al" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-apl"/></marker><marker id="163-re" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-sis"/></marker><marker id="163-in" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-inet"/></marker><marker id="163-ca" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-casa"/></marker><marker id="163-cj" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="t-m"/></marker><marker id="163-oc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-oper"/></marker></defs>
+  <rect x="20" y="14" width="262" height="40" rx="8" class="c-tra"/>
+  <text x="151.0" y="38.0" class="t-s t-b k-tra" text-anchor="middle">EN GIT: se recupera clonando</text>
+  <rect x="20" y="64" width="262" height="190" rx="8" class="caja"/>
+  <text x="34" y="92" class="t t-s">•  Manifiestos de agentes y skills</text>
+  <text x="34" y="118" class="t t-s">•  Políticas y registros como YAML</text>
+  <text x="34" y="144" class="t t-s">•  Infraestructura como código</text>
+  <text x="34" y="170" class="t t-s">•  Scripts y runbooks de recovery/</text>
+  <rect x="302" y="14" width="262" height="40" rx="8" class="c-enl"/>
+  <text x="433.0" y="38.0" class="t-s t-b k-enl" text-anchor="middle">SE RESPALDA: tiene estado</text>
+  <rect x="302" y="64" width="262" height="190" rx="8" class="caja"/>
+  <text x="316" y="92" class="t t-s">•  PostgreSQL: registros, claves</text>
+  <text x="316" y="118" class="t t-s">•  virtuales y gasto</text>
+  <text x="316" y="144" class="t t-s">•  Instantánea de la bóveda</text>
+  <text x="316" y="170" class="t t-s">•  Reino de identidad exportado</text>
+  <text x="316" y="196" class="t t-s">•  Copia externa de la auditoría</text>
+  <rect x="584" y="14" width="262" height="40" rx="8" class="c-apl"/>
+  <text x="715.0" y="38.0" class="t-s t-b k-apl" text-anchor="middle">NO VA A GIT NI AL RESPALDO</text>
+  <rect x="584" y="64" width="262" height="190" rx="8" class="caja"/>
+  <text x="598" y="92" class="t t-s">•  Secretos en claro</text>
+  <text x="598" y="118" class="t t-s">•  La caché: se reconstruye</text>
+  <text x="598" y="144" class="t t-s">•  Claves de cifrado del respaldo</text>
+  <text x="598" y="170" class="t t-s">•  junto al respaldo (van aparte)</text>
+  <text x="598" y="196" class="t t-s">•  Copias locales de skills</text>
+  <rect x="20" y="316" width="820" height="66" rx="8" class="c-fis"/>
+  <text x="430.0" y="346.5" class="t-s t-b k-fis" text-anchor="middle">Una réplica espejo del repositorio en otro lugar es parte del plan</text>
+  <text x="430.0" y="359.5" class="t-s k-fis" text-anchor="middle">Git es la fuente del estado deseado: si se pierde y nadie más lo tiene, la plataforma se reconstruye desde la memoria de las personas.</text>
+</svg></div><figcaption><b>Qué vive en cada lugar.</b> Lo que está en Git (configuración, skills, políticas, manifiestos, scripts) se recupera clonando el repositorio, siempre que exista una réplica. Lo que tiene estado y no está en Git (bases de datos, instantánea de la bóveda, reino de identidad, auditoría) se respalda. Lo que no debe guardarse en ninguno de los dos: secretos en claro, cachés que se reconstruyen y las claves de cifrado del respaldo junto al propio respaldo.</figcaption></figure><div class="prose"><ul><li><b>En Git</b>: todo lo que el curso llama «como código» (capítulo 8): infraestructura, skills, agentes, políticas, registros. Se recupera clonando. Pero <b>Git también falla</b>: se mantiene una <b>réplica espejo</b> (<code>git clone --mirror</code>) en otro lugar y otro proveedor.</li><li><b>Se respalda</b>: lo que tiene estado. La base PostgreSQL con los registros de la plataforma, las claves virtuales y el gasto; una instantánea de la bóveda; el reino de identidad exportado; y una copia externa de la auditoría.</li><li><b>No se guarda</b>: los secretos nunca van a Git ni en claro a un respaldo sin cifrar; las cachés se reconstruyen; las claves que cifran el respaldo <b>no</b> viven junto al respaldo.</li></ul><p>Dos herramientas del mercado, de código abierto, sirven de ejemplo. <b>Restic</b> hace respaldos cifrados y con deduplicación hacia destinos locales, SFTP (transferencia de archivos sobre SSH) o almacenamiento de objetos. <b>Velero</b> respalda los recursos y los volúmenes de un clúster de Kubernetes. Si la plataforma no usa Kubernetes, bastan los respaldos nativos de PostgreSQL y una herramienta como Restic. No hay que instalar las dos.</p><p>Una regla clásica y fácil de recordar es la <b>3-2-1</b>: tres copias de los datos, en dos tipos de medio distintos, y una fuera del sitio. Se agrega una cuarta condición moderna: al menos una copia <b>inmodificable</b> o desconectada, que un atacante con acceso a la plataforma no pueda borrar.</p></div></section>
+<section><h2>Tiempo y punto de recuperación (RTO y RPO)</h2><div class="prose"><p>Dos siglas dominan cualquier conversación sobre recuperación. El <b>punto de recuperación objetivo</b> (<i>Recovery Point Objective</i>, <b>RPO</b>) es cuántos datos se aceptan perder, medidos en tiempo: si el respaldo es cada 24 horas, en el peor caso se pierden 24 horas de cambios. El <b>tiempo de recuperación objetivo</b> (<i>Recovery Time Objective</i>, <b>RTO</b>) es cuánto tarda en volver a operar después de una caída.</p></div><div class="analogia"><b>Imagínalo así</b><p>Es como escribir un trabajo importante en el computador. El RPO es cada cuánto se guarda: si guardas cada hora, un apagón te cuesta como máximo una hora de trabajo. El RTO es cuánto tardas en volver a sentarte frente a un computador que funcione y abrir el archivo. Se pueden mejorar por separado: guardar más seguido reduce el RPO; tener el computador de repuesto listo reduce el RTO.</p></div><figure class="fig fig-esquema" id="16-diagrama-4"><div class="lienzo"><svg viewBox="0 0 860 330" style="min-width:720px" role="img" aria-label="Línea de tiempo de un incidente con RPO y RTO: el último respaldo ocurre antes del incidente y el tiempo entre ambos es la pérdida de datos posible (RPO real); desde el incidente pasan la detección, la decisión, la restauración y la verificación hasta volver a operar, y ese tiempo es el RTO real">
+  <defs><marker id="164-ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-red"/></marker><marker id="164-hu" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-fis"/></marker><marker id="164-ej" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-enl"/></marker><marker id="164-po" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-tra"/></marker><marker id="164-al" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-apl"/></marker><marker id="164-re" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-sis"/></marker><marker id="164-in" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-inet"/></marker><marker id="164-ca" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-casa"/></marker><marker id="164-cj" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="t-m"/></marker><marker id="164-oc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-oper"/></marker></defs>
+  <line x1="30" y1="150" x2="830" y2="150" class="ln" style="stroke-width:2.5" marker-end="url(#164-cj)"/>
+  <circle cx="80" cy="150" r="6" class="c-fis"/>
+  <text x="80" y="178" class="t t-s t-b" text-anchor="middle">Último</text>
+  <text x="80" y="192" class="t t-s t-b" text-anchor="middle">respaldo</text>
+  <circle cx="360" cy="150" r="6" class="c-fis"/>
+  <text x="360" y="178" class="t t-s t-b" text-anchor="middle">Incidente</text>
+  <circle cx="440" cy="150" r="6" class="c-fis"/>
+  <text x="440" y="128" class="t t-s t-b" text-anchor="middle">Detección</text>
+  <circle cx="500" cy="150" r="6" class="c-fis"/>
+  <text x="500" y="178" class="t t-s t-b" text-anchor="middle">Decisión</text>
+  <circle cx="570" cy="150" r="6" class="c-fis"/>
+  <text x="570" y="128" class="t t-s t-b" text-anchor="middle">Empieza la</text>
+  <text x="570" y="142" class="t t-s t-b" text-anchor="middle">restauración</text>
+  <circle cx="700" cy="150" r="6" class="c-fis"/>
+  <text x="700" y="178" class="t t-s t-b" text-anchor="middle">Termina la</text>
+  <text x="700" y="192" class="t t-s t-b" text-anchor="middle">restauración</text>
+  <circle cx="790" cy="150" r="6" class="c-fis"/>
+  <text x="790" y="128" class="t t-s t-b" text-anchor="middle">Verificado</text>
+  <path d="M80 118 V104 H360 V118" class="ln s-apl" style="stroke-width:2"/>
+  <text x="220" y="90" class="t t-s t-b k-apl" text-anchor="middle">RPO real: lo que se pierde (todo lo hecho tras el último respaldo)</text>
+  <path d="M360 214 V228 H790 V214" class="ln" style="stroke-width:2;stroke:var(--d-sis)"/>
+  <text x="575" y="252" class="t t-s t-b k-sis" text-anchor="middle">RTO real: detectar + decidir + restaurar + verificar</text>
+  <text x="30" y="300" class="t t-s t-m">Se mejora el RPO respaldando más seguido; se mejora el RTO ensayando la restauración y automatizando sus pasos.</text>
+</svg></div><figcaption><b>RPO y RTO sobre una línea de tiempo.</b> Desde el último respaldo hasta el incidente se acumula la pérdida de datos posible (RPO real). Desde el incidente corren los tiempos de detectar, decidir, restaurar y verificar, y su suma es el RTO real. El RTO real casi siempre es más largo que el tiempo de restauración que la herramienta anuncia, porque incluye a las personas.</figcaption></figure><div class="prose"><p>Un punto sutil: el RTO no es solo el tiempo que tarda la herramienta de restauración. Incluye <b>detectar</b> el problema, <b>decidir</b> qué hacer y <b>verificar</b> que quedó bien. Y el número de la herramienta suele ser optimista si nunca se ha medido de verdad. Cada componente tiene sus propios objetivos, según lo que cueste su pérdida. Una propuesta ilustrativa para la empresa ficticia:</p><div class="tbl"><table><thead><tr><th>Componente</th><th>RPO</th><th>RTO</th><th>Por qué</th></tr></thead><tbody><tr><td>Auditoría</td><td>casi cero (copia continua a un registro externo)</td><td>4 h</td><td>No se puede perder lo que se hizo</td></tr><tr><td>Bóveda de secretos</td><td>1 h</td><td>2 h</td><td>Sin secretos, nada autentica</td></tr><tr><td>PostgreSQL (registros, claves, gasto)</td><td>1 h</td><td>3 h</td><td>Las claves virtuales y el gasto cambian todo el día</td></tr><tr><td>Reino de identidad</td><td>24 h</td><td>2 h</td><td>Cambia poco; recrearlo rápido importa más</td></tr><tr><td>Registro de skills (los artefactos firmados)</td><td>24 h</td><td>4 h</td><td>Se reconstruye desde Git y desde la cadena de publicación</td></tr></tbody></table></div><p>Son cifras de ejemplo: cada empresa las fija con el negocio. Pruébalo con tus propios números.</p></div><div class="lab" id="16-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>RTO y RPO</h3></div><p class="hint">Mueve la frecuencia del respaldo, el momento del incidente dentro del ciclo, el tiempo de detección y decisión y el tiempo de restauración medido. La línea de tiempo muestra cuánto se pierde y cuánto dura la caída. Después marca la casilla del simulacro: sin ella, el tiempo de restauración se multiplica porque nunca se ensayó.</p><style>
+[id="16-lab-2"] .c16b-tl{position:relative;height:64px;border:1px solid var(--line);border-radius:8px;background:var(--paper);overflow:hidden;margin:8px 0}
+[id="16-lab-2"] .c16b-tl i{position:absolute;top:8px;height:22px;border-radius:4px;font:600 .7rem/22px var(--f-display);color:#fff;padding:0 6px;white-space:nowrap;overflow:hidden;transition:left .25s,width .25s}
+[id="16-lab-2"] .c16b-tl .inc{top:0;bottom:0;width:2px;background:var(--ink);height:auto}
+@media (prefers-reduced-motion: reduce){[id="16-lab-2"] .c16b-tl i{transition:none}}
+</style>
+<div class="ctls">
+  <label class="ctl">Respaldo cada <output id="c16b-fv"></output><input type="range" id="c16b-f" min="1" max="48" step="1" value="24"></label>
+  <label class="ctl">Cuándo ocurre el incidente dentro del ciclo <output id="c16b-iv"></output><input type="range" id="c16b-i" min="0" max="100" step="1" value="90"></label>
+  <label class="ctl">Detección y decisión <output id="c16b-dv"></output><input type="range" id="c16b-d" min="5" max="180" step="5" value="30"></label>
+  <label class="ctl">Restauración medida <output id="c16b-rv"></output><input type="range" id="c16b-r" min="5" max="480" step="5" value="90"></label>
+</div>
+<div class="btns" role="group" aria-label="Simulacro"><button type="button" id="c16b-s" aria-pressed="false">Restauración probada en simulacro: no</button></div>
+<div class="c16b-tl" id="c16b-tl" role="img" aria-label="Línea de tiempo del incidente"></div>
+<div class="readout texto" id="c16b-out" aria-live="polite"></div></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Un simulacro de restauración con tiempo medido</h3></div><p>Vas a hacer un respaldo de una carpeta de ejemplo, «perder» la carpeta, restaurarla y verificar con huellas que quedó idéntica, midiendo cuánto tarda. Solo Python estándar. Guarda este archivo como <code>simulacro.py</code>:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">import hashlib</span>
+<span class="ln">import json</span>
+<span class="ln">import pathlib</span>
+<span class="ln">import shutil</span>
+<span class="ln">import tarfile</span>
+<span class="ln">import time</span>
+<span class="ln"></span>
+<span class="ln">ORIGEN = pathlib.Path("plataforma")</span>
+<span class="ln">RESPALDO = pathlib.Path("respaldo.tar.gz")</span>
+<span class="ln">MANIFIESTO = pathlib.Path("respaldo.sha256.json")</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def huella(carpeta):</span>
+<span class="ln">    return {str(p.relative_to(carpeta)): hashlib.sha256(p.read_bytes()).hexdigest()</span>
+<span class="ln">            for p in sorted(carpeta.rglob("*")) if p.is_file()}</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln"># 1. Datos de ejemplo con estado</span>
+<span class="ln">shutil.rmtree(ORIGEN, ignore_errors=True)</span>
+<span class="ln">(ORIGEN / "registros").mkdir(parents=True)</span>
+<span class="ln">(ORIGEN / "registros" / "agentes.json").write_text(json.dumps({"agente-atencion": "1.2.0"}))</span>
+<span class="ln">(ORIGEN / "registros" / "presupuestos.json").write_text(json.dumps({"grp-atencion": 15}))</span>
+<span class="ln">(ORIGEN / "boveda-instantanea.bin").write_bytes(bytes(range(256)) * 200)</span>
+<span class="ln"></span>
+<span class="ln"># 2. Respaldo con manifiesto de huellas</span>
+<span class="ln">t0 = time.time()</span>
+<span class="ln">with tarfile.open(RESPALDO, "w:gz") as t:</span>
+<span class="ln">    t.add(ORIGEN, arcname="plataforma")</span>
+<span class="ln">MANIFIESTO.write_text(json.dumps(huella(ORIGEN)))</span>
+<span class="ln">print(f"respaldo hecho en {time.time() - t0:.2f} s, {RESPALDO.stat().st_size} bytes")</span>
+<span class="ln"></span>
+<span class="ln"># 3. Incidente: se pierde todo</span>
+<span class="ln">shutil.rmtree(ORIGEN)</span>
+<span class="ln">print("incidente: la carpeta plataforma/ ya no existe")</span>
+<span class="ln"></span>
+<span class="ln"># 4. Restauración medida y verificada</span>
+<span class="ln">inicio = time.time()</span>
+<span class="ln">with tarfile.open(RESPALDO) as t:</span>
+<span class="ln">    t.extractall(".")</span>
+<span class="ln">esperado = json.loads(MANIFIESTO.read_text())</span>
+<span class="ln">real = huella(ORIGEN)</span>
+<span class="ln">ok = esperado == real</span>
+<span class="ln">print(f"restauración en {time.time() - inicio:.2f} s (este es tu RTO medido de la demostración)")</span>
+<span class="ln">print("verificación de huellas:", "CORRECTA" if ok else "FALLÓ: " + str(set(esperado) ^ set(real)))</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 44 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python simulacro.py</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>Remove-Item -Recurse -Force plataforma, respaldo.tar.gz, respaldo.sha256.json</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 simulacro.py</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>rm -rf plataforma respaldo.tar.gz respaldo.sha256.json</code><button type="button" class="copiar">Copiar</button></div></div></div><p>Para hacer más pesado el respaldo, agrega <code>import os</code> al principio y, justo debajo de la línea que crea <code>boveda-instantanea.bin</code>, la línea <code>(ORIGEN / "grande.bin").write_bytes(os.urandom(50_000_000))</code>. Vuelve a ejecutar el programa.</p><p><b>Qué observar:</b> el programa mide dos tiempos y una verificación. Con datos diminutos la restauración dura centésimas de segundo, y por eso engaña: el valor no es el tiempo sino el <b>hábito</b> de medirlo y de <b>verificar</b> el resultado con huellas en lugar de suponerlo. Con el archivo grande el tiempo crece. Fíjate en lo que el programa no mide: el tiempo de detectar, decidir y llegar al lugar donde se restaura. Eso es lo que el RTO real suma y el laboratorio anterior muestra.</p></div></section>
+<section><h2>Monitoreo externo e independiente</h2><div class="prose"><p>Si el monitoreo de la plataforma corre dentro de la plataforma, la caída de la plataforma lo apaga junto con todo lo demás y <b>nadie se entera</b>. El <b>monitoreo externo</b> (<i>external monitoring</i>) mira desde afuera, con su propia infraestructura y su propio canal de aviso, y es la pieza que detecta que algo se rompió.</p><p>Hay tres ideas de diseño:</p><ol class="steps"><li><span><b>Sondas desde fuera</b>. Una herramienta en otro lugar comprueba cada minuto que las puertas responden: la de modelos, la MCP de negocio, la de administración, el inicio de sesión. Herramientas de código abierto como Uptime Kuma o la sonda de caja negra (<i>blackbox exporter</i>) de Prometheus sirven de ejemplo.</span></li><li><span><b>Latido invertido</b> (<i>dead man's switch</i>): en lugar de preguntar «¿estás bien?», la plataforma envía periódicamente una señal de que sigue viva, y es <b>su ausencia</b> la que dispara la alerta. Cubre el caso en que el propio sistema de alertas se cayó.</span></li><li><span><b>Canal de aviso independiente</b>: un mensaje de texto o una llamada a la persona de guardia, no un mensaje por una herramienta de chat que corre dentro de la plataforma o depende de la misma identidad.</span></li></ol><p>Con esto, la detección también queda fuera del alcance de la IA. Los agentes pueden ayudar a interpretar el incidente una vez que hay alguien que lo supo, pero no son la primera línea. La observabilidad de la plataforma, con trazas y paneles, es el capítulo 18; el monitoreo externo no la reemplaza, la complementa con una vista que no se apaga con ella.</p></div></section>
+<section><h2>El interruptor de corte (<i>kill switch</i>) y la revocación masiva</h2><div class="prose"><p>A veces el problema no es que algo se haya caído sino que <b>algo funciona mal y hay que detenerlo ya</b>: un agente que repite una acción, una credencial filtrada, un comportamiento extraño tras una actualización. Para eso existe el <b>interruptor de corte</b> (<i>kill switch</i>): una forma inmediata de apagar capacidades, que no depende de que el agente coopere.</p><p>El interruptor es una escalera, porque casi nunca hace falta apagar todo. Se corta lo mínimo necesario.</p></div><figure class="fig fig-esquema" id="16-diagrama-5"><div class="lienzo"><svg viewBox="0 0 860 420" style="min-width:720px" role="img" aria-label="Escalera de cuatro niveles del interruptor de corte: pausar un agente, pausar a los agentes administrativos, cortar a todos los agentes y aislar la plataforma; cada nivel tiene su efecto; apagar lo puede hacer una persona de guardia y volver a encender exige dos personas con causa raíz">
+  <defs><marker id="165-ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-red"/></marker><marker id="165-hu" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-fis"/></marker><marker id="165-ej" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-enl"/></marker><marker id="165-po" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-tra"/></marker><marker id="165-al" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-apl"/></marker><marker id="165-re" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-sis"/></marker><marker id="165-in" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-inet"/></marker><marker id="165-ca" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-casa"/></marker><marker id="165-cj" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="t-m"/></marker><marker id="165-oc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-oper"/></marker></defs>
+  <rect x="20" y="132" width="200" height="118" rx="8" class="c-red"/>
+  <text x="120.0" y="175.5" class="t-s t-b k-red" text-anchor="middle">Nivel 1</text>
+  <text x="120.0" y="188.5" class="t-s k-red" text-anchor="middle">Pausar un agente</text>
+  <text x="120.0" y="201.5" class="t-s k-red" text-anchor="middle">enabled: false y</text>
+  <text x="120.0" y="214.5" class="t-s k-red" text-anchor="middle">presupuesto en 0</text>
+  <text x="120" y="268" class="t t-s t-b" text-anchor="middle">Afecta a:</text>
+  <text x="120" y="282" class="t t-s" text-anchor="middle">quienes usan</text>
+  <text x="120" y="296" class="t t-s" text-anchor="middle">ese agente</text>
+  <rect x="230" y="106" width="200" height="144" rx="8" class="c-fis"/>
+  <text x="330.0" y="162.5" class="t-s t-b k-fis" text-anchor="middle">Nivel 2</text>
+  <text x="330.0" y="175.5" class="t-s k-fis" text-anchor="middle">Pausar a los administrativos</text>
+  <text x="330.0" y="188.5" class="t-s k-fis" text-anchor="middle">cierra la puerta MCP</text>
+  <text x="330.0" y="201.5" class="t-s k-fis" text-anchor="middle">de administración</text>
+  <text x="330" y="268" class="t t-s t-b" text-anchor="middle">Afecta a:</text>
+  <text x="330" y="282" class="t t-s" text-anchor="middle">nadie en el trabajo;</text>
+  <text x="330" y="296" class="t t-s" text-anchor="middle">se administra a mano</text>
+  <rect x="440" y="80" width="200" height="170" rx="8" class="c-apl"/>
+  <text x="540.0" y="149.5" class="t-s t-b k-apl" text-anchor="middle">Nivel 3</text>
+  <text x="540.0" y="162.5" class="t-s k-apl" text-anchor="middle">Cortar a todos los agentes</text>
+  <text x="540.0" y="175.5" class="t-s k-apl" text-anchor="middle">revoca claves virtuales</text>
+  <text x="540.0" y="188.5" class="t-s k-apl" text-anchor="middle">y tokens de herramientas</text>
+  <text x="540" y="268" class="t t-s t-b" text-anchor="middle">Afecta a:</text>
+  <text x="540" y="282" class="t t-s" text-anchor="middle">todos los empleados</text>
+  <text x="540" y="296" class="t t-s" text-anchor="middle">que usan IA</text>
+  <rect x="650" y="54" width="200" height="196" rx="8" class="d-sis"/>
+  <text x="750.0" y="136.5" class="t-s t-b k-sis" text-anchor="middle">Nivel 4</text>
+  <text x="750.0" y="149.5" class="t-s k-sis" text-anchor="middle">Aislar la plataforma</text>
+  <text x="750.0" y="162.5" class="t-s k-sis" text-anchor="middle">corta la salida a Internet</text>
+  <text x="750.0" y="175.5" class="t-s k-sis" text-anchor="middle">y las rutas entre planos</text>
+  <text x="750" y="268" class="t t-s t-b" text-anchor="middle">Afecta a:</text>
+  <text x="750" y="282" class="t t-s" text-anchor="middle">todo; solo queda</text>
+  <text x="750" y="296" class="t t-s" text-anchor="middle">la recuperación</text>
+  <rect x="20" y="318" width="400" height="84" rx="8" class="c-apl"/>
+  <text x="220.0" y="351.0" class="t-s t-b k-apl" text-anchor="middle">Apagar: una persona de guardia</text>
+  <text x="220.0" y="364.0" class="t-s k-apl" text-anchor="middle">sin pedir permiso y desde recovery/,</text>
+  <text x="220.0" y="377.0" class="t-s k-apl" text-anchor="middle">no desde un agente</text>
+  <rect x="440" y="318" width="400" height="84" rx="8" class="c-enl"/>
+  <text x="640.0" y="351.0" class="t-s t-b k-enl" text-anchor="middle">Volver a encender: dos personas</text>
+  <text x="640.0" y="364.0" class="t-s k-enl" text-anchor="middle">con la causa raíz entendida y una</text>
+  <text x="640.0" y="377.0" class="t-s k-enl" text-anchor="middle">aprobación escrita, nivel por nivel</text>
+</svg></div><figcaption><b>Cuatro niveles de corte.</b> De menor a mayor alcance: pausar un agente, pausar a los agentes administrativos, cortar a todos los agentes y aislar la plataforma. Cada nivel dice a quién afecta. Abajo, la asimetría que lo hace seguro: apagar lo puede hacer una persona de guardia sin pedir permiso; volver a encender exige dos personas con la causa raíz entendida y una aprobación escrita.</figcaption></figure><div class="prose"><ul><li><b>Nivel 1: pausar un agente.</b> En el registro, <code>enabled: false</code> y presupuesto en cero en la puerta de modelos (capítulo 5). Afecta a quienes lo usan.</li><li><b>Nivel 2: pausar a los agentes administrativos.</b> Cierra la puerta MCP de administración (capítulo 13). Nadie del trabajo diario lo nota; la plataforma se administra a mano, con los runbooks del capítulo 14.</li><li><b>Nivel 3: cortar a todos los agentes.</b> Revoca claves virtuales y tokens de herramientas. Los empleados pierden la IA, pero conservan el resto de sus sistemas.</li><li><b>Nivel 4: aislar la plataforma.</b> Corta la salida a Internet (<i>egress</i>) y las rutas entre planos. Es el último recurso.</li></ul><p>Las <b>revocaciones masivas</b> son la herramienta de los niveles 2 y 3: una operación que deshabilita muchas credenciales a la vez, y que debe poder ejecutarse sin la ayuda de lo que se revoca. Tres principios las gobiernan:</p><ol class="steps"><li><span><b>Vive en el plano de recuperación</b>: un script versionado en <code>recovery/</code>, ejecutable por una persona de guardia, que no pasa por un agente ni por la puerta de administración.</span></li><li><span><b>Es asimétrico</b>: apagar es fácil y rápido; encender es lento y deliberado. En una crisis, el error más barato es apagar de más.</span></li><li><span><b>Se prueba</b>: un interruptor que no se ha accionado nunca puede no funcionar. Se ensaya en el entorno de pruebas, y de a un nivel, en simulacros.</span></li></ol><p>Lo que no hay que olvidar es que cortar tiene un costo: los empleados pierden una herramienta que ya usaban. Por eso los niveles bajos existen: casi siempre, pausar un agente basta.</p></div><div class="caso"><b>Un caso real</b><p>Un equipo de plataforma de una empresa de servicios descubrió, en un simulacro, que su «interruptor de corte» era una opción en el panel del agente administrativo. Es decir, para apagar a los agentes había que pedírselo a un agente. Lo rehicieron como un script en el repositorio de recuperación, que corre con una cuenta local desde el equipo de la persona de guardia y que no depende del inicio de sesión único. La enseñanza fue más general que la herramienta: la salida de emergencia debe poder usarse cuando todo lo demás está roto.</p></div></section>
+<section><h2>Simulacros: la restauración que no se prueba no existe</h2><div class="prose"><p>Todo lo anterior se pudre si no se ensaya. Los respaldos se corrompen sin que nadie lo note, las credenciales de emergencia caducan, los scripts dependen de una máquina que ya no existe, la persona que sabía el procedimiento cambió de empresa. Un respaldo que nunca se restauró es una <b>esperanza</b>, no un respaldo. Los <b>simulacros</b> (<i>recovery drills</i>, también llamados <i>game days</i>) son la forma de convertir la esperanza en un tiempo medido.</p><p>Un calendario razonable, que cada empresa ajusta:</p><ul><li><b>Cada mes</b>: restaurar la base PostgreSQL en un entorno vacío y verificar con huellas o con consultas de comprobación.</li><li><b>Cada trimestre</b>: probar el acceso de emergencia (abrir la caja con dos personas, entrar, rotar) y accionar un nivel del interruptor en el entorno de pruebas.</li><li><b>Cada semestre</b>: un simulacro completo, con un escenario sorpresa («la puerta de modelos y la identidad cayeron al mismo tiempo»), medir el RTO real y compararlo con el objetivo.</li></ul><p>Cada simulacro termina con tres entregables: el <b>tiempo medido</b> frente al objetivo, la lista de <b>lo que falló</b> (que siempre existe) y las <b>correcciones</b> con dueño y fecha, que entran al registro de mejoras (capítulo 21). Si el simulacro sale perfecto la primera vez, el escenario era demasiado fácil.</p><p>También conviene incluir a los agentes en el ensayo, de otra manera: hacer que, durante el simulacro, un agente administrativo intente ayudar y comprobar que <b>no puede</b> obstaculizar. Si un agente con acceso a la puerta de administración podría deshacer, por error, lo que la persona de guardia acaba de arreglar, la recuperación tiene un defecto de diseño.</p></div><div class="ml"><b>En la práctica</b><p>El plan de contingencia de un sistema de información tiene una guía pública que sirve de lista de verificación aunque no hable de IA: la publicación especial NIST SP 800-34, <i>Contingency Planning Guide for Federal Information Systems</i>. Define pasos como el análisis de impacto, las estrategias de recuperación, las pruebas y el mantenimiento del plan. Lo que añade una plataforma con agentes es una pregunta más en cada paso: ¿esta parte necesita un agente para funcionar? Si la respuesta es sí, no pertenece al plano de recuperación.</p></div></section>
+<section><h2>El principio</h2><div class="prose"><p><b>Siempre existe un camino humano y convencional para volver a operar.</b></p><p>Los agentes pueden administrar la plataforma con tranquilidad porque nunca son la única llave. El acceso de emergencia, los respaldos probados, el monitoreo externo y el corte de emergencia se ensayan con personas y con scripts sencillos que funcionan cuando todo lo demás está caído.</p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>¿Qué propiedad define al plano de recuperación?</summary><p>No depende de lo que recupera: usa piezas convencionales e independientes de la IA, como cuentas locales, SSH, la consola del proveedor, scripts versionados y el teléfono.</p></details><details><summary>¿Por qué el acceso de emergencia exige dos personas y una alarma automática?</summary><p>Para que nadie pueda usarlo a solas ni sin que se note; la custodia dividida y el aviso convierten un acceso incómodo en un acceso controlado.</p></details><details><summary>¿Qué se respalda y qué no va a Git?</summary><p>Se respalda lo que tiene estado (base de datos, bóveda, identidad, auditoría); no va a Git ni a un respaldo sin cifrar ningún secreto en claro, y las claves de cifrado del respaldo no viven junto a él.</p></details><details><summary>Si el respaldo es cada 6 horas y el incidente ocurre a las 5 horas y media del ciclo, ¿cuántos datos se pierden?</summary><p>Unas 5,5 horas de cambios; el RPO de diseño (peor caso) es de 6 horas.</p></details><details><summary>¿Por qué el RTO real suele ser mayor que el tiempo de restauración de la herramienta?</summary><p>Porque incluye detectar, decidir y verificar, además de restaurar, y los tiempos con personas suelen ser mayores si nunca se ensayaron.</p></details><details><summary>¿Por qué el interruptor de corte es asimétrico?</summary><p>Porque apagar de más es el error más barato en una crisis: se apaga con una persona y sin pedir permiso, y se enciende con dos personas, causa raíz entendida y aprobación escrita.</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es la compartición de secretos de Shamir y cómo reparte una clave en partes de modo que baste un número mínimo para reconstruirla?<small>Pista: busca «Shamir secret sharing threshold».</small></li><li>¿Qué significa que una copia de respaldo sea inmodificable (<i>immutable</i>) y cómo se logra, por ejemplo, con el bloqueo de objetos de un almacenamiento en la nube?</li><li>¿Qué es la deduplicación en un respaldo y cómo permite que cada copia nueva ocupe poco espacio?</li><li>¿Qué es un «análisis de impacto al negocio» (<i>business impact analysis</i>) y cómo se usa para fijar los RTO y los RPO?</li><li>¿Qué es la ingeniería del caos (<i>chaos engineering</i>) y en qué se parece y en qué se diferencia de un simulacro de recuperación?</li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://csrc.nist.gov/pubs/sp/800/34/r1/upd1/final" target="_blank" rel="noopener">NIST SP 800-34 Rev. 1: guía de planes de contingencia <small>guía, en inglés</small></a><a class="vid" href="https://restic.readthedocs.io/en/stable/" target="_blank" rel="noopener">Restic: documentación <small>documentación, en inglés</small></a><a class="vid" href="https://velero.io/docs/" target="_blank" rel="noopener">Velero: documentación <small>documentación, en inglés</small></a><a class="vid" href="https://openbao.org/docs/concepts/seal/" target="_blank" rel="noopener">OpenBao: el sellado de la bóveda y Shamir <small>documentación, en inglés</small></a><a class="vid" href="https://github.com/louislam/uptime-kuma" target="_blank" rel="noopener">Uptime Kuma <small>proyecto, en inglés</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const $=s=>document.querySelector(s);
+  const C=[
+    {k:'llm',n:'Puerta de modelos (LiteLLM)',r:'Restaurar su configuración desde Git y su base desde el último respaldo; mientras tanto, los empleados usan el cliente sin IA.'},
+    {k:'sso',n:'Identidad (Keycloak)',r:'Entrar con cuentas locales de emergencia; restaurar el reino exportado.'},
+    {k:'vault',n:'Bóveda de secretos (OpenBao)',r:'Abrir con las claves de custodia repartidas (dos o más personas) y restaurar la instantánea.'},
+    {k:'db',n:'PostgreSQL (registros, claves, gasto)',r:'Restaurar desde el respaldo y aplicar el registro de cambios hasta el último punto disponible.'},
+    {k:'git',n:'Repositorio Git',r:'Clonar la réplica espejo y seguir desde ahí.'},
+    {k:'gitops',n:'Ejecutor GitOps',r:'Reinstalarlo desde recovery/ y apuntarlo al repositorio.'},
+    {k:'ag',n:'Agentes administrativos',r:'Se administra a mano con los runbooks, sin agentes.'},
+    {k:'mon',n:'Monitoreo externo',r:'Revisar a mano los paneles y reparar el monitoreo, que no depende de la plataforma.'}
+  ];
+  const K=[
+    {n:'Empleados usan agentes de negocio',need:['llm','sso','vault','db'],d:'Necesitan modelos, identidad, secretos del proveedor y la base de claves virtuales.'},
+    {n:'Los agentes administrativos trabajan',need:['llm','sso','vault','ag'],d:'Razonan con la puerta de modelos y entran con su identidad de servicio.'},
+    {n:'Se aplican cambios por GitOps',need:['git','gitops'],d:'Leer Git y converger.'},
+    {n:'Alguien se entera de la caída',need:['mon'],d:'El monitoreo externo avisa por un canal independiente.'},
+    {n:'Una persona puede administrar y restaurar',need:[],rec:1,d:'Cuentas locales de emergencia, SSH, consola del proveedor y runbooks en recovery/.'},
+    {n:'Se puede cortar a los agentes (kill switch)',need:[],rec:1,d:'Script en recovery/, operado por una persona, sin pedirle nada a un agente.'}
+  ];
+  const caido={};C.forEach(c=>caido[c.k]=false);
+  const box=$('#c16a-c');
+  C.forEach(c=>{const l=document.createElement('label');l.innerHTML=`<input type="checkbox"> <span>Cae: ${c.n}</span>`;
+    l.querySelector('input').addEventListener('change',e=>{caido[c.k]=e.target.checked;l.classList.toggle('caido',e.target.checked);pintar();});box.appendChild(l);});
+  const rp=$('#c16a-rp');
+  rp.addEventListener('click',()=>{const v=rp.getAttribute('aria-pressed')==='true';rp.setAttribute('aria-pressed',v?'false':'true');rp.textContent='Con plano de recuperación: '+(v?'no':'sí');pintar();});
+  function pintar(){
+    const hay=rp.getAttribute('aria-pressed')==='true';
+    const cd=C.filter(c=>caido[c.k]);
+    $('#c16a-cap').innerHTML=K.map(k=>{
+      let ok;
+      if(k.rec){ ok=hay?true:!(caido.llm||caido.ag||caido.sso);}
+      else ok=k.need.every(x=>!caido[x]);
+      let d=k.d;
+      if(k.rec&&!hay)d=ok?'Sin plano de recuperación, hoy funciona solo porque los agentes y la identidad siguen en pie.':'Sin plano de recuperación, la salida depende de agentes e identidad que están caídos: círculo vicioso.';
+      return `<div class="c16a-k ${ok?'ok':'no'}"><span>${k.n}</span><span class="s">${ok?'FUNCIONA':'CAÍDO'}</span><span class="d">${d}</span></div>`;}).join('');
+    let h;
+    if(!cd.length)h='<span class="big">Todo en pie</span><span>Apaga una o varias piezas para simular una caída.</span>';
+    else{
+      h=`<span class="big">${cd.length} pieza(s) caída(s)</span>`;
+      if(hay)h+='<span class="ok">Existe un camino humano y convencional para volver a operar:</span>'+cd.map(c=>`<span>• ${c.n}: ${c.r}</span>`).join('');
+      else h+='<span class="warn">No hay plano de recuperación: los pasos de arriba dependen de agentes o de identidad, que pueden ser lo caído. Se improvisa.</span>';
+      if(caido.mon)h+='<span class="warn">Con el monitoreo caído, la plataforma puede fallar sin que nadie se entere.</span>';
+    }
+    $('#c16a-out').innerHTML=h;
+  }
+  pintar();
+})();
+</script>
+<script>
+(function(){
+  const $=s=>document.querySelector(s);
+  const RPO_OBJ=4,RTO_OBJ=3,TASA=12;
+  const hh=m=>m>=60?(Math.floor(m/60)+' h '+(Math.round(m%60)?Math.round(m%60)+' min':'')).trim():Math.round(m)+' min';
+  const s=$('#c16b-s');
+  s.addEventListener('click',()=>{const v=s.getAttribute('aria-pressed')==='true';s.setAttribute('aria-pressed',v?'false':'true');s.textContent='Restauración probada en simulacro: '+(v?'no':'sí');pintar();});
+  ['#c16b-f','#c16b-i','#c16b-d','#c16b-r'].forEach(i=>$(i).addEventListener('input',pintar));
+  function pintar(){
+    const f=+$('#c16b-f').value,ip=+$('#c16b-i').value,d=+$('#c16b-d').value,r=+$('#c16b-r').value,prob=s.getAttribute('aria-pressed')==='true';
+    $('#c16b-fv').textContent=f+' h';$('#c16b-iv').textContent=ip+' %';$('#c16b-dv').textContent=d+' min';$('#c16b-rv').textContent=r+' min';
+    const perdidoH=f*ip/100,rest=prob?r:r*2.5,ver=15,rto=d+rest+ver;
+    const total=perdidoH*60+rto,w=x=>(x/total*100);
+    $('#c16b-tl').innerHTML=`<i style="left:0;width:${w(perdidoH*60)}%;background:var(--warm)">pérdida ${hh(perdidoH*60)}</i><span class="inc" style="left:${w(perdidoH*60)}%"></span><i style="left:${w(perdidoH*60)}%;width:${w(rto)}%;background:var(--c-red)">sin servicio ${hh(rto)}</i>`;
+    const okP=f<=RPO_OBJ,okT=rto<=RTO_OBJ*60;
+    $('#c16b-out').innerHTML=`<span class="big">Este incidente: ${perdidoH.toFixed(1)} h de datos perdidos (unos ${Math.round(perdidoH*TASA)} cambios de registro) y ${hh(rto)} sin servicio</span>`
+     +`<span>RPO de diseño (peor caso) = ${f} h · objetivo ${RPO_OBJ} h: ${okP?'<b class="ok">se cumple</b>':'<b class="warn">no se cumple: respalda más seguido</b>'}</span>`
+     +`<span>RTO = detección y decisión ${hh(d)} + restauración ${hh(rest)}${prob?'':' (la medida ×2,5 porque nunca se ensayó)'} + verificación ${ver} min · objetivo ${RTO_OBJ} h: ${okT?'<b class="ok">se cumple</b>':'<b class="warn">no se cumple</b>'}</span>`
+     +`<span>${prob?'Un simulacro convierte el tiempo estimado en un tiempo medido.':'Sin simulacro, el tiempo de restauración es una esperanza: el factor ×2,5 representa los pasos olvidados (ilustrativo). Marca el simulacro.'} Objetivos y tasas son ilustrativos.</span>`;
+  }
+  pintar();
+})();
+</script>
+</body>
+</html>

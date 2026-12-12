@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>La puerta a los modelos · Plataforma agéntica empresarial · Plataforma agéntica empresarial</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="La plataforma interna que lleva la IA a todos los empleados con seguridad: identidad, puerta a los modelos, credenciales por persona, skills, herramientas y agentes como código, administración con agentes de autonomía gobernada, recuperación independiente, observabilidad, FinOps y el ciclo que evalúa y mejora el comportamiento de cada agente.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="puerta-a-los-modelos">
+<header class="topbar"><a class="brand" href="index.html">Plataforma <b>agéntica</b> empresarial</a><span class="eyebrow">Curso visual e interactivo · Datos e inteligencia artificial</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 05 DE 25</span><h1>La puerta a los modelos: LiteLLM, vLLM y las claves virtuales</h1><p class="lede">Los empleados no deben hablar con los proveedores de modelos directamente. Hablan con una puerta propia de la empresa, que les da un alias en lugar de un nombre de proveedor, una clave virtual en lugar de una clave original y una cuota en lugar de un cheque en blanco. Este capítulo arma esa puerta con LiteLLM, la distingue de vLLM y la prueba en tu computadora con un modelo simulado.</p><p class="descargas"><a href="05-puerta-a-los-modelos.md" download>Descargar en Markdown (.md)</a><a href="curso-completo.md" download>El curso completo (.md)</a></p></header>
+<section><h2>Servidor de inferencia frente a puerta de modelos (<i>model gateway</i>): vLLM y LiteLLM</h2><div class="prose"><p>Rubén Aldana, el ingeniero de plataforma, empieza la semana 2 del primer mes con una pregunta de su propia lista: ¿alguien en la empresa necesita <b>vLLM</b>, <b>LiteLLM</b>, o los dos? La confusión es común porque ambos nombres aparecen juntos en casi todos los artículos sobre plataformas de IA y los dos «sirven modelos». No hacen lo mismo.</p></div><div class="analogia"><b>Imagínalo así</b><p>Piensa en un restaurante con cocina y con recepción. La cocina cocina: tiene los hornos, los cocineros y la capacidad de producir platos por hora. La recepción no cocina nada: toma el pedido, comprueba que el cliente tiene reserva, anota la cuenta, decide a qué cocina mandar el plato (puede haber una propia y una de un proveedor externo) y, si una cocina se incendia, redirige el pedido a otra. Un <b>servidor de inferencia</b> es la cocina; una <b>puerta de modelos</b> es la recepción. Se puede tener recepción sin cocina propia (todas las cocinas son de terceros), y eso es lo normal al empezar.</p></div><div class="prose"><p>Un <b>servidor de inferencia</b> (<i>inference server</i>) carga los pesos de un modelo en una GPU y genera tokens lo más rápido posible. <b>vLLM</b> es el ejemplo más conocido: un proyecto de código abierto con licencia Apache 2.0, nacido en la Universidad de California en Berkeley, que usa técnicas como la atención paginada (<i>PagedAttention</i>) y el procesamiento por lotes continuo (<i>continuous batching</i>) para atender a muchos usuarios a la vez con una misma GPU, y que ofrece una API compatible con OpenAI. Alternativas: SGLang y llama.cpp. Un servidor de inferencia no sabe quién eres, ni cuánto has gastado, ni a qué grupo perteneces: recibe una petición y devuelve texto.</p><p>Una <b>puerta de modelos</b> (<i>model gateway</i>) está un nivel arriba: recibe peticiones de los clientes, decide si se permiten y las reenvía a <b>uno de varios destinos</b>, que pueden ser proveedores externos o un servidor de inferencia propio. <b>LiteLLM</b> es el ejemplo de este curso: un proyecto de código abierto que se usa como biblioteca de Python o como servidor (<i>proxy</i>), y que ofrece una sola API en formato OpenAI para más de cien proveedores. Alternativas del mercado: Bifrost y agentgateway. Su núcleo tiene licencia MIT y algunas funciones, como el inicio de sesión único para su consola de administración (más allá de un número pequeño de usuarios), la autenticación con JWT (<i>JSON Web Token</i>), los registros de auditoría y la rotación automática de claves, requieren una licencia comercial; la <a href="https://docs.litellm.ai/docs/enterprise" target="_blank" rel="noopener">página de la edición empresarial</a> de LiteLLM lista lo que incluye y dice que el inicio de sesión único es gratuito hasta 5 usuarios. Esa frontera entre lo libre y lo pago es justamente lo que enseñó el capítulo 3: se revisa antes de adoptar.</p></div><figure class="fig fig-arquitectura" id="05-diagrama-1"><div class="lienzo"><svg viewBox="0 0 800 430" style="min-width:700px" role="img" aria-label="Dos piezas distintas: la puerta de modelos (LiteLLM) recibe las peticiones de los clientes, comprueba clave, alias, cuota y presupuesto, y las reenvía a uno de dos destinos: proveedores externos aprobados o un servidor de inferencia propio (vLLM) sobre GPU; el servidor de inferencia solo ejecuta el modelo y no conoce empleados ni presupuestos">
+<defs><marker id="d51-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-red)"/></marker><marker id="d51-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-tra)"/></marker><marker id="d51-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-enl)"/></marker><marker id="d51-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-apl)"/></marker><marker id="d51-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-fis)"/></marker><marker id="d51-casa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--d-casa)"/></marker><marker id="d51-oper" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--d-oper)"/></marker><marker id="d51-inet" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--d-inet)"/></marker><marker id="d51-sis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--d-sis)"/></marker><marker id="d51-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<rect x="10" y="14" width="200" height="50" rx="10" class="d-casa"/>
+<text x="110.0" y="35.0" class="t t-b k-casa" text-anchor="middle">Clientes</text>
+<text x="110.0" y="52.0" class="t t-s" text-anchor="middle">OpenCode, LibreChat, empresa-ai</text>
+<line x1="110" y1="64" x2="110" y2="100" class="ln" style="stroke:var(--d-casa);stroke-width:2" marker-end="url(#d51-casa)"/>
+<text x="120" y="88" class="t t-s t-mono k-casa" text-anchor="start">model=enterprise-code</text>
+<rect x="10" y="100" width="440" height="230" rx="10" class="c-tra" style="stroke-dasharray:6 5;stroke-width:1.6"/>
+<text x="30" y="124" class="t t-xs t-b k-tra" text-anchor="start">PUERTA DE MODELOS  (model gateway: LiteLLM como ejemplo)</text>
+<rect x="26" y="138" width="196" height="52" rx="8" class="caja"/>
+<text x="124.0" y="160.0" class="t t-b" text-anchor="middle">1. Clave virtual</text>
+<text x="124.0" y="177.0" class="t t-s" text-anchor="middle">¿quién es? ¿está activa?</text>
+<rect x="234" y="138" width="196" height="52" rx="8" class="caja"/>
+<text x="332.0" y="160.0" class="t t-b" text-anchor="middle">2. Alias</text>
+<text x="332.0" y="177.0" class="t t-s" text-anchor="middle">enterprise-code → modelo</text>
+<rect x="26" y="200" width="196" height="52" rx="8" class="caja"/>
+<text x="124.0" y="222.0" class="t t-b" text-anchor="middle">3. Cuotas</text>
+<text x="124.0" y="239.0" class="t t-s" text-anchor="middle">RPM, TPM y presupuesto</text>
+<rect x="234" y="200" width="196" height="52" rx="8" class="caja"/>
+<text x="332.0" y="222.0" class="t t-b" text-anchor="middle">4. Respaldo</text>
+<text x="332.0" y="239.0" class="t t-s" text-anchor="middle">si falla, otro alias permitido</text>
+<rect x="26" y="262" width="196" height="52" rx="8" class="caja"/>
+<text x="124.0" y="284.0" class="t t-b" text-anchor="middle">5. Registro</text>
+<text x="124.0" y="301.0" class="t t-s" text-anchor="middle">tokens, costo y dueño</text>
+<rect x="234" y="262" width="196" height="52" rx="8" class="caja"/>
+<text x="332.0" y="284.0" class="t t-b" text-anchor="middle">6. Formato</text>
+<text x="332.0" y="301.0" class="t t-s" text-anchor="middle">una sola API (OpenAI)</text>
+<rect x="520" y="100" width="270" height="100" rx="10" class="d-sis"/>
+<text x="655.0" y="146.0" class="t t-b k-sis" text-anchor="middle">Proveedores externos aprobados</text>
+<text x="655.0" y="163.0" class="t t-s" text-anchor="middle">nube, de pago por token</text>
+<rect x="520" y="230" width="270" height="100" rx="10" class="c-fis"/>
+<text x="655.0" y="276.0" class="t t-b k-fis" text-anchor="middle">Servidor de inferencia (vLLM)</text>
+<text x="655.0" y="293.0" class="t t-s" text-anchor="middle">tus GPU, pago por servidor</text>
+<line x1="450" y1="150" x2="518" y2="150" class="ln" style="stroke:var(--c-tra);stroke-width:2" marker-end="url(#d51-tra)"/>
+<line x1="450" y1="280" x2="518" y2="280" class="ln" style="stroke:var(--c-tra);stroke-width:2" marker-end="url(#d51-tra)"/>
+<text x="485" y="140" class="t t-xs k-tra" text-anchor="middle">alias A</text>
+<text x="485" y="296" class="t t-xs k-tra" text-anchor="middle">alias B</text>
+<text x="20" y="362" class="t t-s" text-anchor="start">La puerta no ejecuta modelos: decide quién entra, a dónde va y cuánto cuesta.</text>
+<text x="20" y="382" class="t t-s" text-anchor="start">El servidor de inferencia no sabe de empleados: carga pesos en GPU y genera tokens rápido.</text>
+<text x="20" y="402" class="t t-s t-m" text-anchor="start">Se usan juntos solo si la empresa decide alojar modelos propios (último apartado).</text>
+</svg></div><figcaption><b>Dos piezas distintas.</b> A la izquierda, los clientes que piden un alias (por ejemplo <code>model=enterprise-code</code>). En el centro, la puerta de modelos y las seis cosas que hace: comprobar la clave, traducir el alias a un modelo real, aplicar cuotas y presupuestos, usar un respaldo si algo falla, registrar el consumo y hablar una sola API. A la derecha, los dos destinos posibles: proveedores externos aprobados y, solo si la empresa lo decide, un servidor de inferencia propio como vLLM. La puerta decide a dónde; el servidor ejecuta el modelo.</figcaption></figure><div class="prose"><p>Tres razones por las que la plataforma empieza por la puerta y no por la inferencia:</p><ul><li><b>Control.</b> Es el único lugar por donde pasan todas las peticiones, así que es el único lugar donde se puede contar, limitar, registrar y cortar. Sin ella, cada herramienta hablaría con su proveedor y habría tantos paneles de consumo como herramientas.</li><li><b>Independencia.</b> Si mañana un proveedor sube precios o falla, la puerta cambia el destino sin que ningún cliente se entere.</li><li><b>Costo de partida.</b> Una puerta es un servicio liviano que corre sin GPU; una inferencia propia exige hardware, personal y mantenimiento. El capítulo 3 ya dijo que alojar modelos no entra sin necesidad demostrada. La última sección de este capítulo muestra cómo se mira esa decisión.</li></ul></div></section>
+<section><h2>La API compatible con OpenAI: por qué casi todo habla el mismo idioma</h2><div class="prose"><p>Cuando alguien dice «compatible con OpenAI» no habla de la empresa, sino de un contrato: la forma de la petición y de la respuesta del servicio de chat que OpenAI popularizó. Una petición a <code>POST /v1/chat/completions</code> se ve así:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">{</span>
+<span class="ln">  "model": "enterprise-code",</span>
+<span class="ln">  "messages": [</span>
+<span class="ln">    {"role": "system", "content": "Eres un asistente de código."},</span>
+<span class="ln">    {"role": "user", "content": "Escribe una función que sume dos números."}</span>
+<span class="ln">  ],</span>
+<span class="ln">  "max_tokens": 200</span>
+<span class="ln">}</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>y la respuesta trae el texto en <code>choices[0].message.content</code> y el consumo en <code>usage</code>, con tokens de entrada (<code>prompt_tokens</code>) y de salida (<code>completion_tokens</code>). Hay otros contratos (los proveedores tienen el suyo, y OpenAI ha publicado también otros formatos más nuevos), pero este es el que casi todo el ecosistema entiende: los clientes de código, los chats empresariales, las bibliotecas de Python y JavaScript, y los servidores de inferencia como vLLM.</p><p>Eso explica el diseño de la puerta. Como los clientes hablan este idioma, el único dato que cambia entre «hablar con un proveedor» y «hablar con la plataforma» es <b>la dirección</b>: en vez de <code>https://api.proveedor.ejemplo/v1</code>, el cliente usa <code>https://llm.empresa.ejemplo/v1</code>. La puerta traduce, hacia atrás, al formato propio de cada proveedor. Un <b>token</b> (<i>token</i>), recuerda, es el trozo de texto que cuenta un modelo (una palabra corta o parte de una larga) y la unidad en la que se cobra y se limita todo en este capítulo.</p></div></section>
+<section><h2>Alias de modelos: «enterprise-code» y «enterprise-reasoning» en lugar de nombres de proveedor</h2><div class="prose"><p>Si un skill dice «usa el modelo X del proveedor Y», cada vez que ese proveedor retira el modelo hay que editar cada skill, cada agente y cada archivo de configuración. La plataforma evita eso con <b>alias</b> (<i>aliases</i>): nombres propios de la empresa que describen <b>para qué sirve</b> el modelo, no quién lo fabrica.</p></div><figure class="fig fig-comparacion" id="05-diagrama-2"><div class="lienzo"><svg viewBox="0 0 800 400" style="min-width:700px" role="img" aria-label="Tabla de alias: enterprise-fast a 0,20 dólares de entrada y 0,80 de salida por millón de tokens, para tareas simples; enterprise-code a 3 y 15 para el agente de código; enterprise-reasoning a 5 y 25 para análisis y agentes administrativos; cada alias apunta a un modelo externo aprobado y a un respaldo, y la empresa puede cambiar el modelo sin que cambie el nombre que piden los clientes">
+<defs><marker id="d52-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-red)"/></marker><marker id="d52-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-tra)"/></marker><marker id="d52-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-enl)"/></marker><marker id="d52-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-apl)"/></marker><marker id="d52-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-fis)"/></marker><marker id="d52-casa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--d-casa)"/></marker><marker id="d52-oper" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--d-oper)"/></marker><marker id="d52-inet" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--d-inet)"/></marker><marker id="d52-sis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--d-sis)"/></marker><marker id="d52-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<text x="10" y="22" class="t t-xs t-b k-casa" text-anchor="start">LO QUE PIDE EL CLIENTE</text>
+<text x="300" y="22" class="t t-xs t-b k-tra" text-anchor="start">LO QUE DECIDE LA PLATAFORMA</text>
+<rect x="10" y="34" width="230" height="80" rx="10" class="d-casa"/>
+<text x="125.0" y="70.0" class="t t-b t-mono k-casa" text-anchor="middle">enterprise-fast</text>
+<text x="125.0" y="87.0" class="t t-s" text-anchor="middle">tareas simples, resúmenes</text>
+<line x1="240" y1="74" x2="296" y2="74" class="ln" style="stroke:var(--c-tra);stroke-width:2" marker-end="url(#d52-tra)"/>
+<rect x="300" y="34" width="490" height="80" rx="8" class="caja"/>
+<text x="314" y="56" class="t t-s" text-anchor="start">apunta a: modelo pequeño del proveedor A</text>
+<text x="314" y="78" class="t t-s t-mono" text-anchor="start">precio por millón de tokens (entrada / salida): 0,20 / 0,80 USD</text>
+<text x="314" y="100" class="t t-s t-m" text-anchor="start">respaldo: enterprise-code</text>
+<rect x="10" y="132" width="230" height="80" rx="10" class="d-casa"/>
+<text x="125.0" y="168.0" class="t t-b t-mono k-casa" text-anchor="middle">enterprise-code</text>
+<text x="125.0" y="185.0" class="t t-s" text-anchor="middle">agente de código</text>
+<line x1="240" y1="172" x2="296" y2="172" class="ln" style="stroke:var(--c-tra);stroke-width:2" marker-end="url(#d52-tra)"/>
+<rect x="300" y="132" width="490" height="80" rx="8" class="caja"/>
+<text x="314" y="154" class="t t-s" text-anchor="start">apunta a: modelo de código del proveedor A</text>
+<text x="314" y="176" class="t t-s t-mono" text-anchor="start">precio por millón de tokens (entrada / salida): 3 / 15 USD</text>
+<text x="314" y="198" class="t t-s t-m" text-anchor="start">respaldo: enterprise-reasoning</text>
+<rect x="10" y="230" width="230" height="80" rx="10" class="d-casa"/>
+<text x="125.0" y="266.0" class="t t-b t-mono k-casa" text-anchor="middle">enterprise-reasoning</text>
+<text x="125.0" y="283.0" class="t t-s" text-anchor="middle">análisis y agentes administrativos</text>
+<line x1="240" y1="270" x2="296" y2="270" class="ln" style="stroke:var(--c-tra);stroke-width:2" marker-end="url(#d52-tra)"/>
+<rect x="300" y="230" width="490" height="80" rx="8" class="caja"/>
+<text x="314" y="252" class="t t-s" text-anchor="start">apunta a: modelo de razonamiento del proveedor B</text>
+<text x="314" y="274" class="t t-s t-mono" text-anchor="start">precio por millón de tokens (entrada / salida): 5 / 25 USD</text>
+<text x="314" y="296" class="t t-s t-m" text-anchor="start">respaldo: enterprise-code</text>
+<rect x="10" y="332" width="780" height="52" rx="8" class="c-tra" style="stroke-dasharray:6 5;stroke-width:1.6"/>
+<text x="400" y="354" class="t t-s k-tra" text-anchor="middle">Cambiar el modelo detrás de un alias es una edición de configuración en la puerta.</text>
+<text x="400" y="372" class="t t-s k-tra" text-anchor="middle">Ningún cliente, skill ni agente cambia: ninguno conoce el nombre del proveedor.</text>
+</svg></div><figcaption><b>Tres alias, tres usos.</b> Cada fila une lo que pide el cliente (el alias de la izquierda) con lo que decide la plataforma (a la derecha): a qué modelo apunta, cuánto cuesta por millón de tokens y cuál es su alias de respaldo. Los precios son de ejemplo del curso, no de un proveedor. Cambiar el modelo detrás de un alias es editar una línea de la configuración de la puerta.</figcaption></figure><div class="prose"><p>La configuración de LiteLLM es un archivo YAML. Esta es una versión mínima de los tres alias de la empresa ficticia; los nombres <code>proveedor-a/…</code> son marcadores: ahí va el modelo real que la empresa haya aprobado.</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln"># infrastructure/litellm/config.yaml</span>
+<span class="ln">model_list:</span>
+<span class="ln">  - model_name: enterprise-fast                  # el alias que piden los clientes</span>
+<span class="ln">    litellm_params:</span>
+<span class="ln">      model: proveedor-a/modelo-pequeno          # el modelo real, hoy</span>
+<span class="ln">      api_key: os.environ/PROVEEDOR_A_KEY        # la clave original vive en una variable de entorno</span>
+<span class="ln">      input_cost_per_token: 0.0000002            # 0,20 USD por millón</span>
+<span class="ln">      output_cost_per_token: 0.0000008           # 0,80 USD por millón</span>
+<span class="ln">  - model_name: enterprise-code</span>
+<span class="ln">    litellm_params:</span>
+<span class="ln">      model: proveedor-a/modelo-de-codigo</span>
+<span class="ln">      api_key: os.environ/PROVEEDOR_A_KEY</span>
+<span class="ln">      input_cost_per_token: 0.000003             # 3 USD por millón</span>
+<span class="ln">      output_cost_per_token: 0.000015            # 15 USD por millón</span>
+<span class="ln">  - model_name: enterprise-reasoning</span>
+<span class="ln">    litellm_params:</span>
+<span class="ln">      model: proveedor-b/modelo-de-razonamiento</span>
+<span class="ln">      api_key: os.environ/PROVEEDOR_B_KEY</span>
+<span class="ln">      input_cost_per_token: 0.000005             # 5 USD por millón</span>
+<span class="ln">      output_cost_per_token: 0.000025            # 25 USD por millón</span>
+<span class="ln"></span>
+<span class="ln">general_settings:</span>
+<span class="ln">  master_key: os.environ/LITELLM_MASTER_KEY      # la clave maestra (master key), la de administración: solo la usa la plataforma</span>
+<span class="ln">  database_url: os.environ/DATABASE_URL          # PostgreSQL: sin base de datos no hay claves virtuales</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 24 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Línea por línea: <code>model_name</code> es lo que ve el cliente; <code>litellm_params.model</code> es el destino real; <code>api_key: os.environ/…</code> le dice a LiteLLM que lea la clave original de una variable de entorno, de modo que <b>no está escrita en el archivo</b> (el capítulo 6 muestra de dónde sale esa variable: una bóveda de secretos); los precios por token permiten que la puerta calcule el costo de cada petición aunque el proveedor no lo informe. Si dos entradas comparten el mismo <code>model_name</code>, LiteLLM las trata como un grupo y reparte entre ellas, lo que sirve para tener el mismo alias en dos cuentas o dos regiones.</p><p>Un ejemplo de costo con la tabla de precios de la ficha: Adrián pide una revisión de arquitectura a <code>enterprise-code</code> con 200.000 tokens de entrada y 40.000 de salida. Cuesta 0,2 × 3 + 0,04 × 15 = 0,60 + 0,60 = <b>1,20 USD</b>. Con su presupuesto de 50 USD al mes, le alcanza para unas 40 revisiones así. La misma tarea con <code>enterprise-fast</code> costaría 0,2 × 0,20 + 0,04 × 0,80 = 0,07 USD. Esa diferencia, en uno u otro sentido, es lo que hace útil tener alias por uso.</p></div><div class="lab" id="05-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>La puerta en vivo: quién pide, qué alias y cuánto le queda</h3></div><p class="hint">Elige un empleado y un alias, ajusta el tamaño de la petición y envía. Mira cuándo la puerta responde y cuándo rechaza: alias fuera de su grupo, presupuesto agotado o demasiadas peticiones por minuto. Activa el proveedor caído y mira entrar el respaldo: solo <code>enterprise-code</code> tiene uno declarado (<code>enterprise-reasoning</code>), como en la configuración del enrutador de más abajo; los otros alias fallan.</p><style>
+[id="05-lab-1"] .c5l1-pie{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;align-items:start}
+[id="05-lab-1"] .c5l1-gauge{background:var(--paper);border-radius:8px;padding:10px 12px;display:grid;gap:6px}
+[id="05-lab-1"] .c5l1-bar{height:22px;border-radius:6px;background:var(--card);border:1px solid var(--line);overflow:hidden;position:relative}
+[id="05-lab-1"] .c5l1-bar i{display:block;height:100%;background:var(--accent);transition:width .25s}
+[id="05-lab-1"] .c5l1-bar i.alto{background:var(--warm)}
+[id="05-lab-1"] .c5l1-gauge .l{display:flex;justify-content:space-between;font:600 .82rem var(--f-mono)}
+[id="05-lab-1"] .c5l1-log{margin:0;padding:8px 10px 8px 30px;background:var(--paper);border-radius:8px;font:500 .78rem/1.5 var(--f-mono);max-height:230px;overflow:auto;min-height:48px;color:var(--muted)}
+[id="05-lab-1"] .c5l1-log li.ok{color:var(--good)}
+[id="05-lab-1"] .c5l1-log li.mal{color:var(--warm);font-weight:700}
+[id="05-lab-1"] .c5l1-log li.aviso{color:var(--c-fis)}
+@media (prefers-reduced-motion: reduce){[id="05-lab-1"] .c5l1-bar i{transition:none}}
+</style>
+<div class="opciones">
+  <label>Empleado
+    <select id="c5l1-emp">
+      <option value="acuellar">Adrián Cuéllar · grp-ai-piloto · 50 USD</option>
+      <option value="cbastidas">Celia Bastidas · grp-atencion · 15 USD</option>
+      <option value="olizarazo">Óscar Lizarazo · grp-finanzas · 30 USD</option>
+      <option value="gtoledo">Germán Toledo · grp-tecnicos · 10 USD</option>
+    </select></label>
+  <label>Alias que pide
+    <select id="c5l1-alias">
+      <option value="enterprise-fast">enterprise-fast (0,20 / 0,80)</option>
+      <option value="enterprise-code" selected>enterprise-code (3 / 15)</option>
+      <option value="enterprise-reasoning">enterprise-reasoning (5 / 25)</option>
+    </select></label>
+</div>
+<div class="ctls">
+  <div class="ctl"><label for="c5l1-in">Tokens de entrada por petición</label><output id="c5l1-in-o"></output>
+    <input type="range" id="c5l1-in" min="500" max="200000" step="500" value="60000"></div>
+  <div class="ctl"><label for="c5l1-out">Tokens de salida por petición</label><output id="c5l1-out-o"></output>
+    <input type="range" id="c5l1-out" min="100" max="50000" step="100" value="8000"></div>
+  <div class="ctl"><label for="c5l1-rpm">Límite de peticiones por minuto de cada clave</label><output id="c5l1-rpm-o"></output>
+    <input type="range" id="c5l1-rpm" min="1" max="30" step="1" value="6"></div>
+</div>
+<div class="opciones"><label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="c5l1-caida"> El proveedor principal del alias está caído (entra el respaldo)</label></div>
+<div class="btns">
+  <button type="button" id="c5l1-uno" class="primary">Enviar 1 petición</button>
+  <button type="button" id="c5l1-rafaga">Enviar ráfaga de 10</button>
+  <button type="button" id="c5l1-min">Pasa un minuto</button>
+  <button type="button" id="c5l1-mes">Reiniciar el mes</button>
+</div>
+<div class="c5l1-pie">
+  <div class="c5l1-gauge" id="c5l1-g"></div>
+  <div class="readout texto" id="c5l1-out2" aria-live="polite"></div>
+</div>
+<ol class="c5l1-log" id="c5l1-log" aria-label="Registro de la puerta"></ol></div></section>
+<section><h2>Claves virtuales (<i>virtual API keys</i>) por empleado, equipo y proyecto</h2><div class="prose"><p>La clave original del proveedor es un secreto de alto valor: da acceso a todo, sin límite y sin saber quién la usa. Si cada empleado la tuviera, no habría forma de saber quién gastó qué ni de retirar el acceso de uno sin cambiarla para todos. La puerta resuelve esto con <b>claves virtuales</b>: credenciales propias de la plataforma, que empiezan con <code>sk-</code>, que <b>solo funcionan contra la puerta</b> y que llevan sus propios límites. La clave original queda dentro de la puerta y nadie más la ve.</p></div><figure class="fig fig-arquitectura" id="05-diagrama-3"><div class="lienzo"><svg viewBox="0 0 800 420" style="min-width:700px" role="img" aria-label="Jerarquía de claves: la clave maestra, que solo usa el equipo de plataforma, crea equipos por grupo corporativo con sus modelos y presupuestos, y dentro de cada equipo las claves virtuales individuales: grp-ai-piloto con claves de Adrián Cuéllar y Horacio Benítez a 50 dólares al mes, grp-atencion con la clave de Celia Bastidas a 15 dólares, y una clave de proyecto con su propio tope">
+<defs><marker id="d53-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-red)"/></marker><marker id="d53-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-tra)"/></marker><marker id="d53-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-enl)"/></marker><marker id="d53-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-apl)"/></marker><marker id="d53-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-fis)"/></marker><marker id="d53-casa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--d-casa)"/></marker><marker id="d53-oper" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--d-oper)"/></marker><marker id="d53-inet" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--d-inet)"/></marker><marker id="d53-sis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--d-sis)"/></marker><marker id="d53-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<rect x="250" y="12" width="300" height="52" rx="10" class="d-sis"/>
+<text x="400.0" y="34.0" class="t t-b k-sis" text-anchor="middle">Clave maestra (master key)</text>
+<text x="400.0" y="51.0" class="t t-s" text-anchor="middle">solo el equipo de plataforma</text>
+<text x="570" y="40" class="t t-s t-m" text-anchor="start">crea equipos y claves; nunca la usa un cliente</text>
+<line x1="330" y1="64" x2="190" y2="112" class="ln" style="stroke:var(--d-sis);stroke-width:2" marker-end="url(#d53-sis)"/>
+<line x1="470" y1="64" x2="610" y2="112" class="ln" style="stroke:var(--d-sis);stroke-width:2" marker-end="url(#d53-sis)"/>
+<rect x="40" y="114" width="300" height="62" rx="10" class="c-tra"/>
+<text x="190.0" y="141.0" class="t t-b k-tra" text-anchor="middle">Equipo grp-ai-piloto</text>
+<text x="190.0" y="158.0" class="t t-s" text-anchor="middle">3 modelos · 50 USD por persona / mes</text>
+<rect x="460" y="114" width="300" height="62" rx="10" class="c-tra"/>
+<text x="610.0" y="141.0" class="t t-b k-tra" text-anchor="middle">Equipo grp-atencion</text>
+<text x="610.0" y="158.0" class="t t-s" text-anchor="middle">enterprise-fast · 15 USD por persona / mes</text>
+<rect x="10" y="232" width="132" height="66" rx="10" class="c-enl"/>
+<text x="76.0" y="261.0" class="t t-b t-mono k-enl" text-anchor="middle">sk-…a1  acuellar</text>
+<text x="76.0" y="278.0" class="t t-s" text-anchor="middle">50 USD · 60 rpm</text>
+<rect x="150" y="232" width="132" height="66" rx="10" class="c-enl"/>
+<text x="216.0" y="261.0" class="t t-b t-mono k-enl" text-anchor="middle">sk-…b7  hbenitez</text>
+<text x="216.0" y="278.0" class="t t-s" text-anchor="middle">50 USD · 60 rpm</text>
+<rect x="290" y="232" width="132" height="66" rx="10" class="c-enl"/>
+<text x="356.0" y="261.0" class="t t-b t-mono k-enl" text-anchor="middle">sk-…c3  proyecto</text>
+<text x="356.0" y="278.0" class="t t-s" text-anchor="middle">tope propio</text>
+<line x1="190" y1="176" x2="76" y2="230" class="ln" style="stroke:var(--c-tra);stroke-width:1.6" marker-end="url(#d53-tra)"/>
+<line x1="190" y1="176" x2="216" y2="230" class="ln" style="stroke:var(--c-tra);stroke-width:1.6" marker-end="url(#d53-tra)"/>
+<line x1="250" y1="176" x2="356" y2="230" class="ln" style="stroke:var(--c-tra);stroke-width:1.6" marker-end="url(#d53-tra)"/>
+<rect x="520" y="232" width="132" height="66" rx="10" class="c-enl"/>
+<text x="586.0" y="261.0" class="t t-b t-mono k-enl" text-anchor="middle">sk-…d9  cbastidas</text>
+<text x="586.0" y="278.0" class="t t-s" text-anchor="middle">15 USD · 30 rpm</text>
+<line x1="610" y1="176" x2="586" y2="230" class="ln" style="stroke:var(--c-tra);stroke-width:1.6" marker-end="url(#d53-tra)"/>
+<rect x="10" y="330" width="780" height="78" rx="8" class="caja" style="stroke-dasharray:6 5;stroke-width:1.6"/>
+<text x="24" y="352" class="t t-s" text-anchor="start">Cada clave lleva: dueño (user_id), equipo (team_id), modelos permitidos, tope de gasto y su ventana (por ejemplo 30 días),</text>
+<text x="24" y="371" class="t t-s" text-anchor="start">límites de peticiones y tokens por minuto, y una fecha de vencimiento opcional.</text>
+<text x="24" y="390" class="t t-s" text-anchor="start">Todo gasto se anota contra la clave y contra la persona: el costo por empleado sale solo.</text>
+</svg></div><figcaption><b>La jerarquía de claves.</b> Arriba, la clave maestra, que solo usa el equipo de plataforma para administrar. Debajo, un equipo por grupo corporativo (el mismo <code>grp-…</code> del capítulo 4), con los modelos y el presupuesto de ese grupo. Dentro de cada equipo, las claves individuales, una por persona, y alguna clave de proyecto con su propio tope. Cada clave lleva dueño, equipo, modelos, presupuesto con ventana y límites por minuto.</figcaption></figure><div class="prose"><p>Se crean con la API de administración de la puerta, que necesita la clave maestra y una base de datos PostgreSQL donde guardar equipos, claves y gasto. Un ejemplo de alta para Adrián, que es lo que hace el paso 4 del alta del capítulo 4:</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>$cuerpo = '{"user_id": "acuellar", "team_id": "grp-ai-piloto", "key_alias": "acuellar-opencode", "models": ["enterprise-fast", "enterprise-code", "enterprise-reasoning"], "max_budget": 50, "budget_duration": "30d", "rpm_limit": 60, "tpm_limit": 200000}'</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>Invoke-RestMethod -Method Post -Uri https://llm.empresa.ejemplo/key/generate -Headers @{Authorization = "Bearer $env:LITELLM_MASTER_KEY"} -ContentType "application/json" -Body $cuerpo</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>curl https://llm.empresa.ejemplo/key/generate -H "Authorization: Bearer $LITELLM_MASTER_KEY" -H "Content-Type: application/json" -d '{"user_id": "acuellar", "team_id": "grp-ai-piloto", "key_alias": "acuellar-opencode", "models": ["enterprise-fast", "enterprise-code", "enterprise-reasoning"], "max_budget": 50, "budget_duration": "30d", "rpm_limit": 60, "tpm_limit": 200000}'</code><button type="button" class="copiar">Copiar</button></div></div></div><p>El cuerpo es el mismo JSON en los dos sistemas: <code>user_id</code>, <code>team_id</code>, <code>key_alias</code>, <code>models</code>, <code>max_budget</code>, <code>budget_duration</code>, <code>rpm_limit</code> y <code>tpm_limit</code>. El dominio es el del ejemplo y no existe: son comandos para leer, no para pegar tal cual.</p><p>La respuesta incluye la clave <code>sk-…</code>, que <b>se muestra una sola vez</b>: se entrega a Adrián por un canal seguro (el capítulo 7 muestra cómo la guarda el CLI corporativo) y no se vuelve a mostrar. Los campos que importan: <code>user_id</code> y <code>team_id</code> atan el gasto a una persona y a un grupo; <code>models</code> es la lista de alias permitidos; <code>max_budget</code> con <code>budget_duration</code> es el tope y su ventana; <code>rpm_limit</code> y <code>tpm_limit</code> son los límites por minuto. Los nombres de los campos son los que documenta LiteLLM para sus claves; conviene confirmarlos con la versión desplegada, porque el proyecto cambia con rapidez.</p><p>Hay tres niveles útiles, y se diferencian por el tipo de pregunta que contestan:</p><div class="tbl"><table><thead><tr><th>Nivel</th><th>Pregunta que responde</th><th>Ejemplo</th></tr></thead><tbody><tr><td><b>Persona</b></td><td>¿Cuánto gastó Adrián este mes?</td><td>clave <code>acuellar-opencode</code>, 50 USD</td></tr><tr><td><b>Equipo</b></td><td>¿Cuánto gasta el grupo de atención?</td><td><code>grp-atencion</code>, 15 USD por persona</td></tr><tr><td><b>Proyecto o agente</b></td><td>¿Cuánto cuesta el agente de atención en total?</td><td>clave de servicio de <code>agente-atencion</code>, con tope propio</td></tr></tbody></table></div><p>Los agentes que corren sin una persona delante (el capítulo 11 y el 13) usan <b>claves de servicio</b> propias, con dueño humano registrado y tope propio, nunca la clave de una persona.</p></div></section>
+<section><h2>Cuotas, límites de tasa (<i>rate limits</i>) y presupuestos</h2><div class="prose"><p>Hay tres controles distintos, y se confunden con facilidad porque los tres terminan en un rechazo:</p><ul><li><b>Límite de peticiones por minuto</b> (<i>requests per minute</i>, RPM): cuántas llamadas puede hacer una clave. Protege a los proveedores de ráfagas y a la plataforma de un bucle descontrolado.</li><li><b>Límite de tokens por minuto</b> (<i>tokens per minute</i>, TPM): cuántos tokens puede mover. Una sola petición con un documento enorme puede pesar más que cien pequeñas.</li><li><b>Presupuesto</b> (<i>budget</i>): cuántos dólares puede gastar en una ventana. Protege el bolsillo, no el rendimiento.</li></ul><p>Cuando una clave excede alguno de los tres, la puerta rechaza la petición con un error de la API, que el cliente muestra al usuario (un buen cliente dice qué límite se alcanzó). El presupuesto se reinicia con la ventana (<code>budget_duration</code>: por ejemplo cada 30 días, o cada mes calendario). Un detalle útil de operar: la puerta comprueba el gasto <b>acumulado antes</b> de atender, de modo que la petición que cruza el tope se atiende y la siguiente se rechaza. Por eso el tope real puede excederse en el costo de una petición; para topes duros, se combinan con el límite de tokens por petición.</p><p>Matías Ochoa, de FinOps (<i>financial operations</i>, la gestión del costo de la nube y de la IA), usa estos controles de dos maneras. Los <b>topes duros</b> son los de la tabla de grupos (50, 15, 10, 30 y 100 USD por persona). Las <b>alertas blandas</b> avisan antes de llegar: por ejemplo, al 80 % del presupuesto de un grupo. Los presupuestos y los límites por clave y por equipo están en la versión abierta de LiteLLM; la <a href="https://docs.litellm.ai/docs/enterprise" target="_blank" rel="noopener">página de la edición empresarial</a> menciona entre sus funciones a los administradores de equipo y las alertas antes de llegar al tope, así que conviene comprobar en tu versión qué alertas funcionan sin licencia. Mientras tanto, la alerta blanda se puede resolver con una consulta diaria que haga <code>finops-manager</code> (el agente de solo lectura del capítulo 13). Una decisión que conviene tomar de antemano: cuando se agota el presupuesto de alguien, ¿qué pasa el día 28? La plataforma puede dejarlo sin servicio hasta el mes siguiente, pedir una ampliación aprobada, o bajarlo a un alias más barato. Lo importante es que sea una regla escrita y no una sorpresa.</p><p>La anomalía de tokens del capítulo 15 empieza aquí. Cuando la versión <code>1.3.0</code> de <code>agente-atencion</code> entre en un bucle de reintentos y cuadruplique su consumo, lo que primero lo delata es la serie de gasto de la clave de servicio del agente; el tope y la alerta son las que dan tiempo para detenerlo antes de que cueste de verdad.</p></div></section>
+<section><h2>Respaldo (<i>fallback</i>) y enrutado entre modelos autorizados</h2><div class="prose"><p>Los proveedores fallan: devuelven errores de sobrecarga, tardan demasiado o están en mantenimiento. La puerta puede <b>reintentar</b> y, si el destino principal sigue fallando, pasar a un <b>respaldo</b> (<i>fallback</i>): otro alias que sirva para lo mismo. En LiteLLM se declara en la configuración del enrutador:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">router_settings:</span>
+<span class="ln">  num_retries: 1                                   # un reintento antes de rendirse</span>
+<span class="ln">  allowed_fails: 3                                 # fallos antes de sacar un destino de la rotación</span>
+<span class="ln">  cooldown_time: 30                                # segundos fuera de la rotación</span>
+<span class="ln">  fallbacks: [{"enterprise-code": ["enterprise-reasoning"]}]</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Léelo así: si <code>enterprise-code</code> falla tras un reintento, la petición pasa a <code>enterprise-reasoning</code>. Hay variantes para errores de ventana de contexto excedida y de política de contenido, y una lista por defecto para los alias que no tienen una específica.</p></div><figure class="fig fig-flujo" id="05-diagrama-4"><div class="lienzo"><svg viewBox="0 0 800 360" style="min-width:700px" role="img" aria-label="Respaldo entre modelos autorizados: una petición a enterprise-code llega a la puerta; el modelo principal responde con un error o se agota el tiempo; la puerta reintenta una vez y, si sigue fallando, pasa al alias de respaldo enterprise-reasoning, que la clave sí tiene permitido; si el respaldo no está permitido para el grupo, el cliente recibe un error claro en lugar de un cambio silencioso a un modelo no autorizado">
+<defs><marker id="d54-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-red)"/></marker><marker id="d54-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-tra)"/></marker><marker id="d54-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-enl)"/></marker><marker id="d54-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-apl)"/></marker><marker id="d54-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-fis)"/></marker><marker id="d54-casa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--d-casa)"/></marker><marker id="d54-oper" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--d-oper)"/></marker><marker id="d54-inet" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--d-inet)"/></marker><marker id="d54-sis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--d-sis)"/></marker><marker id="d54-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<rect x="10" y="130" width="130" height="60" rx="10" class="d-casa"/>
+<text x="75.0" y="156.0" class="t t-b k-casa" text-anchor="middle">Cliente</text>
+<text x="75.0" y="173.0" class="t t-s" text-anchor="middle">model=enterprise-code</text>
+<line x1="140" y1="160" x2="196" y2="160" class="ln" style="stroke:var(--d-casa);stroke-width:2" marker-end="url(#d54-casa)"/>
+<rect x="200" y="130" width="140" height="60" rx="10" class="c-tra"/>
+<text x="270.0" y="156.0" class="t t-b k-tra" text-anchor="middle">Puerta</text>
+<text x="270.0" y="173.0" class="t t-s" text-anchor="middle">comprueba la clave</text>
+<line x1="340" y1="150" x2="396" y2="90" class="ln" style="stroke:var(--c-tra);stroke-width:2" marker-end="url(#d54-tra)"/>
+<text x="356" y="108" class="t t-s t-b k-tra" text-anchor="middle">①</text>
+<rect x="400" y="50" width="200" height="80" rx="10" class="d-sis"/>
+<text x="500.0" y="86.0" class="t t-b k-sis" text-anchor="middle">Principal</text>
+<text x="500.0" y="103.0" class="t t-s" text-anchor="middle">enterprise-code · proveedor A</text>
+<text x="500" y="150" class="t t-s k-sis" text-anchor="middle">error 429 / 5xx / tiempo agotado</text>
+<line x1="500" y1="130" x2="500" y2="142" class="ln" style="stroke:var(--d-sis);stroke-width:1.4" marker-end="url(#d54-sis)"/>
+<rect x="400" y="162" width="200" height="34" rx="8" class="caja"/>
+<text x="500.0" y="184.0" class="t t-s" text-anchor="middle">② reintento (1 o 2 veces)</text>
+<line x1="500" y1="196" x2="500" y2="228" class="ln" style="stroke:var(--c-tra);stroke-width:2" marker-end="url(#d54-tra)"/>
+<text x="512" y="216" class="t t-s t-m" text-anchor="start">sigue fallando</text>
+<rect x="400" y="232" width="200" height="70" rx="10" class="c-enl"/>
+<text x="500.0" y="263.0" class="t t-b k-enl" text-anchor="middle">Respaldo</text>
+<text x="500.0" y="280.0" class="t t-s" text-anchor="middle">enterprise-reasoning · proveedor B</text>
+<line x1="600" y1="267" x2="650" y2="267" class="ln" style="stroke:var(--c-enl);stroke-width:2" marker-end="url(#d54-enl)"/>
+<rect x="654" y="232" width="136" height="70" rx="10" class="caja"/>
+<text x="722.0" y="263.0" class="t t-s t-b" text-anchor="middle">¿Permitido?</text>
+<text x="722.0" y="280.0" class="t t-xs" text-anchor="middle">según la lista del grupo</text>
+<text x="20" y="250" class="t t-s t-m" text-anchor="start">Si el alias de respaldo no está</text>
+<text x="20" y="266" class="t t-s t-m" text-anchor="start">en la lista del grupo, no se usa:</text>
+<text x="20" y="282" class="t t-s t-m" text-anchor="start">el cliente recibe un error claro.</text>
+<text x="400" y="336" class="t t-s" text-anchor="middle">Respaldo no es magia: es un alias distinto, con otro precio, que debe estar autorizado de antemano.</text>
+</svg></div><figcaption><b>Respaldo entre modelos.</b> El cliente pide <code>enterprise-code</code>; la puerta comprueba la clave y envía la petición al modelo principal. Si responde con un error de límite, de servidor o por tiempo agotado, la puerta reintenta una vez y, si sigue fallando, pasa al alias de respaldo. Un respaldo solo es válido si ese alias está en la lista de modelos del grupo. Si no, el cliente recibe un error claro.</figcaption></figure><div class="prose"><p>Hay una trampa del respaldo que merece su propio párrafo: <b>un respaldo cambia el modelo, y con él el precio, la calidad y el proveedor que ve los datos.</b> <code>enterprise-reasoning</code> cuesta 5 USD por millón de tokens de entrada frente a 3 de <code>enterprise-code</code>. Un respaldo silencioso a un alias más caro puede duplicar la factura de una tarde de caída; un respaldo a un proveedor que no pasó la revisión de datos es una fuga. Por eso la regla de la plataforma es <b>respaldo autorizado</b>: los destinos de respaldo se escriben de antemano, deben ser alias que el grupo ya tiene permitidos, y el cambio queda en el registro (LiteLLM informa en una cabecera de respuesta qué grupo de modelos atendió). Verifica en tu versión que el respaldo respete la lista de modelos de la clave; si no lo hace, diseña los grupos de modo que todo respaldo sea un alias permitido.</p><p>Los límites de tasa, los cortacircuitos y los flujos de reintento del lado de la plataforma completa son el tema del capítulo 19.</p></div></section>
+<section><h2>¿Inferencia propia? Cuándo se justifica alojar modelos (<i>self-hosting</i>)</h2><div class="prose"><p>Llega el momento de hablar de vLLM, ahora que se sabe qué hace la puerta. Alojar modelos propios (<i>self-hosting</i>) significa comprar o alquilar servidores con GPU, instalar un servidor de inferencia y mantenerlo. Se justifica en cuatro casos:</p><ol class="steps"><li><span><b>Datos que no pueden salir</b> de la red de la empresa, por contrato o por regulación.</span></li><li><span><b>Volumen muy alto y estable</b>, en el que pagar por servidor sale más barato que pagar por token.</span></li><li><span><b>Latencia o disponibilidad</b> que un proveedor no ofrece, por ejemplo en una planta sin internet estable.</span></li><li><span><b>Un modelo especializado</b> que la empresa ajustó y no existe como servicio.</span></li></ol><p>Y tiene costos que no están en la factura de la GPU: personal que lo opere, actualizaciones de modelos que salen cada pocos meses, monitoreo, redundancia y el hecho de que los modelos abiertos que caben en un servidor son distintos de los más grandes que ofrecen los proveedores, con otra calidad en tus tareas. La cuenta básica es una comparación de dos curvas: el costo externo <b>crece en línea recta</b> con los tokens (<code>volumen × precio</code>), y el costo propio <b>sube en escalones</b>: un servidor cuesta lo mismo con poco uso que con mucho, y al llenarse hay que agregar otro.</p><p>Con datos ilustrativos del curso: si la empresa usara <code>enterprise-code</code> con una mezcla de tres tokens de entrada por cada uno de salida, el precio mezclado sería (3 × 3 + 1 × 15) ÷ 4 = 6 USD por millón de tokens. Imagina un servidor de 3.000 USD al mes que atiende hasta 800 millones de tokens, y 2.500 USD al mes de costo fijo para operarlo (una fracción de una persona, monitoreo, red). Con un solo servidor cuesta 5.500 USD; con dos, 8.500. Esa escalera solo queda por debajo de la recta del proveedor cuando el volumen pasa de unos 1.400 millones de tokens al mes. A su vez, los ocho desarrolladores del piloto, a 50 USD al mes cada uno, gastan como máximo unos 67 millones de tokens (8 × 50 ÷ 6): veinte veces menos. La empresa ficticia, por lo tanto, arranca solo con la puerta. Si algún día cambia de opinión, lo hará por una decisión escrita (un registro de decisión de arquitectura, <i>architecture decision record</i>, ADR; capítulo 3), con sus propios números.</p></div><div class="lab" id="05-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Inferencia propia o externa: dónde se cruzan las curvas</h3></div><p class="hint">Mueve el volumen de tokens, el precio externo, el costo del servidor, su capacidad y el costo fijo de operarlo, y mira dónde la escalera de la inferencia propia cruza la recta del proveedor. Los números son ilustrativos: la decisión real exige los tuyos y una prueba de calidad con tus tareas.</p><style>
+[id="05-lab-2"] .c5l2-svg{width:100%;height:auto;display:block;background:var(--card);border:1px solid var(--line);border-radius:8px}
+[id="05-lab-2"] .c5l2-svg text{font:600 11px var(--f-display);fill:var(--muted)}
+[id="05-lab-2"] .c5l2-leyenda{display:flex;flex-wrap:wrap;gap:6px 18px;font:600 .82rem var(--f-display)}
+[id="05-lab-2"] .c5l2-leyenda i{display:inline-block;width:18px;height:4px;vertical-align:middle;margin-right:6px;border-radius:2px}
+</style>
+<div class="ctls">
+  <div class="ctl"><label for="c5l2-v">Volumen de tokens al mes</label><output id="c5l2-v-o"></output>
+    <input type="range" id="c5l2-v" min="0" max="3000" step="50" value="600"></div>
+  <div class="ctl"><label for="c5l2-p">Precio externo mezclado por millón de tokens</label><output id="c5l2-p-o"></output>
+    <input type="range" id="c5l2-p" min="1" max="15" step="0.5" value="6"></div>
+  <div class="ctl"><label for="c5l2-g">Costo mensual de un servidor con GPU</label><output id="c5l2-g-o"></output>
+    <input type="range" id="c5l2-g" min="1000" max="8000" step="250" value="3000"></div>
+  <div class="ctl"><label for="c5l2-c">Capacidad de un servidor (millones de tokens al mes)</label><output id="c5l2-c-o"></output>
+    <input type="range" id="c5l2-c" min="100" max="1500" step="50" value="800"></div>
+  <div class="ctl"><label for="c5l2-o">Costo fijo de operarlo (personas, monitoreo, red)</label><output id="c5l2-o-o"></output>
+    <input type="range" id="c5l2-o" min="0" max="8000" step="250" value="2500"></div>
+</div>
+<svg class="c5l2-svg" id="c5l2-svg" viewBox="0 0 440 250" role="img" aria-label="Costo mensual según el volumen de tokens: una recta para el proveedor externo y una escalera para los servidores propios; el cruce marca el volumen desde el cual alojar modelos cuesta menos"></svg>
+<div class="c5l2-leyenda"><span><i style="background:var(--c-tra)"></i>Proveedor externo (paga por token)</span><span><i style="background:var(--c-fis)"></i>Inferencia propia (paga por servidor)</span><span><i style="background:var(--accent)"></i>Tu volumen</span></div>
+<div class="readout texto" id="c5l2-out" aria-live="polite"></div></div></section>
+<section><h2>Práctica: levantar LiteLLM con un modelo simulado en Python y llamarlo como si fuera OpenAI</h2><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Una puerta de modelos local, sin claves y sin proveedores</h3></div><p>Vas a instalar LiteLLM en un entorno virtual, levantar su proxy con tres alias que responden con texto simulado (la opción <code>mock_response</code>) y llamarlo con el cliente oficial de OpenAI para ver el alias, el respaldo y el costo calculado. No necesitas cuentas ni claves de ningún proveedor y no sale ningún dato. Necesitas Python 3.10 o más reciente y unos 500 MB de espacio. Probado con LiteLLM 1.113.3. Crea la carpeta y el entorno:</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>mkdir $HOME\puerta</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>cd $HOME\puerta</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python -m venv .venv</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>.venv\Scripts\activate</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>pip install "litellm[proxy]" openai</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>$env:PYTHONUTF8 = "1"</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>mkdir -p ~/puerta</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>cd ~/puerta</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python3 -m venv .venv</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>source .venv/bin/activate</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>pip install "litellm[proxy]" openai</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>export PYTHONUTF8=1</code><button type="button" class="copiar">Copiar</button></div></div></div><p>La variable <code>PYTHONUTF8</code> evita un error de codificación al arrancar en Windows.</p><ol class="steps"><li><span>Guarda este archivo como <code>litellm.yaml</code>. Los tres alias apuntan a un modelo inexistente, pero la opción <code>mock_response</code> hace que LiteLLM conteste sin llamar a nadie. El alias <code>enterprise-code</code> está configurado para fallar con un error de límite, para que veas el respaldo funcionar:</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">model_list:</span>
+<span class="ln">  - model_name: enterprise-fast</span>
+<span class="ln">    litellm_params:</span>
+<span class="ln">      model: openai/modelo-simulado-rapido</span>
+<span class="ln">      api_key: "sin-clave"</span>
+<span class="ln">      mock_response: "Resumen listo (respuesta simulada de enterprise-fast)."</span>
+<span class="ln">      input_cost_per_token: 0.0000002</span>
+<span class="ln">      output_cost_per_token: 0.0000008</span>
+<span class="ln">  - model_name: enterprise-code</span>
+<span class="ln">    litellm_params:</span>
+<span class="ln">      model: openai/modelo-simulado-codigo</span>
+<span class="ln">      api_key: "sin-clave"</span>
+<span class="ln">      mock_response: "litellm.RateLimitError"</span>
+<span class="ln">      input_cost_per_token: 0.000003</span>
+<span class="ln">      output_cost_per_token: 0.000015</span>
+<span class="ln">  - model_name: enterprise-reasoning</span>
+<span class="ln">    litellm_params:</span>
+<span class="ln">      model: openai/modelo-simulado-razonamiento</span>
+<span class="ln">      api_key: "sin-clave"</span>
+<span class="ln">      mock_response: "Análisis listo (respuesta simulada de enterprise-reasoning)."</span>
+<span class="ln">      input_cost_per_token: 0.000005</span>
+<span class="ln">      output_cost_per_token: 0.000025</span>
+<span class="ln"></span>
+<span class="ln">router_settings:</span>
+<span class="ln">  num_retries: 1</span>
+<span class="ln">  fallbacks: [{"enterprise-code": ["enterprise-reasoning"]}]</span>
+<span class="ln"></span>
+<span class="ln">general_settings:</span>
+<span class="ln">  master_key: sk-admin-de-prueba</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 29 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps" start="2" style="counter-reset:st 1"><li><span>Arranca la puerta. Déjala corriendo en esta terminal; tarda unos 20 segundos en estar lista y escribe «Application startup complete»:</span></li></ol><div class="cmds"><div class="cmd-panel" data-so="win mac linux"><div class="cmd-l"><code>litellm --config litellm.yaml --port 4000</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps" start="3" style="counter-reset:st 2"><li><span>Abre una <b>segunda terminal</b>, entra a la carpeta, activa el entorno (<code>cd</code> y <code>activate</code>, como arriba) y guarda este cliente como <code>cliente.py</code>:</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">"""Llama a la puerta de modelos local con el cliente de OpenAI, como lo haría OpenCode.</span>
+<span class="ln"></span>
+<span class="ln">Uso: python cliente.py</span>
+<span class="ln">"""</span>
+<span class="ln">import sys</span>
+<span class="ln"></span>
+<span class="ln">from openai import OpenAI</span>
+<span class="ln"></span>
+<span class="ln">sys.stdout.reconfigure(encoding="utf-8")</span>
+<span class="ln"></span>
+<span class="ln">cliente = OpenAI(base_url="http://localhost:4000/v1", api_key="sk-admin-de-prueba")</span>
+<span class="ln"></span>
+<span class="ln">print("Alias que ofrece la puerta:", [m.id for m in cliente.models.list().data])</span>
+<span class="ln"></span>
+<span class="ln">for alias in ["enterprise-fast", "enterprise-code", "enterprise-reasoning"]:</span>
+<span class="ln">    bruto = cliente.chat.completions.with_raw_response.create(</span>
+<span class="ln">        model=alias,</span>
+<span class="ln">        messages=[{"role": "user", "content": "Escribe una función que sume dos números."}],</span>
+<span class="ln">    )</span>
+<span class="ln">    r = bruto.parse()</span>
+<span class="ln">    h = bruto.headers</span>
+<span class="ln">    print(f"\nPedí {alias}")</span>
+<span class="ln">    print("  respuesta:", r.choices[0].message.content)</span>
+<span class="ln">    print("  atendió el grupo de modelos:", h.get("x-litellm-model-group"))</span>
+<span class="ln">    print("  costo calculado por la puerta:", h.get("x-litellm-response-cost"), "USD")</span>
+<span class="ln">    print("  tokens:", r.usage.prompt_tokens, "de entrada,", r.usage.completion_tokens, "de salida")</span>
+<span class="ln"></span>
+<span class="ln">try:</span>
+<span class="ln">    cliente.chat.completions.create(model="gpt-cualquiera", messages=[{"role": "user", "content": "hola"}])</span>
+<span class="ln">except Exception as error:</span>
+<span class="ln">    print("\nUn alias que no existe:", type(error).__name__, str(error)[:120])</span>
+<span class="ln"></span>
+<span class="ln">try:</span>
+<span class="ln">    OpenAI(base_url="http://localhost:4000/v1", api_key="sk-inventada").models.list()</span>
+<span class="ln">except Exception as error:</span>
+<span class="ln">    print("Una clave inventada:", type(error).__name__, str(error)[:120])</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 36 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps" start="4" style="counter-reset:st 3"><li><span>Córrelo:</span></li></ol><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python cliente.py</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 cliente.py</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps" start="5" style="counter-reset:st 4"><li><span>Cuando termines, vuelve a la primera terminal y detén la puerta con Ctrl+C.</span></li></ol><p><b>Qué observar:</b> el cliente usó la biblioteca de OpenAI sin saberlo: solo cambió <code>base_url</code>. Pediste <code>enterprise-code</code>, pero la respuesta viene de <code>enterprise-reasoning</code> y así lo dice la cabecera <code>x-litellm-model-group</code>: ese es el respaldo, con otro precio (el costo de 0,00055 USD es el de <code>enterprise-reasoning</code> para 10 tokens de entrada y 20 de salida). Un alias inexistente da un error 400 y una clave inventada, un 401: la puerta rechaza antes de llegar a ningún proveedor. El error de la clave dice además que, sin base de datos configurada, la puerta no puede buscar claves virtuales: eso es lo que agrega PostgreSQL en la plataforma real, y por eso aquí solo funciona la clave maestra. Cambia <code>mock_response</code> de <code>enterprise-code</code> por un texto normal y vuelve a correrlo: el respaldo desaparece.</p></div></section>
+<section><h2>El principio</h2><div class="prose"><p><b>Los empleados piden un alias; la plataforma decide el modelo, la cuota y el costo.</b> Ninguna herramienta, skill ni agente conoce al proveedor ni su clave original: conocen un alias y una clave virtual individual que la puerta puede limitar, contar y retirar. En el capítulo 6 se ve qué pasa cuando una herramienta necesita llegar más lejos, a un sistema de la empresa, sin que la clave original llegue nunca al portátil.</p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>¿Qué hace una puerta de modelos que no hace un servidor de inferencia, y al revés?</summary><p>La puerta decide quién entra, a qué alias se permite, cuánto puede gastar y a dónde va la petición, pero no ejecuta modelos. El servidor de inferencia carga el modelo en la GPU y genera tokens, pero no sabe de empleados, cuotas ni presupuestos.</p></details><details><summary>¿Por qué se piden alias como <code>enterprise-code</code> en lugar de nombres de modelos de un proveedor?</summary><p>Porque así los skills, agentes y configuraciones no dependen del proveedor: cambiar el modelo detrás del alias es una edición en la puerta, y ningún cliente cambia.</p></details><details><summary>Adrián hace una petición a <code>enterprise-code</code> con 100.000 tokens de entrada y 10.000 de salida. ¿Cuánto cuesta con los precios del curso?</summary><p>0,1 × 3 + 0,01 × 15 = 0,30 + 0,15 = 0,45 USD.</p></details><details><summary>¿Qué ventaja da una clave virtual individual frente a compartir la clave del proveedor?</summary><p>Atribuye el gasto a una persona, limita sus modelos y su presupuesto, y se puede revocar sin tocar la clave original ni afectar a nadie más.</p></details><details><summary>¿En qué se diferencian el límite por minuto y el presupuesto?</summary><p>El límite por minuto (peticiones o tokens) protege el rendimiento y frena ráfagas; el presupuesto limita los dólares gastados en una ventana de tiempo, como 30 días.</p></details><details><summary>¿Por qué un respaldo automático puede ser un problema si no está controlado?</summary><p>Porque cambia el modelo y con él el precio, la calidad y el proveedor que ve los datos. Un respaldo debe ser un alias ya autorizado para ese grupo, escrito de antemano y registrado.</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué guarda la caché de claves y valores (<i>KV cache</i>) de un modelo mientras genera texto, y cómo la organiza la atención paginada (<i>PagedAttention</i>) para no desperdiciar memoria de la GPU?<small>Pista: busca «vLLM PagedAttention paper KV cache».</small></li><li>¿Cómo parte un tokenizador de tipo BPE (<i>byte-pair encoding</i>) un texto en tokens, y por qué el mismo texto cuesta distinto en inglés y en español?<small>Pista: busca «tokenizador BPE idiomas número de tokens».</small></li><li>¿Qué cambia en cada paso de generación cuando un servidor usa lotes continuos en lugar de esperar a que termine todo un lote de peticiones?<small>Pista: busca «continuous batching LLM inference Orca».</small></li><li>¿Qué es el almacenamiento de prefijos en caché (<i>prompt caching</i>) y por qué algunos proveedores cobran menos por la parte repetida de una petición?<small>Pista: busca «prompt caching precio tokens en caché».</small></li><li>¿Qué es un código de error HTTP 429 y qué significa la cabecera <code>Retry-After</code>?<small>Pista: busca «HTTP 429 Retry-After».</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://docs.litellm.ai/" target="_blank" rel="noopener">LiteLLM: documentación <small>el proxy, las claves virtuales, los presupuestos y el enrutador, en inglés</small></a><a class="vid" href="https://docs.litellm.ai/docs/enterprise" target="_blank" rel="noopener">LiteLLM: edición empresarial <small>qué incluye la licencia comercial frente a la versión abierta, en inglés</small></a><a class="vid" href="https://docs.vllm.ai/" target="_blank" rel="noopener">vLLM: documentación <small>el servidor de inferencia de código abierto, en inglés</small></a><a class="vid" href="https://platform.openai.com/docs/api-reference/chat" target="_blank" rel="noopener">OpenAI API: Chat Completions <small>el contrato de la API que casi todo el ecosistema imita, en inglés</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const $=s=>document.querySelector(s);
+  const PRE={'enterprise-fast':[0.20,0.80],'enterprise-code':[3,15],'enterprise-reasoning':[5,25]};
+  const RESP={'enterprise-code':'enterprise-reasoning'};
+  const E={acuellar:{n:'Adrián',g:'grp-ai-piloto',b:50,m:['enterprise-fast','enterprise-code','enterprise-reasoning'],g0:38},
+           cbastidas:{n:'Celia',g:'grp-atencion',b:15,m:['enterprise-fast'],g0:6},
+           olizarazo:{n:'Óscar',g:'grp-finanzas',b:30,m:['enterprise-fast','enterprise-reasoning'],g0:20},
+           gtoledo:{n:'Germán',g:'grp-tecnicos',b:10,m:['enterprise-fast'],g0:2}};
+  const st={};const rt={};
+  function reiniciar(){Object.keys(E).forEach(k=>{st[k]=E[k].g0;rt[k]=0;});$('#c5l1-log').innerHTML='';}
+  const val=id=>+$(id).value;
+  ['in','out','rpm'].forEach(k=>{const el=$('#c5l1-'+k),o=$('#c5l1-'+k+'-o');const u=()=>{o.textContent=k==='rpm'?el.value+' por min':(+el.value).toLocaleString('es')+' tokens';};el.addEventListener('input',()=>{u();pintar();});u();});
+  const usd=x=>x.toFixed(2).replace('.',',')+' USD';
+  const costo=(a,i,o)=>i/1e6*PRE[a][0]+o/1e6*PRE[a][1];
+  function log(t,c){const li=document.createElement('li');li.className=c;li.textContent=t;const l=$('#c5l1-log');l.appendChild(li);while(l.children.length>40)l.removeChild(l.firstChild);l.scrollTop=l.scrollHeight;}
+  function enviar(){
+    const k=$('#c5l1-emp').value,e=E[k];let a=$('#c5l1-alias').value;const i=val('#c5l1-in'),o=val('#c5l1-out');
+    const pref=`${e.n} → ${a}`;
+    if(!e.m.includes(a)){log(`${pref} · RECHAZADA · el alias no está en la lista de ${e.g}`,'mal');return 'modelo';}
+    if(st[k]>=e.b){log(`${pref} · RECHAZADA · presupuesto agotado (${usd(st[k])} de ${usd(e.b)})`,'mal');return 'presupuesto';}
+    if(rt[k]>=val('#c5l1-rpm')){log(`${pref} · RECHAZADA · límite de ${val('#c5l1-rpm')} peticiones por minuto`,'mal');return 'rpm';}
+    let usado=a,nota='';
+    if($('#c5l1-caida').checked){
+      const r=RESP[a];
+      if(!r){log(`${pref} · ERROR · el proveedor principal falla y ${a} no tiene un respaldo declarado`,'mal');return 'respaldo';}
+      if(!e.m.includes(r)){log(`${pref} · ERROR · el proveedor principal falla y el respaldo (${r}) no está permitido para ${e.g}`,'mal');return 'respaldo';}
+      usado=r;nota=` · respaldo a ${r}`;
+    }
+    const c=costo(usado,i,o);st[k]+=c;rt[k]++;
+    log(`${pref} · OK${nota} · ${i.toLocaleString('es')} + ${o.toLocaleString('es')} tokens · ${usd(c)}`,nota?'aviso':'ok');
+    return 'ok';
+  }
+  function pintar(){
+    const k=$('#c5l1-emp').value,e=E[k],pct=Math.min(100,st[k]/e.b*100);
+    $('#c5l1-g').innerHTML=`<div class="l"><span>${e.n} · ${e.g}</span><span>${usd(st[k])} / ${usd(e.b)}</span></div><div class="c5l1-bar" role="img" aria-label="Gasto del mes ${pct.toFixed(0)} por ciento del presupuesto"><i class="${pct>=100?'alto':''}" style="width:${pct}%"></i></div><div class="l"><span>Peticiones este minuto</span><span>${rt[k]} / ${val('#c5l1-rpm')}</span></div><div class="l"><span>Modelos permitidos</span><span>${e.m.length} de 3</span></div>`;
+    const a=$('#c5l1-alias').value,i=val('#c5l1-in'),o=val('#c5l1-out'),c=costo(a,i,o);
+    const quedan=Math.max(0,e.b-st[k]);
+    const n=c>0?Math.ceil(quedan/c):0;
+    let t=`<p class="big">Una petición de este tamaño a ${a} cuesta ${usd(c)}.</p><p style="margin:6px 0 0">Con lo que le queda a ${e.n} este mes (${usd(quedan)}) caben unas ${st[k]>=e.b?0:n} peticiones antes de que la puerta empiece a rechazar.</p>`;
+    if(!e.m.includes(a))t+=`<p class="warn" style="margin:6px 0 0">${e.g} no tiene ${a} en su lista: la puerta lo rechaza antes de mirar el costo.</p>`;
+    $('#c5l1-out2').innerHTML=t;
+  }
+  $('#c5l1-uno').onclick=()=>{enviar();pintar();};
+  $('#c5l1-rafaga').onclick=()=>{for(let j=0;j<10;j++)enviar();pintar();};
+  $('#c5l1-min').onclick=()=>{Object.keys(rt).forEach(k=>rt[k]=0);log('— pasó un minuto: los contadores de peticiones vuelven a cero —','');pintar();};
+  $('#c5l1-mes').onclick=()=>{reiniciar();log('— nuevo mes: los gastos vuelven a su valor de partida de la demostración —','');pintar();};
+  ['#c5l1-emp','#c5l1-alias','#c5l1-caida'].forEach(s=>$(s).addEventListener('change',pintar));
+  reiniciar();pintar();
+})();
+</script>
+<script>
+(function(){
+  const $=s=>document.querySelector(s);
+  const id=['v','p','g','c','o'];
+  const fmtUsd=x=>Math.round(x).toLocaleString('es')+' USD';
+  const lbl={v:x=>x.toLocaleString('es')+' M',p:x=>x.toFixed(1).replace('.',',')+' USD',g:fmtUsd,c:x=>x+' M',o:fmtUsd};
+  const g=k=>+$('#c5l2-'+k).value;
+  const ext=(V,p)=>V*p, prop=(V,G,C,O)=>Math.max(1,Math.ceil(V/C))*G+O;
+  function pintar(){
+    id.forEach(k=>$('#c5l2-'+k+'-o').textContent=lbl[k](g(k)));
+    const V=g('v'),p=g('p'),G=g('g'),C=g('c'),O=g('o');
+    const X=3000,Ym=Math.max(ext(X,p),prop(X,G,C,O))*1.08;
+    const L=48,R=10,T=10,B=30,W=440,H=250,pw=W-L-R,ph=H-T-B;
+    const px=v=>L+v/X*pw,py=c=>T+ph-c/Ym*ph;
+    let s='';
+    for(let i=0;i<=4;i++){const c=Ym*i/4;s+=`<line x1="${L}" x2="${W-R}" y1="${py(c)}" y2="${py(c)}" style="stroke:var(--line);stroke-width:1"/><text x="${L-5}" y="${py(c)+4}" text-anchor="end">${Math.round(c/1000)}k</text>`;}
+    for(let i=0;i<=3;i++){const v=X*i/3;s+=`<text x="${px(v)}" y="${H-12}" text-anchor="middle">${v.toLocaleString('es')} M</text>`;}
+    s+=`<text x="${L}" y="${H-1}" text-anchor="start">tokens al mes (millones)</text>`;
+    s+=`<line x1="${px(0)}" y1="${py(0)}" x2="${px(X)}" y2="${py(ext(X,p))}" style="stroke:var(--c-tra);stroke-width:3"/>`;
+    let d=`M${px(0)} ${py(prop(0,G,C,O))}`;
+    for(let v=1;v<=X;v+=1){if(Math.ceil(v/C)!==Math.ceil((v-1)/C)||v===X){d+=` L${px(v-1)} ${py(prop(v-1,G,C,O))} L${px(v)} ${py(prop(v,G,C,O))}`;}}
+    s+=`<path d="${d}" style="stroke:var(--c-fis);stroke-width:3;fill:none"/>`;
+    let cruce=null;for(let v=1;v<=X;v++){if(prop(v,G,C,O)<ext(v,p)){cruce=v;break;}}
+    if(cruce!==null)s+=`<circle cx="${px(cruce)}" cy="${py(ext(cruce,p))}" r="6" style="fill:var(--card);stroke:var(--warm);stroke-width:3"/><text x="${px(cruce)+8}" y="${py(ext(cruce,p))-8}" style="fill:var(--warm)">cruce ≈ ${cruce} M</text>`;
+    s+=`<line x1="${px(V)}" x2="${px(V)}" y1="${T}" y2="${T+ph}" style="stroke:var(--accent);stroke-width:2;stroke-dasharray:5 4"/>`;
+    $('#c5l2-svg').innerHTML=s;
+    const ce=ext(V,p),cp=prop(V,G,C,O),srv=Math.max(1,Math.ceil(V/C)),uso=V/(srv*C)*100;
+    let t=`<p class="big">A ${V.toLocaleString('es')} M tokens al mes: externo ${fmtUsd(ce)} · propio ${fmtUsd(cp)}.</p>`;
+    t+=`<p style="margin:6px 0 0">Necesitas ${srv} servidor${srv>1?'es':''} y los usas al ${uso.toFixed(0)} % de su capacidad.</p>`;
+    if(cp<ce)t+=`<p style="margin:6px 0 0">En esta cuenta, alojar cuesta ${fmtUsd(ce-cp)} menos al mes. Todavía falta sumar lo que la cuenta no ve: que un modelo abierto rinda lo mismo en tus tareas, el tiempo de tu equipo para actualizarlo y la disponibilidad.</p>`;
+    else t+=`<p class="warn" style="margin:6px 0 0">Alojar cuesta ${fmtUsd(cp-ce)} más al mes que pagar por token. ${cruce===null?'Con estos datos no se cruzan dentro del rango.':'Se cruzan cerca de '+cruce+' M tokens al mes.'}</p>`;
+    $('#c5l2-out').innerHTML=t;
+  }
+  id.forEach(k=>$('#c5l2-'+k).addEventListener('input',pintar));
+  pintar();
+})();
+</script>
+</body>
+</html>

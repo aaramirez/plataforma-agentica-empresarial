@@ -131,8 +131,8 @@ Cómo una herramienta usa la API de un sistema en nombre de un empleado sin que 
 
 **Laboratorios**
 
-- El broker por dentro: un empleado pide una herramienta y ves cada credencial que se resuelve y cuál nunca sale
 - Delegado o de servicio: elige la estrategia para cinco sistemas y mira qué permisos originales se preservan
+- El broker por dentro: un empleado pide una herramienta y ves cada credencial que se resuelve y cuál nunca sale
 
 **El principio:** La clave original vive en la bóveda; lo que circula es una credencial corta, individual y revocable.
 

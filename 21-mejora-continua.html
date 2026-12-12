@@ -1,0 +1,508 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mejora continua · Plataforma agéntica empresarial · Plataforma agéntica empresarial</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="La plataforma interna que lleva la IA a todos los empleados con seguridad: identidad, puerta a los modelos, credenciales por persona, skills, herramientas y agentes como código, administración con agentes de autonomía gobernada, recuperación independiente, observabilidad, FinOps y el ciclo que evalúa y mejora el comportamiento de cada agente.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="mejora-continua">
+<header class="topbar"><a class="brand" href="index.html">Plataforma <b>agéntica</b> empresarial</a><span class="eyebrow">Curso visual e interactivo · Datos e inteligencia artificial</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 21 DE 25</span><h1>El plano de mejora continua</h1><p class="lede">Monitorear dice que algo está roto; mejorar es decidir qué cambiar, probarlo, publicarlo y comprobar que sirvió, incluso cuando nada está roto. Este capítulo agrega a la plataforma su plano de mejora continua: un ciclo de seis etapas, un registro de mejoras con línea base y vuelta atrás, una cadencia de revisiones y una escalera de madurez que no cambia los controles de seguridad.</p><p class="descargas"><a href="21-mejora-continua.md" download>Descargar en Markdown (.md)</a><a href="curso-completo.md" download>El curso completo (.md)</a></p></header>
+<section><h2>De monitorear a mejorar: PDCA, MAPE-K y SRE</h2><div class="prose"><p>Hasta el capítulo 19 la plataforma de la empresa ficticia aprendió a <b>verse</b>: trazas de cada ejecución, costos por persona y agente, niveles de servicio. Eso responde «¿qué está pasando?». Falta lo que sigue: «¿qué conviene cambiar y cómo sabremos que el cambio sirvió?». El <b>plano de mejora continua</b> (<i>continuous improvement plane</i>) es la parte de la plataforma que convierte lo que se observa en cambios medidos, sobre todo lo que ya funciona.</p><p>No hace falta inventar el método. Tres tradiciones, de épocas y mundos distintos, convergen en el mismo ciclo:</p><ul><li><b>PDCA</b> (<i>Plan-Do-Check-Act</i>, planificar-hacer-verificar-actuar): el ciclo de mejora de la gestión de la calidad industrial, popularizado por W. Edwards Deming a partir del trabajo de Walter Shewhart. Se propone un cambio, se prueba a pequeña escala, se compara con lo esperado y se adopta o se descarta.</li><li><b>MAPE-K</b> (<i>Monitor, Analyze, Plan, Execute over a shared Knowledge base</i>, monitorear, analizar, planificar y ejecutar sobre una base de conocimiento compartida): el modelo de referencia de la computación autónoma que IBM propuso a comienzos de los años 2000 para sistemas que se administran a sí mismos. Su idea clave es que el conocimiento (métricas, políticas, historia) lo comparten las cuatro fases.</li><li><b>SRE</b> (<i>Site Reliability Engineering</i>, ingeniería de confiabilidad de sitios): la disciplina que Google describió en un libro público de 2016, donde la confiabilidad se mide con objetivos de nivel de servicio (<i>service level objectives</i>, SLO; capítulo 19) y el margen de error que sobra se «gasta» en cambiar más rápido.</li></ul></div><div class="analogia"><b>Imagínalo así</b><p>Piensa en una cocina profesional que no solo apaga incendios. Después de cada servicio el jefe de cocina mira qué platos volvieron, cuáles tardaron más y cuánto se desperdició; elige un cambio (otra temperatura en la plancha, otra mise en place), lo prueba una semana en un turno y compara con la semana anterior. Si mejoró, el cambio se vuelve la receta de todos; si no, se vuelve a la receta de antes. Nadie cambia la cocina entera un viernes de mucho trabajo.</p></div><div class="prose"><p>La plataforma adopta un ciclo de seis etapas que recoge lo común de las tres:</p><ol class="steps"><li><span><b>Observar</b>: recoger señales (capítulo 18) y compararlas con la línea base.</span></li><li><span><b>Analizar</b>: encontrar patrones y causas; separar el ruido de un problema real.</span></li><li><span><b>Planificar</b>: proponer un cambio concreto con riesgo, validación y vuelta atrás.</span></li><li><span><b>Ejecutar</b>: aplicar el cambio por el camino normal (<i>pull request</i>, la propuesta de cambio que otra persona revisa antes de aceptarla; pruebas, política y GitOps, capítulo 15).</span></li><li><span><b>Validar</b>: comprobar con evaluaciones y, si hace falta, con un experimento (capítulos 20 y 23) que el cambio mejoró y no empeoró nada.</span></li><li><span><b>Aprender</b>: dejar escrito qué se hizo y qué pasó, para que la próxima mejora parta de ahí.</span></li></ol></div><figure class="fig fig-flujo" id="21-diagrama-1"><div class="lienzo"><svg viewBox="0 0 812 376" style="min-width:720px" role="img" aria-label="El ciclo de mejora de la plataforma en seis etapas, de izquierda a derecha: observar, analizar, planificar, ejecutar, validar y aprender, con una flecha que vuelve de aprender a observar. Debajo, la base de conocimiento compartida con el registro de mejoras, las líneas base y las evaluaciones. Más abajo, la correspondencia con PDCA (planificar cubre observar, analizar y planificar; hacer es ejecutar; verificar es validar; actuar es aprender) y con MAPE-K (monitorear, analizar, planificar y ejecutar sobre la base de conocimiento). SRE aporta la medida mediante objetivos de nivel de servicio.">
+<defs><marker id="c21d1-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker><marker id="c21d1-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b t-m">EL CICLO DE MEJORA: SEIS ETAPAS SOBRE UNA BASE COMPARTIDA</text>
+<rect x="20" y="46" width="112" height="64" rx="10" class="c-red"/><text x="76.0" y="70" text-anchor="middle" class="t t-b k-red">1 Observar</text><text x="76.0" y="90" text-anchor="middle" class="t t-s">señales y línea base</text>
+<path d="M132 78H147" class="ln" style="stroke-width:1.8" marker-end="url(#c21d1-m)"/>
+<rect x="149" y="46" width="112" height="64" rx="10" class="c-fis"/><text x="205.0" y="70" text-anchor="middle" class="t t-b k-fis">2 Analizar</text><text x="205.0" y="90" text-anchor="middle" class="t t-s">patrones y causas</text>
+<path d="M261 78H276" class="ln" style="stroke-width:1.8" marker-end="url(#c21d1-m)"/>
+<rect x="278" y="46" width="112" height="64" rx="10" class="c-enl"/><text x="334.0" y="70" text-anchor="middle" class="t t-b k-enl">3 Planificar</text><text x="334.0" y="90" text-anchor="middle" class="t t-s">cambio y riesgo</text>
+<path d="M390 78H405" class="ln" style="stroke-width:1.8" marker-end="url(#c21d1-m)"/>
+<rect x="407" y="46" width="112" height="64" rx="10" class="c-tra"/><text x="463.0" y="70" text-anchor="middle" class="t t-b k-tra">4 Ejecutar</text><text x="463.0" y="90" text-anchor="middle" class="t t-s">PR, política, GitOps</text>
+<path d="M519 78H534" class="ln" style="stroke-width:1.8" marker-end="url(#c21d1-m)"/>
+<rect x="536" y="46" width="112" height="64" rx="10" class="c-apl"/><text x="592.0" y="70" text-anchor="middle" class="t t-b k-apl">5 Validar</text><text x="592.0" y="90" text-anchor="middle" class="t t-s">evaluar y probar</text>
+<path d="M648 78H663" class="ln" style="stroke-width:1.8" marker-end="url(#c21d1-m)"/>
+<rect x="665" y="46" width="112" height="64" rx="10" class="d-casa"/><text x="721.0" y="70" text-anchor="middle" class="t t-b k-casa">6 Aprender</text><text x="721.0" y="90" text-anchor="middle" class="t t-s">registrar la lección</text>
+<path d="M721.0 110V136H76.0V112" class="ln ln-d" style="stroke-width:1.6" marker-end="url(#c21d1-m)"/>
+<text x="400" y="130" text-anchor="middle" class="t t-s t-m">el ciclo se repite</text>
+<rect x="20" y="158" width="772" height="38" rx="10" class="caja" style="stroke-dasharray:5 4"/>
+<text x="406" y="182" text-anchor="middle" class="t t-s t-b">Base de conocimiento compartida: registro de mejoras · líneas base · evaluaciones · historia</text>
+<text x="20" y="226" class="t t-xs t-b t-m">PDCA</text>
+<rect x="20" y="236" width="370" height="30" rx="8" class="c-red"/><text x="205.0" y="256" text-anchor="middle" class="t t-s t-b">Plan (planificar)</text>
+<rect x="407" y="236" width="112" height="30" rx="8" class="c-tra"/><text x="463.0" y="256" text-anchor="middle" class="t t-s t-b">Do (hacer)</text>
+<rect x="536" y="236" width="112" height="30" rx="8" class="c-apl"/><text x="592.0" y="256" text-anchor="middle" class="t t-s t-b">Check (verificar)</text>
+<rect x="665" y="236" width="112" height="30" rx="8" class="d-casa"/><text x="721.0" y="256" text-anchor="middle" class="t t-s t-b">Act (actuar)</text>
+<text x="20" y="292" class="t t-xs t-b t-m">MAPE-K</text>
+<rect x="20" y="302" width="112" height="30" rx="8" class="c-red"/><text x="76.0" y="322" text-anchor="middle" class="t t-s t-b">Monitor</text>
+<rect x="149" y="302" width="112" height="30" rx="8" class="c-fis"/><text x="205.0" y="322" text-anchor="middle" class="t t-s t-b">Analyze</text>
+<rect x="278" y="302" width="112" height="30" rx="8" class="c-enl"/><text x="334.0" y="322" text-anchor="middle" class="t t-s t-b">Plan</text>
+<rect x="407" y="302" width="112" height="30" rx="8" class="c-tra"/><text x="463.0" y="322" text-anchor="middle" class="t t-s t-b">Execute</text>
+<rect x="536" y="302" width="241" height="30" rx="8" class="caja"/><text x="656.5" y="322" text-anchor="middle" class="t t-s t-b">Knowledge: lo aprendido se guarda</text>
+<text x="20" y="358" class="t t-s t-m">SRE aporta la medida: SLO, presupuesto de error y la regla de que cada cambio tiene su vuelta atrás.</text>
+</svg></div><figcaption><b>El ciclo de mejora de la plataforma.</b> Seis etapas de izquierda a derecha: observar, analizar, planificar, ejecutar, validar y aprender; una flecha punteada vuelve de aprender a observar. Debajo, la base de conocimiento compartida (registro de mejoras, líneas base, evaluaciones) y la correspondencia con PDCA (cuatro fases) y con MAPE-K (cuatro fases sobre la base de conocimiento). SRE aporta la medida: los objetivos de nivel de servicio.</figcaption></figure><div class="prose"><p>Una diferencia importante con un sistema que solo se vigila: <b>se mejora también lo que funciona</b>. Un skill con 72 % de éxito no está «roto», pero tiene un 28 % de intervención humana que cuesta tiempo todos los días. El ciclo existe para ir a buscar esas mejoras con una línea base, no para esperar a que alguien se queje.</p></div><div class="lab" id="21-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>El ciclo de mejora: sigue una mejora por cada etapa y decide si se promueve</h3></div><p class="hint">Avanza por las seis etapas de la mejora <code>IMP-0042</code> y mira cómo cambia su registro. En la etapa «Validar», mueve el éxito del piloto, el costo, las regresiones y los hallazgos de seguridad. Busca el punto donde pasa de «promover» a «volver atrás»: ¿qué criterio lo hace caer primero?</p><style>
+[id="21-lab-1"] .c21l1-rot{font:700 .7rem var(--f-display);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:4px}
+[id="21-lab-1"] .c21l1-et{display:flex;flex-wrap:wrap;gap:6px}
+[id="21-lab-1"] .c21l1-et button{display:flex;gap:6px;align-items:center}
+[id="21-lab-1"] .c21l1-et button.hecho{border-color:var(--good)}
+[id="21-lab-1"] .c21l1-et button i{font-style:normal;font-family:var(--f-mono);font-size:.78rem}
+[id="21-lab-1"] .c21l1-card{border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:10px;background:var(--card);padding:12px 14px;display:grid;gap:6px}
+[id="21-lab-1"] .c21l1-card h4{margin:0;font:800 1rem var(--f-display)}
+[id="21-lab-1"] .c21l1-card p{margin:0;font-size:.95rem}
+[id="21-lab-1"] .c21l1-yaml{font:500 .78rem/1.5 var(--f-mono);background:var(--paper);border-radius:8px;padding:10px 12px;margin:0;white-space:pre;overflow-x:auto}
+[id="21-lab-1"] .c21l1-yaml .nuevo{background:var(--accent-soft);color:var(--accent);font-weight:700}
+[id="21-lab-1"] .c21l1-yaml .ok{color:var(--good);font-weight:700}
+[id="21-lab-1"] .c21l1-yaml .mal{color:var(--warm);font-weight:700}
+[id="21-lab-1"] .c21l1-cri{display:grid;gap:4px;font:500 .84rem var(--f-display)}
+[id="21-lab-1"] .c21l1-cri div{display:grid;grid-template-columns:auto 1fr;gap:8px;align-items:baseline}
+[id="21-lab-1"] .c21l1-cri .m{font-weight:700}
+[id="21-lab-1"] .c21l1-cri .m.si{color:var(--good)}
+[id="21-lab-1"] .c21l1-cri .m.no{color:var(--warm)}
+[id="21-lab-1"] .c21l1-pista{position:relative;height:16px;border-radius:5px;background:var(--grid);margin:8px 0 14px}
+[id="21-lab-1"] .c21l1-pista .iv{position:absolute;top:3px;bottom:3px;border-radius:4px;background:var(--accent-soft);border:1px solid var(--accent)}
+[id="21-lab-1"] .c21l1-pista .pt{position:absolute;top:-3px;bottom:-3px;width:4px;border-radius:2px;background:var(--accent)}
+[id="21-lab-1"] .c21l1-pista .ba{position:absolute;top:-5px;bottom:-5px;width:2px;background:var(--ink)}
+[id="21-lab-1"] .c21l1-pista .um{position:absolute;top:-5px;bottom:-5px;width:0;border-left:2px dashed var(--warm)}
+[id="21-lab-1"] .c21l1-leyenda{display:flex;flex-wrap:wrap;gap:4px 14px;font:500 .74rem var(--f-display);color:var(--muted)}
+[id="21-lab-1"] .c21l1-ctrl{opacity:.5;pointer-events:none}
+[id="21-lab-1"] .c21l1-ctrl.on{opacity:1;pointer-events:auto}
+</style>
+<div>
+  <span class="c21l1-rot">Las seis etapas de IMP-0042</span>
+  <div class="c21l1-et" id="c21l1-et" role="group" aria-label="Etapas del ciclo"></div>
+</div>
+<div class="split">
+  <div style="display:grid;gap:10px">
+    <div class="c21l1-card" id="c21l1-card" aria-live="polite"></div>
+    <div class="btns">
+      <button type="button" id="c21l1-ant">← Etapa anterior</button>
+      <button type="button" class="primary" id="c21l1-sig">Etapa siguiente →</button>
+      <button type="button" id="c21l1-rei">Reiniciar</button>
+    </div>
+    <div class="c21l1-ctrl" id="c21l1-ctrl">
+      <span class="c21l1-rot">Evidencia de la validación (etapa 5)</span>
+      <div class="ctls">
+        <label class="ctl">Éxito del piloto (200 ejecuciones) <output id="c21l1-po">91 %</output><input type="range" id="c21l1-p" min="60" max="100" step="1" value="91"></label>
+        <label class="ctl">Costo por ejecución frente a 1.0.0 <output id="c21l1-co">× 1,08</output><input type="range" id="c21l1-c" min="0.8" max="1.6" step="0.01" value="1.08"></label>
+        <label class="ctl">Casos de regresión que fallan <output id="c21l1-ro">0</output><input type="range" id="c21l1-r" min="0" max="5" step="1" value="0"></label>
+        <label class="ctl">Hallazgos de seguridad <output id="c21l1-so">0</output><input type="range" id="c21l1-s" min="0" max="2" step="1" value="0"></label>
+      </div>
+      <label style="display:flex;gap:8px;align-items:center;font:500 .86rem var(--f-display);margin-top:6px"><input type="checkbox" id="c21l1-h" checked> Aprobación humana registrada</label>
+    </div>
+  </div>
+  <div style="display:grid;gap:8px">
+    <span class="c21l1-rot">El registro de mejoras (extracto)</span>
+    <pre class="c21l1-yaml" id="c21l1-y" aria-live="polite"></pre>
+  </div>
+</div>
+<div id="c21l1-ev" hidden>
+  <span class="c21l1-rot">El piloto frente a la línea base: intervalo de confianza del 95 %</span>
+  <div class="c21l1-pista" id="c21l1-pista"></div>
+  <div class="c21l1-leyenda"><span>Raya negra: línea base 72 %</span><span>Raya naranja: línea base + 5 puntos (77 %)</span><span>Franja: intervalo del piloto</span></div>
+  <div class="c21l1-cri" id="c21l1-cri" style="margin-top:8px"></div>
+</div>
+<div class="readout texto" id="c21l1-out" aria-live="polite"></div></div></section>
+<section><h2>Qué se mide en cada dominio: infraestructura, modelos, agentes, skills, herramientas, seguridad, conocimiento, personas y negocio</h2><div class="prose"><p>Un ciclo necesita saber dónde mirar. La plataforma agrupa lo que mide en nueve dominios, cada uno con unas pocas métricas que ya existen en algún capítulo anterior. La tabla dice dónde nace cada una, para no medir dos veces lo mismo:</p><div class="tbl"><table><thead><tr><th>Dominio</th><th>Qué se mide</th><th>Dónde nace</th></tr></thead><tbody><tr><td>Infraestructura</td><td>Disponibilidad, uso de CPU, memoria y almacenamiento, tiempo de recuperación</td><td>Capítulos 16 y 19</td></tr><tr><td>Modelos</td><td>Latencia, tokens, errores, costo, calidad en las evaluaciones</td><td>Capítulos 5, 18 y 20</td></tr><tr><td>Agentes</td><td>Éxito de la tarea, pasos por ejecución, intervención humana, duración</td><td>Capítulos 11 y 22</td></tr><tr><td>Skills</td><td>Uso, efectividad, versiones activas, regresiones</td><td>Capítulos 9 y 20</td></tr><tr><td>Herramientas</td><td>Disponibilidad, latencia, errores, llamadas denegadas</td><td>Capítulo 10</td></tr><tr><td>Seguridad</td><td>Accesos anómalos, fugas detectadas, violaciones de política</td><td>Capítulo 17</td></tr><tr><td>Conocimiento</td><td>Relevancia, exactitud, vigencia y cobertura de lo recuperado</td><td>Capítulo 12</td></tr><tr><td>Personas</td><td>Adopción, satisfacción, fricciones</td><td>Capítulo 25</td></tr><tr><td>Negocio</td><td>Productividad, calidad, tiempo recuperado, retorno</td><td>Capítulos 18 y 25</td></tr></tbody></table></div><p>Hay una advertencia que se repite desde el capítulo 18: el <b>tiempo recuperado no es ahorro de dinero</b>. Que un agente ahorre diez minutos por tarea es una hipótesis de valor, no un número de presupuesto, hasta que alguien pruebe que esos minutos se usaron en otra cosa que la empresa paga distinto.</p></div><figure class="fig fig-mapa" id="21-diagrama-2"><div class="lienzo"><svg viewBox="0 0 776 388" style="min-width:660px" role="img" aria-label="Cuadrícula de nueve dominios que mide el plano de mejora, con dos métricas y la cadencia de revisión de cada uno. Infraestructura: disponibilidad y tiempo de recuperación, cada 5 minutos. Modelos: latencia p95 y costo por millón de tokens, cada hora. Agentes: éxito de la tarea e intervención humana, diaria. Skills: efectividad por versión y regresiones, diaria. Herramientas: errores y latencia y llamadas denegadas, cada hora. Seguridad: accesos anómalos y violaciones de política, en tiempo real. Conocimiento: relevancia y vigencia, semanal. Personas: adopción y fricciones, mensual. Negocio: tiempo recuperado y costo por tarea, mensual.">
+
+<text x="20" y="26" class="t t-xs t-b t-m">NUEVE DOMINIOS, DOS MÉTRICAS CADA UNO Y SU CADENCIA</text>
+<rect x="20" y="44" width="240" height="102" rx="10" class="c-red"/><text x="34" y="68" class="t t-b k-red">Infraestructura</text><text x="34" y="90" class="t t-s">· disponibilidad</text><text x="34" y="106" class="t t-s">· tiempo de recuperación</text><text x="34" y="132" class="t t-s t-m">revisión: cada 5 min</text>
+<rect x="272" y="44" width="240" height="102" rx="10" class="c-red"/><text x="286" y="68" class="t t-b k-red">Modelos</text><text x="286" y="90" class="t t-s">· latencia p95</text><text x="286" y="106" class="t t-s">· costo por millón de tokens</text><text x="286" y="132" class="t t-s t-m">revisión: cada hora</text>
+<rect x="524" y="44" width="240" height="102" rx="10" class="c-red"/><text x="538" y="68" class="t t-b k-red">Agentes</text><text x="538" y="90" class="t t-s">· éxito de la tarea</text><text x="538" y="106" class="t t-s">· intervención humana</text><text x="538" y="132" class="t t-s t-m">revisión: diaria</text>
+<rect x="20" y="156" width="240" height="102" rx="10" class="c-tra"/><text x="34" y="180" class="t t-b k-tra">Skills</text><text x="34" y="202" class="t t-s">· efectividad por versión</text><text x="34" y="218" class="t t-s">· regresiones</text><text x="34" y="244" class="t t-s t-m">revisión: diaria</text>
+<rect x="272" y="156" width="240" height="102" rx="10" class="c-tra"/><text x="286" y="180" class="t t-b k-tra">Herramientas</text><text x="286" y="202" class="t t-s">· errores y latencia</text><text x="286" y="218" class="t t-s">· llamadas denegadas</text><text x="286" y="244" class="t t-s t-m">revisión: cada hora</text>
+<rect x="524" y="156" width="240" height="102" rx="10" class="c-tra"/><text x="538" y="180" class="t t-b k-tra">Seguridad</text><text x="538" y="202" class="t t-s">· accesos anómalos</text><text x="538" y="218" class="t t-s">· violaciones de política</text><text x="538" y="244" class="t t-s t-m">revisión: tiempo real</text>
+<rect x="20" y="268" width="240" height="102" rx="10" class="c-apl"/><text x="34" y="292" class="t t-b k-apl">Conocimiento</text><text x="34" y="314" class="t t-s">· relevancia</text><text x="34" y="330" class="t t-s">· vigencia de lo recuperado</text><text x="34" y="356" class="t t-s t-m">revisión: semanal</text>
+<rect x="272" y="268" width="240" height="102" rx="10" class="c-apl"/><text x="286" y="292" class="t t-b k-apl">Personas</text><text x="286" y="314" class="t t-s">· adopción</text><text x="286" y="330" class="t t-s">· fricciones reportadas</text><text x="286" y="356" class="t t-s t-m">revisión: mensual</text>
+<rect x="524" y="268" width="240" height="102" rx="10" class="c-apl"/><text x="538" y="292" class="t t-b k-apl">Negocio</text><text x="538" y="314" class="t t-s">· tiempo recuperado</text><text x="538" y="330" class="t t-s">· costo por tarea</text><text x="538" y="356" class="t t-s t-m">revisión: mensual</text>
+</svg></div><figcaption><b>Nueve dominios, dos métricas cada uno.</b> Una cuadrícula de 3 por 3: infraestructura, modelos y agentes; skills, herramientas y seguridad; conocimiento, personas y negocio. Cada tarjeta muestra las dos métricas que más se miran en ese dominio y, abajo, la cadencia con la que se revisa. La línea base de cada métrica vive en el registro de mejoras.</figcaption></figure></section>
+<section><h2>El registro de mejoras: problema, línea base, cambio propuesto, riesgo, validación y vuelta atrás</h2><div class="prose"><p>Cada mejora que la plataforma decide intentar se escribe en el <b>registro de mejoras</b> (<i>improvement registry</i>), un registro nuevo que se suma a los ocho del plano de control (capítulo 8) y comparte su forma: identificador, versión, dueño, estado e historial. Es la diferencia entre «alguien tuvo una idea» y «hay un cambio con dueño, línea base y camino de vuelta». El ejemplo es el de la ficha del curso, <code>IMP-0042</code>:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">improvement:</span>
+<span class="ln">  id: IMP-0042</span>
+<span class="ln">  target: skill/react-development</span>
+<span class="ln">  detected_by: platform-manager</span>
+<span class="ln">  domain: skills</span>
+<span class="ln">  status: evaluating</span>
+<span class="ln">  problem:</span>
+<span class="ln">    description: "Baja tasa de éxito al generar componentes: el manejo de estado sale mal"</span>
+<span class="ln">    executions: 1250</span>
+<span class="ln">    baseline_success_rate: 0.72</span>
+<span class="ln">    baseline_human_intervention: 0.28</span>
+<span class="ln">  proposed_change:</span>
+<span class="ln">    type: skill_update</span>
+<span class="ln">    from_version: 1.0.0</span>
+<span class="ln">    to_version: 1.1.0</span>
+<span class="ln">    expected_success_rate: 0.90</span>
+<span class="ln">  priority: high</span>
+<span class="ln">  risk: low</span>
+<span class="ln">  validation:</span>
+<span class="ln">    regression_tests: required</span>
+<span class="ln">    security_tests: required</span>
+<span class="ln">    ab_test: required</span>
+<span class="ln">    human_approval: required</span>
+<span class="ln">  pilot:</span>
+<span class="ln">    executions: 200</span>
+<span class="ln">    successes: 182</span>
+<span class="ln">  rollback:</span>
+<span class="ln">    previous_version: 1.0.0</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 28 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Se lee por bloques. <code>problem</code> es la <b>línea base</b> (<i>baseline</i>): sin ella no hay forma de decir si el cambio sirvió. <code>proposed_change</code> dice qué se cambia, a qué versión y qué se espera (una expectativa, no una promesa). <code>risk</code> y <code>priority</code> ordenan el trabajo. <code>validation</code> es la lista de pruebas que deben pasar antes de promover, todas marcadas como obligatorias (<code>ab_test</code> es la prueba A/B: comparar dos versiones sobre casos repartidos al azar); el capítulo 20 es la puerta que las corre. <code>pilot</code> es la evidencia que se va acumulando. Y <code>rollback</code> es lo que impide que una mejora dé miedo: la versión a la que se vuelve si algo sale mal, la misma que ya está probada.</p><p>Una mejora pasa por estados, y cada cambio de estado deja rastro en Git:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">detected -&gt; analyzed -&gt; planned -&gt; evaluating -&gt; approved -&gt; released -&gt; verified -&gt; closed</span>
+<span class="ln">                                      |                              |</span>
+<span class="ln">                                      v                              v</span>
+<span class="ln">                                  discarded                      reverted</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>La mejora <code>IMP-0042</code> está en <code>evaluating</code>: ya se escribió la versión <code>1.1.0</code> del skill y se corre contra la regresión y el piloto. Pasa a <code>approved</code> solo con la aprobación humana, y a <code>released</code> cuando se publica de forma gradual. <code>verified</code> ocurre después, cuando los números de producción confirman lo que prometió el piloto. Si no, <code>reverted</code>: se vuelve a <code>1.0.0</code> y el registro conserva la historia de lo que se intentó.</p></div><figure class="fig fig-flujo" id="21-diagrama-3"><div class="lienzo"><svg viewBox="0 0 812 296" style="min-width:720px" role="img" aria-label="Los estados de una mejora en el registro, de izquierda a derecha: detectada, analizada, planificada, en evaluación, aprobada, publicada, verificada y cerrada. El agente propone y analiza los primeros cuatro estados, el humano aprueba, un ejecutor determinista publica y la verificación usa datos de producción. Dos salidas: descartada, si no pasa la validación, y revertida, si la verificación no confirma lo prometido.">
+<defs><marker id="c21d3-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker><marker id="c21d3-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b t-m">LOS ESTADOS DE UNA MEJORA EN EL REGISTRO</text>
+<rect x="20" y="48" width="86" height="46" rx="10" class="c-red"/><text x="63.0" y="76" text-anchor="middle" class="t t-s t-b k-red">detectada</text>
+<path d="M106 71H118" class="ln" style="stroke-width:1.8" marker-end="url(#c21d3-m)"/>
+<rect x="120" y="48" width="86" height="46" rx="10" class="c-red"/><text x="163.0" y="76" text-anchor="middle" class="t t-s t-b k-red">analizada</text>
+<path d="M206 71H218" class="ln" style="stroke-width:1.8" marker-end="url(#c21d3-m)"/>
+<rect x="220" y="48" width="86" height="46" rx="10" class="c-red"/><text x="263.0" y="76" text-anchor="middle" class="t t-s t-b k-red">planificada</text>
+<path d="M306 71H318" class="ln" style="stroke-width:1.8" marker-end="url(#c21d3-m)"/>
+<rect x="320" y="48" width="86" height="46" rx="10" class="c-red"/><text x="363.0" y="76" text-anchor="middle" class="t t-s t-b k-red">en evaluación</text>
+<path d="M406 71H418" class="ln" style="stroke-width:1.8" marker-end="url(#c21d3-m)"/>
+<rect x="420" y="48" width="86" height="46" rx="10" class="d-sis"/><text x="463.0" y="76" text-anchor="middle" class="t t-s t-b k-sis">aprobada</text>
+<path d="M506 71H518" class="ln" style="stroke-width:1.8" marker-end="url(#c21d3-m)"/>
+<rect x="520" y="48" width="86" height="46" rx="10" class="c-tra"/><text x="563.0" y="76" text-anchor="middle" class="t t-s t-b k-tra">publicada</text>
+<path d="M606 71H618" class="ln" style="stroke-width:1.8" marker-end="url(#c21d3-m)"/>
+<rect x="620" y="48" width="86" height="46" rx="10" class="c-tra"/><text x="663.0" y="76" text-anchor="middle" class="t t-s t-b k-tra">verificada</text>
+<path d="M706 71H718" class="ln" style="stroke-width:1.8" marker-end="url(#c21d3-m)"/>
+<rect x="720" y="48" width="86" height="46" rx="10" class="d-casa"/><text x="763.0" y="76" text-anchor="middle" class="t t-s t-b k-casa">cerrada</text>
+<path d="M20 104V110H406V104" class="ln"/><text x="213.0" y="126" text-anchor="middle" class="t t-s t-b t-m">el agente propone y analiza</text>
+<path d="M420 104V110H506V104" class="ln"/><text x="463.0" y="126" text-anchor="middle" class="t t-s t-b t-m">el humano aprueba</text>
+<path d="M520 104V110H606V104" class="ln"/><text x="563.0" y="126" text-anchor="middle" class="t t-s t-b t-m">ejecutor</text>
+<path d="M620 104V110H806V104" class="ln"/><text x="713.0" y="126" text-anchor="middle" class="t t-s t-b t-m">se verifica con producción</text>
+<path d="M363.0 94V176" class="ln" style="stroke:var(--warm);stroke-width:1.6;stroke-dasharray:4 4" marker-end="url(#c21d3-w)"/>
+<rect x="300" y="178" width="126" height="40" rx="10" style="fill:var(--warm-soft);stroke:var(--warm)"/><text x="363.0" y="203" text-anchor="middle" class="t t-s t-b" style="fill:var(--warm)">descartada</text>
+<path d="M663.0 94V176" class="ln" style="stroke:var(--warm);stroke-width:1.6;stroke-dasharray:4 4" marker-end="url(#c21d3-w)"/>
+<rect x="600" y="178" width="126" height="40" rx="10" style="fill:var(--warm-soft);stroke:var(--warm)"/><text x="663.0" y="203" text-anchor="middle" class="t t-s t-b" style="fill:var(--warm)">revertida</text>
+<text x="373.0" y="150" class="t t-s t-m">no pasa la validación</text>
+<text x="500" y="150" class="t t-s t-m">no confirma lo prometido</text>
+<text x="20" y="256" class="t t-s t-m">Cada cambio de estado es un commit en Git: quién, cuándo y con qué evidencia.</text>
+<text x="20" y="276" class="t t-s t-m">Revertida vuelve a la versión anterior que ya estaba probada (el campo rollback del registro).</text>
+</svg></div><figcaption><b>Los estados de una mejora.</b> Una línea de ocho estados, de izquierda a derecha: detectada, analizada, planificada, en evaluación, aprobada, publicada, verificada y cerrada. Dos salidas hacia abajo: descartada (si no pasa la validación) y revertida (si la verificación no confirma lo prometido). Sobre cada tramo, quién actúa: el agente propone, el humano aprueba, el ejecutor determinista aplica y la producción verifica.</figcaption></figure><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Valida un registro de mejora y calcula si la evidencia alcanza</h3></div><p>Vas a escribir un registro de mejora como el de <code>IMP-0042</code> y un validador en Python que comprueba que esté completo (línea base, vuelta atrás, validaciones obligatorias) y que calcula si el piloto da evidencia de mejora. El piloto es una muestra, no la verdad: por eso el programa calcula un <b>intervalo de Wilson</b> (<i>Wilson score interval</i>) al 95 %, un rango en el que, con esa confianza, cae la tasa de éxito real. Un 91 % medido con 200 ejecuciones se lee como «probablemente entre tanto y tanto», y es el extremo inferior de ese rango el que se compara con la línea base. Necesitas Python 3 y <code>pip</code>. Crea una carpeta de trabajo y su entorno virtual:</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>mkdir mejoras</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>cd mejoras</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python -m venv .venv</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>.venv\Scripts\activate</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>pip install pyyaml</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>mkdir mejoras</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>cd mejoras</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python3 -m venv .venv</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>source .venv/bin/activate</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>pip install pyyaml</code><button type="button" class="copiar">Copiar</button></div></div></div><p>Guarda el registro de arriba como <code>IMP-0042.yaml</code> y este validador como <code>validar_mejora.py</code>:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln"># validar_mejora.py: revisa un registro de mejora y calcula si la evidencia alcanza</span>
+<span class="ln">import math</span>
+<span class="ln">import sys</span>
+<span class="ln"></span>
+<span class="ln">import yaml</span>
+<span class="ln"></span>
+<span class="ln">ESTADOS = ["detected", "analyzed", "planned", "evaluating", "approved", "released", "verified", "closed", "reverted"]</span>
+<span class="ln">OBLIGATORIOS = ["id", "target", "detected_by", "problem", "proposed_change", "risk", "validation", "rollback"]</span>
+<span class="ln"></span>
+<span class="ln">registro = yaml.safe_load(open(sys.argv[1], encoding="utf-8"))["improvement"]</span>
+<span class="ln">errores = []</span>
+<span class="ln"></span>
+<span class="ln">for campo in OBLIGATORIOS:</span>
+<span class="ln">    if campo not in registro:</span>
+<span class="ln">        errores.append(f"falta el campo '{campo}'")</span>
+<span class="ln">if registro.get("status") not in ESTADOS:</span>
+<span class="ln">    errores.append(f"estado desconocido: {registro.get('status')}")</span>
+<span class="ln">if registro.get("problem", {}).get("baseline_success_rate") is None:</span>
+<span class="ln">    errores.append("no hay línea base (baseline_success_rate)")</span>
+<span class="ln">previa = registro.get("rollback", {}).get("previous_version")</span>
+<span class="ln">if previa != registro.get("proposed_change", {}).get("from_version"):</span>
+<span class="ln">    errores.append("la versión de vuelta atrás no es la versión actual (from_version)")</span>
+<span class="ln">for prueba in ("regression_tests", "security_tests", "ab_test", "human_approval"):</span>
+<span class="ln">    if registro.get("validation", {}).get(prueba) != "required":</span>
+<span class="ln">        errores.append(f"la validación '{prueba}' no está marcada como required")</span>
+<span class="ln"></span>
+<span class="ln">if errores:</span>
+<span class="ln">    print("REGISTRO INCOMPLETO")</span>
+<span class="ln">    for e in errores:</span>
+<span class="ln">        print(" -", e)</span>
+<span class="ln">    sys.exit(1)</span>
+<span class="ln"></span>
+<span class="ln">base = registro["problem"]["baseline_success_rate"]</span>
+<span class="ln">n = registro["pilot"]["executions"]</span>
+<span class="ln">ok = registro["pilot"]["successes"]</span>
+<span class="ln">p = ok / n</span>
+<span class="ln"></span>
+<span class="ln"># intervalo de confianza de Wilson al 95 % para la tasa del piloto</span>
+<span class="ln">z = 1.96</span>
+<span class="ln">centro = (p + z * z / (2 * n)) / (1 + z * z / n)</span>
+<span class="ln">margen = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / (1 + z * z / n)</span>
+<span class="ln">inf, sup = centro - margen, centro + margen</span>
+<span class="ln"></span>
+<span class="ln">print(f"{registro['id']} sobre {registro['target']}: {registro['proposed_change']['from_version']} -&gt; {registro['proposed_change']['to_version']}")</span>
+<span class="ln">print(f"línea base: {base:.0%}  piloto: {ok}/{n} = {p:.0%}  intervalo 95 %: {inf:.1%} a {sup:.1%}")</span>
+<span class="ln">margen_minimo = 0.05</span>
+<span class="ln">if inf &gt; base + margen_minimo:</span>
+<span class="ln">    print(f"el extremo inferior supera la base más {margen_minimo:.0%}: hay evidencia de mejora")</span>
+<span class="ln">else:</span>
+<span class="ln">    print("la evidencia no alcanza: falta muestra o la mejora es chica")</span>
+<span class="ln">print("pendiente: pruebas de regresión y seguridad, A/B y aprobación humana (todas required)")</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 51 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Córrelo y después rómpelo:</p><div class="cmds"><div class="cmd-panel" data-so="win mac linux"><div class="cmd-l"><code>python validar_mejora.py IMP-0042.yaml</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Cambia <code>successes: 182</code> por <code>successes: 148</code> y vuelve a correrlo.</span></li><li><span>Cambia <code>previous_version: 1.0.0</code> por <code>previous_version: 0.9.0</code> y vuelve a correrlo.</span></li><li><span>Borra la línea <code>baseline_success_rate</code> y vuelve a correrlo.</span></li></ol><p><b>Qué observar:</b> con los datos originales, el piloto da 182 de 200, 91 %, con un intervalo de confianza de 86,2 % a 94,2 %: aun el extremo inferior queda por encima del 72 % de la base más cinco puntos, y el validador dice que hay evidencia. Con 148 de 200 (74 %) el intervalo baja a 67,5 %-79,6 % y ya no la hay. Con la vuelta atrás a otra versión, o sin línea base, el validador rechaza el registro antes de mirar los números: una mejora sin camino de vuelta o sin punto de partida no es una mejora que se pueda promover. Que el piloto supere a la base tampoco prueba la causa: piloto y base son grupos de ejecuciones distintos. Por eso la validación también pide un A/B (capítulo 23).</p></div></section>
+<section><h2>La cadencia: tiempo real, cada hora, diaria, semanal, mensual y trimestral</h2><div class="prose"><p>No todo se revisa con la misma frecuencia. Mirar el costo cada minuto es ruido; mirar un incidente de seguridad una vez al mes es negligencia. La plataforma fija una <b>cadencia</b> (<i>cadence</i>) por tipo de actividad:</p><div class="tbl"><table><thead><tr><th>Frecuencia</th><th>Qué se revisa</th><th>Quién actúa</th></tr></thead><tbody><tr><td>Tiempo real</td><td>Errores, incidentes, anomalías (la del consumo de tokens, capítulo 15)</td><td>Alertas al equipo de guardia; <code>platform-manager</code> investiga</td></tr><tr><td>Cada 5 minutos</td><td>Chequeos de salud de las piezas críticas</td><td>Monitoreo externo (capítulo 16)</td></tr><tr><td>Cada hora</td><td>Consumo y disponibilidad</td><td><code>finops-manager</code> y <code>platform-manager</code>, solo lectura</td></tr><tr><td>Diaria</td><td>Desempeño de agentes y skills frente a su línea base</td><td><code>capability-manager</code></td></tr><tr><td>Semanal</td><td>Priorización de las mejoras del registro</td><td>Valeria Quintero con los cuatro dueños</td></tr><tr><td>Mensual</td><td>Costos y retorno de la inversión</td><td>Matías Ochoa</td></tr><tr><td>Trimestral</td><td>Arquitectura y tecnología: ¿sigue siendo la elección correcta?</td><td>Valeria, Irene y Rubén</td></tr><tr><td>Por evento</td><td>Evaluación de cada versión nueva y de cada regresión</td><td>La CI (capítulo 20)</td></tr></tbody></table></div><p>La cadencia ordena el trabajo humano. La reunión semanal no discute todos los datos: discute el registro de mejoras, ordenado por prioridad y riesgo, y decide cuáles pasan a la siguiente etapa. Lo que se mira a diario, lo mira un agente y deja un informe; el humano interviene en lo que el informe marca como decisión.</p></div><figure class="fig fig-comparacion" id="21-diagrama-4"><div class="lienzo"><svg viewBox="0 0 812 420" style="min-width:700px" role="img" aria-label="La cadencia de revisiones de la plataforma en ocho filas: tiempo real, cada 5 minutos, cada hora, diaria, semanal, mensual, trimestral y por evento. Una barra sobre una escala logarítmica de tiempo muestra el intervalo de cada una. A la derecha, el tipo de decisión: actuar, vigilar, priorizar, decidir, repensar o bloquear. Las tres primeras las hacen máquinas y alertas, la diaria la hace un agente que deja un informe, las siguientes las deciden personas y la de por evento la hace la integración continua.">
+
+<text x="20" y="26" class="t t-xs t-b t-m">LA CADENCIA: QUÉ SE REVISA CADA CUÁNTO</text>
+<text x="300" y="52" class="t t-xs t-m">más rápido</text>
+<text x="620" y="52" text-anchor="end" class="t t-xs t-m">más lento</text>
+<rect x="20" y="62" width="772" height="34" rx="6" class="caja"/>
+<text x="30" y="83" class="t t-s t-b">Tiempo real</text><text x="30" y="83" class="t"></text>
+<text x="150" y="83" class="t t-s t-m">errores, anomalías</text>
+<rect x="300" y="73" width="10" height="12" rx="6" class="c-red"/>
+<text x="640" y="83" class="t t-s t-b">actuar</text>
+<rect x="20" y="102" width="772" height="34" rx="6" class="caja"/>
+<text x="30" y="123" class="t t-s t-b">Cada 5 minutos</text><text x="30" y="123" class="t"></text>
+<text x="150" y="123" class="t t-s t-m">salud de lo crítico</text>
+<rect x="300" y="113" width="79" height="12" rx="6" class="c-red"/>
+<text x="640" y="123" class="t t-s t-b">actuar</text>
+<rect x="20" y="142" width="772" height="34" rx="6" class="caja"/>
+<text x="30" y="163" class="t t-s t-b">Cada hora</text><text x="30" y="163" class="t"></text>
+<text x="150" y="163" class="t t-s t-m">consumo y disponibilidad</text>
+<rect x="300" y="153" width="136" height="12" rx="6" class="c-red"/>
+<text x="640" y="163" class="t t-s t-b">vigilar</text>
+<rect x="20" y="182" width="772" height="34" rx="6" class="caja"/>
+<text x="30" y="203" class="t t-s t-b">Diaria</text><text x="30" y="203" class="t"></text>
+<text x="150" y="203" class="t t-s t-m">agentes y skills</text>
+<rect x="300" y="193" width="210" height="12" rx="6" class="c-tra"/>
+<text x="640" y="203" class="t t-s t-b">priorizar</text>
+<rect x="20" y="222" width="772" height="34" rx="6" class="caja"/>
+<text x="30" y="243" class="t t-s t-b">Semanal</text><text x="30" y="243" class="t"></text>
+<text x="150" y="243" class="t t-s t-m">cola de mejoras</text>
+<rect x="300" y="233" width="255" height="12" rx="6" class="c-apl"/>
+<text x="640" y="243" class="t t-s t-b">decidir</text>
+<rect x="20" y="262" width="772" height="34" rx="6" class="caja"/>
+<text x="30" y="283" class="t t-s t-b">Mensual</text><text x="30" y="283" class="t"></text>
+<text x="150" y="283" class="t t-s t-m">costos y retorno</text>
+<rect x="300" y="273" width="289" height="12" rx="6" class="c-apl"/>
+<text x="640" y="283" class="t t-s t-b">decidir</text>
+<rect x="20" y="302" width="772" height="34" rx="6" class="caja"/>
+<text x="30" y="323" class="t t-s t-b">Trimestral</text><text x="30" y="323" class="t"></text>
+<text x="150" y="323" class="t t-s t-m">arquitectura y tecnología</text>
+<rect x="300" y="313" width="314" height="12" rx="6" class="c-apl"/>
+<text x="640" y="323" class="t t-s t-b">repensar</text>
+<rect x="20" y="342" width="772" height="34" rx="6" class="caja"/>
+<text x="30" y="363" class="t t-s t-b">Por evento</text><text x="30" y="363" class="t"></text>
+<text x="150" y="363" class="t t-s t-m">cada versión nueva</text>
+<rect x="300" y="353" width="320" height="12" rx="6" class="c-enl" style="stroke-dasharray:4 3"/>
+<text x="310" y="363" class="t"></text>
+<text x="640" y="363" class="t t-s t-b">bloquear</text>
+<text x="20" y="402" class="t t-s t-m">Azul: lo hacen máquinas y alertas · violeta: un agente deja un informe · rosa: decide una persona · verde punteado: la CI, en cada cambio.</text>
+</svg></div><figcaption><b>La cadencia de revisiones.</b> Ocho filas, de la más rápida a la más lenta: tiempo real, cada 5 minutos, cada hora, diaria, semanal, mensual, trimestral y por evento. Una barra marca cada revisión sobre un eje de tiempo logarítmico y, a la derecha, el tipo de decisión que cabe en ese intervalo: actuar, vigilar, priorizar o repensar. Las revisiones rápidas las hacen máquinas y agentes; las lentas, personas.</figcaption></figure></section>
+<section><h2>Responsabilidades nuevas como skills de los cuatro agentes, no como ocho servicios</h2><div class="prose"><p>El documento de arquitectura que origina el curso lista ocho funciones nuevas para este plano: observabilidad, mejora continua, optimización de skills, optimización de agentes, experimentación, experiencia de usuario, confiabilidad y mejora del conocimiento. Es tentador convertir cada una en un agente o un servicio. La plataforma no lo hace, por la regla del capítulo 3 (nada entra sin necesidad demostrada) y porque cada agente nuevo es una identidad nueva con permisos que revisar (capítulo 13).</p><p>En cambio, cada función se escribe como <b>skill operativo</b> (capítulo 14) de uno de los cuatro agentes administrativos que ya existen. Un reparto posible, que es una propuesta y no una regla:</p><div class="tbl"><table><thead><tr><th>Agente</th><th>Skills nuevos</th><th>Dueño humano</th></tr></thead><tbody><tr><td><code>platform-manager</code></td><td>Correlación de observabilidad, confiabilidad (SLO e incidentes), experiencia de usuario, priorización del registro de mejoras</td><td>Rubén Aldana</td></tr><tr><td><code>capability-manager</code></td><td>Optimización de skills, optimización de agentes, experimentación, mejora del conocimiento</td><td>Rubén Aldana</td></tr><tr><td><code>security-manager</code></td><td>Revisión de cualquier mejora que toque controles, políticas o permisos; vigilancia de que ninguna mejora los debilite</td><td>Irene Castaño</td></tr><tr><td><code>finops-manager</code></td><td>Análisis de costos, de retorno y de anomalías</td><td>Matías Ochoa</td></tr></tbody></table></div><p>Dos reglas. Primera: los skills de mejora <b>proponen</b>; el cambio sigue el camino del capítulo 15 (pull request, pruebas, política, aprobación, GitOps, verificación), con el nivel de autonomía que corresponda a cada operación. Segunda: un agente que optimiza otro no puede optimizar sus propios límites ni su propia evaluación. Eso se refuerza en el capítulo 23.</p></div></section>
+<section><h2>La escalera de madurez: autovigilancia, autodiagnóstico, autorreparación, autooptimización y autoevolución</h2><div class="prose"><p>Un plano de mejora no se instala de una vez. Se sube por una escalera de cinco peldaños, y cada uno exige haber construido el anterior:</p><ol class="steps"><li><span><b>Autovigilancia</b> (<i>self-monitoring</i>): la plataforma ve su propio estado. Exige trazas correlacionadas y niveles de servicio definidos.</span></li><li><span><b>Autodiagnóstico</b> (<i>self-diagnosing</i>): encuentra por sí misma la causa probable de una anomalía. Exige evaluaciones y un registro de ejecuciones (capítulo 22).</span></li><li><span><b>Autorreparación</b> (<i>self-healing</i>): corrige lo preautorizado sin esperar a una persona. Exige skills operativos idempotentes, GitOps, autonomía por operación y recuperación probada.</span></li><li><span><b>Autooptimización</b> (<i>self-optimizing</i>): propone y valida mejoras de rendimiento, costo y comportamiento. Exige experimentos con línea base y conjuntos reservados.</span></li><li><span><b>Autoevolución</b> (<i>self-evolving</i>): desarrolla capacidades nuevas mediante cambios evaluados y gobernados. Exige contrato de comportamiento y validación independiente (capítulo 23), y un humano que aprueba.</span></li></ol><p>Lo que no cambia en ningún peldaño es el borde: <b>ningún nivel autoriza a un agente a modificar controles de seguridad, elevar privilegios, borrar auditoría ni cambiar los criterios con que se lo evalúa</b>. Subir la escalera suma capacidades; los controles siguen siendo del humano y de los mecanismos deterministas (capítulos 13 y 15). «Autoevolución» suena a ciencia ficción; en la plataforma significa un pull request que un agente propuso, que se evaluó con criterios que el agente no controla y que un humano aprobó.</p></div><figure class="fig fig-esquema" id="21-diagrama-5"><div class="lienzo"><svg viewBox="0 0 796 452" style="min-width:680px" role="img" aria-label="La escalera de madurez de la plataforma en cinco peldaños que suben de izquierda a derecha: autovigilancia, que ve su estado y exige trazas y SLO; autodiagnóstico, que encuentra la causa y exige evaluaciones y registro de ejecuciones; autorreparación, que corrige lo preautorizado y exige runbooks, GitOps y recuperación probada; autooptimización, que propone y valida mejoras y exige experimentos con línea base y conjunto reservado; y autoevolución, que crea capacidades nuevas evaluadas y aprobadas y exige contrato de comportamiento y validación independiente. Debajo de todos, una base que no cambia con los peldaños: políticas de seguridad, permisos propios, auditoría, criterios de evaluación independientes, interruptor de corte y acceso de emergencia.">
+
+<text x="20" y="26" class="t t-xs t-b t-m">LA ESCALERA DE MADUREZ: CADA PELDAÑO EXIGE EL ANTERIOR</text>
+<rect x="20" y="234" width="148" height="96" rx="8" class="c-red"/><text x="30" y="256" class="t t-s t-b k-red">1. Autovigilancia</text>
+<text x="30" y="276" class="t t-s">ve su propio estado</text>
+<text x="30" y="292" class="t t-s">exige: trazas y SLO</text>
+<rect x="172" y="200" width="148" height="130" rx="8" class="c-fis"/><text x="182" y="222" class="t t-s t-b k-fis">2. Autodiagnóstico</text>
+<text x="182" y="242" class="t t-s">encuentra la causa</text>
+<text x="182" y="258" class="t t-s">exige: evaluaciones y</text>
+<text x="182" y="274" class="t t-s">registro de ejecuciones</text>
+<rect x="324" y="166" width="148" height="164" rx="8" class="c-enl"/><text x="334" y="188" class="t t-s t-b k-enl">3. Autorreparación</text>
+<text x="334" y="208" class="t t-s">corrige lo preautorizado</text>
+<text x="334" y="224" class="t t-s">exige: runbooks, GitOps</text>
+<text x="334" y="240" class="t t-s">y recuperación probada</text>
+<rect x="476" y="132" width="148" height="198" rx="8" class="c-tra"/><text x="486" y="154" class="t t-s t-b k-tra">4. Autooptimización</text>
+<text x="486" y="174" class="t t-s">propone y valida mejoras</text>
+<text x="486" y="190" class="t t-s">exige: experimentos con</text>
+<text x="486" y="206" class="t t-s">línea base y reservado</text>
+<rect x="628" y="98" width="148" height="232" rx="8" class="c-apl"/><text x="638" y="120" class="t t-s t-b k-apl">5. Autoevolución</text>
+<text x="638" y="140" class="t t-s">capacidades nuevas,</text>
+<text x="638" y="156" class="t t-s">evaluadas y aprobadas</text>
+<text x="638" y="172" class="t t-s">exige: contrato y</text>
+<text x="638" y="188" class="t t-s">validación independiente</text>
+<rect x="20" y="344" width="756" height="96" rx="10" style="fill:var(--warm-soft);stroke:var(--warm)"/>
+<text x="34" y="370" class="t t-b" style="fill:var(--warm)">La base que no sube con los peldaños: lo que ningún nivel puede cambiar</text>
+<text x="34" y="394" class="t t-s">políticas de seguridad · permisos del propio agente · registros de auditoría</text>
+<text x="34" y="412" class="t t-s">criterios de evaluación independientes · interruptor de corte · acceso de emergencia</text>
+<text x="34" y="430" class="t t-s t-m">Esos controles los cambia una persona, por Git y con aprobación; nunca el agente que mejora.</text>
+</svg></div><figcaption><b>La escalera de madurez.</b> Cinco escalones de abajo hacia arriba: autovigilancia, autodiagnóstico, autorreparación, autooptimización y autoevolución. Cada escalón dice qué agrega y qué exige de los capítulos anteriores. Debajo de toda la escalera, una base ancha que no sube con los peldaños: los controles que ningún nivel puede cambiar (políticas de seguridad, permisos propios, registros de auditoría, criterios de evaluación independientes).</figcaption></figure><div class="lab" id="21-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Madurez: sube la plataforma de nivel y mira qué capacidades exige</h3></div><p class="hint">Marca las bases que la plataforma ya tiene y elige a qué nivel quiere llegar. Mira cuál es el nivel más alto que puede sostener de verdad y qué le falta para el que pediste. Sube el nivel objetivo sin marcar bases: la lista de lo que no cambia en ningún nivel no se mueve.</p><style>
+[id="21-lab-2"] .c21l2-rot{font:700 .7rem var(--f-display);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:4px}
+[id="21-lab-2"] .c21l2-bases{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:4px 14px;font:500 .86rem var(--f-display)}
+[id="21-lab-2"] .c21l2-bases label{display:flex;gap:8px;align-items:center}
+[id="21-lab-2"] .c21l2-esc{display:grid;gap:6px}
+[id="21-lab-2"] .c21l2-p{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--card);font:500 .86rem var(--f-display)}
+[id="21-lab-2"] .c21l2-p .n{font-family:var(--f-mono);font-weight:700;width:1.6em;height:1.6em;border-radius:50%;display:grid;place-items:center;background:var(--grid)}
+[id="21-lab-2"] .c21l2-p.ok{border-color:var(--good);background:var(--good-soft)}
+[id="21-lab-2"] .c21l2-p.ok .n{background:var(--good);color:var(--card)}
+[id="21-lab-2"] .c21l2-p.meta{outline:2px solid var(--accent)}
+[id="21-lab-2"] .c21l2-p.falta{border-color:var(--warm);background:var(--warm-soft)}
+[id="21-lab-2"] .c21l2-p small{display:block;font:400 .76rem var(--f-display);color:var(--muted)}
+[id="21-lab-2"] .c21l2-p .e{font:700 .72rem var(--f-display);letter-spacing:.04em}
+[id="21-lab-2"] .c21l2-fijo{border:1.5px solid var(--warm);border-radius:10px;background:var(--warm-soft);padding:10px 12px;display:grid;gap:3px;font:500 .84rem var(--f-display)}
+[id="21-lab-2"] .c21l2-fijo b{color:var(--warm);font-size:.78rem;letter-spacing:.06em;text-transform:uppercase}
+</style>
+<div>
+  <span class="c21l2-rot">Bases que la plataforma ya tiene</span>
+  <div class="c21l2-bases" id="c21l2-b"></div>
+</div>
+<div class="ctls">
+  <label class="ctl">Nivel al que quiere llegar <output id="c21l2-no">3 · Autorreparación</output><input type="range" id="c21l2-n" min="1" max="5" step="1" value="3"></label>
+</div>
+<div class="c21l2-esc" id="c21l2-esc"></div>
+<div class="c21l2-fijo"><b>Lo que ningún nivel puede cambiar</b>
+  <span>• Las políticas de seguridad &nbsp;• Los permisos del propio agente &nbsp;• Los registros de auditoría</span>
+  <span>• Los criterios de evaluación independientes &nbsp;• El interruptor de corte y el acceso de emergencia</span></div>
+<div class="readout texto" id="c21l2-out" aria-live="polite"></div></div></section>
+<section><h2>Caso: el skill de desarrollo React que pasa de 72 % a 91 % de éxito en piloto</h2><div class="prose"><p>El skill <code>react-development</code>, versión <code>1.0.0</code>, lo usa el grupo <code>grp-ai-piloto</code> para que el agente de código genere componentes. El plano de mejora lo recorre así, con los números del registro <code>IMP-0042</code> (ilustrativos: el curso no los presenta como resultado de una instalación real):</p><ol class="steps"><li><span><b>Observar.</b> En 1.250 ejecuciones, el 72 % terminó bien (900) y el 28 % necesitó intervención humana (350). <code>platform-manager</code> lo detecta en el informe diario: es la métrica de skills peor parada del grupo.</span></li><li><span><b>Analizar.</b> Revisa las 350 ejecuciones con intervención y encuentra un patrón: las instrucciones del skill no dicen cómo manejar el estado de un componente, y el agente lo resuelve de formas incompatibles. La causa no es el modelo ni una herramienta: es una instrucción que falta. El capítulo 23 organiza este análisis de causa raíz en doce casos.</span></li><li><span><b>Planificar.</b> <code>capability-manager</code> propone la versión <code>1.1.0</code> del skill, con una sección nueva sobre manejo de estado, y abre <code>IMP-0042</code> con la línea base (72 %), el riesgo (bajo, porque solo cambian instrucciones) y la vuelta atrás a <code>1.0.0</code>.</span></li><li><span><b>Ejecutar.</b> Un <i>pull request</i> modifica el skill. La puerta de calidad del capítulo 20 corre las pruebas funcionales, de regresión y de seguridad; la cadena del capítulo 9 lo firma.</span></li><li><span><b>Validar.</b> En un piloto de 200 ejecuciones con <code>1.1.0</code>, 182 terminan bien: 91 %. La regresión no rompe nada y no aparecen hallazgos de seguridad. Un A/B contra <code>1.0.0</code> confirma que la diferencia no es de otro grupo de tareas.</span></li><li><span><b>Aprender.</b> La mejora se aprueba y se publica de forma gradual. Semanas después, la verificación compara con producción. El registro guarda la lección: «las instrucciones de un skill de código deben decir cómo se maneja el estado». Otros skills de la plataforma se revisan con esa pregunta.</span></li></ol></div><figure class="fig fig-comparacion" id="21-diagrama-6"><div class="lienzo"><svg viewBox="0 0 812 316" style="min-width:700px" role="img" aria-label="Comparación de la versión 1.0.0 del skill react-development, con 1.250 ejecuciones, 72 por ciento de éxito y 28 por ciento de intervención humana, frente al piloto de la versión 1.1.0, con 200 ejecuciones, 91 por ciento de éxito y 9 por ciento de intervención humana. Debajo, el camino de la mejora en seis etapas, con la vuelta atrás a la versión 1.0.0 disponible durante todo el recorrido.">
+<defs><marker id="c21d6-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker><marker id="c21d6-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b t-m">IMP-0042: REACT-DEVELOPMENT, DE 1.0.0 A 1.1.0 (CIFRAS ILUSTRATIVAS)</text>
+<text x="20" y="60" class="t t-b">1.0.0: la línea base</text><text x="20" y="78" class="t t-s t-m">1.250 ejecuciones · 900 exitosas · 350 con intervención</text><rect x="20" y="92" width="245" height="38" rx="6" style="fill:var(--good-soft);stroke:var(--good)"/><rect x="265" y="92" width="95" height="38" rx="6" style="fill:var(--warm-soft);stroke:var(--warm)"/><text x="28" y="116" class="t t-b" style="fill:var(--good)">éxito 72 %</text><text x="354" y="152" text-anchor="end" class="t t-s t-b" style="fill:var(--warm)">intervención humana 28 %</text>
+<text x="430" y="60" class="t t-b">1.1.0: el piloto</text><text x="430" y="78" class="t t-s t-m">200 ejecuciones · 182 exitosas · 18 con intervención</text><rect x="430" y="92" width="309" height="38" rx="6" style="fill:var(--good-soft);stroke:var(--good)"/><rect x="739" y="92" width="31" height="38" rx="6" style="fill:var(--warm-soft);stroke:var(--warm)"/><text x="438" y="116" class="t t-b" style="fill:var(--good)">éxito 91 %</text><text x="764" y="152" text-anchor="end" class="t t-s t-b" style="fill:var(--warm)">intervención humana 9 %</text>
+<path d="M370 111H426" class="ln" style="stroke-width:2" marker-end="url(#c21d6-m)"/>
+<text x="398" y="100" text-anchor="middle" class="t t-s t-b">+19 pts</text>
+<text x="20" y="190" class="t t-xs t-b t-m">EL CAMINO DE LA MEJORA</text>
+<rect x="20" y="204" width="116" height="62" rx="8" class="caja"/><text x="78.0" y="226" text-anchor="middle" class="t t-s t-b">1 Observar</text><text x="78.0" y="246" text-anchor="middle" class="t t-xs" style="letter-spacing:0">72 % y 28 %</text>
+<path d="M136 235H149" class="ln" marker-end="url(#c21d6-m)"/>
+<rect x="151" y="204" width="116" height="62" rx="8" class="caja"/><text x="209.0" y="226" text-anchor="middle" class="t t-s t-b">2 Analizar</text><text x="209.0" y="246" text-anchor="middle" class="t t-xs" style="letter-spacing:0">falta una instrucción</text>
+<path d="M267 235H280" class="ln" marker-end="url(#c21d6-m)"/>
+<rect x="282" y="204" width="116" height="62" rx="8" class="caja"/><text x="340.0" y="226" text-anchor="middle" class="t t-s t-b">3 Planificar</text><text x="340.0" y="246" text-anchor="middle" class="t t-xs" style="letter-spacing:0">IMP-0042, riesgo bajo</text>
+<path d="M398 235H411" class="ln" marker-end="url(#c21d6-m)"/>
+<rect x="413" y="204" width="116" height="62" rx="8" class="caja"/><text x="471.0" y="226" text-anchor="middle" class="t t-s t-b">4 Ejecutar</text><text x="471.0" y="246" text-anchor="middle" class="t t-xs" style="letter-spacing:0">PR y puertas, cap. 20</text>
+<path d="M529 235H542" class="ln" marker-end="url(#c21d6-m)"/>
+<rect x="544" y="204" width="116" height="62" rx="8" class="caja"/><text x="602.0" y="226" text-anchor="middle" class="t t-s t-b">5 Validar</text><text x="602.0" y="246" text-anchor="middle" class="t t-xs" style="letter-spacing:0">piloto 91 %, A/B</text>
+<path d="M660 235H673" class="ln" marker-end="url(#c21d6-m)"/>
+<rect x="675" y="204" width="116" height="62" rx="8" class="caja"/><text x="733.0" y="226" text-anchor="middle" class="t t-s t-b">6 Aprender</text><text x="733.0" y="246" text-anchor="middle" class="t t-xs" style="letter-spacing:0">lección al registro</text>
+<path d="M733.0 268V296H78.0V270" class="ln" style="stroke:var(--warm);stroke-width:1.6;stroke-dasharray:4 4" marker-end="url(#c21d6-w)"/>
+<text x="400" y="290" text-anchor="middle" class="t t-s t-b" style="fill:var(--warm)">vuelta atrás a 1.0.0, disponible en todo el camino</text>
+</svg></div><figcaption><b>IMP-0042 en números.</b> A la izquierda, la línea base de <code>react-development</code> 1.0.0: 1.250 ejecuciones, 72 % de éxito y 28 % de intervención humana. A la derecha, el piloto de <code>1.1.0</code>: 200 ejecuciones, 91 % de éxito y 9 % de intervención. Abajo, el camino: observar, analizar, planificar, ejecutar, validar y aprender. La flecha de vuelta atrás a 1.0.0 se mantiene dibujada durante todo el camino.</figcaption></figure><div class="ml"><b>En la práctica</b><p><b>Lo que Valeria pregunta en la reunión semanal.</b> Frente al registro, Valeria Quintero no pregunta «¿funciona?» sino cuatro cosas: ¿cuál era la línea base?, ¿qué se cambió exactamente?, ¿cómo volvemos si falla?, ¿quién lo aprobó? <code>IMP-0042</code> responde las cuatro en veinte líneas de YAML. Una mejora que no las responde no pasa a evaluación, por buena que suene. Así las mejoras dejan de ser anécdotas de quien las tuvo y pasan a ser decisiones que se pueden revisar meses después.</p></div></section>
+<section><h2>El principio</h2><div class="prose"><p><b>Se mejora también lo que funciona, con una línea base y una forma de volver.</b></p><p>Esperar a que algo se rompa deja sin tocar todo lo que funciona a medias. El ciclo de seis etapas busca esas mejoras y las escribe en un registro con su punto de partida y su camino de regreso. La escalera de madurez suma capacidades, pero los controles de seguridad siguen siendo de las personas en cada peldaño.</p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>¿En qué se diferencia monitorear de mejorar?</summary><p>Monitorear dice qué está pasando y alerta cuando algo se rompe. Mejorar decide qué cambiar, lo prueba contra una línea base, lo publica y verifica que sirvió, incluso en lo que ya funciona.</p></details><details><summary>¿Qué seis etapas tiene el ciclo y cuál dice si un cambio mejoró de verdad?</summary><p>Observar, analizar, planificar, ejecutar, validar y aprender. La de validar: allí corren las evaluaciones, la regresión y los experimentos.</p></details><details><summary>El skill tenía 1.250 ejecuciones con 72 % de éxito. ¿Cuántas terminaron bien y cuántas requirieron intervención?</summary><p>900 terminaron bien (72 % de 1.250) y 350 requirieron intervención (28 %).</p></details><details><summary>¿Por qué el registro de mejoras exige una línea base y una vuelta atrás antes de evaluar?</summary><p>Sin línea base no se puede decir si el cambio sirvió, y sin vuelta atrás una mejora que sale mal no tiene salida. Un registro sin esos dos campos no se acepta.</p></details><details><summary>¿Por qué las funciones nuevas del plano son skills de los cuatro agentes y no ocho servicios?</summary><p>Cada agente o servicio nuevo es una identidad con permisos que revisar y mantener; reutilizar los cuatro existentes aplica la regla de no agregar piezas sin necesidad demostrada.</p></details><details><summary>¿Qué no puede hacer un agente en ningún nivel de la escalera de madurez?</summary><p>Modificar controles de seguridad, elevar sus privilegios, borrar auditoría o cambiar los criterios con que se lo evalúa. Subir de nivel suma capacidades, no esos permisos.</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es una publicación en sombra (<i>shadow deployment</i>) y cómo permite probar un cambio con tráfico real sin que afecte a nadie?<small>Pista: busca «shadow deployment traffic mirroring».</small></li><li>¿Qué es el tiempo medio de recuperación (<i>mean time to recovery</i>, MTTR) y por qué el programa DORA (<i>DevOps Research and Assessment</i>) lo considera una de las cuatro métricas de entrega de software?<small>Pista: busca «DORA four key metrics».</small></li><li>¿Qué es el ciclo OODA (<i>observe, orient, decide, act</i>) de John Boyd y en qué se parece y se distingue de PDCA?<small>Pista: busca «OODA loop Boyd».</small></li><li>¿Qué es la deriva de datos o de concepto (<i>drift</i>) y cómo se detecta en un sistema que usa modelos?<small>Pista: busca «data drift concept drift detection».</small></li><li>¿Qué diferencia hay entre una prueba A/B y una publicación gradual (<i>canary release</i>)?<small>Pista: busca «canary release vs A/B testing».</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://sre.google/sre-book/table-of-contents/" target="_blank" rel="noopener">Site Reliability Engineering <small>el libro de Google sobre SRE, de lectura libre, en inglés</small></a><a class="vid" href="https://sre.google/books/" target="_blank" rel="noopener">Libros de SRE de Google <small>colección de libros públicos sobre la disciplina, en inglés</small></a><a class="vid" href="https://www.promptfoo.dev/docs/intro/" target="_blank" rel="noopener">Promptfoo: introducción <small>documentación de la herramienta que corre las evaluaciones de la validación, en inglés</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const raiz=document.querySelector('[id="21-lab-1"]');
+  const $=s=>raiz.querySelector(s);
+  const NOMBRES=['Observar','Analizar','Planificar','Ejecutar','Validar','Aprender'];
+  const TEXTO=[
+    ['Observar: una métrica por debajo de lo esperado','En 1.250 ejecuciones de react-development 1.0.0, el 72 % terminó bien (900) y el 28 % necesitó intervención humana (350). platform-manager lo marca en el informe diario: es la peor métrica de skills del grupo piloto. Nada está roto; hay algo que mejorar.'],
+    ['Analizar: de la métrica a la causa','Se revisan las 350 ejecuciones con intervención. El patrón: el agente resuelve el manejo de estado de formas incompatibles entre sí. La causa no es el modelo ni una herramienta: al skill le falta una instrucción. La pieza que se cambia es el skill.'],
+    ['Planificar: una mejora con línea base y vuelta atrás','capability-manager abre IMP-0042: cambio de skill de 1.0.0 a 1.1.0, éxito esperado 90 %, riesgo bajo. Las validaciones son obligatorias: regresión, seguridad, A/B y aprobación humana. La vuelta atrás es 1.0.0.'],
+    ['Ejecutar: el camino normal de un cambio','Un pull request modifica el skill. La CI corre la puerta de calidad del capítulo 20 y la cadena del capítulo 9 lo firma. El cambio queda en evaluación: todavía no llega a nadie fuera del piloto.'],
+    ['Validar: ¿mejoró de verdad y sin romper nada?','Mueve la evidencia del piloto. La mejora se promueve solo si el extremo inferior del intervalo supera la línea base más 5 puntos, el costo no pasa de 1,15 veces, no hay regresiones ni hallazgos de seguridad y hay aprobación humana.'],
+    ['Aprender: dejar la lección en el registro','']];
+  let et=0;
+  const f=(n,d=1)=>n.toFixed(d).replace('.',',');
+  function evid(){
+    const p=+$('#c21l1-p').value/100,n=200,z=1.96;
+    const centro=(p+z*z/(2*n))/(1+z*z/n),mg=z*Math.sqrt(p*(1-p)/n+z*z/(4*n*n))/(1+z*z/n);
+    const c=+$('#c21l1-c').value,r=+$('#c21l1-r').value,s=+$('#c21l1-s').value,h=$('#c21l1-h').checked;
+    const crit=[
+      {t:`Extremo inferior del intervalo (${f(100*(centro-mg))} %) ≥ 77 %`,ok:centro-mg>=0.77,m:'éxito'},
+      {t:`Costo × ${f(c,2)} ≤ × 1,15`,ok:c<=1.15,m:'costo'},
+      {t:`Regresiones: ${r} (máximo 0)`,ok:r===0,m:'regresión'},
+      {t:`Hallazgos de seguridad: ${s} (máximo 0)`,ok:s===0,m:'seguridad'},
+      {t:`Aprobación humana ${h?'registrada':'ausente'}`,ok:h,m:'aprobación'}];
+    return {p,lo:centro-mg,hi:centro+mg,crit,pasa:crit.every(x=>x.ok),fallan:crit.filter(x=>!x.ok).map(x=>x.m)};}
+  function yaml(e){
+    const ver=et>=4;
+    const est=['detected','analyzed','planned','evaluating','evaluating',e.pasa?'released':'discarded'][et];
+    const L=[];
+    const nu=(i)=>et===i;
+    L.push('improvement:');
+    L.push('  id: IMP-0042');
+    L.push('  target: skill/react-development');
+    L.push(`  status: ${nu(0)||nu(1)||nu(2)||nu(5)?'<span class="nuevo">'+est+'</span>':est}`);
+    L.push('  problem:');
+    L.push('    baseline_success_rate: 0.72');
+    if(et>=1)L.push('    cause: falta instrucción de estado'+(nu(1)?'  <span class="nuevo"><-- nuevo</span>':''));
+    if(et>=2){L.push('  proposed_change:');L.push('    from_version: 1.0.0'+(nu(2)?'  <span class="nuevo"><-- nuevo</span>':''));L.push('    to_version: 1.1.0');L.push('    expected_success_rate: 0.90');L.push('  risk: low');}
+    if(et>=3){L.push('  validation:');
+      const nom=['regression_tests','security_tests','ab_test','human_approval'];
+      nom.forEach((k,i)=>{let v='required';if(ver){const x=[e.crit[2].ok,e.crit[3].ok,e.crit[0].ok&&e.crit[1].ok,e.crit[4].ok][i];v=x?'<span class="ok">passed</span>':'<span class="mal">failed</span>';}L.push(`    ${k}: ${v}`);});}
+    if(et>=2)L.push('  rollback:\n    previous_version: 1.0.0');
+    if(et>=4)L.push(`  pilot: { executions: 200, success_rate: ${f(100*e.p,0)} }`);
+    return L.join('\n');}
+  function pintar(){
+    const e=evid();
+    $('#c21l1-po').textContent=f(100*e.p,0)+' %';
+    $('#c21l1-co').textContent='× '+f(+$('#c21l1-c').value,2);
+    $('#c21l1-ro').textContent=$('#c21l1-r').value;
+    $('#c21l1-so').textContent=$('#c21l1-s').value;
+    $('#c21l1-et').innerHTML=NOMBRES.map((n,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===et}" class="${i<et?'hecho':''}"><i>${i+1}</i>${n}</button>`).join('');
+    raiz.querySelectorAll('#c21l1-et button').forEach(b=>b.addEventListener('click',()=>{et=+b.dataset.i;pintar();}));
+    $('#c21l1-ctrl').classList.toggle('on',et>=4);
+    $('#c21l1-ant').disabled=et===0;$('#c21l1-sig').disabled=et===5;
+    let t=TEXTO[et];
+    let cuerpo=t[1];
+    if(et===5){
+      cuerpo=e.pasa
+        ?'La mejora se aprueba y se publica de forma gradual (capítulo 19). Semanas después, la verificación compara con producción lo que prometió el piloto. El registro guarda la lección: las instrucciones de un skill de código deben decir cómo se maneja el estado. Otros skills se revisan con esa pregunta.'
+        :'La mejora no se promueve: el skill se queda en 1.0.0, que es lo que está en producción, y el registro guarda qué intentó y qué criterio no cumplió ('+e.fallan.join(', ')+'). Se puede abrir una nueva iteración con otra hipótesis.';}
+    $('#c21l1-card').innerHTML=`<span class="c21l1-rot">Etapa ${et+1} de 6</span><h4>${t[0]}</h4><p>${cuerpo}</p>`;
+    $('#c21l1-y').innerHTML=yaml(e);
+    const mostrar=et>=4;
+    $('#c21l1-ev').hidden=!mostrar;
+    if(mostrar){
+      $('#c21l1-pista').innerHTML=`<div class="iv" style="left:${100*e.lo}%;width:${100*(e.hi-e.lo)}%"></div><div class="ba" style="left:72%"></div><div class="um" style="left:77%"></div><div class="pt" style="left:calc(${100*e.p}% - 2px)"></div>`;
+      $('#c21l1-cri').innerHTML=e.crit.map(x=>`<div><span class="m ${x.ok?'si':'no'}">${x.ok?'CUMPLE':'NO CUMPLE'}</span><span>${x.t}</span></div>`).join('');}
+    let o='';
+    if(et<4)o=`<span class="big">Etapa ${et+1}: ${NOMBRES[et]}.</span> Avanza hasta «Validar» para mover la evidencia.`;
+    else o=e.pasa?`<span class="big ok">Se promueve.</span> El piloto de 200 ejecuciones da ${f(100*e.p,0)} % con un intervalo de ${f(100*e.lo)} % a ${f(100*e.hi)} %: aun el extremo inferior supera la línea base más 5 puntos, y las demás puertas están en verde. Se publica de forma gradual con 1.0.0 lista para volver.`:`<span class="big warn">No se promueve.</span> Falla: ${e.fallan.join(', ')}. ${e.fallan.includes('éxito')&&e.p>=0.8?'El piloto mejoró, pero con 200 ejecuciones el intervalo todavía llega por debajo del 77 %: falta muestra o la mejora es chica. ':''}${e.fallan.includes('seguridad')||e.fallan.includes('regresión')?'Una regresión o un hallazgo de seguridad bloquea aunque el éxito suba. ':''}Se queda en 1.0.0.`;
+    $('#c21l1-out').innerHTML=o;}
+  ['p','c','r','s','h'].forEach(k=>$('#c21l1-'+k).addEventListener('input',pintar));
+  $('#c21l1-sig').addEventListener('click',()=>{if(et<5){et++;pintar();}});
+  $('#c21l1-ant').addEventListener('click',()=>{if(et>0){et--;pintar();}});
+  $('#c21l1-rei').addEventListener('click',()=>{et=0;$('#c21l1-p').value=91;$('#c21l1-c').value=1.08;$('#c21l1-r').value=0;$('#c21l1-s').value=0;$('#c21l1-h').checked=true;pintar();});
+  pintar();
+})();
+</script>
+<script>
+(function(){
+  const raiz=document.querySelector('[id="21-lab-2"]');
+  const $=s=>raiz.querySelector(s);
+  const BASES=[
+    {k:'tra',n:'Trazas correlacionadas por ejecución (cap. 18)'},
+    {k:'slo',n:'Niveles de servicio definidos (cap. 19)'},
+    {k:'eva',n:'Puertas de evaluación en la CI (cap. 20)'},
+    {k:'reg',n:'Registro de ejecuciones (cap. 22)'},
+    {k:'run',n:'Skills operativos idempotentes (cap. 14)'},
+    {k:'git',n:'GitOps con aprobación (cap. 15)'},
+    {k:'rec',n:'Plano de recuperación probado (cap. 16)'},
+    {k:'exp',n:'Experimentos con línea base y reservado (cap. 23)'},
+    {k:'con',n:'Contrato de comportamiento y validación independiente (cap. 23)'}];
+  const NIV=[
+    {n:'Autovigilancia',q:'Ve su propio estado: métricas, registros y trazas correlacionadas.',need:['tra','slo'],ac:'Informa; no cambia nada.'},
+    {n:'Autodiagnóstico',q:'Encuentra la causa probable de una anomalía o de un fallo de calidad.',need:['eva','reg'],ac:'Propone un diagnóstico; una persona decide.'},
+    {n:'Autorreparación',q:'Corrige lo preautorizado: reinicios, vueltas atrás, rotaciones.',need:['run','git','rec'],ac:'Ejecuta solo lo de bajo riesgo y preautorizado; lo demás pide aprobación.'},
+    {n:'Autooptimización',q:'Propone y valida mejoras de rendimiento, costo y comportamiento.',need:['exp'],ac:'Propone el cambio y corre el experimento; una persona aprueba la publicación.'},
+    {n:'Autoevolución',q:'Desarrolla capacidades nuevas mediante cambios evaluados y gobernados.',need:['con'],ac:'Propone capacidades nuevas; la validación es independiente y la aprobación, humana.'}];
+  const tiene={tra:true,slo:true,eva:true,reg:true,run:false,git:false,rec:false,exp:false,con:false};
+  $('#c21l2-b').innerHTML=BASES.map(b=>`<label><input type="checkbox" data-k="${b.k}"${tiene[b.k]?' checked':''}> ${b.n}</label>`).join('');
+  function maximo(){let m=0;for(let i=0;i<NIV.length;i++){if(NIV[i].need.every(k=>tiene[k]))m=i+1;else break;}return m;}
+  function pintar(){
+    const meta=+$('#c21l2-n').value,mx=maximo();
+    $('#c21l2-no').textContent=meta+' · '+NIV[meta-1].n;
+    $('#c21l2-esc').innerHTML=NIV.map((x,i)=>{
+      const ok=i<mx,falta=i<meta&&!ok;
+      const faltan=[];for(let j=0;j<=i;j++)NIV[j].need.forEach(k=>{if(!tiene[k])faltan.push(BASES.find(b=>b.k===k).n.replace(/ \(cap\. \d+\)/,''));});
+      return `<div class="c21l2-p ${ok?'ok':''} ${i===meta-1?'meta':''} ${falta?'falta':''}"><span class="n">${i+1}</span><span><b>${x.n}</b>: ${x.q}<small>${ok?x.ac:(faltan.length?'Le falta: '+[...new Set(faltan)].join('; ')+'.':'')}</small></span><span class="e">${ok?'SOSTENIBLE':(falta?'LE FALTA BASE':'')}</span></div>`;}).reverse().join('');
+    let t;
+    if(mx===0)t='<span class="big warn">Todavía no hay autovigilancia.</span> Sin trazas correlacionadas y niveles de servicio, la plataforma no ve su propio estado. Marca esas dos bases.';
+    else t=`<span class="big">La plataforma sostiene hasta el nivel ${mx}: ${NIV[mx-1].n.toLowerCase()}.</span> `;
+    if(meta>mx){
+      const faltan=[];for(let j=0;j<meta;j++)NIV[j].need.forEach(k=>{if(!tiene[k])faltan.push(BASES.find(b=>b.k===k).n.replace(/ \(cap\. \d+\)/,''));});
+      t+=`<br><span class="warn">Para llegar al nivel ${meta} (${NIV[meta-1].n.toLowerCase()}) le falta: ${[...new Set(faltan)].join('; ')}.</span> Subir el nivel sin esas bases solo da capacidades que nadie puede verificar.`;}
+    else if(mx>0)t+=`<br><span class="ok">El nivel pedido (${meta}) está dentro de lo que sostiene.</span> Aun así, a ese nivel y a cualquier otro, los cinco controles de abajo siguen en manos de personas y de mecanismos deterministas.`;
+    $('#c21l2-out').innerHTML=t;}
+  raiz.querySelectorAll('#c21l2-b input').forEach(c=>c.addEventListener('change',()=>{tiene[c.dataset.k]=c.checked;pintar();}));
+  $('#c21l2-n').addEventListener('input',pintar);
+  pintar();
+})();
+</script>
+</body>
+</html>

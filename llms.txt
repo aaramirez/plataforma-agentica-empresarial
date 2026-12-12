@@ -9,3 +9,49 @@ Cada página tiene su versión en Markdown (el mismo nombre con .md). El curso e
 ## Tabla de contenido
 
 - [Tabla de contenido](https://aaramirez.github.io/plataforma-agentica-empresarial/temario.md)
+
+## Parte 1 · La plataforma y sus planos
+
+- [01. Por qué una plataforma](https://aaramirez.github.io/plataforma-agentica-empresarial/01-por-que-una-plataforma.md)
+- [02. Arquitectura de referencia](https://aaramirez.github.io/plataforma-agentica-empresarial/02-arquitectura-de-referencia.md)
+- [03. Elegir las piezas](https://aaramirez.github.io/plataforma-agentica-empresarial/03-catalogo-tecnologico.md)
+
+## Parte 2 · Acceso: identidad, modelos y credenciales
+
+- [04. Identidad corporativa](https://aaramirez.github.io/plataforma-agentica-empresarial/04-identidad.md)
+- [05. La puerta a los modelos](https://aaramirez.github.io/plataforma-agentica-empresarial/05-puerta-a-los-modelos.md)
+- [06. Credenciales por empleado](https://aaramirez.github.io/plataforma-agentica-empresarial/06-credenciales-por-empleado.md)
+- [07. Los clientes del empleado](https://aaramirez.github.io/plataforma-agentica-empresarial/07-clientes-del-empleado.md)
+
+## Parte 3 · Capacidades como código
+
+- [08. El plano de control](https://aaramirez.github.io/plataforma-agentica-empresarial/08-plano-de-control.md)
+- [09. Skills como código](https://aaramirez.github.io/plataforma-agentica-empresarial/09-skills-como-codigo.md)
+- [10. Herramientas y MCP](https://aaramirez.github.io/plataforma-agentica-empresarial/10-herramientas-y-mcp.md)
+- [11. Agentes de negocio](https://aaramirez.github.io/plataforma-agentica-empresarial/11-agentes-de-negocio.md)
+- [12. Conocimiento y memoria](https://aaramirez.github.io/plataforma-agentica-empresarial/12-conocimiento-y-memoria.md)
+
+## Parte 4 · La plataforma que se administra con agentes
+
+- [13. Agentes administrativos](https://aaramirez.github.io/plataforma-agentica-empresarial/13-agentes-administrativos.md)
+- [14. Operaciones como skills](https://aaramirez.github.io/plataforma-agentica-empresarial/14-operaciones-como-skills.md)
+- [15. Autonomía y AgentOps](https://aaramirez.github.io/plataforma-agentica-empresarial/15-autonomia-y-agentops.md)
+- [16. El plano de recuperación](https://aaramirez.github.io/plataforma-agentica-empresarial/16-recuperacion.md)
+
+## Parte 5 · Seguridad, observabilidad y costos
+
+- [17. Seguridad](https://aaramirez.github.io/plataforma-agentica-empresarial/17-seguridad.md)
+- [18. Observabilidad y FinOps](https://aaramirez.github.io/plataforma-agentica-empresarial/18-observabilidad-y-finops.md)
+- [19. Operación confiable](https://aaramirez.github.io/plataforma-agentica-empresarial/19-operacion-confiable.md)
+
+## Parte 6 · Evaluar y mejorar
+
+- [20. Evaluaciones como código](https://aaramirez.github.io/plataforma-agentica-empresarial/20-evaluaciones-como-codigo.md)
+- [21. Mejora continua](https://aaramirez.github.io/plataforma-agentica-empresarial/21-mejora-continua.md)
+- [22. Evaluar a un agente](https://aaramirez.github.io/plataforma-agentica-empresarial/22-evaluar-lo-que-hizo-un-agente.md)
+- [23. Aprendizaje del comportamiento](https://aaramirez.github.io/plataforma-agentica-empresarial/23-aprendizaje-del-comportamiento.md)
+
+## Parte 7 · Llevarla a la empresa
+
+- [24. Hoja de ruta](https://aaramirez.github.io/plataforma-agentica-empresarial/24-hoja-de-ruta.md)
+- [25. Modelo operativo](https://aaramirez.github.io/plataforma-agentica-empresarial/25-modelo-operativo.md)

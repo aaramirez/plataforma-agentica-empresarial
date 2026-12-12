@@ -1,0 +1,592 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Operación confiable · Plataforma agéntica empresarial · Plataforma agéntica empresarial</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="La plataforma interna que lleva la IA a todos los empleados con seguridad: identidad, puerta a los modelos, credenciales por persona, skills, herramientas y agentes como código, administración con agentes de autonomía gobernada, recuperación independiente, observabilidad, FinOps y el ciclo que evalúa y mejora el comportamiento de cada agente.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="operacion-confiable">
+<header class="topbar"><a class="brand" href="index.html">Plataforma <b>agéntica</b> empresarial</a><span class="eyebrow">Curso visual e interactivo · Datos e inteligencia artificial</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 19 DE 25</span><h1>Operación confiable: entornos, flujos y niveles de servicio</h1><p class="lede">Una plataforma que sirve a 800 personas no puede romperse cada vez que alguien publica un cambio, ni duplicar un alta porque una respuesta se perdió. Este capítulo separa los entornos, despliega con banderas y por etapas, hace que los flujos sobrevivan a una caída, y convierte las promesas de servicio en números que se miden: SLO, presupuesto de error e incidentes.</p><p class="descargas"><a href="19-operacion-confiable.md" download>Descargar en Markdown (.md)</a><a href="curso-completo.md" download>El curso completo (.md)</a></p></header>
+<section><h2>Desarrollo, pruebas y producción con credenciales y datos independientes</h2><div class="prose"><p>El miércoles, un ingeniero de plataforma probó en su portátil un cambio al manifiesto de <code>agente-atencion</code>. Para que funcionara, copió las credenciales de la puerta de modelos de producción a su archivo de configuración «solo por hoy». La prueba terminó bien y el archivo se quedó. Tres semanas después, un script de prueba con un bucle gastó en una tarde el presupuesto mensual de un grupo, porque corría contra los modelos reales con las claves reales. Nada se filtró; el daño fue de dinero, de confianza y de una tarde de investigación.</p><p>Un <b>entorno</b> (<i>environment</i>) es una copia completa y aislada de la plataforma. La empresa ficticia usa tres:</p><ul><li><b>Desarrollo</b> (<i>development</i>, dev): donde se escribe y se rompe todo. Con datos sintéticos y credenciales de juguete.</li><li><b>Pruebas</b> (<i>staging</i>, a veces <i>pre-producción</i>): lo más parecido posible a producción, para ensayar el despliegue y correr las evaluaciones. Con una copia <b>enmascarada</b> de los datos (Presidio, capítulo 17).</li><li><b>Producción</b> (<i>production</i>, prod): lo que usan los empleados, con datos reales.</li></ul><p>La regla que lo hace útil: <b>credenciales y datos independientes</b>. Cada entorno tiene su reino de identidad, su bóveda de secretos, su puerta de modelos con su propio presupuesto y sus propios datos. Ningún secreto de producción existe fuera de producción.</p></div><div class="analogia"><b>Imagínalo así</b><p>Una cocina de restaurante tiene el ensayo de platos nuevos, la prueba con el personal y el servicio real. Nadie ensaya una receta nueva con los invitados de una boda. Y las llaves de la despensa del salón no se prestan a la cocina de pruebas, aunque «solo sea por hoy».</p></div><figure class="fig fig-arquitectura" id="19-diagrama-1"><div class="lienzo"><svg viewBox="0 0 920 420" style="min-width:720px" role="img" aria-label="Tres entornos de la plataforma: desarrollo, pruebas y producción, cada uno con su propia identidad, sus datos, sus credenciales y su presupuesto de modelos. Desarrollo usa el reino de identidad empresa-dev, datos sintéticos, credenciales de juguete y un tope de 5 dólares. Pruebas usa empresa-stg, una copia enmascarada de los datos, credenciales propias y un tope de 100 dólares. Producción usa el reino empresa, datos reales y credenciales de producción. Entre entornos, un cambio sube por pull request con pruebas y, hacia producción, con evaluación y aprobación. Los manifiestos son los mismos; solo cambian los valores de cada entorno.">
+<defs><marker id="c19d1-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker><marker id="c19d1-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-apl)"/></marker><marker id="c19d1-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-tra)"/></marker><marker id="c19d1-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-red)"/></marker><marker id="c19d1-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-enl)"/></marker><marker id="c19d1-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-fis)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b t-m" style="font-size:11px">TRES ENTORNOS, MISMOS MANIFIESTOS, VALORES INDEPENDIENTES</text>
+<rect x="20" y="44" width="260" height="238" rx="10" class="c-enl"/>
+<text x="32" y="66" class="t t-b k-enl">Desarrollo (dev)</text>
+<text x="34" y="86" class="t t-xs t-m" style="font-size:11px">IDENTIDAD (REINO)</text>
+<text x="34" y="102" class="t t-s t-b t-mono" style="font-size:12px">empresa-dev</text>
+<text x="34" y="124" class="t t-xs t-m" style="font-size:11px">DATOS</text>
+<text x="34" y="140" class="t t-s t-b" style="font-size:12px">datos sintéticos</text>
+<text x="34" y="162" class="t t-xs t-m" style="font-size:11px">CREDENCIALES</text>
+<text x="34" y="178" class="t t-s t-b" style="font-size:12px">credenciales de juguete</text>
+<text x="34" y="200" class="t t-xs t-m" style="font-size:11px">PRESUPUESTO DE MODELOS</text>
+<text x="34" y="216" class="t t-s t-b" style="font-size:12px">tope: US$ 5 por persona</text>
+<text x="34" y="238" class="t t-xs t-m" style="font-size:11px">PUERTA DE MODELOS</text>
+<text x="34" y="254" class="t t-s t-b t-mono" style="font-size:12px">llm.dev.empresa.ejemplo</text>
+<rect x="330" y="44" width="260" height="238" rx="10" class="c-fis"/>
+<text x="342" y="66" class="t t-b k-fis">Pruebas (staging)</text>
+<text x="344" y="86" class="t t-xs t-m" style="font-size:11px">IDENTIDAD (REINO)</text>
+<text x="344" y="102" class="t t-s t-b t-mono" style="font-size:12px">empresa-stg</text>
+<text x="344" y="124" class="t t-xs t-m" style="font-size:11px">DATOS</text>
+<text x="344" y="140" class="t t-s t-b" style="font-size:12px">copia enmascarada</text>
+<text x="344" y="162" class="t t-xs t-m" style="font-size:11px">CREDENCIALES</text>
+<text x="344" y="178" class="t t-s t-b" style="font-size:12px">credenciales propias</text>
+<text x="344" y="200" class="t t-xs t-m" style="font-size:11px">PRESUPUESTO DE MODELOS</text>
+<text x="344" y="216" class="t t-s t-b" style="font-size:12px">tope: US$ 100 en total</text>
+<text x="344" y="238" class="t t-xs t-m" style="font-size:11px">PUERTA DE MODELOS</text>
+<text x="344" y="254" class="t t-s t-b t-mono" style="font-size:12px">llm.stg.empresa.ejemplo</text>
+<rect x="640" y="44" width="260" height="238" rx="10" class="c-apl"/>
+<text x="652" y="66" class="t t-b k-apl">Producción (prod)</text>
+<text x="654" y="86" class="t t-xs t-m" style="font-size:11px">IDENTIDAD (REINO)</text>
+<text x="654" y="102" class="t t-s t-b t-mono" style="font-size:12px">empresa</text>
+<text x="654" y="124" class="t t-xs t-m" style="font-size:11px">DATOS</text>
+<text x="654" y="140" class="t t-s t-b" style="font-size:12px">datos reales</text>
+<text x="654" y="162" class="t t-xs t-m" style="font-size:11px">CREDENCIALES</text>
+<text x="654" y="178" class="t t-s t-b" style="font-size:12px">credenciales de producción</text>
+<text x="654" y="200" class="t t-xs t-m" style="font-size:11px">PRESUPUESTO DE MODELOS</text>
+<text x="654" y="216" class="t t-s t-b" style="font-size:12px">topes del capítulo 5</text>
+<text x="654" y="238" class="t t-xs t-m" style="font-size:11px">PUERTA DE MODELOS</text>
+<text x="654" y="254" class="t t-s t-b t-mono" style="font-size:12px">llm.empresa.ejemplo</text>
+<path d="M280 140L330 140" class="ln" style="stroke-width:2" marker-end="url(#c19d1-muted)"/>
+<path d="M590 140L640 140" class="ln" style="stroke-width:2" marker-end="url(#c19d1-muted)"/>
+<text x="305" y="130" class="t t-xs t-b" text-anchor="middle" style="font-size:11px">PR</text>
+<text x="615" y="130" class="t t-xs t-b" text-anchor="middle" style="font-size:11px">PR+</text>
+<rect x="20" y="304" width="880" height="100" rx="10" class="caja"/>
+<text x="32" y="326" class="t t-b k-red">Lo que no cambia y lo que sí</text>
+<text x="34" y="350" class="t t-s" style="font-size:12px">No cambia: los manifiestos de agentes, skills y políticas (son los mismos archivos del repositorio).</text>
+<text x="34" y="368" class="t t-s" style="font-size:12px">Cambia: el reino de identidad, la puerta de modelos, la bóveda de secretos, los datos y los topes. Nada de un entorno abre el de al lado.</text>
+<text x="34" y="388" class="t t-s t-m" style="font-size:12px">PR = pull request con pruebas · PR+ = además evaluación, escaneo y aprobación humana (capítulos 9, 15 y 20)</text>
+</svg></div><figcaption><b>Tres entornos, mismos manifiestos, valores independientes.</b> Tres columnas: desarrollo (verde), pruebas (naranja) y producción (rosa). Cada una muestra su reino de identidad (<code>empresa-dev</code>, <code>empresa-stg</code>, <code>empresa</code>), sus datos (sintéticos, copia enmascarada, reales), sus credenciales, su presupuesto de modelos y su puerta de modelos. Las flechas entre columnas son los cambios que suben: por pull request con pruebas hacia pruebas, y con evaluación, escaneo y aprobación hacia producción. Abajo, lo que no cambia (los manifiestos) y lo que sí (todo lo demás).</figcaption></figure><div class="prose"><p>Los manifiestos de agentes, skills y políticas son <b>los mismos archivos</b> en los tres entornos; solo cambian los valores que un entorno aporta. En el repositorio de la plataforma se ve así:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln"># environments/prod.yaml  (formato corporativo propuesto, no un estándar)</span>
+<span class="ln">entorno: prod</span>
+<span class="ln">identidad:</span>
+<span class="ln">  issuer: https://sso.empresa.ejemplo/realms/empresa</span>
+<span class="ln">modelos:</span>
+<span class="ln">  gateway: https://llm.empresa.ejemplo/v1</span>
+<span class="ln">  presupuesto_por_grupo: ver policies/budgets/&lt;grupo&gt;.yml   # los topes del capítulo 5</span>
+<span class="ln">secretos:</span>
+<span class="ln">  boveda: openbao-prod</span>
+<span class="ln">datos:</span>
+<span class="ln">  clasificacion_maxima: restringido</span>
+<span class="ln">despliegue:</span>
+<span class="ln">  requiere_aprobacion: true</span>
+<span class="ln">---</span>
+<span class="ln"># environments/dev.yaml</span>
+<span class="ln">entorno: dev</span>
+<span class="ln">identidad:</span>
+<span class="ln">  issuer: https://sso.dev.empresa.ejemplo/realms/empresa-dev</span>
+<span class="ln">modelos:</span>
+<span class="ln">  gateway: https://llm.dev.empresa.ejemplo/v1</span>
+<span class="ln">  presupuesto_por_persona_usd: 5          # lo bastante bajo para que un bucle no duela</span>
+<span class="ln">secretos:</span>
+<span class="ln">  boveda: openbao-dev</span>
+<span class="ln">datos:</span>
+<span class="ln">  clasificacion_maxima: interno           # nada restringido entra a dev</span>
+<span class="ln">despliegue:</span>
+<span class="ln">  requiere_aprobacion: false</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 27 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Dos líneas importan más que las otras. <code>clasificacion_maxima: interno</code> en desarrollo hace que la puerta rechace un dato <code>restringido</code> aunque alguien lo pegue por descuido: el control del capítulo 17 se aplica también aquí. Y <code>presupuesto_por_persona_usd: 5</code> es una barrera económica: un script que se vuelve loco en desarrollo cuesta cinco dólares, no quinientos. Los tres entornos <b>no tienen el mismo tamaño</b>: pruebas puede ser más chico que producción y dev puede correr en una sola máquina; lo que debe parecerse es la configuración, no el hardware.</p><p>Un artefacto <b>se promueve, no se reconstruye</b>: el skill firmado que pasó las pruebas en staging es el mismo archivo, con la misma firma (capítulo 9), que llega a producción. Si se reconstruyera para cada entorno, lo probado no sería lo desplegado.</p></div></section>
+<section><h2>Banderas de funcionalidad (<i>feature flags</i>) y despliegue gradual</h2><div class="prose"><p>Publicar una versión nueva de un agente no debería ser un interruptor que afecta a 450 personas a la vez. Una <b>bandera de funcionalidad</b> (<i>feature flag</i>) es una condición, evaluada en tiempo de ejecución, que decide qué versión o qué comportamiento recibe cada persona. Con ella se separa <b>desplegar</b> (poner el código en producción, apagado) de <b>liberar</b> (encenderlo para alguien).</p><p>Hay cuatro usos, y conviene no mezclarlos:</p><div class="tbl"><table><thead><tr><th>Tipo</th><th>Para qué</th><th>Vida</th></tr></thead><tbody><tr><td><b>Liberación</b> (<i>release</i>)</td><td>Subir una versión nueva por etapas</td><td>Días o semanas; se retira al llegar al 100 %</td></tr><tr><td><b>Operativa</b> (<i>ops</i>)</td><td>Apagar una función o una ruta en un incidente (el interruptor de corte del capítulo 16)</td><td>Permanente</td></tr><tr><td><b>Experimento</b></td><td>Comparar dos versiones con muestras (capítulo 23)</td><td>Mientras dura el experimento</td></tr><tr><td><b>Permiso</b></td><td>No se hace con banderas: un permiso es una política (capítulo 10)</td><td>—</td></tr></tbody></table></div><p>La última fila es una advertencia: <b>una bandera no concede acceso</b>. Decidir quién puede llamar a <code>billing_invoice_read</code> es de la política de la puerta MCP, auditada y versionada. Una bandera decide qué versión del comportamiento recibe alguien que ya tiene acceso.</p><p>Las banderas se definen como código y se revisan como cualquier cambio:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln"># flags/agente-atencion-1-3-0.yaml  (formato propuesto)</span>
+<span class="ln">bandera: agente-atencion-1-3-0</span>
+<span class="ln">tipo: liberacion</span>
+<span class="ln">variantes: [v1.2.0, v1.3.0]</span>
+<span class="ln">por_defecto: v1.2.0</span>
+<span class="ln">etapas:</span>
+<span class="ln">  - nombre: plataforma</span>
+<span class="ln">    porcentaje: 100                    # de los usuarios de esos grupos (los 4 de plataforma)</span>
+<span class="ln">    grupos: [grp-plataforma-admin]</span>
+<span class="ln">  - nombre: piloto</span>
+<span class="ln">    porcentaje: 25                     # unas 22 de las 90 personas de atención</span>
+<span class="ln">    grupos: [grp-atencion]</span>
+<span class="ln">    espera_minima_horas: 4</span>
+<span class="ln">  - nombre: ampliacion</span>
+<span class="ln">    porcentaje: 25</span>
+<span class="ln">  - nombre: todos</span>
+<span class="ln">    porcentaje: 100</span>
+<span class="ln">compuertas:</span>
+<span class="ln">  errores_max: 0.03</span>
+<span class="ln">  tokens_vs_base_max: 1.5</span>
+<span class="ln">  calidad_en_linea_min: 0.85</span>
+<span class="ln">  ejecuciones_minimas: 200</span>
+<span class="ln">al_romper_compuerta: apagar</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 23 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Línea por línea: <code>variantes</code> y <code>por_defecto</code> dicen que, sin ninguna regla, todos reciben la 1.2.0; cada <code>etapa</code> abre la versión a un <code>porcentaje</code> de los usuarios activos de los grupos indicados (sin <code>grupos</code>, de todos los usuarios): la etapa <code>plataforma</code> son las 4 personas de ese grupo, cerca del 1 % de los 450 usuarios, y <code>piloto</code> es el 25 % de las 90 personas de atención, unas 22, cerca del 5 % del total, que son los porcentajes de la figura; <code>espera_minima_horas</code> obliga a esperar al menos 4 horas antes de pasar a la siguiente etapa; <code>compuertas</code> son los umbrales de las métricas del capítulo 18, y <code>ejecuciones_minimas</code> exige 200 ejecuciones de la cohorte nueva antes de que una compuerta valga, así que para avanzar deben cumplirse la espera y la evidencia; y <code>al_romper_compuerta: apagar</code> significa que no hace falta que alguien lo decida de madrugada. Para repartir el porcentaje, el sistema calcula una función de resumen (hash) del identificador del usuario: así la misma persona <b>siempre</b> cae del mismo lado, y no ve la versión nueva por la mañana y la vieja por la tarde.</p></div><figure class="fig fig-flujo" id="19-diagrama-2"><div class="lienzo"><svg viewBox="0 0 920 380" style="min-width:720px" role="img" aria-label="Despliegue gradual de la versión 1.3.0 de un agente con una bandera de funcionalidad. Etapa 0: staging, con las evaluaciones. Etapa 1: 1 por ciento de los usuarios, el grupo de plataforma. Etapa 2: 5 por ciento, el grupo piloto. Etapa 3: 25 por ciento. Etapa 4: 100 por ciento. Entre etapas hay compuertas que miran errores, tokens por tarea y calidad en línea, y una espera mínima. Si una compuerta se rompe, una flecha roja apaga la bandera y todos vuelven a la 1.2.0 sin un nuevo despliegue.">
+<defs><marker id="c19d2-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker><marker id="c19d2-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-apl)"/></marker><marker id="c19d2-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-tra)"/></marker><marker id="c19d2-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-red)"/></marker><marker id="c19d2-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-enl)"/></marker><marker id="c19d2-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-fis)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b t-m" style="font-size:11px">LA BANDERA SUBE POR ETAPAS; CADA COMPUERTA PUEDE APAGARLA</text>
+<rect x="20" y="56" width="160" height="92" rx="10" class="c-enl"/>
+<text x="32" y="78" class="t t-b k-enl">Staging</text>
+<text x="32" y="98" class="t t-s" style="font-size:12px">0 % de los usuarios</text>
+<text x="32" y="112" class="t t-s" style="font-size:12px">evaluaciones</text>
+<rect x="200" y="56" width="160" height="92" rx="10" class="c-fis"/>
+<text x="212" y="78" class="t t-b k-fis">Plataforma</text>
+<text x="212" y="98" class="t t-s" style="font-size:12px">1 % de los usuarios</text>
+<text x="212" y="112" class="t t-s" style="font-size:12px">4 personas</text>
+<rect x="380" y="56" width="160" height="92" rx="10" class="c-fis"/>
+<text x="392" y="78" class="t t-b k-fis">Piloto</text>
+<text x="392" y="98" class="t t-s" style="font-size:12px">5 % de los usuarios</text>
+<text x="392" y="112" class="t t-s" style="font-size:12px">grp-ai-piloto</text>
+<rect x="560" y="56" width="160" height="92" rx="10" class="c-tra"/>
+<text x="572" y="78" class="t t-b k-tra">Ampliación</text>
+<text x="572" y="98" class="t t-s" style="font-size:12px">25 % de los usuarios</text>
+<text x="572" y="112" class="t t-s" style="font-size:12px">varios grupos</text>
+<rect x="740" y="56" width="160" height="92" rx="10" class="c-apl"/>
+<text x="752" y="78" class="t t-b k-apl">Todos</text>
+<text x="752" y="98" class="t t-s" style="font-size:12px">100 % de los usuarios</text>
+<text x="752" y="112" class="t t-s" style="font-size:12px">450 usuarios</text>
+<path d="M180 102L200 102" class="ln" style="stroke-width:1.8" marker-end="url(#c19d2-muted)"/>
+<rect x="186" y="66" width="8" height="72" rx="2" class="caja"/>
+<path d="M360 102L380 102" class="ln" style="stroke-width:1.8" marker-end="url(#c19d2-muted)"/>
+<rect x="366" y="66" width="8" height="72" rx="2" class="caja"/>
+<path d="M540 102L560 102" class="ln" style="stroke-width:1.8" marker-end="url(#c19d2-muted)"/>
+<rect x="546" y="66" width="8" height="72" rx="2" class="caja"/>
+<path d="M720 102L740 102" class="ln" style="stroke-width:1.8" marker-end="url(#c19d2-muted)"/>
+<rect x="726" y="66" width="8" height="72" rx="2" class="caja"/>
+<text x="20" y="176" class="t t-s t-b t-m" style="font-size:12px">Compuerta entre etapas:</text>
+<text x="20" y="196" class="t t-s" style="font-size:12px">errores ≤ 3 %, tokens por tarea ≤ 1,5× la base,</text>
+<text x="20" y="214" class="t t-s" style="font-size:12px">calidad en línea ≥ 85 %, al menos 200 ejecuciones</text>
+<text x="20" y="232" class="t t-s" style="font-size:12px">con la versión nueva y una espera mínima (por ejemplo, 4 h)</text>
+<rect x="20" y="262" width="880" height="100" rx="10" class="c-apl"/>
+<text x="32" y="284" class="t t-b k-apl">Si una compuerta se rompe</text>
+<text x="34" y="308" class="t t-s" style="font-size:12px">se apaga la bandera: todos vuelven a la 1.2.0 en minutos, sin construir ni desplegar nada. El incidente queda registrado</text>
+<text x="34" y="326" class="t t-s" style="font-size:12px">con la versión, el porcentaje y la compuerta que falló. Las banderas se retiran del código cuando la versión llega al 100 % y se estabiliza.</text>
+<path d="M820 148L820 262" class="ln" style="stroke:var(--c-apl);stroke-width:1.8;stroke-dasharray:5 4" marker-end="url(#c19d2-apl)"/>
+<path d="M640 148L640 262" class="ln" style="stroke:var(--c-apl);stroke-width:1.8;stroke-dasharray:5 4" marker-end="url(#c19d2-apl)"/>
+</svg></div><figcaption><b>La bandera sube por etapas y cada compuerta puede apagarla.</b> De izquierda a derecha, cinco etapas: staging (0 % de los usuarios, con las evaluaciones), plataforma (1 %), piloto (5 %), ampliación (25 %) y todos (100 %). Entre una etapa y la siguiente hay una compuerta: errores, tokens por tarea y calidad en línea dentro de sus límites, con un mínimo de ejecuciones y una espera mínima. Abajo, el recuadro rosa: si una compuerta se rompe, se apaga la bandera y todos vuelven a la 1.2.0 en minutos, sin construir ni desplegar nada.</figcaption></figure><div class="prose"><p>El mercado ofrece varias opciones: <b>OpenFeature</b> (proyecto de la CNCF, la fundación de la nube nativa) define una interfaz neutral para evaluar banderas en el código, y se conecta a distintos proveedores; <b>Unleash</b> y <b>GrowthBook</b> son servicios de código abierto con ediciones comerciales, y conviene revisar su licencia (Unleash usa AGPL 3.0, la <i>GNU Affero General Public License</i>, en su repositorio principal). La plataforma no necesita crear la suya: un archivo de configuración versionado y evaluado por la puerta de modelos puede ser suficiente al principio.</p><p>Una lección de los despliegues graduales es que <b>un porcentaje chico diluye el defecto</b>. Con 5 % de usuarios en una versión que cuadruplica los tokens, el consumo global sube solo un 15 %, y esa cifra pasa casi cualquier compuerta. Por eso las compuertas miran <b>la cohorte que tiene la versión nueva</b>, comparada con la que sigue en la vieja, no el total.</p></div><div class="lab" id="19-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Despliegue gradual: sube el porcentaje de usuarios con la versión nueva y mira cuándo conviene volver atrás</h3></div><p class="hint">Elige un defecto (bucle de tokens, errores o calidad baja). Sube el porcentaje y las horas y mira cuándo se acumula evidencia suficiente. Cambia «Qué se mide» entre el total y la cohorte nueva. Prueba el defecto de calidad: ¿cuál de las tres compuertas lo delata y cuál no? Pulsa «Volver atrás» y observa la bandera apagada.</p><style>
+[id="19-lab-2"] .c19l2-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+[id="19-lab-2"] .c19l2-m{border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--card);display:grid;gap:4px}
+[id="19-lab-2"] .c19l2-m b{font:700 .7rem var(--f-display);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+[id="19-lab-2"] .c19l2-m strong{font:700 1.1rem var(--f-mono)}
+[id="19-lab-2"] .c19l2-tr{position:relative;height:10px;background:var(--paper);border-radius:5px}
+[id="19-lab-2"] .c19l2-fi{position:absolute;left:0;top:0;bottom:0;border-radius:5px;background:var(--good)}
+[id="19-lab-2"] .c19l2-fi.x{background:var(--warm)}
+[id="19-lab-2"] .c19l2-lim{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink)}
+[id="19-lab-2"] .c19l2-m small{font:500 .7rem var(--f-display);color:var(--muted)}
+[id="19-lab-2"] .c19l2-us{display:flex;flex-wrap:wrap;gap:2px}
+[id="19-lab-2"] .c19l2-us i{width:9px;height:9px;border-radius:2px;background:var(--line)}
+[id="19-lab-2"] .c19l2-us i.n{background:var(--warm)}
+</style>
+<div class="opciones">
+<label>La versión nueva (1.3.0) tiene
+    <select id="c19l2-d" aria-label="Defecto de la versión nueva">
+      <option value="tok">Un bucle: cuadruplica los tokens</option>
+      <option value="err">Errores: falla el 12 % de las ejecuciones</option>
+      <option value="cal">Peor calidad: sin señal técnica</option>
+    </select>
+  </label>
+<label>Qué se mide
+    <select id="c19l2-q" aria-label="Qué se mide">
+      <option value="g">Todos los usuarios (global)</option>
+      <option value="n">Solo quienes tienen la versión nueva</option>
+    </select>
+  </label>
+</div>
+<div class="ctls">
+<label class="ctl">Usuarios con la versión nueva <output id="c19l2-po">5 %</output><input type="range" id="c19l2-p" min="0" max="100" step="1" value="5"></label>
+<label class="ctl">Horas desde el despliegue <output id="c19l2-ho">1 h</output><input type="range" id="c19l2-h" min="1" max="8" step="1" value="1"></label>
+</div>
+<div class="btns" role="group" aria-label="Etapas"><button type="button" data-p="1">1 %</button><button type="button" data-p="5">5 %</button><button type="button" data-p="25">25 %</button><button type="button" data-p="100">100 %</button><button type="button" id="c19l2-rb" class="primary">Volver atrás (bandera apagada)</button></div>
+<div class="c19l2-g" id="c19l2-g"></div>
+<div><div class="c19l2-us" id="c19l2-us" aria-label="450 usuarios activos; en naranja, los que usan la versión nueva"></div></div>
+<div class="readout texto" id="c19l2-out" aria-live="polite"></div>
+<p class="hint">450 usuarios activos, dos ejecuciones por hora cada uno. Línea base: 1 % de errores, 5 millones de tokens por hora, calidad en línea de 91 %. Compuertas: errores ≤ 3 %, tokens ≤ 1,5× la base, calidad ≥ 85 %, y al menos 200 ejecuciones con la versión nueva para decidir.</p></div></section>
+<section><h2>Flujos durables: Temporal como ejemplo</h2><div class="prose"><p>Algunos procesos de la plataforma duran más que una solicitud: el alta de un empleado (cuatro pasos en cuatro sistemas), una rotación de credenciales con verificación, un cambio que espera una aprobación humana durante dos días. Si el proceso que los ejecuta se reinicia a la mitad, un script común empieza de cero y repite lo hecho, o queda en un estado intermedio que nadie sabe.</p><p>Un <b>flujo durable</b> (<i>durable workflow</i>, también <i>durable execution</i>, ejecución durable) es un programa cuyo avance se guarda en una base de datos paso a paso, de modo que sobrevive a caídas, reinicios y esperas largas. <b>Temporal</b> (<i>Temporal</i>, código abierto con licencia MIT) es el ejemplo del mercado, y su modelo se explica con dos ideas:</p><ul><li>Un <b>flujo</b> (<i>workflow</i>) es el código que describe el proceso. Debe ser <b>determinista</b>: no puede leer la hora, generar números al azar ni llamar a una red directamente, porque Temporal lo vuelve a ejecutar desde el principio para recuperarlo.</li><li>Una <b>actividad</b> (<i>activity</i>) es cada paso con efectos en el mundo: llamar a una API, escribir en una base de datos. Se ejecuta fuera del flujo, con tiempos límite y una política de reintentos.</li></ul><p>Temporal guarda en su base de datos una <b>historia de eventos</b> de cada flujo. Si el <b>trabajador</b> (<i>worker</i>, el proceso que ejecuta el código) se cae, otro lee la historia, vuelve a correr el flujo, <b>salta las actividades ya completadas</b> y sigue donde quedó.</p></div><figure class="fig fig-flujo" id="19-diagrama-3"><div class="lienzo"><svg viewBox="0 0 920 400" style="min-width:720px" role="img" aria-label="Un flujo durable de alta de empleado con Temporal. A la izquierda, el flujo en cuatro pasos: crear usuario, crear clave virtual, asignar grupo y enviar correo. A la derecha, la historia de eventos que Temporal guarda en su base de datos: los dos primeros pasos terminaron y quedaron registrados. En el tercer paso el proceso trabajador (worker) se cae. Un trabajador nuevo arranca, reproduce la historia, salta los pasos ya registrados y continúa desde el tercero. Los pasos con efectos (actividades) pueden repetirse, por eso deben ser idempotentes.">
+<defs><marker id="c19d3-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker><marker id="c19d3-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-apl)"/></marker><marker id="c19d3-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-tra)"/></marker><marker id="c19d3-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-red)"/></marker><marker id="c19d3-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-enl)"/></marker><marker id="c19d3-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-fis)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b t-m" style="font-size:11px">UN FLUJO DURABLE SOBREVIVE A LA CAÍDA DE QUIEN LO EJECUTA</text>
+<rect x="20" y="48" width="260" height="56" rx="10" class="c-enl"/>
+<text x="32" y="70" class="t t-b k-enl">1 · Crear usuario</text>
+<text x="32" y="90" class="t t-s" style="font-size:12px">hecho</text>
+<path d="M150 104L150 118" class="ln" style="stroke-width:1.4" marker-end="url(#c19d3-muted)"/>
+<rect x="20" y="118" width="260" height="56" rx="10" class="c-enl"/>
+<text x="32" y="140" class="t t-b k-enl">2 · Crear clave virtual</text>
+<text x="32" y="160" class="t t-s" style="font-size:12px">hecho</text>
+<path d="M150 174L150 188" class="ln" style="stroke-width:1.4" marker-end="url(#c19d3-muted)"/>
+<rect x="20" y="188" width="260" height="56" rx="10" class="c-apl"/>
+<text x="32" y="210" class="t t-b k-apl">3 · Asignar grupo</text>
+<text x="32" y="230" class="t t-s" style="font-size:12px">el trabajador se cae</text>
+<path d="M150 244L150 258" class="ln" style="stroke-width:1.4" marker-end="url(#c19d3-muted)"/>
+<rect x="20" y="258" width="260" height="56" rx="10" class="caja"/>
+<text x="32" y="280" class="t t-b t-m">4 · Enviar correo</text>
+<text x="32" y="300" class="t t-s" style="font-size:12px">pendiente</text>
+<rect x="330" y="48" width="230" height="262" rx="10" class="caja"/>
+<text x="342" y="70" class="t t-b k-red">Historia de eventos</text>
+<text x="344" y="90" class="t t-s" style="font-size:12px">· Flujo iniciado</text>
+<text x="344" y="114" class="t t-s" style="font-size:12px">· Actividad 1 programada</text>
+<text x="344" y="138" class="t t-s t-b k-enl" style="font-size:12px">✓ Actividad 1 completada</text>
+<text x="344" y="162" class="t t-s" style="font-size:12px">· Actividad 2 programada</text>
+<text x="344" y="186" class="t t-s t-b k-enl" style="font-size:12px">✓ Actividad 2 completada</text>
+<text x="344" y="210" class="t t-s" style="font-size:12px">· Actividad 3 programada</text>
+<text x="344" y="234" class="t t-s t-m" style="font-size:12px">· (el trabajador se cae)</text>
+<text x="344" y="258" class="t t-s" style="font-size:12px">· Actividad 3 reintentada</text>
+<text x="344" y="282" class="t t-s" style="font-size:12px">· …</text>
+<rect x="610" y="48" width="290" height="120" rx="10" class="c-red"/>
+<text x="622" y="70" class="t t-b k-red">Trabajador nuevo (worker)</text>
+<text x="622" y="90" class="t t-s" style="font-size:12px">1. lee la historia</text>
+<text x="622" y="104" class="t t-s" style="font-size:12px">2. reproduce el código del flujo</text>
+<text x="622" y="118" class="t t-s" style="font-size:12px">3. salta lo ya completado</text>
+<text x="622" y="132" class="t t-s" style="font-size:12px">4. continúa en el paso 3</text>
+<path d="M560 108L610 108" class="ln" style="stroke-width:1.8" marker-end="url(#c19d3-muted)"/>
+<rect x="610" y="190" width="290" height="120" rx="10" class="c-fis"/>
+<text x="622" y="212" class="t t-b k-fis">Lo que debe cuidar el código</text>
+<text x="622" y="232" class="t t-s" style="font-size:12px">el flujo es determinista:</text>
+<text x="622" y="246" class="t t-s" style="font-size:12px">sin hora, azar ni red directos;</text>
+<text x="622" y="260" class="t t-s" style="font-size:12px">las actividades (con efectos)</text>
+<text x="622" y="274" class="t t-s" style="font-size:12px">pueden repetirse: mismo resultado</text>
+<rect x="20" y="330" width="880" height="56" rx="10" class="caja"/>
+<text x="34" y="352" class="t t-s" style="font-size:12px">Los pasos 1 y 2 no se repiten porque su resultado está en la historia. El paso 3 sí puede ejecutarse dos veces (se cayó a mitad):</text>
+<text x="34" y="372" class="t t-s" style="font-size:12px">por eso «asignar grupo» debe ser seguro ante un reintento. Temporal garantiza que el flujo continúa; no garantiza que el efecto no se repita.</text>
+</svg></div><figcaption><b>Un flujo durable sobrevive a la caída de quien lo ejecuta.</b> A la izquierda, los cuatro pasos del alta de un empleado: crear usuario, crear clave virtual (los dos con marca «hecho»), asignar grupo (el trabajador se cae aquí) y enviar correo (pendiente). En el centro, la historia de eventos que Temporal guarda; las actividades 1 y 2 aparecen completadas. A la derecha, el trabajador nuevo: lee la historia, reproduce el código, salta lo completado y continúa en el paso 3. Abajo, el aviso: el paso 3 puede ejecutarse dos veces, por eso las actividades deben poder repetirse sin cambiar el resultado (ser idempotentes).</figcaption></figure><div class="prose"><p>Así se ve el alta de un empleado con el kit de desarrollo (SDK) de Python de Temporal. Es un esquema ilustrativo, no un programa completo:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">from datetime import timedelta</span>
+<span class="ln">from temporalio import workflow</span>
+<span class="ln">from temporalio.common import RetryPolicy</span>
+<span class="ln"></span>
+<span class="ln">reintentos = RetryPolicy(</span>
+<span class="ln">    initial_interval=timedelta(seconds=1),   # primera espera: 1 s</span>
+<span class="ln">    backoff_coefficient=2.0,                 # cada espera dura el doble</span>
+<span class="ln">    maximum_interval=timedelta(seconds=30),  # sin pasar de 30 s</span>
+<span class="ln">    maximum_attempts=5,                      # y no más de 5 intentos</span>
+<span class="ln">)</span>
+<span class="ln"></span>
+<span class="ln">@workflow.defn</span>
+<span class="ln">class AltaEmpleado:</span>
+<span class="ln">    @workflow.run</span>
+<span class="ln">    async def run(self, usuario: str) -&gt; str:</span>
+<span class="ln">        for paso in ("crear_usuario", "crear_clave_virtual", "asignar_grupo", "enviar_correo"):</span>
+<span class="ln">            await workflow.execute_activity(</span>
+<span class="ln">                paso, usuario,</span>
+<span class="ln">                start_to_close_timeout=timedelta(seconds=30),</span>
+<span class="ln">                retry_policy=reintentos,</span>
+<span class="ln">            )</span>
+<span class="ln">        return f"alta completa: {usuario}"</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 22 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><p>La <code>RetryPolicy</code> es la mitad del capítulo en cuatro líneas: reintento con espera creciente y un máximo. Cuando se agotan los intentos, la actividad falla de verdad y el flujo decide qué hacer: escalar a una persona, ejecutar una compensación o detenerse con un estado claro. Para una aprobación humana, el flujo espera una señal (<code>workflow.wait_condition</code>) durante horas o días sin consumir un servidor: es el mecanismo natural para el «proponer, aprobar, ejecutar» del capítulo 15, con la aprobación atada a parámetros y a una caducidad.</p><p>No hace falta Temporal en el primer piloto. La hoja de ruta (capítulo 24) lo introduce con la automatización, y solo si los flujos son largos o críticos; mientras tanto, un flujo corto idempotente con una cola de reintentos alcanza. Alternativas con otro estilo: Argo Workflows (flujos sobre Kubernetes) o Azure Durable Functions (si la plataforma vive en Azure).</p></div></section>
+<section><h2>Eventos con NATS o Kafka</h2><div class="prose"><p>Cuando Keycloak crea un usuario, varias piezas deben enterarse: la puerta de modelos para crear su clave virtual, el registro de auditoría, el agente de bienvenida. Si Keycloak llamara a cada una, tendría que conocerlas y esperarlas. Con <b>eventos</b> (<i>events</i>), Keycloak publica «usuario creado» en un <b>sistema de mensajes</b> y cada interesado lo consume cuando puede. Así se desacoplan quienes producen de quienes reaccionan.</p><ul><li><b>NATS</b> (<i>NATS</i>, proyecto de la CNCF con licencia Apache 2.0) es un sistema de mensajes liviano. Con su capa de persistencia, <b>JetStream</b>, guarda los mensajes en flujos y espera un <b>acuse de recibo</b> (<i>acknowledgement</i>, ack) del consumidor: si no llega, <b>vuelve a entregar</b> el mensaje.</li><li><b>Kafka</b> (<i>Apache Kafka</i>, Apache 2.0) es un registro distribuido de eventos pensado para volúmenes muy altos, con grupos de consumidores que recuerdan hasta dónde leyeron.</li></ul><p>Para el volumen de una empresa de 800 personas, cualquiera de los dos sobra; se usa el que la empresa ya opera. Lo importante es el formato del evento. Una convención útil es <b>CloudEvents</b> (especificación de la CNCF), que define unos pocos atributos comunes:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">{</span>
+<span class="ln">  "specversion": "1.0",</span>
+<span class="ln">  "id": "evt-8841",</span>
+<span class="ln">  "source": "https://sso.empresa.ejemplo/realms/empresa",</span>
+<span class="ln">  "type": "empresa.usuario.creado",</span>
+<span class="ln">  "time": "2027-03-04T14:05:09Z",</span>
+<span class="ln">  "subject": "acuellar",</span>
+<span class="ln">  "data": {"grupo": "grp-ai-piloto"}</span>
+<span class="ln">}</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>El campo <code>id</code> es el que más importa aquí: identifica de forma única el evento, y con él se puede reconocer una repetición. Porque estos sistemas, por diseño, entregan <b>al menos una vez</b> (<i>at least once</i>): prefieren entregar dos veces antes que perder un mensaje. Eso no es un defecto; es un contrato que obliga a que el consumidor tolere repeticiones.</p></div></section>
+<section><h2>Idempotencia, reintentos limitados y protección contra duplicados</h2><div class="prose"><p>Una operación es <b>idempotente</b> (<i>idempotent</i>) si ejecutarla dos veces deja el mundo igual que ejecutarla una. «Poner el grupo de Adrián en <code>grp-ai-piloto</code>» es idempotente: la segunda vez no cambia nada. «Crear una clave virtual para Adrián» no lo es: la segunda vez crea otra. La idempotencia es lo que hace seguro <b>reintentar</b>, y reintentar es inevitable, porque en una red una petición puede fallar de tres maneras y el que llama solo ve una (no hay respuesta):</p><ol class="steps"><li><span>La petición <b>no llegó</b>: reintentar es seguro.</span></li><li><span>La petición llegó, se hizo y la <b>respuesta se perdió</b>: reintentar duplica.</span></li><li><span>La petición llegó y <b>falló por dentro</b>: depende de qué quedó hecho.</span></li></ol><p>La herramienta general es la <b>clave de idempotencia</b> (<i>idempotency key</i>): quien llama envía un identificador único para esa intención («alta-acuellar:clave-virtual»), y el sistema destino guarda las claves que ya procesó. Si la misma llega otra vez, <b>no repite el efecto</b> y devuelve el resultado de la primera vez. Las APIs de pagos, como la de Stripe, popularizaron un encabezado <code>Idempotency-Key</code> para esto. Una restricción de unicidad en la base de datos garantiza que dos reintentos simultáneos no se cuelen a la vez.</p><p>Los reintentos mismos se hacen con disciplina:</p><ul><li><b>Limitados</b>: un número máximo de intentos; un reintento infinito es un bucle de tokens esperando ocurrir.</li><li><b>Con espera creciente</b> (<i>exponential backoff</i>) y un poco de azar (<i>jitter</i>), para que muchos clientes no vuelvan a golpear a la vez.</li><li><b>Solo para errores transitorios</b>: un tiempo de espera, un <code>429</code> o un <code>503</code>; no para un <code>403</code> (la política negó) ni un <code>400</code> (la petición está mal): repetirlos solo genera ruido.</li><li><b>Con salida</b>: cuando se agotan los intentos, el mensaje va a una <b>cola de mensajes fallidos</b> (<i>dead-letter queue</i>) o el flujo escala a una persona, con todo el contexto.</li></ul></div><div class="lab" id="19-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Reintentos e idempotencia: falla un paso a mitad de un flujo y mira qué se duplica con y sin clave de idempotencia</h3></div><p class="hint">Elige qué paso del alta falla y cómo (la respuesta se pierde después del efecto, o falla antes). Sube las fallas seguidas hasta pasar el máximo de intentos. Enciende la clave de idempotencia y repite. ¿Qué diferencia hay entre «falla después del efecto» y «falla antes»? ¿Por qué el segundo caso nunca duplica?</p><style>
+[id="19-lab-1"] .c19l1-tl{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font:600 .74rem var(--f-mono)}
+[id="19-lab-1"] .c19l1-at{border:1.5px solid var(--line);border-radius:6px;padding:3px 7px;background:var(--card)}
+[id="19-lab-1"] .c19l1-at.f{border-color:var(--warm);background:var(--warm-soft);color:var(--warm)}
+[id="19-lab-1"] .c19l1-at.o{border-color:var(--good);background:var(--good-soft);color:var(--good)}
+[id="19-lab-1"] .c19l1-at.d{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+[id="19-lab-1"] .c19l1-w{color:var(--muted);font:500 .7rem var(--f-mono)}
+[id="19-lab-1"] .c19l1-tab{width:100%;border-collapse:collapse;font:500 .82rem var(--f-display)}
+[id="19-lab-1"] .c19l1-tab th,[id="19-lab-1"] .c19l1-tab td{padding:5px 6px;border-bottom:1px solid var(--line);text-align:left}
+[id="19-lab-1"] .c19l1-tab th{font-size:.66rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+[id="19-lab-1"] .c19l1-tab td.n{font-family:var(--f-mono);text-align:center}
+[id="19-lab-1"] .bad{color:var(--warm);font-weight:700} [id="19-lab-1"] .good{color:var(--good);font-weight:700} [id="19-lab-1"] .na{color:var(--muted)}
+[id="19-lab-1"] .c19l1-h{margin:0 0 4px;font:700 .72rem var(--f-display);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+</style>
+<div class="opciones">
+<label>Paso que falla
+    <select id="c19l1-p" aria-label="Paso que falla">
+      <option value="0">1 · Crear el usuario en la identidad</option>
+      <option value="1" selected>2 · Crear la clave virtual</option>
+      <option value="2">3 · Enviar el correo de bienvenida</option>
+      <option value="3">4 · Registrar la auditoría</option>
+    </select>
+  </label>
+<label>Cómo falla
+    <select id="c19l1-t" aria-label="Cómo falla">
+      <option value="a">Después del efecto (se perdió la respuesta)</option>
+      <option value="b">Antes del efecto (no llegó a ejecutarse)</option>
+    </select>
+  </label>
+</div>
+<div class="ctls">
+<label class="ctl">Intentos seguidos que fallan <output id="c19l1-fo">1</output><input type="range" id="c19l1-f" min="0" max="6" step="1" value="1"></label>
+<label class="ctl">Intentos máximos permitidos <output id="c19l1-mo">3</output><input type="range" id="c19l1-m" min="1" max="6" step="1" value="3"></label>
+</div>
+<div class="btns"><button type="button" id="c19l1-id" aria-pressed="false">Clave de idempotencia: apagada</button></div>
+<div><p class="c19l1-h">Intentos del paso que falla</p><div class="c19l1-tl" id="c19l1-tl"></div></div>
+<div class="tbl"><table class="c19l1-tab"><thead><tr><th>Paso del flujo de alta</th><th>Debe ocurrir</th><th>Ocurrió</th><th>Resultado</th></tr></thead><tbody id="c19l1-tb"></tbody></table></div>
+<div class="readout texto" id="c19l1-out" aria-live="polite"></div>
+<p class="hint">El alta de un empleado tiene cuatro pasos con efectos en sistemas distintos. Con la clave de idempotencia, cada paso se identifica con «alta-nuevo-empleado:paso» y el sistema destino ignora la repetición. La espera entre intentos crece al doble (1, 2, 4, 8… segundos).</p></div><div class="prose"><p>Lo mismo vale para las aprobaciones del capítulo 15: una aprobación atada a unos parámetros y a una expiración es una clave de idempotencia con permiso. Aprobar «rotar la credencial X a las 14:00» no autoriza rotar la Y ni rotar la X otra vez a las 14:05.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Un reintento que duplica, y la clave que lo evita</h3></div><p>Vas a simular el alta de una clave virtual en una base de datos local (SQLite, que viene con Python): primero sin clave de idempotencia, donde un reintento crea dos claves, y después con ella. No necesita instalar nada ni usar red. Guarda el programa como <code>idempotencia.py</code>:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">"""Reintentos con y sin clave de idempotencia: el alta de una clave virtual."""</span>
+<span class="ln">import sqlite3</span>
+<span class="ln">import sys</span>
+<span class="ln">import time</span>
+<span class="ln"></span>
+<span class="ln">sys.stdout.reconfigure(encoding="utf-8")</span>
+<span class="ln"></span>
+<span class="ln">db = sqlite3.connect(":memory:")</span>
+<span class="ln">db.execute("CREATE TABLE claves (id INTEGER PRIMARY KEY, usuario TEXT, idem TEXT UNIQUE)")</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">class RespuestaPerdida(Exception):</span>
+<span class="ln">    """El servidor hizo el trabajo, pero la respuesta no llegó."""</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def crear_clave(usuario, idem=None, falla_respuesta=False):</span>
+<span class="ln">    """El 'servidor': crea la clave. Con idem, repetir la misma petición no crea otra."""</span>
+<span class="ln">    ya = db.execute("SELECT id FROM claves WHERE idem = ?", (idem,)).fetchone() if idem else None</span>
+<span class="ln">    if ya:</span>
+<span class="ln">        clave_id = ya[0]  # ya existía: devuelve la misma</span>
+<span class="ln">    else:</span>
+<span class="ln">        clave_id = db.execute("INSERT INTO claves (usuario, idem) VALUES (?, ?)", (usuario, idem)).lastrowid</span>
+<span class="ln">        db.commit()</span>
+<span class="ln">    if falla_respuesta:</span>
+<span class="ln">        raise RespuestaPerdida()  # el trabajo está hecho, pero la respuesta no llega</span>
+<span class="ln">    return clave_id</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def con_reintentos(operacion, maximo=3, espera=0.01):</span>
+<span class="ln">    """Reintenta con espera creciente y un límite de intentos."""</span>
+<span class="ln">    for intento in range(1, maximo + 1):</span>
+<span class="ln">        try:</span>
+<span class="ln">            return operacion(intento)</span>
+<span class="ln">        except RespuestaPerdida:</span>
+<span class="ln">            print(f"  intento {intento}: se perdió la respuesta")</span>
+<span class="ln">            if intento == maximo:</span>
+<span class="ln">                raise</span>
+<span class="ln">            time.sleep(espera * 2 ** (intento - 1))</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def contar(usuario):</span>
+<span class="ln">    return db.execute("SELECT COUNT(*) FROM claves WHERE usuario = ?", (usuario,)).fetchone()[0]</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">print("SIN clave de idempotencia")</span>
+<span class="ln"># el primer intento hace el trabajo pero pierde la respuesta; el segundo funciona</span>
+<span class="ln">con_reintentos(lambda n: crear_clave("acuellar", falla_respuesta=(n == 1)))</span>
+<span class="ln">print(f"  claves de acuellar: {contar('acuellar')}  (debía ser 1)")</span>
+<span class="ln"></span>
+<span class="ln">print("CON clave de idempotencia")</span>
+<span class="ln">con_reintentos(lambda n: crear_clave("raldana", idem="alta-raldana:clave-virtual", falla_respuesta=(n == 1)))</span>
+<span class="ln">print(f"  claves de raldana: {contar('raldana')}  (debía ser 1)")</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 52 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps"><li><span>Córrelo:</span></li></ol><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python idempotencia.py</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 idempotencia.py</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps" start="2" style="counter-reset:st 1"><li><span>Cambia, en las dos llamadas, <code>falla_respuesta=(n == 1)</code> por <code>falla_respuesta=(n &lt;= 2)</code> y vuelve a correrlo. Después deja solo la segunda llamada (la que lleva clave) con <code>falla_respuesta=True</code>, para que falle siempre, y mira qué pasa al agotarse los intentos.</span></li></ol><p><b>Qué observar:</b> sin clave de idempotencia, <code>acuellar</code> termina con <b>dos</b> claves: el primer intento creó una y perdió la respuesta, y el reintento creó otra. Con clave, <code>raldana</code> termina con <b>una</b>: el reintento encontró la clave ya registrada y devolvió la misma. Con <code>n &lt;= 2</code>, la diferencia crece: tres claves sin la protección y una sola con ella, sin importar cuántas veces se repita. Con <code>falla_respuesta=True</code>, al agotarse los tres intentos el programa termina con la excepción <code>RespuestaPerdida</code>: los reintentos son limitados, y aun así el efecto ocurrió una sola vez, así que una persona solo tendría que confirmarlo. La restricción <code>UNIQUE</code> de la columna <code>idem</code> es la que hace segura la protección cuando dos reintentos llegan casi al mismo tiempo.</p></div></section>
+<section><h2>Cortacircuitos (<i>circuit breakers</i>), límites de tasa y respaldo autorizado</h2><div class="prose"><p>Reintentar contra un servicio caído empeora el problema: cada cliente insiste y el servicio, que intenta recuperarse, recibe aún más. Un <b>cortacircuitos</b> (<i>circuit breaker</i>) es un patrón, descrito por Michael Nygard en su libro <i>Release It!</i>, que deja de insistir. Tiene tres estados:</p><ul><li><b>Cerrado</b> (<i>closed</i>): todo normal; las llamadas pasan y se cuentan los fallos.</li><li><b>Abierto</b> (<i>open</i>): se superó el umbral (por ejemplo, cinco fallos en treinta segundos); las llamadas <b>fallan al instante</b> sin tocar el servicio, y se usa el respaldo.</li><li><b>Semiabierto</b> (<i>half-open</i>): tras una espera, se dejan pasar unas pocas llamadas de prueba. Si salen bien, se vuelve a cerrado; si fallan, otra vez a abierto.</li></ul></div><figure class="fig fig-flujo" id="19-diagrama-5"><div class="lienzo"><svg viewBox="0 0 920 400" style="min-width:720px" role="img" aria-label="Cortacircuito con tres estados. Cerrado: las llamadas pasan y se cuentan los fallos. Si los fallos superan el umbral, por ejemplo 5 en 30 segundos, pasa a abierto. Abierto: las llamadas fallan de inmediato sin tocar el servicio, y se usa el respaldo autorizado. Tras un tiempo de espera, por ejemplo 30 segundos, pasa a semiabierto. Semiabierto: se deja pasar un pequeño número de llamadas de prueba; si salen bien, vuelve a cerrado; si fallan, vuelve a abierto. Abajo, la cadena de respaldo: enterprise-reasoning cae a un alias autorizado para el mismo nivel de datos, y si no hay ninguno, el flujo responde con un error claro y no con otro modelo cualquiera.">
+<defs><marker id="c19d5-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker><marker id="c19d5-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-apl)"/></marker><marker id="c19d5-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-tra)"/></marker><marker id="c19d5-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-red)"/></marker><marker id="c19d5-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-enl)"/></marker><marker id="c19d5-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-fis)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b t-m" style="font-size:11px">TRES ESTADOS PARA NO INSISTIR EN LO QUE ESTÁ CAÍDO</text>
+<rect x="20" y="52" width="220" height="110" rx="10" class="c-enl"/>
+<text x="32" y="74" class="t t-b k-enl">Cerrado</text>
+<text x="32" y="94" class="t t-s" style="font-size:12px">las llamadas pasan;</text>
+<text x="32" y="108" class="t t-s" style="font-size:12px">se cuentan los fallos</text>
+<rect x="350" y="52" width="220" height="110" rx="10" class="c-apl"/>
+<text x="362" y="74" class="t t-b k-apl">Abierto</text>
+<text x="362" y="94" class="t t-s" style="font-size:12px">fallan al instante;</text>
+<text x="362" y="108" class="t t-s" style="font-size:12px">respaldo autorizado</text>
+<rect x="680" y="52" width="220" height="110" rx="10" class="c-fis"/>
+<text x="692" y="74" class="t t-b k-fis">Semiabierto</text>
+<text x="692" y="94" class="t t-s" style="font-size:12px">pasan unas pocas</text>
+<text x="692" y="108" class="t t-s" style="font-size:12px">llamadas de prueba</text>
+<path d="M240 100L350 100" class="ln" style="stroke:var(--c-apl);stroke-width:1.8" marker-end="url(#c19d5-apl)"/>
+<text x="295" y="92" class="t t-s" text-anchor="middle" style="font-size:12px">demasiados fallos</text>
+<path d="M570 100L680 100" class="ln" style="stroke:var(--c-fis);stroke-width:1.8" marker-end="url(#c19d5-fis)"/>
+<text x="625" y="92" class="t t-s" text-anchor="middle" style="font-size:12px">pasa el tiempo</text>
+<path d="M790 162L790 200L130 200L130 162" class="ln" style="stroke:var(--c-enl);stroke-width:1.8" marker-end="url(#c19d5-enl)"/>
+<text x="460" y="216" class="t t-s k-enl t-b" text-anchor="middle" style="font-size:12px">las pruebas salen bien: vuelve a cerrado</text>
+<path d="M730 162L730 180L500 180L500 162" class="ln" style="stroke:var(--c-apl);stroke-width:1.8;stroke-dasharray:5 4" marker-end="url(#c19d5-apl)"/>
+<text x="615" y="176" class="t t-s k-apl" text-anchor="middle" style="font-size:12px">fallan: vuelve a abierto</text>
+<rect x="20" y="232" width="880" height="160" rx="10" class="caja"/>
+<text x="32" y="254" class="t t-b k-red">Respaldo autorizado (fallback): no cualquier modelo</text>
+<rect x="40" y="272" width="240" height="56" rx="10" class="caja"/>
+<text x="52" y="294" class="t t-s t-b" style="font-size:12px">enterprise-reasoning</text>
+<text x="52" y="314" class="t t-s" style="font-size:12px">se cae o se abre</text>
+<rect x="330" y="272" width="240" height="56" rx="10" class="c-red"/>
+<text x="342" y="294" class="t t-s t-b k-red" style="font-size:12px">alias autorizado</text>
+<text x="342" y="314" class="t t-s" style="font-size:12px">mismo nivel de datos y grupo</text>
+<rect x="620" y="272" width="240" height="56" rx="10" class="caja"/>
+<text x="632" y="294" class="t t-s t-b" style="font-size:12px">si no hay ninguno</text>
+<text x="632" y="314" class="t t-s" style="font-size:12px">error claro, sin improvisar</text>
+<path d="M280 300L330 300" class="ln" style="stroke-width:1.8" marker-end="url(#c19d5-muted)"/>
+<path d="M570 300L620 300" class="ln" style="stroke-width:1.8;stroke-dasharray:5 4" marker-end="url(#c19d5-muted)"/>
+<text x="34" y="356" class="t t-s" style="font-size:12px">El respaldo solo cambia a un alias que el grupo ya tiene permitido y que acepta ese nivel de datos (capítulo 17).</text>
+<text x="34" y="376" class="t t-s" style="font-size:12px">La puerta de modelos del capítulo 5 hace el cambio; la política decide si es válido. Un respaldo no es un permiso nuevo.</text>
+</svg></div><figcaption><b>Tres estados para no insistir en lo que está caído.</b> Arriba, de izquierda a derecha: cerrado (verde, pasa todo), abierto (rosa, falla al instante y usa el respaldo) y semiabierto (naranja, pasan pocas llamadas de prueba). Las flechas dicen cuándo cambia el estado: demasiados fallos, tiempo transcurrido, pruebas exitosas (vuelve a cerrado) o fallidas (vuelve a abierto). Abajo, la cadena de respaldo: el alias que cae pasa a un alias autorizado para el mismo nivel de datos y, si no hay ninguno, se devuelve un error claro.</figcaption></figure><div class="prose"><p>Los <b>límites de tasa</b> (<i>rate limits</i>, capítulo 5) protegen en el sentido contrario: impiden que un cliente sature a la plataforma, o la plataforma a un proveedor. Y el <b>respaldo</b> (<i>fallback</i>) es qué hacer cuando un camino está abierto. La puerta de modelos puede, si <code>enterprise-reasoning</code> falla, usar otro alias. Pero <b>un respaldo no es un permiso nuevo</b>: solo puede cambiar a un alias que el grupo ya tiene permitido y que acepta ese nivel de datos (capítulo 17). Si el único modelo disponible no está aprobado para datos <code>restringido</code>, el flujo responde con un error claro, y no con un modelo cualquiera que «funciona». Una caída de producción no debería convertirse en una fuga de datos.</p></div></section>
+<section><h2>SLO, SLA y respuesta a incidentes</h2><div class="prose"><p>Un <b>indicador de nivel de servicio</b> (<i>service level indicator</i>, SLI) es una medida: «fracción de solicitudes a la puerta de modelos que terminan sin error». Un <b>objetivo de nivel de servicio</b> (<i>service level objective</i>, SLO) es la meta interna sobre ese indicador: «99,5 % cada mes». Un <b>acuerdo de nivel de servicio</b> (<i>service level agreement</i>, SLA) es un compromiso con consecuencias (reembolsos, penalidades), casi siempre hacia clientes externos. Una plataforma interna normalmente tiene SLO y deja el SLA para cuando sirve a clientes.</p><p>La parte más útil de la idea, de los libros de ingeniería de confiabilidad de Google (SRE, <i>Site Reliability Engineering</i>), es el <b>presupuesto de error</b> (<i>error budget</i>): si el SLO es 99,5 %, la plataforma <b>puede</b> fallar el 0,5 % del tiempo, que en un mes de 30 días son <b>216 minutos</b>. Mientras queda presupuesto, el equipo puede cambiar y desplegar rápido. Cuando se agota, se detienen los cambios nuevos y se dedica el tiempo a la confiabilidad. Es una negociación honesta entre velocidad y estabilidad, hecha con un número.</p></div><figure class="fig fig-comparacion" id="19-diagrama-6"><div class="lienzo"><svg viewBox="0 0 920 420" style="min-width:720px" role="img" aria-label="A la izquierda, el presupuesto de error de un mes de 30 días según el SLO de disponibilidad: 99 por ciento permite 432 minutos de caída, 99,5 por ciento permite 216 y 99,9 por ciento permite 43,2. A la derecha, cuatro SLO propuestos para la plataforma: disponibilidad de la puerta de modelos 99,5 por ciento mensual; latencia hasta el primer token con enterprise-fast, p95 menor de 2 segundos; éxito de las herramientas MCP 99 por ciento sin contar negaciones de política; y revocación completa de una baja en menos de 15 minutos. Abajo, el ciclo de un incidente: detectar, clasificar, mitigar, comunicar y aprender.">
+<defs><marker id="c19d6-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker><marker id="c19d6-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-apl)"/></marker><marker id="c19d6-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-tra)"/></marker><marker id="c19d6-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-red)"/></marker><marker id="c19d6-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-enl)"/></marker><marker id="c19d6-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-fis)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b t-m" style="font-size:11px">SLO: LO QUE SE PROMETE, CUÁNTA CAÍDA CABE Y QUÉ SE HACE CUANDO SE ACABA</text>
+<rect x="20" y="44" width="340" height="170" rx="10" class="caja"/>
+<text x="32" y="66" class="t t-s t-b k-red" style="font-size:12px">Presupuesto de error de un mes (30 días)</text>
+<text x="34" y="100" class="t t-s t-b" style="font-size:12px">99 %</text>
+<rect x="90" y="84" width="240" height="22" rx="4" class="c-apl"/>
+<text x="96" y="100" class="t t-s" style="font-size:12px">432 min (7,2 h)</text>
+<text x="34" y="140" class="t t-s t-b" style="font-size:12px">99,5 %</text>
+<rect x="90" y="124" width="120" height="22" rx="4" class="c-fis"/>
+<text x="96" y="140" class="t t-s" style="font-size:12px">216 min (3,6 h)</text>
+<text x="34" y="180" class="t t-s t-b" style="font-size:12px">99,9 %</text>
+<rect x="90" y="164" width="24" height="22" rx="4" class="c-enl"/>
+<text x="120" y="180" class="t t-s" style="font-size:12px">43,2 min</text>
+<text x="34" y="206" class="t t-s t-mono t-m" style="font-size:12px">(100 % − SLO) × 43.200 minutos del mes</text>
+<rect x="380" y="44" width="520" height="170" rx="10" class="caja"/>
+<text x="392" y="66" class="t t-s t-b k-red" style="font-size:12px">Cuatro SLO propuestos para la plataforma (ilustrativos)</text>
+<text x="394" y="98" class="t t-s" style="font-size:12px">Puerta de modelos disponible</text>
+<text x="886" y="98" class="t t-s t-b t-mono" text-anchor="end" style="font-size:12px">99,5 % al mes</text>
+<path d="M394 106L886 106" class="ln" style="stroke-width:0.8"/>
+<text x="394" y="128" class="t t-s" style="font-size:12px">Primer token con enterprise-fast</text>
+<text x="886" y="128" class="t t-s t-b t-mono" text-anchor="end" style="font-size:12px">p95 &lt; 2 s</text>
+<path d="M394 136L886 136" class="ln" style="stroke-width:0.8"/>
+<text x="394" y="158" class="t t-s" style="font-size:12px">Herramientas MCP con éxito</text>
+<text x="886" y="158" class="t t-s t-b t-mono" text-anchor="end" style="font-size:12px">99 % (sin contar negaciones)</text>
+<path d="M394 166L886 166" class="ln" style="stroke-width:0.8"/>
+<text x="394" y="188" class="t t-s" style="font-size:12px">Baja de un empleado revocada</text>
+<text x="886" y="188" class="t t-s t-b t-mono" text-anchor="end" style="font-size:12px">&lt; 15 minutos</text>
+<rect x="20" y="250" width="160" height="70" rx="10" class="c-red"/>
+<text x="32" y="272" class="t t-s t-b k-red" style="font-size:12px">Detectar</text>
+<text x="32" y="292" class="t t-s" style="font-size:12px">alerta o reporte</text>
+<path d="M180 285L198 285" class="ln" style="stroke-width:1.4" marker-end="url(#c19d6-muted)"/>
+<rect x="198" y="250" width="160" height="70" rx="10" class="c-fis"/>
+<text x="210" y="272" class="t t-s t-b k-fis" style="font-size:12px">Clasificar</text>
+<text x="210" y="292" class="t t-s" style="font-size:12px">severidad y dueño</text>
+<path d="M358 285L376 285" class="ln" style="stroke-width:1.4" marker-end="url(#c19d6-muted)"/>
+<rect x="376" y="250" width="160" height="70" rx="10" class="c-apl"/>
+<text x="388" y="272" class="t t-s t-b k-apl" style="font-size:12px">Mitigar</text>
+<text x="388" y="292" class="t t-s" style="font-size:12px">bandera o kill switch</text>
+<path d="M536 285L554 285" class="ln" style="stroke-width:1.4" marker-end="url(#c19d6-muted)"/>
+<rect x="554" y="250" width="160" height="70" rx="10" class="c-tra"/>
+<text x="566" y="272" class="t t-s t-b k-tra" style="font-size:12px">Comunicar</text>
+<text x="566" y="292" class="t t-s" style="font-size:12px">estado a los afectados</text>
+<path d="M714 285L732 285" class="ln" style="stroke-width:1.4" marker-end="url(#c19d6-muted)"/>
+<rect x="732" y="250" width="160" height="70" rx="10" class="c-enl"/>
+<text x="744" y="272" class="t t-s t-b k-enl" style="font-size:12px">Aprender</text>
+<text x="744" y="292" class="t t-s" style="font-size:12px">revisión sin culpables</text>
+<text x="20" y="242" class="t t-xs t-b t-m" style="font-size:11px">CICLO DE UN INCIDENTE</text>
+<text x="20" y="346" class="t t-s" style="font-size:12px">Mientras queda presupuesto de error se puede cambiar rápido; cuando se agota, se detienen los cambios nuevos y se corrige confiabilidad.</text>
+<text x="20" y="366" class="t t-s t-m" style="font-size:12px">SLO es la meta interna medida con un indicador (SLI); SLA es un compromiso con consecuencias, normalmente con clientes.</text>
+<text x="20" y="386" class="t t-s t-m" style="font-size:12px">Un error por política negada no cuenta contra el SLO: la política funcionó. Un error del proveedor sí cuenta, aunque no sea culpa nuestra.</text>
+</svg></div><figcaption><b>SLO: lo que se promete, cuánta caída cabe y qué se hace.</b> A la izquierda, el presupuesto de error de un mes de 30 días: un SLO de 99 % permite 432 minutos de caída, uno de 99,5 % permite 216 y uno de 99,9 % permite 43,2. A la derecha, cuatro SLO propuestos para la plataforma (ilustrativos): puerta de modelos disponible al 99,5 %, primer token con <code>enterprise-fast</code> en menos de 2 segundos en el percentil 95, herramientas MCP con éxito del 99 % sin contar las negaciones de política y revocación completa de una baja en menos de 15 minutos. Abajo, el ciclo de un incidente en cinco pasos: detectar, clasificar, mitigar, comunicar y aprender.</figcaption></figure><div class="prose"><p>Dos decisiones de diseño hacen creíbles estos SLO. Primero, <b>qué cuenta como error</b>: una negación de la política MCP no es un error de la plataforma, es la política funcionando, y contarla haría que mejorar la seguridad empeorara el SLO. Segundo, <b>qué se mide en el borde del usuario</b>: la latencia que importa es la que ve la persona, no la que reporta el servidor.</p><p>Cuando el SLO se rompe, o cuando algo falla sin que se haya roto, hay un <b>incidente</b> (<i>incident</i>). La respuesta tiene un orden, y conviene escribirlo antes de necesitarlo:</p><ol class="steps"><li><span><b>Detectar</b>: la alerta (capítulo 18) o el reporte de una persona.</span></li><li><span><b>Clasificar</b>: severidad y dueño. Una escala posible: severidad 1 (sin servicio para todos, o riesgo para los datos: respuesta inmediata), 2 (degradación seria de un grupo) y 3 (molestia sin impacto crítico). Las severidades y los tiempos de respuesta de la empresa ficticia son una propuesta.</span></li><li><span><b>Mitigar primero, entender después</b>: apagar la bandera, volver a la versión anterior, activar el interruptor de corte (capítulo 16). Las guías de operación paso a paso (<i>runbooks</i>) del capítulo 14, escritas como skills, cubren los casos conocidos.</span></li><li><span><b>Comunicar</b>: a los afectados, con el estado y la hora de la siguiente actualización, sin esperar a tener la causa.</span></li><li><span><b>Aprender</b>: una <b>revisión posterior sin culpables</b> (<i>blameless postmortem</i>): qué pasó, por qué el sistema lo permitió, qué cambia. Cada acción tiene dueño y fecha, y las que mejoran la plataforma entran al registro de mejoras (capítulo 21).</span></li></ol><p>Una regla del curso: los agentes pueden <b>detectar y proponer</b> durante un incidente, pero las acciones irreversibles siguen necesitando aprobación humana (capítulo 15), y la recuperación no depende de ellos (capítulo 16).</p></div><div class="caso"><b>Un caso real</b><p>Un operador de servicios de la región automatizó la baja de empleados con un flujo de cinco pasos: revocar sesiones, desactivar la identidad, revocar claves, borrar conexiones y notificar. Una noche, la red entre el flujo y el servicio de claves falló a mitad del paso tres. El script antiguo, sin estado, se reintentó desde el principio: volvió a «desactivar» una identidad que ya lo estaba (sin daño) pero también envió por segunda vez la notificación, y alguien dentro de la empresa recibió dos avisos de baja. El caso menor mostró el riesgo grande: el paso de revocar claves no era idempotente y, en otra falla, habría dejado claves activas sin que nadie lo notara. Rehicieron el flujo con un motor durable, una clave de idempotencia por paso y un límite de cinco intentos que, al agotarse, avisa a una persona con la lista de pasos hechos.</p></div><div class="ml"><b>En la práctica</b><p><b>El despliegue del viernes que no pasó.</b> Valeria Quintero quería publicar <code>agente-atencion</code> 1.3.0 un viernes por la tarde, para que el centro de atención lo tuviera el lunes. Rubén le mostró la bandera: el viernes, 1 % (solo el grupo de plataforma), el lunes por la mañana 5 %, y avanzar solo si las compuertas pasaban. A las cuatro horas del 5 %, con las 200 ejecuciones mínimas ya reunidas, la compuerta de tokens saltó: la cohorte nueva gastaba cuatro veces más que la vieja. La bandera se apagó sola, sin que nadie tocara el despliegue. Lo que habría sido una anomalía de tokens para todo el centro de atención fue un aviso para unas 20 personas durante cuatro horas, y la versión volvió al repositorio con el bucle de reintentos como motivo. Valeria puso el SLO de disponibilidad de la puerta, de 99,5 %, en el tablero: el presupuesto de ese mes seguía intacto.</p></div></section>
+<section><h2>El principio</h2><div class="prose"><p><b>Una automatización que puede correr dos veces debe dar el mismo resultado.</b></p><p>Por eso la plataforma separa sus entornos, libera por etapas con compuertas que se apagan solas y reintenta con límites, claves de idempotencia y una salida cuando se agotan los intentos. Con un SLO y su presupuesto de error, esa confiabilidad pasa a ser un número que se puede negociar.</p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>¿Por qué el skill que se despliega en producción debe ser el mismo archivo que se probó en staging?</summary><p>Porque si se reconstruyera para cada entorno, lo probado no sería lo desplegado. Se promueve el mismo artefacto firmado; lo que cambia son los valores de configuración de cada entorno.</p></details><details><summary>¿Qué diferencia hay entre desplegar y liberar, y qué herramienta las separa?</summary><p>Desplegar es poner el código en producción; liberar es encenderlo para alguien. La bandera de funcionalidad los separa: el código está desplegado pero apagado hasta que la bandera lo activa por etapas.</p></details><details><summary>En un despliegue al 5 %, una versión que cuadruplica los tokens sube el consumo global solo un 15 %. ¿Qué se debe mirar para detectarla?</summary><p>La cohorte que tiene la versión nueva, comparada con la que sigue en la vieja, y no el total: el defecto se diluye entre quienes no lo tienen.</p></details><details><summary>Una llamada para crear una clave virtual termina con «tiempo de espera agotado». ¿Es seguro reintentarla sin clave de idempotencia? ¿Por qué?</summary><p>No necesariamente: no se sabe si la petición llegó. Si llegó y la respuesta se perdió, el reintento crea una segunda clave. Con una clave de idempotencia, el sistema reconoce el reintento y devuelve el mismo resultado.</p></details><details><summary>¿Para qué errores conviene reintentar y para cuáles no?</summary><p>Para los transitorios (tiempo de espera, 429, 503). No para los que no cambian al repetirse, como un 403 (la política negó) o un 400 (petición mal formada).</p></details><details><summary>Un SLO de 99,9 % mensual, ¿cuánta caída permite en 30 días y para qué sirve ese número?</summary><p>43,2 minutos. Es el presupuesto de error: mientras queda, el equipo cambia con rapidez; cuando se agota, se detienen los cambios nuevos y se corrige la confiabilidad.</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es el patrón de bandeja de salida transaccional (<i>transactional outbox</i>) y qué problema resuelve cuando un servicio debe guardar un dato y publicar un evento a la vez?<small>Pista: busca «transactional outbox pattern».</small></li><li>¿Qué es el patrón saga y cómo se compensa un paso ya hecho cuando falla uno posterior?<small>Pista: busca «saga pattern compensating transaction».</small></li><li>¿Qué son los relojes lógicos (Lamport) y por qué los eventos de máquinas distintas no se ordenan de forma confiable por su hora?<small>Pista: busca «Lamport logical clocks distributed systems».</small></li><li>¿Qué son las tasas de consumo del presupuesto de error (<i>burn rate</i>) y cómo se usan para alertar de un SLO?<small>Pista: busca «SRE workbook alerting on SLOs burn rate».</small></li><li>¿Qué diferencia hay entre alta disponibilidad y recuperación ante desastres?<small>Pista: busca «high availability vs disaster recovery».</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://temporal.io/" target="_blank" rel="noopener">Temporal <small>el motor de flujos durables, con su documentación, en inglés</small></a><a class="vid" href="https://nats.io/" target="_blank" rel="noopener">NATS y JetStream <small>el sistema de mensajes y su capa de persistencia, en inglés</small></a><a class="vid" href="https://openfeature.dev/" target="_blank" rel="noopener">OpenFeature <small>la interfaz neutral para banderas de funcionalidad, en inglés</small></a><a class="vid" href="https://docs.getunleash.io/" target="_blank" rel="noopener">Unleash <small>plataforma de banderas de código abierto, en inglés</small></a><a class="vid" href="https://sre.google/sre-book/service-level-objectives/" target="_blank" rel="noopener">Objetivos de nivel de servicio (libro SRE de Google) <small>SLI, SLO y SLA, en inglés</small></a><a class="vid" href="https://martinfowler.com/bliki/CircuitBreaker.html" target="_blank" rel="noopener">Circuit Breaker <small>el patrón explicado por Martin Fowler, en inglés</small></a><a class="vid" href="https://cloudevents.io/" target="_blank" rel="noopener">CloudEvents <small>la especificación de eventos de la CNCF, en inglés</small></a><a class="vid" href="https://docs.stripe.com/api/idempotent_requests" target="_blank" rel="noopener">Solicitudes idempotentes en la API de Stripe <small>un ejemplo de clave de idempotencia, en inglés</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const $=s=>document.querySelector(s);
+  const U=450,EXH=2,MIN=200;
+  const f=(x,d)=>x.toFixed(d).replace('.',',');
+  function met(){
+    const d=$('#c19l2-d').value,p=+$('#c19l2-p').value/100,h=+$('#c19l2-h').value;
+    const nuevos=Math.round(U*p),ej=nuevos*EXH*h;
+    const q=$('#c19l2-q').value==='n'?1:p; // en modo «solo versión nueva» se mide a la cohorte completa
+    let err=0.01,tok=1,cal=91;
+    if(d==='err')err=0.01*(1-q)+0.12*q;
+    if(d==='tok')tok=1+3*q;
+    if(d==='cal')cal=91*(1-q)+70*q;
+    return {d,p,h,nuevos,ej,err,tok,cal,horasDecidir:p>0?MIN/(U*p*EXH):Infinity};
+  }
+  function medidor(titulo,val,txt,lim,max,ok,extra){
+    return `<div class="c19l2-m"><b>${titulo}</b><strong>${txt}</strong><span class="c19l2-tr"><span class="c19l2-fi${ok?'':' x'}" style="width:${Math.min(100,val/max*100)}%"></span><span class="c19l2-lim" style="left:${lim/max*100}%"></span></span><small>${extra}</small></div>`;
+  }
+  function pintar(){
+    const m=met();
+    $('#c19l2-po').textContent=Math.round(m.p*100)+' %';$('#c19l2-ho').textContent=m.h+' h';
+    const okE=m.err<=0.03,okT=m.tok<=1.5,okC=m.cal>=85,muestra=m.ej>=MIN;
+    $('#c19l2-g').innerHTML=
+      medidor('Errores',m.err,f(m.err*100,1)+' %',0.03,0.12,okE,'compuerta ≤ 3 %')+
+      medidor('Tokens por hora',m.tok,f(m.tok,2)+'× la base',1.5,4,okT,'compuerta ≤ 1,5×')+
+      medidor('Calidad en línea',100-m.cal,f(m.cal,0)+' %',15,30,okC,'compuerta ≥ 85 %')+
+      `<div class="c19l2-m"><b>Evidencia</b><strong>${m.ej} ejecuciones</strong><span class="c19l2-tr"><span class="c19l2-fi${muestra?'':' x'}" style="width:${Math.min(100,m.ej/MIN*100)}%"></span></span><small>${m.nuevos} usuarios · mínimo ${MIN} para decidir</small></div>`;
+    $('#c19l2-us').innerHTML=Array.from({length:U},(_,i)=>`<i class="${i<m.nuevos?'n':''}"></i>`).join('');
+    const mal=m.d==='err'?!okE:m.d==='tok'?!okT:!okC;
+    let h='';
+    if(m.p===0)h=`<span class="big">Nadie usa la versión nueva</span><span>Mueve el porcentaje para empezar el despliegue.</span>`;
+    else if(!muestra)h=`<span class="big">Todavía no se puede decidir</span><span>Hay ${m.ej} ejecuciones con la versión nueva y se necesitan ${MIN}. Con este porcentaje faltan unas ${f(m.horasDecidir-m.h>0?m.horasDecidir-m.h:0,1)} horas. Un porcentaje chico limita el daño, pero tarda más en dar evidencia.</span>`;
+    else if(mal){
+      h=`<span class="big warn" style="color:var(--warm)">Compuerta rota: conviene volver atrás</span>`;
+      h+=`<span class="warn">${m.nuevos} usuarios ya recibieron la versión defectuosa. ${m.d==='tok'?'Costo extra: unos US$ '+f(3*m.p*1.3,2)+' por hora en tokens, y los límites de tasa que todos comparten.':m.d==='err'?'Unos '+Math.round(m.nuevos*EXH*0.12)+' ejecuciones por hora fallan de cara a una persona.':'Nada en las métricas técnicas lo delata: solo la evaluación en línea.'}</span>`;
+      h+=`<span>Apagar la bandera devuelve a todos a la 1.2.0 en minutos, sin redeplegar. Por eso el despliegue gradual se hace con banderas.</span>`;
+    }else{
+      h=`<span class="big ok" style="color:var(--good)">Las compuertas pasan: se puede avanzar a la siguiente etapa</span>`;
+      if(m.d==='cal'&&m.p<1)h+=`<span class="warn">Cuidado: la calidad baja con el porcentaje, no se nota todavía. Si el avance se decide mirando solo errores y tokens, este defecto llega a todos.</span>`;
+      if(m.p<0.25&&$('#c19l2-q').value==='g')h+=`<span>Con ${Math.round(m.p*100)} % el defecto casi no se nota en la suma: se diluye con los usuarios que siguen en la 1.2.0. Cambia «Qué se mide» a «Solo quienes tienen la versión nueva» y compara.</span>`;
+    }
+    $('#c19l2-out').innerHTML=h;
+  }
+  ['#c19l2-d','#c19l2-q'].forEach(s=>$(s).addEventListener('change',pintar));
+  ['#c19l2-p','#c19l2-h'].forEach(s=>$(s).addEventListener('input',pintar));
+  document.querySelectorAll('[id="19-lab-2"] [data-p]').forEach(b=>b.addEventListener('click',()=>{$('#c19l2-p').value=b.dataset.p;pintar();}));
+  $('#c19l2-rb').addEventListener('click',()=>{$('#c19l2-p').value=0;pintar();});
+  pintar();
+})();
+</script>
+<script>
+(function(){
+  const $=s=>document.querySelector(s);
+  const PASOS=['Crear el usuario en la identidad','Crear la clave virtual','Enviar el correo de bienvenida','Registrar la auditoría'];
+  const DUP=['dos usuarios iguales, o error por duplicado','dos claves vivas para la misma persona','dos correos de bienvenida','dos filas de auditoría'];
+  let idem=false;
+  function pintar(){
+    const p=+$('#c19l1-p').value,tipo=$('#c19l1-t').value,F=+$('#c19l1-f').value,M=+$('#c19l1-m').value;
+    $('#c19l1-fo').textContent=F;$('#c19l1-mo').textContent=M;
+    const ib=$('#c19l1-id');ib.setAttribute('aria-pressed',idem);ib.textContent='Clave de idempotencia: '+(idem?'encendida':'apagada');
+    // intentos del paso p
+    let efectos=0,visto=false,tl=[],exito=false,espera=1;
+    for(let a=1;a<=M;a++){
+      const falla=a<=F;
+      if(a>1){tl.push(`<span class="c19l1-w">espera ${espera} s</span>`);espera*=2;}
+      if(falla){
+        if(tipo==='a'){
+          if(!idem||!visto){efectos++;}
+          visto=true;
+          tl.push(`<span class="c19l1-at f">intento ${a}: efecto hecho, respuesta perdida</span>`);
+        }else tl.push(`<span class="c19l1-at f">intento ${a}: falla antes del efecto</span>`);
+      }else{
+        let dedup=idem&&visto;
+        if(!dedup)efectos++;
+        visto=true;
+        tl.push(`<span class="c19l1-at ${dedup?'d':'o'}">intento ${a}: ${dedup?'ya existía, se ignora y confirma':'éxito'}</span>`);
+        exito=true;break;
+      }
+    }
+    if(!exito)tl.push(`<span class="c19l1-at f">se agotaron los ${M} intentos: pasa a una persona</span>`);
+    $('#c19l1-tl').innerHTML=tl.join('');
+    // tabla
+    let filas='',dup=0,faltan=0;
+    PASOS.forEach((n,i)=>{
+      let oc,res;
+      if(i<p){oc=1;res='<span class="good">correcto</span>';}
+      else if(i===p){oc=efectos;
+        if(!exito){res=oc>=1?`<span class="bad">sin confirmar, pero hecho ${oc} vez${oc>1?'es':''}</span>`:'<span class="bad">no se hizo: escala</span>';}
+        else if(oc>1){res=`<span class="bad">duplicado: ${DUP[i]}</span>`;dup++;}
+        else res='<span class="good">correcto</span>';}
+      else{oc=exito?1:0;res=exito?'<span class="good">correcto</span>':'<span class="na">no se ejecutó (el flujo se detuvo)</span>';if(!exito)faltan++;}
+      if(i===p&&!exito&&oc>1)dup++;
+      filas+=`<tr><td>${i+1} · ${n}</td><td class="n">1</td><td class="n">${oc}</td><td>${res}</td></tr>`;
+    });
+    $('#c19l1-tb').innerHTML=filas;
+    let h='';
+    if(F===0)h=`<span class="big">Sin fallas, un solo efecto por paso</span><span>Sube «Intentos seguidos que fallan» para provocar una falla en el paso elegido.</span>`;
+    else if(!exito){
+      h=`<span class="big">El paso nunca confirmó</span><span class="warn">Con ${M} intentos máximos y ${F} fallas seguidas, el flujo se detiene y pasa a una persona. ${tipo==='a'&&!idem?`El efecto ya ocurrió ${efectos} vez${efectos>1?'es':''} sin que nadie lo supiera: reintentar sin clave deja basura que alguien tendrá que buscar.`:tipo==='a'?'El efecto ocurrió una sola vez gracias a la clave; la persona verá un estado claro.':'Como la falla fue antes del efecto, no hay nada que deshacer.'}</span>`;
+      if(faltan)h+=`<span>Los pasos siguientes (${faltan}) no se ejecutaron: el flujo es durable y retoma desde aquí cuando alguien lo resuelva, sin repetir los pasos hechos.</span>`;
+    }else if(efectos>1){
+      h=`<span class="big">Un reintento «correcto» duplicó el efecto</span><span class="warn">${DUP[p]}. El sistema destino no tenía forma de distinguir el reintento de una petición nueva.</span><span>Enciende la clave de idempotencia y vuelve a mirar.</span>`;
+    }else{
+      h=`<span class="big">Terminó con un solo efecto por paso</span>`;
+      h+=idem&&tipo==='a'?`<span class="ok">La clave de idempotencia hizo que el segundo intento fuera una confirmación y no un duplicado.</span>`:`<span class="ok">Fue seguro reintentar: la falla ocurrió antes del efecto.</span>`;
+    }
+    h+=`<span>Reintentos limitados (${M}) y espera creciente protegen al sistema destino; la idempotencia protege los datos. Se necesitan las dos.</span>`;
+    $('#c19l1-out').innerHTML=h;
+  }
+  ['#c19l1-p','#c19l1-t'].forEach(s=>$(s).addEventListener('change',pintar));
+  ['#c19l1-f','#c19l1-m'].forEach(s=>$(s).addEventListener('input',pintar));
+  $('#c19l1-id').addEventListener('click',()=>{idem=!idem;pintar();});
+  pintar();
+})();
+</script>
+</body>
+</html>

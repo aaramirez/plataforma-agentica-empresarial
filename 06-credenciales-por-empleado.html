@@ -1,0 +1,580 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Credenciales por empleado · Plataforma agéntica empresarial · Plataforma agéntica empresarial</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="La plataforma interna que lleva la IA a todos los empleados con seguridad: identidad, puerta a los modelos, credenciales por persona, skills, herramientas y agentes como código, administración con agentes de autonomía gobernada, recuperación independiente, observabilidad, FinOps y el ciclo que evalúa y mejora el comportamiento de cada agente.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="credenciales-por-empleado">
+<header class="topbar"><a class="brand" href="index.html">Plataforma <b>agéntica</b> empresarial</a><span class="eyebrow">Curso visual e interactivo · Datos e inteligencia artificial</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 06 DE 25</span><h1>Secretos, OAuth delegado y el broker de credenciales</h1><p class="lede">Un agente de código que lee un repositorio o un agente de atención que busca un ticket necesitan llegar a sistemas reales, y esos sistemas piden credenciales. La pregunta de este capítulo es quién las guarda, quién las presta y cómo se evita que una clave original termine pegada en un skill o en un portátil. Las respuestas: una bóveda, un broker de OAuth y credenciales cortas, individuales y revocables.</p><p class="descargas"><a href="06-credenciales-por-empleado.md" download>Descargar en Markdown (.md)</a><a href="curso-completo.md" download>El curso completo (.md)</a></p></header>
+<section><h2>Los cuatro tipos de credencial: token de identidad, clave virtual, token de herramientas y credencial del proveedor</h2><div class="prose"><p>En los capítulos 4 y 5 aparecieron dos credenciales: el token de identidad (quién eres) y la clave virtual (qué modelos puedes pedir). Este capítulo agrega las dos que faltan, las de las herramientas, y pone las cuatro juntas, porque la mayoría de los errores de seguridad en una plataforma de IA nacen de confundirlas.</p></div><div class="analogia"><b>Imagínalo así</b><p>Piensa en las llaves de un edificio de oficinas. Tu carné te identifica ante todas las puertas (el token de identidad). La tarjeta del estacionamiento te deja entrar solo allí, con un cupo mensual (la clave virtual). Para entrar a la sala de servidores, el guardia consulta su lista y te abre una vez (el token de herramientas). Y la llave maestra del edificio está guardada en la caja fuerte del administrador: nadie que trabaja en el edificio la ha visto nunca, ni debería. Esa llave maestra es la credencial del proveedor.</p></div><div class="prose"><p>La tabla de la figura siguiente fija el vocabulario del resto del curso. La definición de cada una vive en el capítulo dueño, y aquí solo se comparan:</p></div><figure class="fig fig-comparacion" id="06-diagrama-1"><div class="lienzo"><svg viewBox="0 0 800 420" style="min-width:700px" role="img" aria-label="Los cuatro tipos de credencial de la plataforma: el token de identidad, que emite el proveedor de identidad y dura minutos; la clave virtual, que emite la puerta de modelos y sirve para pedir modelos con cuota; el token de herramientas, que sirve para llamar a la puerta MCP; y la credencial del proveedor, que solo conocen la bóveda y el broker y nunca llega a un portátil ni a un skill">
+<defs><marker id="d61-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-red)"/></marker><marker id="d61-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-tra)"/></marker><marker id="d61-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-enl)"/></marker><marker id="d61-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-apl)"/></marker><marker id="d61-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-fis)"/></marker><marker id="d61-casa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--d-casa)"/></marker><marker id="d61-oper" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--d-oper)"/></marker><marker id="d61-inet" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--d-inet)"/></marker><marker id="d61-sis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--d-sis)"/></marker><marker id="d61-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<rect x="10" y="12" width="176" height="88" rx="10" class="c-red"/>
+<text x="98.0" y="52.0" class="t t-b k-red" text-anchor="middle">Token de identidad</text>
+<text x="98.0" y="69.0" class="t t-s" text-anchor="middle">quién eres</text>
+<rect x="194" y="12" width="146" height="88" rx="8" class="caja"/>
+<text x="204" y="30" class="t t-xs t-b t-m" text-anchor="start">EMITE</text>
+<text x="204" y="52" class="t t-s" text-anchor="start">proveedor de identidad</text>
+<text x="204" y="68" class="t t-s" text-anchor="start">(Keycloak, Entra ID)</text>
+<rect x="346" y="12" width="146" height="88" rx="8" class="caja"/>
+<text x="356" y="30" class="t t-xs t-b t-m" text-anchor="start">LO LLEVA</text>
+<text x="356" y="52" class="t t-s" text-anchor="start">el cliente, en el</text>
+<text x="356" y="68" class="t t-s" text-anchor="start">llavero del sistema</text>
+<rect x="498" y="12" width="146" height="88" rx="8" class="caja"/>
+<text x="508" y="30" class="t t-xs t-b t-m" text-anchor="start">DURA</text>
+<text x="508" y="52" class="t t-s" text-anchor="start">minutos; el refresco,</text>
+<text x="508" y="68" class="t t-s" text-anchor="start">horas o días</text>
+<rect x="650" y="12" width="146" height="88" rx="8" class="caja"/>
+<text x="660" y="30" class="t t-xs t-b t-m" text-anchor="start">SIRVE PARA</text>
+<text x="660" y="52" class="t t-s" text-anchor="start">probar la identidad</text>
+<text x="660" y="68" class="t t-s" text-anchor="start">ante cada puerta</text>
+<rect x="10" y="112" width="176" height="88" rx="10" class="c-tra"/>
+<text x="98.0" y="152.0" class="t t-b k-tra" text-anchor="middle">Clave virtual</text>
+<text x="98.0" y="169.0" class="t t-s" text-anchor="middle">pedir modelos</text>
+<rect x="194" y="112" width="146" height="88" rx="8" class="caja"/>
+<text x="204" y="130" class="t t-xs t-b t-m" text-anchor="start">EMITE</text>
+<text x="204" y="152" class="t t-s" text-anchor="start">la puerta de modelos</text>
+<text x="204" y="168" class="t t-s" text-anchor="start">(LiteLLM)</text>
+<rect x="346" y="112" width="146" height="88" rx="8" class="caja"/>
+<text x="356" y="130" class="t t-xs t-b t-m" text-anchor="start">LO LLEVA</text>
+<text x="356" y="152" class="t t-s" text-anchor="start">el cliente, en una</text>
+<text x="356" y="168" class="t t-s" text-anchor="start">variable de entorno</text>
+<rect x="498" y="112" width="146" height="88" rx="8" class="caja"/>
+<text x="508" y="130" class="t t-xs t-b t-m" text-anchor="start">DURA</text>
+<text x="508" y="152" class="t t-s" text-anchor="start">30 a 90 días o</text>
+<text x="508" y="168" class="t t-s" text-anchor="start">hasta revocarla</text>
+<rect x="650" y="112" width="146" height="88" rx="8" class="caja"/>
+<text x="660" y="130" class="t t-xs t-b t-m" text-anchor="start">SIRVE PARA</text>
+<text x="660" y="152" class="t t-s" text-anchor="start">usar alias con</text>
+<text x="660" y="168" class="t t-s" text-anchor="start">cuota y presupuesto</text>
+<rect x="10" y="212" width="176" height="88" rx="10" class="c-enl"/>
+<text x="98.0" y="252.0" class="t t-b k-enl" text-anchor="middle">Token de herramientas</text>
+<text x="98.0" y="269.0" class="t t-s" text-anchor="middle">llamar a la puerta MCP</text>
+<rect x="194" y="212" width="146" height="88" rx="8" class="caja"/>
+<text x="204" y="230" class="t t-xs t-b t-m" text-anchor="start">EMITE</text>
+<text x="204" y="252" class="t t-s" text-anchor="start">el proveedor de identidad</text>
+<text x="204" y="268" class="t t-s" text-anchor="start">para la puerta MCP</text>
+<rect x="346" y="212" width="146" height="88" rx="8" class="caja"/>
+<text x="356" y="230" class="t t-xs t-b t-m" text-anchor="start">LO LLEVA</text>
+<text x="356" y="252" class="t t-s" text-anchor="start">el cliente</text>
+<text x="356" y="268" class="t t-s" text-anchor="start">(OpenCode, LibreChat)</text>
+<rect x="498" y="212" width="146" height="88" rx="8" class="caja"/>
+<text x="508" y="230" class="t t-xs t-b t-m" text-anchor="start">DURA</text>
+<text x="508" y="252" class="t t-s" text-anchor="start">minutos</text>
+<rect x="650" y="212" width="146" height="88" rx="8" class="caja"/>
+<text x="660" y="230" class="t t-xs t-b t-m" text-anchor="start">SIRVE PARA</text>
+<text x="660" y="252" class="t t-s" text-anchor="start">pedir herramientas;</text>
+<text x="660" y="268" class="t t-s" text-anchor="start">la puerta valida aud</text>
+<rect x="10" y="312" width="176" height="88" rx="10" class="d-sis"/>
+<text x="98.0" y="352.0" class="t t-b k-sis" text-anchor="middle">Credencial del proveedor</text>
+<text x="98.0" y="369.0" class="t t-s" text-anchor="middle">la clave original</text>
+<rect x="194" y="312" width="146" height="88" rx="8" class="caja"/>
+<text x="204" y="330" class="t t-xs t-b t-m" text-anchor="start">EMITE</text>
+<text x="204" y="352" class="t t-s" text-anchor="start">el sistema externo</text>
+<text x="204" y="368" class="t t-s" text-anchor="start">o el proveedor de modelos</text>
+<rect x="346" y="312" width="146" height="88" rx="8" class="caja"/>
+<text x="356" y="330" class="t t-xs t-b t-m" text-anchor="start">LO LLEVA</text>
+<text x="356" y="352" class="t t-s" text-anchor="start">solo la bóveda y el</text>
+<text x="356" y="368" class="t t-s" text-anchor="start">broker</text>
+<rect x="498" y="312" width="146" height="88" rx="8" class="caja"/>
+<text x="508" y="330" class="t t-xs t-b t-m" text-anchor="start">DURA</text>
+<text x="508" y="352" class="t t-s" text-anchor="start">hasta su rotación</text>
+<text x="508" y="368" class="t t-s" text-anchor="start">programada</text>
+<rect x="650" y="312" width="146" height="88" rx="8" class="caja"/>
+<text x="660" y="330" class="t t-xs t-b t-m" text-anchor="start">SIRVE PARA</text>
+<text x="660" y="352" class="t t-s" text-anchor="start">actuar sobre el sistema</text>
+<text x="660" y="368" class="t t-s" text-anchor="start">externo; nunca en un skill</text>
+</svg></div><figcaption><b>Las cuatro credenciales.</b> Una fila por credencial y, en columnas, quién la emite, quién la lleva, cuánto dura y para qué sirve. Las tres primeras viajan por el portátil del empleado, por eso son individuales, cortas o revocables. La cuarta, la credencial del proveedor, es la única que da acceso amplio: vive solo en la bóveda y el broker y nunca llega a un skill ni a un portátil. Palabras de la figura: la puerta MCP (<i>Model Context Protocol</i>, protocolo de contexto de modelo) es la de las herramientas de negocio; el refresco es el token de refresco (<i>refresh token</i>) de OAuth (<i>Open Authorization</i>, autorización abierta), una credencial que solo sirve para pedir tokens de acceso nuevos; <code>aud</code> es la audiencia (<i>audience</i>), el servicio para el que se emitió el token; el llavero (<i>keychain</i>) es el almacén seguro del sistema operativo; el broker (corredor) es el servicio que presta las credenciales, y se explica más abajo.</figcaption></figure><div class="prose"><p>El <b>token de herramientas</b> (<i>tool access token</i>) es el que el cliente presenta a la puerta MCP, la puerta de las herramientas de negocio (capítulo 10). Es parecido al token de identidad, con una diferencia que importa: su audiencia (<code>aud</code>) es la puerta MCP, no la de modelos. Un token para una puerta no sirve en la otra, y la puerta que lo recibe debe rechazar los que no fueron emitidos para ella. La <b>credencial del proveedor</b> (<i>provider credential</i>) es la original: la clave de API de un proveedor de modelos, el token de servicio de un sistema, el secreto de un cliente OAuth. Es la que, si se filtra, abre todo. La regla de oro es una sola, la del patrón de este capítulo: <b>la credencial del proveedor no sale nunca de la bóveda y el broker</b>, y los skills, los agentes y los portátiles solo ven credenciales que cumplen tres condiciones a la vez: individuales (de una persona), cortas (vencen solas) y revocables (se pueden retirar sin tocar a nadie más).</p><p>Un <b>skill</b> (capítulo 9) es un archivo de instrucciones que viaja a miles de portátiles. Si una clave original está escrita en él, ya no es un secreto: es un dato público de la empresa, y quien tenga el skill la tiene. Por eso la regla no es «sé cuidadoso», sino «el diseño no permite que ocurra».</p></div></section>
+<section><h2>La bóveda de secretos: Key Vault u OpenBao como ejemplos</h2><div class="prose"><p>Una <b>bóveda de secretos</b> (<i>secrets manager</i> o <i>vault</i>) es un servicio hecho para guardar credenciales: las cifra, controla quién puede leer cada una, anota cada lectura y permite rotarlas. No es una base de datos con otro nombre. Sus propiedades distintivas:</p><ul><li><b>Acceso por identidad y política.</b> Cada lectura la autoriza una política (por ejemplo, «el servicio <code>litellm</code> puede leer <code>secret/platform/modelos/*</code>, nada más»).</li><li><b>Auditoría de cada lectura.</b> Se sabe quién leyó qué y cuándo, algo que un archivo <code>.env</code> nunca dirá.</li><li><b>Concesión con plazo</b> (<i>lease</i>) y revocación: un secreto puede entregarse con un vencimiento y retirarse antes.</li><li><b>Secretos dinámicos</b>: la bóveda crea credenciales temporales a pedido (por ejemplo, un usuario de base de datos que vive una hora).</li><li><b>Cifrado y rotación.</b></li></ul><p>En el mercado hay opciones gestionadas y de código abierto. <b>Azure Key Vault</b> (el servicio de Microsoft) es lo natural si la empresa ya vive en Azure. <b>OpenBao</b> es un proyecto de código abierto, con licencia MPL 2.0, mantenido bajo la Linux Foundation como una bifurcación (<i>fork</i>) de HashiCorp Vault, cuya licencia cambió en 2023 a una que ya no es de código abierto. <b>Infisical</b> es otra alternativa. Como siempre en este curso, se <b>reutiliza lo que la empresa ya tiene</b>: crear una bóveda nueva solo para la IA, teniendo otra en producción, es la clase de duplicación que el capítulo 3 llamó solapamiento.</p><p>Un ejemplo ilustrativo, con la sintaxis de OpenBao, de cómo se guarda la clave original de un proveedor y se permite leerla solo al servicio que la necesita. Es un diseño de ejemplo, no una instalación probada:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln"># Se guarda la clave original (la ejecuta el equipo de plataforma; nunca queda en un archivo ni en un historial)</span>
+<span class="ln">bao kv put -mount=secret platform/modelos/proveedor-a api_key=@clave.txt</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln"># policies/secrets/litellm.hcl: el servicio de la puerta de modelos solo puede leer sus claves</span>
+<span class="ln">path "secret/data/platform/modelos/*" {</span>
+<span class="ln">  capabilities = ["read"]</span>
+<span class="ln">}</span>
+<span class="ln"># no hay permiso para listar, escribir ni borrar; y ninguna otra ruta</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>La política es lo que importa: el servicio de la puerta de modelos lee sus claves; el broker lee las suyas; <b>ningún cliente ni skill tiene política alguna</b>. Y los administradores humanos no leen las credenciales en uso: las rotan, que no es lo mismo que mirarlas.</p></div></section>
+<section><h2>Tres estrategias: OAuth delegado, credencial de servicio restringida y clave individual guardada en el centro</h2><div class="prose"><p>Cuando una herramienta necesita llegar a un sistema externo (un repositorio, un sistema de tickets, un CRM), hay tres maneras de conseguir la credencial, y la elección depende del sistema, no del gusto.</p><p><b>OAuth delegado</b> (<i>delegated OAuth</i>). La persona autoriza una vez, en la pantalla del propio sistema, que la plataforma actúe en su nombre con un alcance limitado. El sistema emite un token que representa a esa persona, y toda llamada ocurre con sus permisos reales. Es la estrategia preferida para <b>recursos personales</b>: correo, calendario, repositorios, tickets. Preserva los permisos originales (Adrián solo ve el código que ya podía ver) y se revoca retirando la conexión.</p><p><b>Credencial de servicio restringida</b> (<i>restricted service credential</i>). Una cuenta técnica, de solo lectura y con el alcance mínimo, que la plataforma usa para todos. Sirve para <b>recursos compartidos</b>: la base de conocimiento, un catálogo, un sistema de facturación que solo ofrece claves de servicio. Tiene un precio: el sistema externo ya no sabe quién pidió, y los permisos por persona los reproduce la puerta con políticas (capítulo 10). Si esa política falla, el servicio muestra a todos lo que ve el servicio.</p><p><b>Clave individual guardada en el centro</b> (<i>centrally stored per-user key</i>). Algunos sistemas no ofrecen OAuth y exigen una clave de API por usuario. La clave de cada persona vive en la bóveda, nunca en su portátil, y el broker la usa por ella. Preserva los permisos, pero la clave no vence sola, de modo que exige disciplina de rotación y de baja.</p></div><figure class="fig fig-comparacion" id="06-diagrama-2"><div class="lienzo"><svg viewBox="0 0 800 360" style="min-width:700px" role="img" aria-label="Tres estrategias para que una herramienta use un sistema externo: OAuth delegado, donde se preservan los permisos de la persona y se usa en recursos personales; credencial de servicio restringida, de solo lectura y alcance mínimo para recursos compartidos, con la puerta filtrando por persona; y clave individual guardada en el centro, cuando el sistema no ofrece OAuth y exige una clave por usuario">
+<defs><marker id="d63-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-red)"/></marker><marker id="d63-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-tra)"/></marker><marker id="d63-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-enl)"/></marker><marker id="d63-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-apl)"/></marker><marker id="d63-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-fis)"/></marker><marker id="d63-casa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--d-casa)"/></marker><marker id="d63-oper" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--d-oper)"/></marker><marker id="d63-inet" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--d-inet)"/></marker><marker id="d63-sis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--d-sis)"/></marker><marker id="d63-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<rect x="10" y="10" width="250" height="42" rx="10" class="c-enl"/>
+<text x="135.0" y="36.0" class="t t-b k-enl" text-anchor="middle">OAuth delegado</text>
+<rect x="10" y="58" width="250" height="292" rx="8" class="caja"/>
+<text x="22" y="78" class="t t-xs t-b t-m" text-anchor="start">PERMISOS</text>
+<text x="22" y="96" class="t t-s" text-anchor="start">los de la persona, tal como</text>
+<text x="22" y="112" class="t t-s" text-anchor="start">están en el sistema</text>
+<text x="22" y="146" class="t t-xs t-b t-m" text-anchor="start">SE USA EN</text>
+<text x="22" y="164" class="t t-s" text-anchor="start">recursos personales: correo,</text>
+<text x="22" y="180" class="t t-s" text-anchor="start">repositorios, tickets propios</text>
+<text x="22" y="214" class="t t-xs t-b t-m" text-anchor="start">SI SE FILTRA</text>
+<text x="22" y="232" class="t t-s" text-anchor="start">una persona, con su alcance</text>
+<text x="22" y="282" class="t t-xs t-b t-m" text-anchor="start">SE REVOCA</text>
+<text x="22" y="300" class="t t-s" text-anchor="start">una conexión; el sistema</text>
+<text x="22" y="316" class="t t-s" text-anchor="start">externo la invalida</text>
+<rect x="275" y="10" width="250" height="42" rx="10" class="c-fis"/>
+<text x="400.0" y="36.0" class="t t-b k-fis" text-anchor="middle">Credencial de servicio</text>
+<rect x="275" y="58" width="250" height="292" rx="8" class="caja"/>
+<text x="287" y="78" class="t t-xs t-b t-m" text-anchor="start">PERMISOS</text>
+<text x="287" y="96" class="t t-s" text-anchor="start">los del servicio: solo lectura</text>
+<text x="287" y="112" class="t t-s" text-anchor="start">y alcance mínimo</text>
+<text x="287" y="146" class="t t-xs t-b t-m" text-anchor="start">SE USA EN</text>
+<text x="287" y="164" class="t t-s" text-anchor="start">recursos compartidos: base de</text>
+<text x="287" y="180" class="t t-s" text-anchor="start">conocimiento, catálogo</text>
+<text x="287" y="214" class="t t-xs t-b t-m" text-anchor="start">SI SE FILTRA</text>
+<text x="287" y="232" class="t t-s" text-anchor="start">todo lo que ve el servicio</text>
+<text x="287" y="282" class="t t-xs t-b t-m" text-anchor="start">SE REVOCA</text>
+<text x="287" y="300" class="t t-s" text-anchor="start">se rota la credencial; la</text>
+<text x="287" y="316" class="t t-s" text-anchor="start">puerta filtra por persona</text>
+<rect x="540" y="10" width="250" height="42" rx="10" class="d-sis"/>
+<text x="665.0" y="36.0" class="t t-b k-sis" text-anchor="middle">Clave individual guardada</text>
+<rect x="540" y="58" width="250" height="292" rx="8" class="caja"/>
+<text x="552" y="78" class="t t-xs t-b t-m" text-anchor="start">PERMISOS</text>
+<text x="552" y="96" class="t t-s" text-anchor="start">los de la persona, con su clave</text>
+<text x="552" y="112" class="t t-s" text-anchor="start">personal</text>
+<text x="552" y="146" class="t t-xs t-b t-m" text-anchor="start">SE USA EN</text>
+<text x="552" y="164" class="t t-s" text-anchor="start">sistemas sin OAuth que exigen</text>
+<text x="552" y="180" class="t t-s" text-anchor="start">una clave por usuario</text>
+<text x="552" y="214" class="t t-xs t-b t-m" text-anchor="start">SI SE FILTRA</text>
+<text x="552" y="232" class="t t-s" text-anchor="start">una persona, y la clave no</text>
+<text x="552" y="248" class="t t-s" text-anchor="start">vence sola</text>
+<text x="552" y="282" class="t t-xs t-b t-m" text-anchor="start">SE REVOCA</text>
+<text x="552" y="300" class="t t-s" text-anchor="start">se borra del centro y se</text>
+<text x="552" y="316" class="t t-s" text-anchor="start">revoca en el sistema</text>
+</svg></div><figcaption><b>Tres estrategias, cuatro preguntas.</b> Cada columna responde: de quién son los permisos, en qué sistemas se usa, qué se expone si la credencial se filtra y cómo se revoca. No hay una ganadora universal: OAuth delegado cuando el sistema lo ofrece y los permisos son personales, servicio restringido para lo compartido, y la clave individual guardada en el centro cuando es lo único que el sistema permite.</figcaption></figure><div class="prose"><p>Una regla práctica para elegir: primero, ¿los permisos del recurso dependen de la persona? Si sí y hay OAuth, delegado. Si sí y no hay OAuth, clave individual. Si no (es un recurso compartido), servicio. Y una prohibición: <b>nunca se usa una cuenta compartida con permisos amplios para «ahorrarse» los permisos originales</b>. Es el error más frecuente y se trata más abajo.</p></div><div class="lab" id="06-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Delegado o de servicio: elige la estrategia para cinco sistemas</h3></div><p class="hint">Elige la estrategia para cada sistema y mira qué permisos originales se preservan, qué se expone si la credencial se filtra y qué estrategias el sistema ni siquiera permite. Después aplica la recomendada y compara con tu elección.</p><style>
+[id="06-lab-1"] .c6l2-t{width:100%;border-collapse:collapse;font:500 .82rem var(--f-display)}
+[id="06-lab-1"] .c6l2-t th,[id="06-lab-1"] .c6l2-t td{padding:6px 5px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+[id="06-lab-1"] .c6l2-t td:first-child{font-weight:700}
+[id="06-lab-1"] .c6l2-t small{display:block;color:var(--muted);font-weight:500}
+[id="06-lab-1"] .c6l2-t select{font-size:.82rem;max-width:100%}
+[id="06-lab-1"] .c6l2-v{display:inline-block;padding:2px 8px;border-radius:4px;font:700 .72rem var(--f-display);letter-spacing:.04em;text-transform:uppercase}
+[id="06-lab-1"] .c6l2-v.ok{background:var(--good-soft);color:var(--good)}
+[id="06-lab-1"] .c6l2-v.med{background:var(--accent-soft);color:var(--accent)}
+[id="06-lab-1"] .c6l2-v.no{background:var(--warm-soft);color:var(--warm)}
+[id="06-lab-1"] .c6l2-scroll{overflow-x:auto}
+[id="06-lab-1"] .c6l2-t td.si{color:var(--good);font-weight:700}
+[id="06-lab-1"] .c6l2-t td.nop{color:var(--warm);font-weight:700}
+</style>
+<div class="c6l2-scroll"><table class="c6l2-t" id="c6l2-t" aria-label="Estrategia de credencial para cada sistema"></table></div>
+<div class="btns"><button type="button" id="c6l2-rec">Aplicar la recomendada a todos</button><button type="button" id="c6l2-mal">Todos con una credencial de servicio</button></div>
+<div class="readout texto" id="c6l2-out" aria-live="polite"></div></div></section>
+<section><h2>El broker de OAuth (Nango como ejemplo): consentimiento, renovación, revocación y conexiones por usuario</h2><div class="prose"><p>Hacer OAuth delegado bien, para cada sistema, es trabajo repetitivo y delicado: pantallas de consentimiento, intercambio de códigos, guardar tokens de refresco, renovar los de acceso antes de que venzan, manejar errores y revocaciones. Cada proveedor lo hace distinto. Un <b>broker de credenciales</b> (<i>credential broker</i> o <i>OAuth broker</i>) es el servicio que hace todo eso una sola vez para todos los sistemas, para que las herramientas no tengan que saberlo.</p><p>El ejemplo de este curso es <b>Nango</b>, un proyecto que ofrece autenticación gestionada para cientos de APIs: guía el consentimiento, guarda los tokens, los renueva y puede hacer las llamadas autenticadas por cuenta del que lo usa. Sobre su licencia conviene ser preciso: Nango usa la <b>Elastic License 2.0</b>, una licencia de código fuente disponible (<i>source available</i>) que permite usarlo y modificarlo pero no es de código abierto en el sentido de la OSI (<i>Open Source Initiative</i>, la organización que define qué licencias son de código abierto), y su documentación indica que la versión autoalojada tiene un conjunto de funciones limitado frente a la nube de pago. Es exactamente el tipo de punto que la lista de revisión de licencias del capítulo 3 captura. La alternativa es una integración propia sobre cada proveedor, más trabajo y más superficie de error, o un broker que la propia puerta MCP incluya.</p><p>Lo que un broker administra son <b>conexiones</b> (<i>connections</i>): una por persona y por sistema. Una conexión sabe quién la autorizó, con qué alcance y cuándo; el token de refresco vive cifrado en su almacén, protegido con una clave de la bóveda. Un registro ilustrativo (los nombres de los campos son propios del ejemplo):</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">{</span>
+<span class="ln">  "conexion": "cbastidas:tickets",</span>
+<span class="ln">  "persona": "cbastidas",</span>
+<span class="ln">  "sistema": "tickets",</span>
+<span class="ln">  "alcance": ["tickets:read"],</span>
+<span class="ln">  "consentimiento": "2026-12-03T14:22:10Z",</span>
+<span class="ln">  "estado": "activa",</span>
+<span class="ln">  "refresco": "(cifrado; no se muestra)"</span>
+<span class="ln">}</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Cuatro funciones que se dan por el broker y no por el skill:</p><ul><li><b>Consentimiento</b>: la persona aprueba, en la pantalla del propio sistema, qué alcance se le da a la plataforma. Es evidencia y es un derecho: puede retirarlo.</li><li><b>Renovación</b>: el token de acceso dura minutos y el broker lo renueva con el refresco, sin que la persona vuelva a intervenir.</li><li><b>Revocación</b>: al retirar una conexión, el broker avisa al sistema externo para que invalide el refresco. En la baja de Horacio (capítulo 4), este es el paso 4.</li><li><b>Aislamiento</b>: la conexión de Celia solo puede usarse cuando Celia pide la herramienta, y el broker no sabe usarla para otra persona.</li></ul></div></section>
+<section><h2>El flujo: autenticar, autorizar, resolver la credencial, ejecutar, auditar y devolver</h2><div class="prose"><p>Ahora se puede ver una llamada completa a una herramienta: Celia Bastidas, supervisora del centro de atención, le pide al agente de atención que busque los tickets abiertos de un cliente.</p></div><figure class="fig fig-flujo" id="06-diagrama-3"><div class="lienzo"><svg viewBox="0 0 800 500" style="min-width:700px" role="img" aria-label="Flujo de una llamada a una herramienta: el cliente llama a la puerta MCP con su token; la puerta valida el token y le pregunta a la política si esa persona puede usar esa herramienta; el broker resuelve la credencial en la bóveda, llama al sistema externo con un token corto y devuelve a la puerta solo el resultado; todo se audita y al cliente nunca llega una credencial del proveedor">
+<defs><marker id="d62-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-red)"/></marker><marker id="d62-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-tra)"/></marker><marker id="d62-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-enl)"/></marker><marker id="d62-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-apl)"/></marker><marker id="d62-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-fis)"/></marker><marker id="d62-casa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--d-casa)"/></marker><marker id="d62-oper" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--d-oper)"/></marker><marker id="d62-inet" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--d-inet)"/></marker><marker id="d62-sis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--d-sis)"/></marker><marker id="d62-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<rect x="4" y="10" width="116" height="50" rx="10" class="d-casa"/>
+<text x="62.0" y="31.0" class="t t-b k-casa" text-anchor="middle">Cliente</text>
+<text x="62.0" y="48.0" class="t t-s" text-anchor="middle">OpenCode</text>
+<line x1="62" y1="60" x2="62" y2="430" class="vida"/>
+<rect x="144" y="10" width="116" height="50" rx="10" class="c-tra"/>
+<text x="202.0" y="31.0" class="t t-b k-tra" text-anchor="middle">Puerta MCP</text>
+<text x="202.0" y="48.0" class="t t-s" text-anchor="middle">valida token</text>
+<line x1="202" y1="60" x2="202" y2="430" class="vida"/>
+<rect x="284" y="10" width="116" height="50" rx="10" class="c-red"/>
+<text x="342.0" y="31.0" class="t t-b k-red" text-anchor="middle">Política</text>
+<text x="342.0" y="48.0" class="t t-s" text-anchor="middle">OPA</text>
+<line x1="342" y1="60" x2="342" y2="430" class="vida"/>
+<rect x="424" y="10" width="116" height="50" rx="10" class="c-fis"/>
+<text x="482.0" y="31.0" class="t t-b k-fis" text-anchor="middle">Broker</text>
+<text x="482.0" y="48.0" class="t t-s" text-anchor="middle">OAuth</text>
+<line x1="482" y1="60" x2="482" y2="430" class="vida"/>
+<rect x="564" y="10" width="116" height="50" rx="10" class="d-sis"/>
+<text x="622.0" y="31.0" class="t t-b k-sis" text-anchor="middle">Bóveda</text>
+<text x="622.0" y="48.0" class="t t-s" text-anchor="middle">OpenBao</text>
+<line x1="622" y1="60" x2="622" y2="430" class="vida"/>
+<rect x="684" y="10" width="116" height="50" rx="10" class="d-inet"/>
+<text x="742.0" y="31.0" class="t t-b k-inet" text-anchor="middle">Sistema</text>
+<text x="742.0" y="48.0" class="t t-s" text-anchor="middle">externo</text>
+<line x1="742" y1="60" x2="742" y2="430" class="vida"/>
+<line x1="62" y1="92" x2="202" y2="92" class="ln" style="stroke:var(--d-casa);stroke-width:2" marker-end="url(#d62-casa)"/>
+<text x="132.0" y="85" class="t t-s k-casa" text-anchor="middle">① llamada + token</text>
+<line x1="202" y1="142" x2="342" y2="142" class="ln" style="stroke:var(--c-tra);stroke-width:2" marker-end="url(#d62-tra)"/>
+<text x="272.0" y="135" class="t t-s k-tra" text-anchor="middle">② ¿persona y herramienta?</text>
+<line x1="342" y1="172" x2="202" y2="172" class="ln ln-d" style="stroke:var(--c-red);stroke-width:2" marker-end="url(#d62-red)"/>
+<text x="272.0" y="165" class="t t-s k-red" text-anchor="middle">③ permitido</text>
+<line x1="202" y1="217" x2="482" y2="217" class="ln" style="stroke:var(--c-tra);stroke-width:2" marker-end="url(#d62-tra)"/>
+<text x="342.0" y="210" class="t t-s k-tra" text-anchor="middle">④ acceso para (persona, sistema)</text>
+<line x1="482" y1="262" x2="622" y2="262" class="ln" style="stroke:var(--c-fis);stroke-width:2" marker-end="url(#d62-fis)"/>
+<text x="552.0" y="255" class="t t-s k-fis" text-anchor="middle">⑤ lee el refresco</text>
+<line x1="482" y1="307" x2="742" y2="307" class="ln" style="stroke:var(--c-fis);stroke-width:2" marker-end="url(#d62-fis)"/>
+<text x="612.0" y="300" class="t t-s k-fis" text-anchor="middle">⑥ llamada con token corto (60 s)</text>
+<line x1="742" y1="342" x2="482" y2="342" class="ln ln-d" style="stroke:var(--d-inet);stroke-width:2" marker-end="url(#d62-inet)"/>
+<text x="612.0" y="335" class="t t-s k-inet" text-anchor="middle">⑦ resultado</text>
+<line x1="482" y1="377" x2="202" y2="377" class="ln" style="stroke:var(--c-fis);stroke-width:2" marker-end="url(#d62-fis)"/>
+<text x="342.0" y="370" class="t t-s k-fis" text-anchor="middle">⑧ solo el resultado</text>
+<line x1="202" y1="412" x2="62" y2="412" class="ln" style="stroke:var(--c-tra);stroke-width:2" marker-end="url(#d62-tra)"/>
+<text x="132.0" y="405" class="t t-s k-tra" text-anchor="middle">⑨ resultado</text>
+<rect x="10" y="442" width="780" height="48" rx="8" class="caja" style="stroke-dasharray:6 5;stroke-width:1.6"/>
+<text x="400" y="462" class="t t-s" text-anchor="middle">Auditoría: cada paso deja quién, qué herramienta, con qué política y qué resultado.</text>
+<text x="400" y="479" class="t t-s k-sis" text-anchor="middle">Al cliente nunca llega la credencial del proveedor ni el refresco: solo el resultado de ⑨.</text>
+</svg></div><figcaption><b>Una llamada a una herramienta, de punta a punta.</b> ① El cliente llama a la puerta MCP con el token de herramientas de Celia. ② La puerta valida el token y le pregunta a la política si esa persona puede usar <code>ticket_search</code>. ③ La política responde que sí. ④ La puerta le pide al broker acceso para Celia al sistema de tickets. ⑤ El broker lee el token de refresco de su conexión en la bóveda. ⑥ Con él obtiene un token de acceso de 60 segundos y llama al sistema. ⑦ El sistema responde al broker, ⑧ el broker devuelve solo el resultado a la puerta y ⑨ la puerta al cliente. Cada paso se audita.</figcaption></figure><div class="prose"><p>El flujo tiene seis verbos, siempre en este orden: <b>autenticar</b> (¿quién llama, con qué token válido?), <b>autorizar</b> (¿puede esa persona usar esa herramienta en este contexto?), <b>resolver la credencial</b> (¿cuál es la conexión de esa persona con ese sistema?), <b>ejecutar</b> (la llamada, con un token corto), <b>auditar</b> (quién, qué herramienta, qué política decidió y con qué resultado) y <b>devolver</b> (solo el resultado). Si se salta uno, se nota: sin el segundo, cualquier persona autenticada usa cualquier herramienta; sin el tercero, se tiene que usar una cuenta compartida; sin el quinto, nadie puede responder qué pasó el martes.</p><p>Dos propiedades de este diseño merecen nombre. La primera, <b>el cliente nunca ve una credencial del proveedor</b>: lo que recibe es el resultado. La segunda, <b>la autorización ocurre antes de resolver la credencial</b>: una persona sin permiso para la herramienta no llega ni a tocar la bóveda, y por eso un fallo de la política no se convierte en una fuga de secretos.</p></div><div class="lab" id="06-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>El broker por dentro: cada credencial que se resuelve y cuál nunca sale</h3></div><p class="hint">Elige quién pide y qué herramienta, y avanza paso a paso. La tabla muestra dónde está cada credencial en cada paso: en qué ubicación se usa y cuál nunca llega al portátil. Prueba con Horacio, que ya se dio de baja, y activa el modo inseguro para ver lo que pasa cuando el skill trae la clave original.</p><style>
+[id="06-lab-2"] .c6l1-t{width:100%;border-collapse:collapse;font:500 .82rem var(--f-display)}
+[id="06-lab-2"] .c6l1-t th,[id="06-lab-2"] .c6l1-t td{padding:5px 4px;border-bottom:1px solid var(--line);text-align:center}
+[id="06-lab-2"] .c6l1-t th:first-child,[id="06-lab-2"] .c6l1-t td:first-child{text-align:left;font-weight:700}
+[id="06-lab-2"] .c6l1-t td.on{background:var(--accent-soft);color:var(--accent);font-weight:700}
+[id="06-lab-2"] .c6l1-t td.peligro{background:var(--warm-soft);color:var(--warm);font-weight:700}
+[id="06-lab-2"] .c6l1-t td.ya{color:var(--muted)}
+[id="06-lab-2"] .c6l1-scroll{overflow-x:auto}
+[id="06-lab-2"] .c6l1-qu{display:inline-block;font:700 .72rem var(--f-display);letter-spacing:.08em;text-transform:uppercase;padding:2px 8px;border-radius:4px;color:var(--card);background:var(--accent)}
+[id="06-lab-2"] .c6l1-ok{border-left:4px solid var(--good);background:var(--good-soft);padding:8px 10px;border-radius:0 8px 8px 0}
+[id="06-lab-2"] .c6l1-no{border-left:4px solid var(--warm);background:var(--warm-soft);padding:8px 10px;border-radius:0 8px 8px 0}
+</style>
+<div class="opciones">
+  <label>Quién pide
+    <select id="c6l1-emp">
+      <option value="cbastidas">Celia Bastidas (atención)</option>
+      <option value="acuellar">Adrián Cuéllar (piloto)</option>
+      <option value="hbenitez">Horacio Benítez (de baja hace 2 minutos)</option>
+    </select></label>
+  <label>Herramienta
+    <select id="c6l1-her">
+      <option value="ticket_search">ticket_search (tickets, OAuth delegado)</option>
+      <option value="crm_customer_read">crm_customer_read (CRM, OAuth delegado)</option>
+      <option value="billing_invoice_read">billing_invoice_read (facturación, servicio)</option>
+      <option value="repository_read">repository_read (repositorio, OAuth delegado)</option>
+      <option value="knowledge_search">knowledge_search (conocimiento, servicio)</option>
+    </select></label>
+</div>
+<div class="opciones"><label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="c6l1-mal"> Modo inseguro: el skill trae pegada la clave original del proveedor</label></div>
+<div class="btns">
+  <button type="button" id="c6l1-atras">◀ Atrás</button>
+  <button type="button" id="c6l1-sig" class="primary">Siguiente ▶</button>
+  <button type="button" id="c6l1-reini">Reiniciar</button>
+</div>
+<div class="c6l1-scroll"><table class="c6l1-t" id="c6l1-t" aria-label="Dónde está cada credencial en este paso"></table></div>
+<div class="readout texto" id="c6l1-out" aria-live="polite"></div></div></section>
+<section><h2>Errores que se evitan: tokens con audiencia equivocada y cuentas compartidas que saltan permisos</h2><div class="prose"><p><b>Error 1: reenviar el token del usuario a otro servicio (token passthrough).</b> Es tentador: la puerta MCP recibe el token de Celia y, en lugar de usar el broker, lo copia a la API del sistema externo. Falla por tres motivos: el token fue emitido para otra audiencia, así que el sistema externo debería rechazarlo; si lo acepta, la puerta pierde sus propios controles (límites, auditoría, validación) porque el cliente ya puede hablar con la API directamente; y los registros del sistema externo muestran a alguien distinto de quien realmente llamó. La especificación de MCP lo dice en términos explícitos: sus servidores no deben aceptar tokens que no fueron emitidos para ellos, y el reenvío de tokens (<i>token passthrough</i>) está prohibido. La regla práctica es la comprobación del capítulo 4: <b>cada servicio valida que la audiencia sea la suya y emite su propia credencial hacia el siguiente</b>, nunca reenvía la que recibió.</p><p><b>Error 2: la cuenta compartida que se salta los permisos.</b> El sistema de facturación solo ofrece una clave de servicio; alguien la crea con permisos de administrador porque «así no falla nada», y la usa para todas las herramientas. Resultado: cualquiera que logre una llamada a la herramienta ve las facturas de todos los clientes, aunque en el sistema original no tuviera permiso. Es el problema clásico del <b>delegado confundido</b> (<i>confused deputy</i>): un intermediario con más poder que quien le pide algo, que actúa sin comprobar que esa persona podía pedirlo. La defensa es de dos capas: una credencial de servicio con el alcance mínimo (solo <code>facturas:leer</code>) y una política de la puerta que decide, por persona, quién puede usar esa herramienta y con qué argumentos (capítulo 10).</p><p><b>Error 3: alcances de más.</b> Pedir <code>*</code> o <code>all</code> al consentir «por si acaso» amplía lo que daña un token robado. Se piden los alcances mínimos y, si una operación necesita más, se pide después y a su momento, no por adelantado.</p><p><b>Error 4: secretos en los registros.</b> Un token impreso en un registro de depuración es un token filtrado. Los registros guardan identificadores (la conexión <code>cbastidas:tickets</code>), no valores.</p></div><div class="caso"><b>Un caso real</b><p>Cuando un operador FTTH (<i>fiber to the home</i>, fibra hasta el hogar) de la región conecta su sistema de tickets a un asistente de IA con una única cuenta técnica de permisos amplios, «para probar rápido», aparece un riesgo típico: un supervisor de una zona pide el resumen de un caso y el asistente le muestra datos de otra zona. El sistema de tickets sí tenía esa restricción por persona, pero la cuenta técnica la saltaba. Nadie atacó nada; el diseño reemplazó los permisos de la persona por los de una cuenta que veía todo. La corrección habitual es pasar a autorización delegada por persona y dejar la cuenta técnica solo para tareas sin datos de clientes. Es la razón por la que este capítulo prefiere delegado donde el sistema lo permite.</p></div></section>
+<section><h2>Rotación, expiración y aislamiento</h2><div class="prose"><p>Las credenciales envejecen y se filtran por accidentes ordinarios: un archivo en el repositorio equivocado, un portátil perdido, un empleado que se va. Tres hábitos de diseño reducen el daño:</p><ul><li><b>Rotación</b> (<i>rotation</i>): cambiar una credencial por otra nueva con un calendario, sin esperar a un incidente. La clave de un proveedor puede rotarse cada 90 días, las virtuales de modelos con la ventana que defina la plataforma, y la maestra de la puerta con más cuidado todavía. La forma de rotar sin cortar el servicio es siempre la misma: <b>solapamiento</b>. Se crea la nueva con la vieja aún válida, se cambian los consumidores, se verifica que nadie use la vieja y recién entonces se retira. El skill operativo completo está en el capítulo 14.</li><li><b>Expiración</b> (<i>expiration</i>): todo lo que circula en el portátil tiene fecha de vencimiento: tokens de minutos, claves virtuales de meses, nada eterno. La vida corta del token de acceso es la razón por la que robarlo vale poco.</li><li><b>Aislamiento</b> (<i>isolation</i>): una conexión por persona y sistema, entornos separados (desarrollo, pruebas y producción tienen cada uno su bóveda o su ruta, con credenciales distintas, capítulo 19) y una política de la bóveda que da a cada servicio solo lo suyo. Si se compromete el servicio de tickets de pruebas, la credencial de producción no se ve afectada.</li></ul></div><figure class="fig fig-mapa" id="06-diagrama-4"><div class="lienzo"><svg viewBox="0 0 800 380" style="min-width:700px" role="img" aria-label="Dónde vive cada credencial: en el portátil solo están el token de identidad, la clave virtual y el token de herramientas; en las puertas y el broker están los tokens cortos; la bóveda guarda la credencial original del proveedor y los refrescos; y la credencial del proveedor nunca cruza hacia el portátil ni hacia un skill">
+<defs><marker id="d64-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-red)"/></marker><marker id="d64-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-tra)"/></marker><marker id="d64-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-enl)"/></marker><marker id="d64-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-apl)"/></marker><marker id="d64-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-fis)"/></marker><marker id="d64-casa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--d-casa)"/></marker><marker id="d64-oper" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--d-oper)"/></marker><marker id="d64-inet" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--d-inet)"/></marker><marker id="d64-sis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--d-sis)"/></marker><marker id="d64-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<rect x="10" y="10" width="190" height="300" rx="10" class="d-casa" style="stroke-dasharray:6 5;stroke-width:1.6"/>
+<text x="105" y="32" class="t t-b k-casa" text-anchor="middle">Portátil del empleado</text>
+<rect x="205" y="10" width="190" height="300" rx="10" class="c-tra" style="stroke-dasharray:6 5;stroke-width:1.6"/>
+<text x="300" y="32" class="t t-b k-tra" text-anchor="middle">Puertas y broker</text>
+<rect x="400" y="10" width="190" height="300" rx="10" class="d-sis" style="stroke-dasharray:6 5;stroke-width:1.6"/>
+<text x="495" y="32" class="t t-b k-sis" text-anchor="middle">Bóveda de secretos</text>
+<rect x="595" y="10" width="190" height="300" rx="10" class="d-inet" style="stroke-dasharray:6 5;stroke-width:1.6"/>
+<text x="690" y="32" class="t t-b k-inet" text-anchor="middle">Sistema externo</text>
+<rect x="20" y="50" width="170" height="42" rx="8" class="c-red"/>
+<text x="105.0" y="76.0" class="t t-s t-b k-red" text-anchor="middle">Token de identidad</text>
+<rect x="20" y="104" width="170" height="42" rx="8" class="c-tra"/>
+<text x="105.0" y="130.0" class="t t-s t-b k-tra" text-anchor="middle">Clave virtual</text>
+<rect x="20" y="158" width="170" height="42" rx="8" class="c-enl"/>
+<text x="105.0" y="184.0" class="t t-s t-b k-enl" text-anchor="middle">Token de herramientas</text>
+<rect x="215" y="50" width="170" height="42" rx="8" class="c-red"/>
+<text x="300.0" y="76.0" class="t t-s t-b k-red" text-anchor="middle">Token de identidad (valida)</text>
+<rect x="215" y="104" width="170" height="42" rx="8" class="c-fis"/>
+<text x="300.0" y="130.0" class="t t-s t-b k-fis" text-anchor="middle">Token corto de 60 s</text>
+<rect x="215" y="158" width="170" height="42" rx="8" class="caja"/>
+<text x="300.0" y="184.0" class="t t-s t-b" text-anchor="middle">Registro de auditoría</text>
+<rect x="410" y="50" width="170" height="42" rx="8" class="c-fis"/>
+<text x="495.0" y="76.0" class="t t-s t-b k-fis" text-anchor="middle">Refresco OAuth</text>
+<rect x="410" y="104" width="170" height="42" rx="8" class="d-sis"/>
+<text x="495.0" y="130.0" class="t t-s t-b k-sis" text-anchor="middle">Credencial de servicio</text>
+<rect x="410" y="158" width="170" height="42" rx="8" class="d-sis"/>
+<text x="495.0" y="184.0" class="t t-s t-b k-sis" text-anchor="middle">Clave original del modelo</text>
+<rect x="605" y="50" width="170" height="42" rx="8" class="d-inet"/>
+<text x="690.0" y="76.0" class="t t-s t-b k-inet" text-anchor="middle">Cuenta de la persona</text>
+<rect x="605" y="104" width="170" height="42" rx="8" class="d-inet"/>
+<text x="690.0" y="130.0" class="t t-s t-b k-inet" text-anchor="middle">API del sistema</text>
+<rect x="20" y="218" width="170" height="42" rx="8" class="caja" style="stroke-dasharray:6 5;stroke-width:1.6"/>
+<text x="105.0" y="244.0" class="t t-s t-b" text-anchor="middle">✗ credencial del proveedor</text>
+<text x="105" y="282" class="t t-s t-m" text-anchor="middle">nunca llega aquí</text>
+<rect x="10" y="322" width="780" height="48" rx="8" class="caja" style="stroke-dasharray:6 5;stroke-width:1.6"/>
+<text x="400" y="342" class="t t-s" text-anchor="middle">Lo que está en el portátil puede perderse o copiarse: por eso todo lo que hay allí es individual, corto o revocable.</text>
+<text x="400" y="360" class="t t-s k-sis" text-anchor="middle">Lo que daría acceso amplio vive solo detrás de las puertas.</text>
+</svg></div><figcaption><b>Dónde vive cada credencial.</b> Cuatro zonas, de izquierda a derecha: el portátil del empleado, las puertas y el broker, la bóveda y el sistema externo. En el portátil solo hay credenciales individuales, cortas o revocables. La credencial original del proveedor, la que daría acceso amplio, no cruza hacia la izquierda: el recuadro punteado del portátil lo recuerda. Lo que se pierde o se copia del portátil, por lo tanto, nunca es la llave maestra.</figcaption></figure><figure class="fig fig-flujo" id="06-diagrama-5"><div class="lienzo"><svg viewBox="0 0 800 300" style="min-width:700px" role="img" aria-label="Rotación sin corte: se crea la clave nueva B mientras la A sigue válida, se cambian los consumidores a B, se verifica que nadie use A y recién entonces se retira A; durante el solapamiento las dos claves valen">
+<defs><marker id="d65-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-red)"/></marker><marker id="d65-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-tra)"/></marker><marker id="d65-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-enl)"/></marker><marker id="d65-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-apl)"/></marker><marker id="d65-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-fis)"/></marker><marker id="d65-casa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--d-casa)"/></marker><marker id="d65-oper" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--d-oper)"/></marker><marker id="d65-inet" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--d-inet)"/></marker><marker id="d65-sis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--d-sis)"/></marker><marker id="d65-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<rect x="10" y="10" width="148" height="34" rx="8" class="caja"/>
+<text x="84.0" y="32.0" class="t t-s t-b" text-anchor="middle">Antes</text>
+<rect x="166" y="10" width="148" height="34" rx="8" class="caja"/>
+<text x="240.0" y="32.0" class="t t-s t-b" text-anchor="middle">1. Crear B</text>
+<rect x="322" y="10" width="148" height="34" rx="8" class="caja"/>
+<text x="396.0" y="32.0" class="t t-s t-b" text-anchor="middle">2. Cambiar consumidores</text>
+<rect x="478" y="10" width="148" height="34" rx="8" class="caja"/>
+<text x="552.0" y="32.0" class="t t-s t-b" text-anchor="middle">3. Verificar</text>
+<rect x="634" y="10" width="148" height="34" rx="8" class="caja"/>
+<text x="708.0" y="32.0" class="t t-s t-b" text-anchor="middle">4. Retirar A</text>
+<text x="10" y="74" class="t t-b k-sis" text-anchor="start">Clave A (vieja)</text>
+<rect x="10" y="82" width="616" height="30" rx="6" class="d-sis"/>
+<text x="318.0" y="102.0" class="t t-s k-sis" text-anchor="middle">válida</text>
+<text x="10" y="138" class="t t-b k-enl" text-anchor="start">Clave B (nueva)</text>
+<rect x="166" y="146" width="616" height="30" rx="6" class="c-enl"/>
+<text x="474.0" y="166.0" class="t t-s k-enl" text-anchor="middle">válida</text>
+<text x="10" y="202" class="t t-b" text-anchor="start">Consumidores usan</text>
+<rect x="10" y="210" width="306" height="30" rx="6" class="d-sis"/>
+<text x="163.0" y="230.0" class="t t-s k-sis" text-anchor="middle">A</text>
+<rect x="322" y="210" width="150" height="30" rx="6" class="c-fis"/>
+<text x="397.0" y="230.0" class="t t-xs k-fis" text-anchor="middle">A y B (cambio gradual)</text>
+<rect x="478" y="210" width="310" height="30" rx="6" class="c-enl"/>
+<text x="633.0" y="230.0" class="t t-s k-enl" text-anchor="middle">B</text>
+<text x="400" y="272" class="t t-s t-m" text-anchor="middle">El solapamiento es lo que evita el corte. La receta completa, como skill operativo, está en el capítulo 14.</text>
+</svg></div><figcaption><b>Rotación sin corte.</b> Cinco etapas de izquierda a derecha. La clave nueva B se crea mientras la A sigue válida, los consumidores cambian gradualmente de A a B, se verifica que nadie use A y solo entonces se retira. En el solapamiento valen las dos, y eso es lo que evita que el servicio se corte.</figcaption></figure></section>
+<section><h2>Práctica: un broker de juguete con una bóveda y una API simuladas</h2><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Un broker en Python: qué ve el cliente, qué guarda la bóveda y qué pasa al revocar</h3></div><p>Vas a correr un programa de Python sin bibliotecas externas que simula una bóveda, un broker, un sistema externo y una política, todo en memoria, y ejecuta ocho pruebas: una llamada correcta, una persona sin permiso, un skill que intenta leer la bóveda, un token reenviado a otra audiencia, uno vencido, y una revocación. No usa red ni claves reales. Necesitas Python 3.8 o más reciente. Guarda este programa como <code>broker.py</code>:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">"""Un broker de credenciales de juguete: la clave original se queda en la bóveda y al cliente solo le llega el resultado.</span>
+<span class="ln"></span>
+<span class="ln">Simula la bóveda, el broker, una API externa y la puerta de herramientas, todo en memoria y sin red.</span>
+<span class="ln">Uso: python broker.py</span>
+<span class="ln">"""</span>
+<span class="ln">import secrets</span>
+<span class="ln">import sys</span>
+<span class="ln"></span>
+<span class="ln">sys.stdout.reconfigure(encoding="utf-8")</span>
+<span class="ln"></span>
+<span class="ln">AHORA = [1000.0]   # reloj simulado, en segundos: así «pasa el tiempo» sin esperar</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">class Boveda:</span>
+<span class="ln">    """Guarda las credenciales originales. Solo el broker puede leerlas."""</span>
+<span class="ln"></span>
+<span class="ln">    def __init__(self):</span>
+<span class="ln">        self._secretos = {}</span>
+<span class="ln"></span>
+<span class="ln">    def guardar(self, ruta, valor):</span>
+<span class="ln">        self._secretos[ruta] = valor</span>
+<span class="ln"></span>
+<span class="ln">    def leer(self, ruta, quien):</span>
+<span class="ln">        if quien != "broker":</span>
+<span class="ln">            raise PermissionError(f"la bóveda no le entrega «{ruta}» a {quien}")</span>
+<span class="ln">        return self._secretos[ruta]</span>
+<span class="ln"></span>
+<span class="ln">    def borrar(self, ruta):</span>
+<span class="ln">        self._secretos.pop(ruta, None)</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">class SistemaExterno:</span>
+<span class="ln">    """Una API que reconoce credenciales de refresco y emite tokens de acceso de 60 segundos para una audiencia."""</span>
+<span class="ln"></span>
+<span class="ln">    def __init__(self, nombre):</span>
+<span class="ln">        self.nombre, self.refresco_validos, self.tokens = nombre, set(), {}</span>
+<span class="ln"></span>
+<span class="ln">    def consentir(self, persona):                       # la persona aprueba el acceso en pantalla</span>
+<span class="ln">        refresco = "rt-" + secrets.token_hex(6)</span>
+<span class="ln">        self.refresco_validos.add(refresco)</span>
+<span class="ln">        return refresco</span>
+<span class="ln"></span>
+<span class="ln">    def emitir_token(self, refresco, persona):</span>
+<span class="ln">        if refresco not in self.refresco_validos:</span>
+<span class="ln">            raise PermissionError("el proveedor rechazó el refresco: fue revocado")</span>
+<span class="ln">        token = "at-" + secrets.token_hex(6)</span>
+<span class="ln">        self.tokens[token] = (persona, self.nombre, AHORA[0] + 60)</span>
+<span class="ln">        return token</span>
+<span class="ln"></span>
+<span class="ln">    def revocar(self, refresco):</span>
+<span class="ln">        self.refresco_validos.discard(refresco)</span>
+<span class="ln"></span>
+<span class="ln">    def llamar(self, token, audiencia_esperada):</span>
+<span class="ln">        persona, aud, vence = self.tokens.get(token, (None, None, 0))</span>
+<span class="ln">        if persona is None:</span>
+<span class="ln">            raise PermissionError("token desconocido")</span>
+<span class="ln">        if aud != audiencia_esperada:</span>
+<span class="ln">            raise PermissionError(f"audiencia equivocada: el token es para «{aud}»")</span>
+<span class="ln">        if vence &lt;= AHORA[0]:</span>
+<span class="ln">            raise PermissionError("token de acceso vencido")</span>
+<span class="ln">        return f"datos de {self.nombre} visibles para {persona}"</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">class Broker:</span>
+<span class="ln">    def __init__(self, boveda):</span>
+<span class="ln">        self.boveda, self.conexiones, self.auditoria = boveda, {}, []</span>
+<span class="ln"></span>
+<span class="ln">    def conectar(self, persona, sistema):               # consentimiento: nace una conexión por persona y sistema</span>
+<span class="ln">        refresco = sistema.consentir(persona)</span>
+<span class="ln">        ruta = f"broker/{sistema.nombre}/{persona}"</span>
+<span class="ln">        self.boveda.guardar(ruta, refresco)</span>
+<span class="ln">        self.conexiones[(persona, sistema.nombre)] = (ruta, sistema)</span>
+<span class="ln"></span>
+<span class="ln">    def desconectar(self, persona, sistema_nombre):      # revocación: el proveedor, la bóveda y el broker olvidan la conexión</span>
+<span class="ln">        ruta, sistema = self.conexiones.pop((persona, sistema_nombre))</span>
+<span class="ln">        sistema.revocar(self.boveda.leer(ruta, quien="broker"))</span>
+<span class="ln">        self.boveda.borrar(ruta)</span>
+<span class="ln"></span>
+<span class="ln">    def ejecutar(self, persona, herramienta, sistema_nombre, permisos):</span>
+<span class="ln">        evento = {"quien": persona, "herramienta": herramienta, "t": AHORA[0]}</span>
+<span class="ln">        try:</span>
+<span class="ln">            if herramienta not in permisos.get(persona, []):                        # 2. autorizar</span>
+<span class="ln">                raise PermissionError("la política no permite esta herramienta a esta persona")</span>
+<span class="ln">            if (persona, sistema_nombre) not in self.conexiones:</span>
+<span class="ln">                raise PermissionError("no hay una conexión de esta persona con este sistema: debe dar su consentimiento")</span>
+<span class="ln">            ruta, sistema = self.conexiones[(persona, sistema_nombre)]               # 3. resolver la credencial</span>
+<span class="ln">            refresco = self.boveda.leer(ruta, quien="broker")</span>
+<span class="ln">            token = sistema.emitir_token(refresco, persona)                          # credencial corta</span>
+<span class="ln">            resultado = sistema.llamar(token, audiencia_esperada=sistema_nombre)     # 4. ejecutar</span>
+<span class="ln">            evento["resultado"] = "ok"</span>
+<span class="ln">            return resultado</span>
+<span class="ln">        except (PermissionError, KeyError) as error:</span>
+<span class="ln">            evento["resultado"] = f"rechazado: {error}"</span>
+<span class="ln">            raise PermissionError(str(error))</span>
+<span class="ln">        finally:</span>
+<span class="ln">            self.auditoria.append(evento)                                            # 5. auditar siempre</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">boveda = Boveda()</span>
+<span class="ln">tickets = SistemaExterno("tickets")</span>
+<span class="ln">broker = Broker(boveda)</span>
+<span class="ln">permisos = {"cbastidas": ["ticket_search"], "acuellar": ["repository_read"]}</span>
+<span class="ln">broker.conectar("cbastidas", tickets)</span>
+<span class="ln"></span>
+<span class="ln">def intento(titulo, f):</span>
+<span class="ln">    try:</span>
+<span class="ln">        print(f"{titulo}\n   -&gt; {f()}")</span>
+<span class="ln">    except PermissionError as error:</span>
+<span class="ln">        print(f"{titulo}\n   -&gt; RECHAZADO: {error}")</span>
+<span class="ln"></span>
+<span class="ln">print("== Lo que ve el cliente es solo el resultado, nunca una credencial ==")</span>
+<span class="ln">intento("1. Celia pide ticket_search", lambda: broker.ejecutar("cbastidas", "ticket_search", "tickets", permisos))</span>
+<span class="ln">intento("2. Adrián pide ticket_search (la política no se lo da)", lambda: broker.ejecutar("acuellar", "ticket_search", "tickets", permisos))</span>
+<span class="ln">intento("3. Un skill intenta leer la credencial directamente de la bóveda", lambda: boveda.leer("broker/tickets/cbastidas", quien="skill"))</span>
+<span class="ln"></span>
+<span class="ln">print("\n== El token de acceso solo vale 60 segundos y solo para su audiencia ==")</span>
+<span class="ln">token = tickets.emitir_token(boveda.leer("broker/tickets/cbastidas", "broker"), "cbastidas")</span>
+<span class="ln">intento("4. Usar el token en el sistema correcto", lambda: tickets.llamar(token, "tickets"))</span>
+<span class="ln">intento("5. Reenviar ese token a otro sistema (audiencia equivocada)", lambda: tickets.llamar(token, "facturacion"))</span>
+<span class="ln">AHORA[0] += 61</span>
+<span class="ln">intento("6. Usarlo 61 segundos después", lambda: tickets.llamar(token, "tickets"))</span>
+<span class="ln"></span>
+<span class="ln">print("\n== Revocación: Celia retira su consentimiento (o su baja borra la conexión) ==")</span>
+<span class="ln">refresco_viejo = boveda.leer("broker/tickets/cbastidas", "broker")</span>
+<span class="ln">broker.desconectar("cbastidas", "tickets")</span>
+<span class="ln">intento("7. Celia vuelve a pedir ticket_search", lambda: broker.ejecutar("cbastidas", "ticket_search", "tickets", permisos))</span>
+<span class="ln">intento("8. Alguien conserva el refresco viejo e intenta pedir un token", lambda: tickets.emitir_token(refresco_viejo, "cbastidas"))</span>
+<span class="ln"></span>
+<span class="ln">print("\n== Auditoría (lo que se conserva) ==")</span>
+<span class="ln">for e in broker.auditoria:</span>
+<span class="ln">    print("  ", e)</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 131 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Córrelo:</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python broker.py</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 broker.py</code><button type="button" class="copiar">Copiar</button></div></div></div><p><b>Qué observar:</b> los casos 1 y 4 funcionan; los demás cuentan cada control. El 2 cae en la política (paso «autorizar»): Adrián nunca llega a la bóveda. El 3 es el skill intentando leer la credencial: la bóveda se la niega porque solo el broker tiene permiso. El 5 es el reenvío a otra audiencia, que el sistema rechaza, y el 6 muestra la vida corta del token. Tras la revocación, el 7 falla en el broker y el 8 en el sistema externo: aunque alguien hubiera copiado el refresco viejo, el proveedor ya lo invalidó. En la auditoría quedan tanto los accesos como los rechazos, con quién, qué y cuándo. Cambia el <code>+= 61</code> por <code>+= 30</code> y vuelve a correr: el caso 6 pasa, porque todavía no venció. Lo que este juguete no tiene, y un broker real sí, es cifrado, red, renovación automática y pantallas de consentimiento.</p></div></section>
+<section><h2>El principio</h2><div class="prose"><p><b>La clave original vive en la bóveda; lo que circula es una credencial corta, individual y revocable.</b> Con eso se cierra la parte de acceso del curso: cada empleado entra con una identidad verificada (capítulo 4), pide modelos con una clave virtual (capítulo 5) y usa herramientas con credenciales que nunca son la original (este capítulo). En el capítulo 7 se ve el otro lado de la pantalla: los clientes que el empleado usa y cómo reciben todo esto.</p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>¿Cuáles son los cuatro tipos de credencial de la plataforma y cuál nunca debe llegar a un portátil?</summary><p>Token de identidad, clave virtual, token de herramientas y credencial del proveedor. La que nunca debe llegar a un portátil ni a un skill es la credencial del proveedor.</p></details><details><summary>¿Por qué una clave pegada en un skill deja de ser un secreto?</summary><p>Porque el skill viaja a todos los portátiles que lo instalan y cualquiera puede leerlo y copiarlo: la clave pasa a ser un dato conocido por todos los que tienen el skill.</p></details><details><summary>Un sistema externo ofrece OAuth y los permisos dependen de cada persona. ¿Qué estrategia conviene y qué se preserva?</summary><p>OAuth delegado: la persona consiente una vez y toda llamada ocurre con sus permisos reales en el sistema; se preservan sus permisos originales y la revocación se hace retirando la conexión.</p></details><details><summary>¿Por qué la autorización se hace antes de resolver la credencial en el flujo del broker?</summary><p>Porque así una persona sin permiso para la herramienta ni siquiera llega a tocar la bóveda; un error de la política no se convierte en una fuga de secretos.</p></details><details><summary>¿Qué es el reenvío de tokens (<i>token passthrough</i>) y por qué está prohibido en MCP?</summary><p>Es aceptar un token que no fue emitido para el servicio y reenviarlo a otra API. Rompe los controles de la puerta, dificulta la auditoría (el sistema externo ve a otro) y deja que un token robado sirva en varios servicios.</p></details><details><summary>¿Cómo se rota una credencial sin cortar el servicio?</summary><p>Con solapamiento: se crea la nueva mientras la vieja sigue válida, se cambian los consumidores, se verifica que nadie use la vieja y entonces se retira.</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿En qué sistema describió Norm Hardy el delegado confundido (<i>confused deputy</i>) en 1988 y qué solución propuso entonces para ese caso?<small>Pista: busca «The Confused Deputy Norm Hardy 1988».</small></li><li>¿Qué diferencia hay entre un token de refresco de rotación única (<i>refresh token rotation</i>) y uno reutilizable?<small>Pista: busca «OAuth refresh token rotation reuse detection».</small></li><li>Un servicio recibió un secreto dinámico con una concesión (<i>lease</i>) de una hora y necesita seguir trabajando. ¿Qué significa renovarla y qué límite máximo de vida suele tener?<small>Pista: busca «Vault lease renewal max TTL».</small></li><li>¿Qué es OAuth 2.0 Token Exchange (<a href="https://www.rfc-editor.org/rfc/rfc8693" target="_blank" rel="noopener">RFC 8693</a>) y cómo evita reenviar el token de una persona a otro servicio?<small>Pista: busca «<a href="https://www.rfc-editor.org/rfc/rfc8693" target="_blank" rel="noopener">RFC 8693</a> token exchange audience».</small></li><li>¿Cómo evitan los sistemas de gestión de secretos que un secreto aparezca en un repositorio de código?<small>Pista: busca «secret scanning pre-commit gitleaks».</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices" target="_blank" rel="noopener">MCP: prácticas de seguridad <small>el delegado confundido y la prohibición del reenvío de tokens, en inglés</small></a><a class="vid" href="https://openbao.org/" target="_blank" rel="noopener">OpenBao <small>la bóveda de secretos de código abierto usada como ejemplo, en inglés</small></a><a class="vid" href="https://github.com/NangoHQ/nango" target="_blank" rel="noopener">Nango <small>el broker de OAuth usado como ejemplo, con su licencia, en inglés</small></a><a class="vid" href="https://www.rfc-editor.org/rfc/rfc9700" target="_blank" rel="noopener">RFC 9700: buenas prácticas de seguridad de OAuth 2.0 <small>lo que se debe y no se debe hacer con tokens, en inglés</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const $=s=>document.querySelector(s);
+  const ESTR={D:'OAuth delegado',S:'Credencial de servicio',I:'Clave individual guardada'};
+  const SIS=[
+    {id:'repo',n:'Repositorio de código',d:'permisos por persona; ofrece OAuth',pp:true,best:'D',nov:{},
+      razon:{S:'Un solo servicio lee todos los repositorios: la puerta tendría que reproducir los permisos del repositorio y un error mostraría código a quien no podía verlo.',I:'Funciona, pero un token personal clásico no vence solo y queda guardado en el centro. OAuth da lo mismo con renovación y revocación.',D:'Cada persona ve lo que ya podía ver en el repositorio, y la conexión se revoca sola.'}},
+    {id:'tic',n:'Sistema de tickets',d:'permisos por persona; ofrece OAuth',pp:true,best:'D',nov:{},
+      razon:{S:'El servicio vería todos los tickets de todos los equipos; la política tendría que filtrarlos uno a uno.',I:'Funciona, pero agrega una clave sin vencimiento por persona cuando el sistema ya ofrece OAuth.',D:'Cada persona ve sus tickets y los de su equipo, tal como en el sistema original.'}},
+    {id:'fac',n:'Facturación',d:'solo claves de servicio; permisos todo o nada',pp:false,best:'S',nov:{D:'El sistema no ofrece OAuth.',I:'El sistema no emite claves por usuario.'},
+      razon:{S:'Es la única opción real: una credencial de solo lectura, con alcance mínimo (consultar facturas), y la puerta decide por política quién puede usarla.'}},
+    {id:'con',n:'Base de conocimiento compartida',d:'recurso compartido; ofrece OAuth',pp:false,best:'S',nov:{I:'El sistema no emite claves por usuario.'},
+      razon:{S:'Es un recurso de toda la empresa: una credencial de servicio de solo lectura evita 800 consentimientos y la búsqueda filtra por permisos (capítulo 12).',D:'Funciona y conserva los permisos, pero pide a cada persona consentir y mantiene cientos de conexiones para un recurso compartido.'}},
+    {id:'ord',n:'Órdenes de trabajo de los técnicos',d:'sin OAuth; una clave de API por usuario; permisos por persona',pp:true,best:'I',nov:{D:'El sistema no ofrece OAuth.'},
+      razon:{I:'Es lo que el sistema permite: la clave de cada técnico vive en la bóveda, nunca en su teléfono, y se revoca al darlo de baja.',S:'Funciona, pero un servicio vería las órdenes de todos los técnicos y se pierden los permisos por persona.'}}
+  ];
+  const sel={repo:'S',tic:'S',fac:'S',con:'S',ord:'S'};
+  const FUGA={D:'una persona, con su alcance',S:'todo lo que ve el servicio',I:'una persona, sin vencimiento propio'};
+  const AUD={D:'el sistema ve a la persona',S:'el sistema ve al servicio',I:'el sistema ve a la persona'};
+  function fila(s){
+    const e=sel[s.id],noV=s.nov[e];
+    let perm,v,txt;
+    if(noV){perm='—';v='<span class="c6l2-v no">No viable</span>';txt=noV;}
+    else{
+      perm=(e==='S')?(s.pp?'se pierden':'no aplica'):(s.pp?'se preservan':'no aplica');
+      if(e===s.best){v='<span class="c6l2-v ok">Recomendada</span>';}
+      else v='<span class="c6l2-v med">Funciona, con costo</span>';
+      txt=s.razon[e]||'';
+    }
+    const permc=perm==='se preservan'?'si':perm==='se pierden'?'nop':'';
+    return `<tr><td>${s.n}<small>${s.d}</small></td><td><select data-s="${s.id}" aria-label="Estrategia para ${s.n}">${Object.keys(ESTR).map(k=>`<option value="${k}" ${k===e?'selected':''}>${ESTR[k]}</option>`).join('')}</select></td><td class="${permc}">${perm}</td><td>${noV?'—':FUGA[e]}</td><td>${noV?'—':AUD[e]}</td><td>${v}<small>${txt}</small></td></tr>`;
+  }
+  function pintar(){
+    $('#c6l2-t').innerHTML='<tr><th>Sistema</th><th>Estrategia</th><th>Permisos originales</th><th>Si se filtra la credencial</th><th>Auditoría en el sistema</th><th>Veredicto</th></tr>'+SIS.map(fila).join('');
+    let nv=0,pres=0,rec=0,perd=0;
+    SIS.forEach(s=>{const e=sel[s.id];if(s.nov[e]){nv++;return;}if(e===s.best)rec++;if(s.pp){if(e==='S')perd++;else pres++;}});
+    const cnt=SIS.filter(s=>s.pp).length;
+    $('#c6l2-out').innerHTML=`<p class="big">${rec} de 5 sistemas con la estrategia recomendada.</p><p style="margin:6px 0 0">Permisos originales preservados: ${pres} de los ${cnt} sistemas donde cada persona tiene permisos propios. ${perd?`En ${perd} la credencial de servicio los reemplaza por la política de la puerta.`:''} ${nv?`<span class="warn">${nv} elección${nv>1?'es':''} no ${nv>1?'son viables':'es viable'}: el sistema no la ofrece.</span>`:''}</p>`;
+  }
+  $('#c6l2-t').addEventListener('change',e=>{const k=e.target.dataset.s;if(k){sel[k]=e.target.value;pintar();}});
+  $('#c6l2-rec').onclick=()=>{SIS.forEach(s=>sel[s.id]=s.best);pintar();};
+  $('#c6l2-mal').onclick=()=>{SIS.forEach(s=>sel[s.id]='S');pintar();};
+  pintar();
+})();
+</script>
+<script>
+(function(){
+  const $=s=>document.querySelector(s);
+  const UB=['Portátil','Puerta MCP','Broker','Bóveda','Sistema externo'];
+  const CR=['Token de identidad','Clave virtual de modelos','Token de herramientas','Credencial del proveedor'];
+  const PERM={cbastidas:['ticket_search','crm_customer_read','knowledge_search'],acuellar:['repository_read','knowledge_search'],hbenitez:['repository_read','knowledge_search']};
+  const HER={ticket_search:{s:'tickets',e:'delegado'},crm_customer_read:{s:'crm',e:'delegado'},billing_invoice_read:{s:'facturación',e:'servicio'},repository_read:{s:'repositorio',e:'delegado'},knowledge_search:{s:'conocimiento',e:'servicio'}};
+  // cada paso: título, texto, pares [credencial, ubicación] en uso
+  function pasos(){
+    const emp=$('#c6l1-emp').value,her=$('#c6l1-her').value,h=HER[her],mal=$('#c6l1-mal').checked;
+    const nombre={cbastidas:'Celia',acuellar:'Adrián',hbenitez:'Horacio'}[emp];
+    const S=[];
+    S.push({t:'La herramienta pide acceso',m:`${nombre} usa un cliente que llama a <code>${her}</code> en la puerta MCP con su <b>token de herramientas</b>.`+(mal?' El skill, además, trae la clave original del proveedor pegada en su archivo.':''),u:[[2,0],[2,1]].concat(mal?[[3,0]]:[])});
+    S.push({t:'La puerta valida el token',m:'Firma, emisor, audiencia y expiración (capítulo 4). '+(emp==='hbenitez'?'El token de Horacio todavía no venció, aunque su identidad ya se deshabilitó: pasa esta comprobación.':'Es válido.'),u:[[2,1]]});
+    S.push({t:'La política decide',m:`¿Puede ${nombre} usar <code>${her}</code>? La puerta pregunta al motor de políticas con la persona, la herramienta y el contexto.`,u:[[2,1]],falla:!PERM[emp].includes(her)?'La política lo niega: '+nombre+' no tiene esta herramienta asignada. Nunca se toca ninguna credencial.':null});
+    if(h.e==='delegado'){
+      S.push({t:'El broker busca la conexión de la persona',m:`Sistema: <b>${h.s}</b>. El broker busca la conexión de ${nombre} con ese sistema (la que dio con su consentimiento).`,u:[[3,2]],falla:emp==='hbenitez'?'No hay conexión: se borró en la baja de Horacio. Su token de acceso seguía vivo, pero sin conexión no hay nada que usar. Por eso la baja borra las conexiones.':null});
+      S.push({t:'La bóveda entrega el refresco',m:'El broker lee de la bóveda el token de refresco de esa conexión. Solo el broker tiene permiso para leer esa ruta.',u:[[3,2],[3,3]]});
+    }else{
+      S.push({t:'El broker toma la credencial de servicio',m:`Sistema: <b>${h.s}</b>. Es un recurso compartido: no hay conexión por persona, sino una credencial de servicio de solo lectura. La política del paso 3 es lo que decide quién la usa.`,u:[[3,2]],falla:null});
+      S.push({t:'La bóveda entrega la credencial de servicio',m:'El broker la lee de la bóveda. Ningún cliente ni skill tiene permiso para leer esa ruta.',u:[[3,2],[3,3]]});
+    }
+    S.push({t:'Llama al sistema con un token corto',m:`El broker obtiene un token de acceso de 60 segundos, solo para <b>${h.s}</b>, y llama a la API. ${h.e==='delegado'?'El sistema ve a la persona y aplica sus permisos reales.':'El sistema ve al servicio: los permisos por persona los filtró la política.'}`,u:[[3,2],[3,4]]});
+    S.push({t:'El resultado vuelve',m:'El sistema responde al broker, el broker a la puerta y la puerta al cliente. Se anota la auditoría: quién, qué herramienta, qué política y qué resultado.',u:[[2,1],[2,0]]});
+    return S;
+  }
+  let i=0;
+  function limite(S){for(let k=0;k<S.length;k++)if(S[k].falla)return k;return S.length-1;}
+  function pintar(){
+    const S=pasos(),L=limite(S);i=Math.min(i,L);const s=S[i],mal=$('#c6l1-mal').checked;
+    const act=new Set(s.u.map(p=>p.join('-')));
+    const vistos=new Set();for(let k=0;k<=i;k++)S[k].u.forEach(p=>vistos.add(p.join('-')));
+    let h='<tr><th>Credencial</th>'+UB.map(u=>`<th>${u}</th>`).join('')+'</tr>';
+    CR.forEach((c,r)=>{
+      h+=`<tr><td>${c}</td>`+UB.map((u,col)=>{
+        const k=r+'-'+col,on=act.has(k),ya=vistos.has(k);
+        const pel=(r===3&&col===0&&mal);
+        return `<td class="${pel?'peligro':on?'on':ya?'ya':''}">${pel?'⚠ aquí':on?'● en uso':ya?'· pasó':''}</td>`;
+      }).join('')+'</tr>';
+    });
+    $('#c6l1-t').innerHTML=h;
+    let o=`<span class="c6l1-qu">Paso ${i+1} de ${S.length}: ${s.t}</span><p style="margin:8px 0 0">${s.m}</p>`;
+    if(s.falla)o+=`<div class="c6l1-no" style="margin-top:8px"><b>Se rechaza aquí.</b> ${s.falla}</div>`;
+    else if(i===S.length-1)o+=`<div class="c6l1-ok" style="margin-top:8px"><b>Resultado entregado.</b> Al portátil llegó únicamente el resultado.</div>`;
+    if(mal)o+=`<div class="c6l1-no" style="margin-top:8px"><b>Modo inseguro.</b> La clave original del proveedor está en el portátil y en el skill: cualquiera que copie el skill la tiene, no vence sola, no distingue personas y su uso sale a nombre del servicio. El broker no sirvió de nada. Desactiva la casilla para ver el diseño correcto.</div>`;
+    o+='<p style="margin:8px 0 0;color:var(--muted);font-size:.85rem">La clave virtual no interviene: sirve para pedir modelos, no herramientas.</p>';
+    $('#c6l1-out').innerHTML=o;
+    $('#c6l1-atras').disabled=i===0;$('#c6l1-sig').disabled=i>=L;
+  }
+  $('#c6l1-sig').onclick=()=>{i++;pintar();};
+  $('#c6l1-atras').onclick=()=>{i=Math.max(0,i-1);pintar();};
+  $('#c6l1-reini').onclick=()=>{i=0;pintar();};
+  ['#c6l1-emp','#c6l1-her','#c6l1-mal'].forEach(s=>$(s).addEventListener('change',()=>{i=0;pintar();}));
+  pintar();
+})();
+</script>
+</body>
+</html>

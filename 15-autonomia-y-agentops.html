@@ -1,0 +1,566 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Autonomía y AgentOps · Plataforma agéntica empresarial · Plataforma agéntica empresarial</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="La plataforma interna que lleva la IA a todos los empleados con seguridad: identidad, puerta a los modelos, credenciales por persona, skills, herramientas y agentes como código, administración con agentes de autonomía gobernada, recuperación independiente, observabilidad, FinOps y el ciclo que evalúa y mejora el comportamiento de cada agente.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="autonomia-y-agentops">
+<header class="topbar"><a class="brand" href="index.html">Plataforma <b>agéntica</b> empresarial</a><span class="eyebrow">Curso visual e interactivo · Datos e inteligencia artificial</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 15 DE 25</span><h1>Autonomía por operación y AgentOps como código</h1><p class="lede">Decir que un agente administra la plataforma no dice cuánto puede hacer solo. La autonomía se decide operación por operación, con niveles que van de solo mirar a remediar sin preguntar, y cada cambio viaja por un camino de Git, pruebas, política, aprobación y ejecución determinista donde el agente propone y nunca decide.</p><p class="descargas"><a href="15-autonomia-y-agentops.md" download>Descargar en Markdown (.md)</a><a href="curso-completo.md" download>El curso completo (.md)</a></p></header>
+<section><h2>Seis niveles: observar, recomendar, preparar, ejecutar con aprobación, ejecutar con límites y remediar lo preautorizado</h2><div class="prose"><p>«Autonomía» es una palabra engañosa porque suena a interruptor: el agente es autónomo o no lo es. En una plataforma real nunca es así. El mismo agente puede reiniciar un servicio sin preguntar a nadie y, en el mismo minuto, necesitar permiso humano para tocar un presupuesto. La autonomía es una propiedad <b>de la operación</b>, no del agente.</p></div><div class="analogia"><b>Imagínalo así</b><p>Piensa en un practicante nuevo en un hospital. Puede mirar las historias clínicas (observar). Puede decirle al médico qué le parece que tiene el paciente (recomendar). Puede dejar preparada la orden para que el médico la firme (preparar). Con el tiempo, puede aplicar una vacuna rutinaria con la firma previa del médico (ejecutar con aprobación), después administrar sin preguntar lo que está en el protocolo y dentro de las dosis (ejecutar con límites) y, por último, actuar de inmediato ante una emergencia conocida y avisar después (remediar lo preautorizado). Nadie le da todo a la vez, y la confianza se gana por tipo de acto.</p></div><div class="prose"><p>La plataforma define <b>seis niveles de autonomía</b> (<i>autonomy levels</i>), de L0 a L5. Cada uno describe qué puede hacer el agente por su cuenta y quién o qué lo controla.</p></div><figure class="fig fig-capas" id="15-diagrama-1"><div class="lienzo"><svg viewBox="0 0 860 440" style="min-width:700px" role="img" aria-label="Escalera de seis niveles de autonomía por operación: L0 observar, L1 recomendar, L2 preparar, L3 ejecutar con aprobación, L4 ejecutar con límites y L5 remediar lo preautorizado, cada uno con su capacidad, un ejemplo y quién o qué decide; a mayor nivel, más efecto sin una persona en el medio y más control previo">
+  <defs><marker id="151-ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-red"/></marker><marker id="151-hu" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-fis"/></marker><marker id="151-ej" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-enl"/></marker><marker id="151-po" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-tra"/></marker><marker id="151-al" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-apl"/></marker><marker id="151-re" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-sis"/></marker><marker id="151-in" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-inet"/></marker><marker id="151-ca" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-casa"/></marker><marker id="151-cj" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="t-m"/></marker><marker id="151-oc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-oper"/></marker></defs>
+  <text x="20" y="24" class="t t-xs t-b t-m">NIVEL</text>
+  <text x="120" y="24" class="t t-xs t-b t-m">QUÉ HACE EL AGENTE</text>
+  <text x="390" y="24" class="t t-xs t-b t-m">EJEMPLO</text>
+  <text x="640" y="24" class="t t-xs t-b t-m">QUÉ LO CONTROLA</text>
+  <rect x="20" y="34" width="76" height="54" rx="8" class="c-red"/>
+  <text x="58.0" y="65.0" class="t t-b k-red" text-anchor="middle">L0</text>
+  <rect x="108" y="34" width="262" height="54" rx="8" class="c-red"/>
+  <text x="239.0" y="58.5" class="t-s t-b k-red" text-anchor="middle">Observar</text>
+  <text x="239.0" y="71.5" class="t-s k-red" text-anchor="middle">solo lee y reporta</text>
+  <rect x="382" y="34" width="240" height="54" rx="8" class="caja"/>
+  <text x="502.0" y="65.0" class="t-s" text-anchor="middle">consultar el consumo de un grupo</text>
+  <rect x="634" y="34" width="206" height="54" rx="8" class="caja"/>
+  <text x="737.0" y="65.0" class="t-s" text-anchor="middle">nada cambia: no hay nada que aprobar</text>
+  <rect x="20" y="96" width="76" height="54" rx="8" class="c-red"/>
+  <text x="58.0" y="127.0" class="t t-b k-red" text-anchor="middle">L1</text>
+  <rect x="108" y="96" width="262" height="54" rx="8" class="c-red"/>
+  <text x="239.0" y="120.5" class="t-s t-b k-red" text-anchor="middle">Recomendar</text>
+  <text x="239.0" y="133.5" class="t-s k-red" text-anchor="middle">explica qué haría y por qué</text>
+  <rect x="382" y="96" width="240" height="54" rx="8" class="caja"/>
+  <text x="502.0" y="127.0" class="t-s" text-anchor="middle">proponer un alias más barato</text>
+  <rect x="634" y="96" width="206" height="54" rx="8" class="caja"/>
+  <text x="737.0" y="127.0" class="t-s" text-anchor="middle">una persona decide si lo adopta</text>
+  <rect x="20" y="158" width="76" height="54" rx="8" class="c-red"/>
+  <text x="58.0" y="189.0" class="t t-b k-red" text-anchor="middle">L2</text>
+  <rect x="108" y="158" width="262" height="54" rx="8" class="c-red"/>
+  <text x="239.0" y="182.5" class="t-s t-b k-red" text-anchor="middle">Preparar</text>
+  <text x="239.0" y="195.5" class="t-s k-red" text-anchor="middle">deja el cambio listo, sin aplicarlo</text>
+  <rect x="382" y="158" width="240" height="54" rx="8" class="caja"/>
+  <text x="502.0" y="189.0" class="t-s" text-anchor="middle">abrir un pull request</text>
+  <rect x="634" y="158" width="206" height="54" rx="8" class="caja"/>
+  <text x="737.0" y="189.0" class="t-s" text-anchor="middle">revisión humana del pull request</text>
+  <rect x="20" y="220" width="76" height="54" rx="8" class="c-fis"/>
+  <text x="58.0" y="251.0" class="t t-b k-fis" text-anchor="middle">L3</text>
+  <rect x="108" y="220" width="262" height="54" rx="8" class="c-fis"/>
+  <text x="239.0" y="244.5" class="t-s t-b k-fis" text-anchor="middle">Ejecutar con aprobación</text>
+  <text x="239.0" y="257.5" class="t-s k-fis" text-anchor="middle">aplica tras un sí atado a parámetros</text>
+  <rect x="382" y="220" width="240" height="54" rx="8" class="caja"/>
+  <text x="502.0" y="251.0" class="t-s" text-anchor="middle">budgets_update, skills_publish</text>
+  <rect x="634" y="220" width="206" height="54" rx="8" class="caja"/>
+  <text x="737.0" y="251.0" class="t-s" text-anchor="middle">aprobación explícita con vencimiento</text>
+  <rect x="20" y="282" width="76" height="54" rx="8" class="c-enl"/>
+  <text x="58.0" y="313.0" class="t t-b k-enl" text-anchor="middle">L4</text>
+  <rect x="108" y="282" width="262" height="54" rx="8" class="c-enl"/>
+  <text x="239.0" y="306.5" class="t-s t-b k-enl" text-anchor="middle">Ejecutar con límites</text>
+  <text x="239.0" y="319.5" class="t-s k-enl" text-anchor="middle">aplica solo, dentro de topes fijos</text>
+  <rect x="382" y="282" width="240" height="54" rx="8" class="caja"/>
+  <text x="502.0" y="313.0" class="t-s" text-anchor="middle">reindexar una fuente autorizada</text>
+  <rect x="634" y="282" width="206" height="54" rx="8" class="caja"/>
+  <text x="737.0" y="313.0" class="t-s" text-anchor="middle">política: tope, ventana y reversible</text>
+  <rect x="20" y="344" width="76" height="54" rx="8" class="c-apl"/>
+  <text x="58.0" y="375.0" class="t t-b k-apl" text-anchor="middle">L5</text>
+  <rect x="108" y="344" width="262" height="54" rx="8" class="c-apl"/>
+  <text x="239.0" y="368.5" class="t-s t-b k-apl" text-anchor="middle">Remediar lo preautorizado</text>
+  <text x="239.0" y="381.5" class="t-s k-apl" text-anchor="middle">corrige un fallo conocido y avisa</text>
+  <rect x="382" y="344" width="240" height="54" rx="8" class="caja"/>
+  <text x="502.0" y="375.0" class="t-s" text-anchor="middle">reiniciar un servicio no crítico</text>
+  <rect x="634" y="344" width="206" height="54" rx="8" class="caja"/>
+  <text x="737.0" y="375.0" class="t-s" text-anchor="middle">runbook preautorizado y aviso</text>
+  <line x1="10" y1="40" x2="10" y2="400" class="ln" style="stroke-width:2" marker-end="url(#151-cj)"/>
+  <text x="24" y="428" class="t t-s t-m">Más abajo: más efecto sin una persona en el medio, y por eso más control previo y más pruebas.</text>
+</svg></div><figcaption><b>Los niveles de autonomía por operación.</b> De arriba abajo, más autonomía. Los tres primeros (azul) no cambian nada por sí mismos: observan, recomiendan o dejan un cambio preparado. En L3 (naranja) el agente ejecuta, pero solo con una aprobación humana explícita. En L4 y L5 (verde y rosa) ejecuta sin preguntar, y por eso la política le pone topes: qué, cuánto, cuándo y que sea reversible.</figcaption></figure><div class="prose"><div class="tbl"><table><thead><tr><th>Nivel</th><th>Nombre</th><th>Qué hace el agente</th><th>Ejemplo en la plataforma</th></tr></thead><tbody><tr><td>L0</td><td>Observación</td><td>Consulta y reporta</td><td>Consultar el consumo de un grupo</td></tr><tr><td>L1</td><td>Recomendación</td><td>Explica qué haría y por qué</td><td>Sugerir un alias más barato para una tarea</td></tr><tr><td>L2</td><td>Preparación</td><td>Deja el cambio listo sin aplicarlo</td><td>Abrir un <i>pull request</i></td></tr><tr><td>L3</td><td>Ejecución con aprobación</td><td>Aplica tras un sí explícito</td><td>Actualizar un presupuesto, publicar un skill</td></tr><tr><td>L4</td><td>Ejecución con límites</td><td>Aplica solo, dentro de topes</td><td>Reindexar una fuente de conocimiento autorizada</td></tr><tr><td>L5</td><td>Remediación preautorizada</td><td>Corrige un fallo conocido y avisa</td><td>Reiniciar un servicio no crítico</td></tr></tbody></table></div><p>Con los tres primeros niveles el riesgo es casi nulo, porque un humano decide siempre. El salto de riesgo está entre L2 y L3, y otra vez entre L3 y L4: en L3 hay una persona que mira cada acto; en L4 la persona mira la <b>regla</b> una sola vez y confía en que se cumpla. Por eso L4 y L5 exigen más: una acción reversible o de efecto acotado, una ventana de tiempo, un límite de cantidad y un aviso inmediato.</p><p>Un error frecuente es pensar en los niveles como una escalera que se sube por mérito: «el agente lleva tres meses sin errores, lo pasamos a L4». Hay que preguntar primero por la operación: reiniciar un servicio no crítico puede ser L5 desde el primer día porque el peor caso es un reinicio innecesario; rotar una credencial no debería pasar de L3 nunca, porque el peor caso es irreversible. El nivel máximo de cada skill está en su ficha (capítulo 14) y es una decisión de riesgo, no de confianza en el agente.</p></div></section>
+<section><h2>Los niveles no otorgan permisos: la autorización depende de identidad, recurso, operación, contexto y política</h2><div class="prose"><p>Aquí está la confusión más peligrosa del tema: <b>un nivel no da permiso a nadie</b>. Que el skill <code>service-recovery</code> declare «L5 para servicios no críticos» no autoriza nada. Lo que autoriza o no es la <b>política</b> (capítulo 10), que decide cada llamada con cinco datos:</p><ul><li><b>identidad</b>: quién llama (el agente <code>platform-manager</code>, con su identidad de servicio);</li><li><b>recurso</b>: sobre qué (el servicio <code>libreria-docs</code>, marcado como no crítico);</li><li><b>operación</b>: qué hace (<code>services_restart</code>);</li><li><b>contexto</b>: en qué circunstancia (en horario laboral, sin otro cambio en curso, con menos de tres reinicios en la última hora);</li><li><b>política</b>: la regla vigente, escrita como código y versionada.</li></ul><p>El nivel es, entonces, un <b>techo de diseño</b> que escribe quien redacta el skill. La política es el <b>permiso efectivo</b>, y siempre es el más estricto de los dos. Si el skill dice L5 y la política dice «solo con aprobación», gana la política. Si la política permitiera más que el skill, el skill no lo usaría, porque su ficha dice L3.</p><p>Por esa razón los niveles no sustituyen a la autorización sino que la <b>complementan</b>: sirven para que las personas hablen de riesgo con un vocabulario común, y para que la cadena de publicación pueda revisar que un skill nuevo no pretenda más autonomía que la que su operación tolera.</p></div><div class="lab" id="15-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Simulador de autonomía</h3></div><p class="hint">Asigna un nivel a cada una de las diez operaciones de administración. La política tiene un techo por operación: si pides más, te lo baja. Mira cuántas operaciones al mes pasan solas, cuántas piden aprobación, cuánto trabajo humano queda y cómo sube el riesgo residual. Prueba las tres configuraciones de ejemplo y busca la que baja el trabajo sin tocar las operaciones irreversibles.</p><style>
+[id="15-lab-1"] .c15a-t{width:100%;border-collapse:collapse;font:500 .84rem var(--f-display)}
+[id="15-lab-1"] .c15a-t th{text-align:left;font:700 .7rem var(--f-display);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:4px 6px}
+[id="15-lab-1"] .c15a-t td{padding:5px 6px;border-top:1px solid var(--line);vertical-align:middle}
+[id="15-lab-1"] .c15a-t code{font-family:var(--f-mono);font-size:.78rem}
+[id="15-lab-1"] .c15a-t .ef{font-size:.78rem;color:var(--muted)}
+[id="15-lab-1"] .c15a-t .cl{color:var(--warm);font-weight:600}
+[id="15-lab-1"] .c15a-wrap{overflow-x:auto}
+[id="15-lab-1"] .c15a-bar{display:flex;height:22px;border-radius:6px;overflow:hidden;border:1px solid var(--line);margin:8px 0 2px}
+[id="15-lab-1"] .c15a-bar i{display:block;transition:width .25s}
+@media (prefers-reduced-motion: reduce){[id="15-lab-1"] .c15a-bar i{transition:none}}
+</style>
+<div class="btns" role="group" aria-label="Configuraciones de ejemplo">
+  <button type="button" data-p="p">Prudente</button>
+  <button type="button" data-p="e">Equilibrado</button>
+  <button type="button" data-p="a">Todo a L5</button>
+</div>
+<div class="c15a-wrap"><table class="c15a-t"><thead><tr><th>Operación</th><th>Riesgo</th><th>Nivel</th><th>Techo de la política</th><th>Qué pasa</th></tr></thead><tbody id="c15a-b"></tbody></table></div>
+<div class="c15a-bar" id="c15a-bar" role="img" aria-label="Reparto de operaciones por tipo de ejecución"></div>
+<div class="legend" id="c15a-leg"></div>
+<div class="readout texto" id="c15a-out" aria-live="polite"></div></div></section>
+<section><h2>Proponer, aprobar y ejecutar: tres actores distintos</h2><div class="prose"><p>La segunda regla de fondo es separar tres papeles que en un sistema ingenuo son uno solo:</p><ul><li><b>Quien propone</b>: el agente administrativo. Investiga, prepara y explica.</li><li><b>Quien aprueba</b>: una persona con el rol adecuado, que ve exactamente qué se va a cambiar.</li><li><b>Quien ejecuta</b>: un mecanismo determinista (un ejecutor de GitOps, un flujo de trabajo) que aplica lo aprobado, tal cual.</li></ul></div><figure class="fig fig-esquema" id="15-diagrama-2"><div class="lienzo"><svg viewBox="0 0 860 400" style="min-width:700px" role="img" aria-label="Esquema de tres actores distintos: quien propone (un agente administrativo), quien aprueba (una persona) y quien ejecuta (un ejecutor determinista de GitOps); cada columna lista lo que puede y lo que no puede hacer; nadie ocupa dos casillas en el mismo cambio">
+  <defs><marker id="152-ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-red"/></marker><marker id="152-hu" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-fis"/></marker><marker id="152-ej" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-enl"/></marker><marker id="152-po" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-tra"/></marker><marker id="152-al" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-apl"/></marker><marker id="152-re" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-sis"/></marker><marker id="152-in" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-inet"/></marker><marker id="152-ca" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-casa"/></marker><marker id="152-cj" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="t-m"/></marker><marker id="152-oc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-oper"/></marker></defs>
+  <rect x="20" y="14" width="244" height="58" rx="8" class="c-red"/>
+  <text x="142.0" y="39.5" class="t t-b k-red" text-anchor="middle">PROPONE</text>
+  <text x="142.0" y="54.5" class="t k-red" text-anchor="middle">un agente administrativo</text>
+  <text x="24" y="98" class="t t-xs t-b t-m">PUEDE</text>
+  <text x="24" y="118" class="t t-s">+  Lee métricas y registros</text>
+  <text x="24" y="138" class="t t-s">+  Analiza la causa</text>
+  <text x="24" y="158" class="t t-s">+  Abre el pull request</text>
+  <text x="24" y="178" class="t t-s">+  Explica el riesgo</text>
+  <text x="24" y="214" class="t t-xs t-b k-apl">NO PUEDE</text>
+  <text x="24" y="234" class="t t-s">×  Aprobar su propio cambio</text>
+  <text x="24" y="254" class="t t-s">×  Escribir en producción</text>
+  <text x="24" y="274" class="t t-s">×  Tocar políticas o permisos</text>
+  <rect x="308" y="14" width="244" height="58" rx="8" class="c-fis"/>
+  <text x="430.0" y="39.5" class="t t-b k-fis" text-anchor="middle">APRUEBA</text>
+  <text x="430.0" y="54.5" class="t k-fis" text-anchor="middle">una persona con rol</text>
+  <text x="312" y="98" class="t t-xs t-b t-m">PUEDE</text>
+  <text x="312" y="118" class="t t-s">+  Aprueba o rechaza</text>
+  <text x="312" y="138" class="t t-s">+  Ata el sí a parámetros</text>
+  <text x="312" y="158" class="t t-s">+  Fija el vencimiento</text>
+  <text x="312" y="214" class="t t-xs t-b k-apl">NO PUEDE</text>
+  <text x="312" y="234" class="t t-s">×  Ser quien propone</text>
+  <text x="312" y="254" class="t t-s">×  Aprobar sin ver todo</text>
+  <text x="312" y="274" class="t t-s">×  Aprobar a ciegas por lote</text>
+  <rect x="596" y="14" width="244" height="58" rx="8" class="c-enl"/>
+  <text x="718.0" y="39.5" class="t t-b k-enl" text-anchor="middle">EJECUTA</text>
+  <text x="718.0" y="54.5" class="t k-enl" text-anchor="middle">un ejecutor determinista</text>
+  <text x="600" y="98" class="t t-xs t-b t-m">PUEDE</text>
+  <text x="600" y="118" class="t t-s">+  Aplica lo aprobado, tal cual</text>
+  <text x="600" y="138" class="t t-s">+  Verifica el resultado</text>
+  <text x="600" y="158" class="t t-s">+  Revierte si falla</text>
+  <text x="600" y="214" class="t t-xs t-b k-apl">NO PUEDE</text>
+  <text x="600" y="234" class="t t-s">×  Decidir qué se aplica</text>
+  <text x="600" y="254" class="t t-s">×  Improvisar pasos</text>
+  <text x="600" y="274" class="t t-s">×  Leer texto libre como orden</text>
+  <line x1="264" y1="43" x2="304" y2="43" class="ln s-red" style="stroke-width:2" marker-end="url(#152-ag)"/>
+  <line x1="552" y1="43" x2="592" y2="43" class="ln s-fis" style="stroke-width:2" marker-end="url(#152-hu)"/>
+  <rect x="20" y="316" width="820" height="66" rx="8" class="c-tra"/>
+  <text x="430.0" y="346.5" class="t-s t-b k-tra" text-anchor="middle">Nadie ocupa dos casillas en el mismo cambio</text>
+  <text x="430.0" y="359.5" class="t-s k-tra" text-anchor="middle">Si el agente que propone pudiera también aprobar o ejecutar, el control de los otros dos sería decorativo.</text>
+</svg></div><figcaption><b>Tres actores, tres casillas.</b> Quien propone puede leer, analizar y preparar, pero no aprobar su propio cambio ni escribir en producción. Quien aprueba puede decir sí o no, pero no es quien propuso y su sí está atado a parámetros concretos. Quien ejecuta aplica lo aprobado sin decidir ni improvisar. En un cambio dado, nadie ocupa dos casillas.</figcaption></figure><div class="prose"><p>¿Por qué tres y no dos? Si el que propone también ejecuta, la aprobación es una formalidad que el agente puede saltarse con un error o por una instrucción inyectada (capítulo 10). Si el que aprueba también ejecuta, hay un solo punto de falla humano. Si el ejecutor «interpreta» lo que se aprobó, deja de ser determinista y vuelve a ser un agente. La separación hace que <b>comprometer una pieza no baste</b>: para que un cambio dañino llegue a producción se necesitaría un agente que proponga mal, una persona que apruebe sin mirar y un ejecutor que no verifique, todo a la vez.</p><p>Es el mismo principio de «segregación de funciones» de la contabilidad: quien registra una factura no es quien autoriza el pago. El capítulo 9 de <a href="https://aaramirez.github.io/arneses/09-humano-en-el-bucle.html" target="_blank" rel="noopener">Cómo construir un arnés</a> explica cómo se diseña la interrupción humana en el bucle de un solo agente; aquí se trata del caso de toda la plataforma.</p></div></section>
+<section><h2>El camino de un cambio: pull request, CI/CD, políticas, aprobación, ejecutor GitOps y verificación</h2><div class="prose"><p>El mecanismo que hace cumplir la separación es <b>un camino único para cambiar la plataforma</b>, que pasa por Git. Un cambio, venga de un humano o de un agente, recorre ocho etapas:</p><ol class="steps"><li><span><b>Un agente propone.</b> Su acción final no es tocar un servicio, sino escribir un cambio en Git.</span></li><li><span><b>Pull request.</b> Un <b>pull request</b> (<i>pull request</i>, solicitud de cambio) deja el cambio visible, comentable y revisable. La cuenta del agente solo puede abrirlo en una rama, no fusionarlo en la rama principal. Un archivo <b>CODEOWNERS</b> puede exigir que ciertas carpetas, como <code>policies/</code>, siempre las revise seguridad.</span></li><li><span><b>Pruebas de CI.</b> La <b>integración continua</b> (<i>continuous integration</i>, CI) corre las pruebas del manifiesto, el escaneo de secretos y las evaluaciones del capítulo 20.</span></li><li><span><b>Política.</b> Un motor de políticas (capítulo 10) comprueba reglas como «ningún agente amplía sus propios permisos».</span></li><li><span><b>Aprobación</b>, cuando el nivel o el riesgo lo piden.</span></li><li><span><b>Ejecutor GitOps.</b> Aplica en los servicios lo que quedó en la rama principal.</span></li><li><span><b>Verificación.</b> Comprueba que el cambio hizo lo esperado, o revierte.</span></li><li><span><b>Auditoría</b>, con todo lo anterior enlazado.</span></li></ol></div><figure class="fig fig-flujo" id="15-diagrama-3"><div class="lienzo"><svg viewBox="0 0 860 330" style="min-width:720px" role="img" aria-label="Diagrama de flujo del camino de un cambio en ocho etapas: el agente propone, se abre un pull request, corren las pruebas de CI, se evalúa la política, una persona aprueba, el ejecutor GitOps aplica, se verifica el resultado y todo queda en auditoría con vuelta atrás o escalamiento; cada etapa dice cuándo se detiene el cambio">
+  <defs><marker id="153-ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-red"/></marker><marker id="153-hu" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-fis"/></marker><marker id="153-ej" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-enl"/></marker><marker id="153-po" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-tra"/></marker><marker id="153-al" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-apl"/></marker><marker id="153-re" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-sis"/></marker><marker id="153-in" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-inet"/></marker><marker id="153-ca" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-casa"/></marker><marker id="153-cj" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="t-m"/></marker><marker id="153-oc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-oper"/></marker></defs>
+  <rect x="20" y="20" width="190" height="84" rx="8" class="c-red"/>
+  <text x="115.0" y="53.0" class="t-s t-b k-red" text-anchor="middle">1 El agente propone</text>
+  <text x="115.0" y="66.0" class="t-s k-red" text-anchor="middle">no tiene acceso</text>
+  <text x="115.0" y="79.0" class="t-s k-red" text-anchor="middle">a producción</text>
+  <line x1="210" y1="62" x2="230" y2="62" class="ln" style="stroke-width:2" marker-end="url(#153-cj)"/>
+  <rect x="230" y="20" width="190" height="84" rx="8" class="caja"/>
+  <text x="325.0" y="53.0" class="t-s t-b" text-anchor="middle">2 Pull request</text>
+  <text x="325.0" y="66.0" class="t-s" text-anchor="middle">se detiene si toca</text>
+  <text x="325.0" y="79.0" class="t-s" text-anchor="middle">rutas prohibidas</text>
+  <line x1="420" y1="62" x2="440" y2="62" class="ln" style="stroke-width:2" marker-end="url(#153-cj)"/>
+  <rect x="440" y="20" width="190" height="84" rx="8" class="c-tra"/>
+  <text x="535.0" y="53.0" class="t-s t-b k-tra" text-anchor="middle">3 Pruebas de CI</text>
+  <text x="535.0" y="66.0" class="t-s k-tra" text-anchor="middle">se detiene si falla</text>
+  <text x="535.0" y="79.0" class="t-s k-tra" text-anchor="middle">una prueba o escaneo</text>
+  <line x1="630" y1="62" x2="650" y2="62" class="ln" style="stroke-width:2" marker-end="url(#153-cj)"/>
+  <rect x="650" y="20" width="190" height="84" rx="8" class="c-tra"/>
+  <text x="745.0" y="53.0" class="t-s t-b k-tra" text-anchor="middle">4 Política</text>
+  <text x="745.0" y="66.0" class="t-s k-tra" text-anchor="middle">se detiene si viola</text>
+  <text x="745.0" y="79.0" class="t-s k-tra" text-anchor="middle">una regla (OPA)</text>
+  <rect x="650" y="214" width="190" height="84" rx="8" class="c-fis"/>
+  <text x="745.0" y="247.0" class="t-s t-b k-fis" text-anchor="middle">5 Aprobación</text>
+  <text x="745.0" y="260.0" class="t-s k-fis" text-anchor="middle">se detiene sin un</text>
+  <text x="745.0" y="273.0" class="t-s k-fis" text-anchor="middle">sí válido y vigente</text>
+  <line x1="650" y1="256" x2="630" y2="256" class="ln" style="stroke-width:2" marker-end="url(#153-cj)"/>
+  <rect x="440" y="214" width="190" height="84" rx="8" class="c-enl"/>
+  <text x="535.0" y="247.0" class="t-s t-b k-enl" text-anchor="middle">6 Ejecutor GitOps</text>
+  <text x="535.0" y="260.0" class="t-s k-enl" text-anchor="middle">se detiene si el estado</text>
+  <text x="535.0" y="273.0" class="t-s k-enl" text-anchor="middle">real no es el esperado</text>
+  <line x1="440" y1="256" x2="420" y2="256" class="ln" style="stroke-width:2" marker-end="url(#153-cj)"/>
+  <rect x="230" y="214" width="190" height="84" rx="8" class="c-enl"/>
+  <text x="325.0" y="247.0" class="t-s t-b k-enl" text-anchor="middle">7 Verificación</text>
+  <text x="325.0" y="260.0" class="t-s k-enl" text-anchor="middle">revierte si las</text>
+  <text x="325.0" y="273.0" class="t-s k-enl" text-anchor="middle">métricas empeoran</text>
+  <line x1="230" y1="256" x2="210" y2="256" class="ln" style="stroke-width:2" marker-end="url(#153-cj)"/>
+  <rect x="20" y="214" width="190" height="84" rx="8" class="c-apl"/>
+  <text x="115.0" y="247.0" class="t-s t-b k-apl" text-anchor="middle">8 Auditoría</text>
+  <text x="115.0" y="260.0" class="t-s k-apl" text-anchor="middle">queda registrado;</text>
+  <text x="115.0" y="273.0" class="t-s k-apl" text-anchor="middle">si falla, escala</text>
+  <line x1="745" y1="104" x2="745" y2="214" class="ln" style="stroke-width:2" marker-end="url(#153-cj)"/>
+  <text x="20" y="168" class="t t-s t-b k-red">Arriba: todo es propuesta y revisión. Nada cambia todavía en producción.</text>
+  <text x="20" y="188" class="t t-s t-b k-enl">Abajo: solo el ejecutor determinista toca los servicios, y solo con lo aprobado.</text>
+</svg></div><figcaption><b>El camino de un cambio.</b> Arriba, las cuatro etapas de propuesta y revisión; abajo, de derecha a izquierda, las de efecto. Cada recuadro dice cuándo se detiene el cambio. La frontera entre las dos filas es lo importante: nada cambia en producción hasta que el ejecutor determinista actúa, y el ejecutor solo actúa con lo que atravesó todas las etapas de arriba.</figcaption></figure><div class="prose"><p>Una etapa que puede detenerse es lo que hace útil al camino. El laboratorio siguiente deja elegir la falla y ver dónde se corta. Pon también atención al <b>atajo</b> que se puede activar: un agente con acceso directo de escritura a producción salta todas las etapas.</p></div><div class="lab" id="15-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>El camino de un cambio</h3></div><p class="hint">Elige qué sale mal en el cambio y mira en qué etapa se detiene y qué queda intacto. Después activa el atajo (el agente escribe directo en producción) y repite las mismas fallas: ya no se detienen en ninguna etapa, porque ninguna etapa existe.</p><style>
+[id="15-lab-2"] .c15b-fila{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+[id="15-lab-2"] .c15b-e{flex:1 1 120px;min-width:110px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);font:500 .82rem var(--f-display);text-align:center}
+[id="15-lab-2"] .c15b-e b{display:block;font:700 .72rem var(--f-mono);color:var(--muted)}
+[id="15-lab-2"] .c15b-e.ok{border-color:var(--good);background:var(--good-soft)}
+[id="15-lab-2"] .c15b-e.no{border-color:var(--warm);background:var(--warm-soft);color:var(--warm);font-weight:700}
+[id="15-lab-2"] .c15b-e.sk{opacity:.5;border-style:dashed}
+[id="15-lab-2"] .c15b-sel{display:flex;flex-wrap:wrap;gap:10px 18px}
+[id="15-lab-2"] .c15b-sel label{display:grid;gap:3px;font:500 .82rem var(--f-display)}
+</style>
+<div class="c15b-sel">
+  <label>Qué sale mal <select id="c15b-f"></select></label>
+</div>
+<div class="btns" role="group" aria-label="Atajo peligroso"><button type="button" id="c15b-at" aria-pressed="false">Atajo: el agente escribe directo en producción: no</button></div>
+<div class="c15b-fila" id="c15b-fila"></div>
+<div class="readout texto" id="c15b-out" aria-live="polite"></div></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Un repositorio donde un agente puede proponer pero no tocar políticas</h3></div><p>Vas a crear un repositorio local de Git y un control de ejemplo en un <i>hook</i> (un script que Git corre antes de aceptar un commit): las cuentas de servicio de agentes, que empiezan con <code>svc-</code>, no pueden cambiar la carpeta <code>policies/</code>. Necesitas Git 2.28 o superior (por la opción <code>git init -b</code>) y Python 3.10 o superior (por <code>write_text(..., newline=)</code>). Todo ocurre en una carpeta temporal que el script crea y no toca tus repositorios. Guarda este archivo como <code>gitops_demo.py</code>:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">import os</span>
+<span class="ln">import pathlib</span>
+<span class="ln">import stat</span>
+<span class="ln">import subprocess</span>
+<span class="ln">import tempfile</span>
+<span class="ln"></span>
+<span class="ln">raiz = pathlib.Path(tempfile.mkdtemp(prefix="gitops-demo-"))</span>
+<span class="ln">os.chdir(raiz)</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def git(*a, **kw):</span>
+<span class="ln">    return subprocess.run(["git", "-c", "user.name=demo", "-c", "user.email=demo@empresa.ejemplo", *a],</span>
+<span class="ln">                          capture_output=True, text=True, **kw)</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">git("init", "-q", "-b", "main")</span>
+<span class="ln">pathlib.Path("agents").mkdir()</span>
+<span class="ln">pathlib.Path("policies").mkdir()</span>
+<span class="ln">pathlib.Path("agents/agente-atencion.yml").write_text("version: 1.3.0\n")</span>
+<span class="ln">pathlib.Path("policies/limites.yml").write_text("max_tool_calls: 30\n")</span>
+<span class="ln">git("add", ".")</span>
+<span class="ln">git("commit", "-q", "-m", "estado inicial")</span>
+<span class="ln"></span>
+<span class="ln">hook = """#!/bin/sh</span>
+<span class="ln"># Hook de ejemplo: las cuentas de servicio de agentes no pueden tocar policies/</span>
+<span class="ln">case "$(git config user.name)" in</span>
+<span class="ln">  svc-*)</span>
+<span class="ln">    if git diff --cached --name-only | grep -q '^policies/'; then</span>
+<span class="ln">      echo "RECHAZADO: un agente no puede cambiar policies/" &gt;&amp;2</span>
+<span class="ln">      exit 1</span>
+<span class="ln">    fi;;</span>
+<span class="ln">esac</span>
+<span class="ln">"""</span>
+<span class="ln">h = raiz / ".git" / "hooks" / "pre-commit"</span>
+<span class="ln">h.write_text(hook, newline="\n")</span>
+<span class="ln">h.chmod(h.stat().st_mode | stat.S_IEXEC)</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def como_agente(mensaje, archivo, contenido):</span>
+<span class="ln">    pathlib.Path(archivo).write_text(contenido)</span>
+<span class="ln">    subprocess.run(["git", "add", archivo], capture_output=True)</span>
+<span class="ln">    r = subprocess.run(["git", "-c", "user.name=svc-platform-manager", "-c", "user.email=svc@empresa.ejemplo",</span>
+<span class="ln">                        "commit", "-m", mensaje], capture_output=True, text=True)</span>
+<span class="ln">    print(f"[{mensaje}] código {r.returncode} {r.stderr.strip()}")</span>
+<span class="ln">    return r.returncode</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">subprocess.run(["git", "checkout", "-q", "-b", "propuesta/volver-a-1.2.0"], capture_output=True)</span>
+<span class="ln">como_agente("volver agente-atencion a 1.2.0", "agents/agente-atencion.yml", "version: 1.2.0\n")</span>
+<span class="ln">como_agente("subir max_tool_calls a 300", "policies/limites.yml", "max_tool_calls: 300\n")</span>
+<span class="ln">print(git("log", "--oneline", "--all").stdout)</span>
+<span class="ln">print("carpeta de la demostración:", raiz)</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 52 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python gitops_demo.py</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 gitops_demo.py</code><button type="button" class="copiar">Copiar</button></div></div></div><p>Cuando termines, borra la carpeta temporal que el script imprime en la última línea.</p><p><b>Qué observar:</b> el primer commit (volver <code>agente-atencion</code> a la versión 1.2.0) se acepta; el segundo (subir el límite de llamadas a herramientas en <code>policies/</code>) se rechaza con el mensaje del hook. Es una versión mínima de lo que en un repositorio alojado hacen las reglas de rama protegida y CODEOWNERS. Fíjate en que el control no vive en el prompt del agente ni en su «buena conducta»: vive en el repositorio, donde el agente no puede cambiarlo. Un hook local se puede saltar con <code>--no-verify</code>; por eso en producción la regla se aplica <b>en el servidor</b> (capítulo 7), donde quien commitea no puede apagarla.</p></div></section>
+<section><h2>GitOps con Argo CD o Flux como ejemplos</h2><div class="prose"><p><b>GitOps</b> es la práctica de usar Git como la fuente única del estado deseado de un sistema, y de dejar que un programa compare continuamente ese estado con el real y lo haga coincidir. El proyecto <b>OpenGitOps</b>, de la <i>Cloud Native Computing Foundation</i> (CNCF, la fundación que reúne los proyectos de código abierto de la nube), resume la idea en cuatro principios: el estado deseado es <b>declarativo</b>; se guarda <b>versionado e inmutable</b>; el sistema lo <b>recibe automáticamente</b> (un agente lo trae, nadie lo empuja desde afuera); y se <b>reconcilia continuamente</b>.</p></div><figure class="fig fig-arquitectura" id="15-diagrama-4"><div class="lienzo"><svg viewBox="0 0 860 380" style="min-width:720px" role="img" aria-label="Arquitectura de GitOps: un agente abre un pull request que, aprobado, cambia el repositorio de la plataforma, que es el estado deseado; el ejecutor GitOps lo consulta cada pocos minutos, compara con los servicios en ejecución y aplica la diferencia; un cambio hecho a mano en los servicios se detecta como deriva y se corrige o se alerta; el agente no tiene camino directo a los servicios">
+  <defs><marker id="154-ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-red"/></marker><marker id="154-hu" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-fis"/></marker><marker id="154-ej" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-enl"/></marker><marker id="154-po" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-tra"/></marker><marker id="154-al" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-apl"/></marker><marker id="154-re" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-sis"/></marker><marker id="154-in" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-inet"/></marker><marker id="154-ca" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-casa"/></marker><marker id="154-cj" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="t-m"/></marker><marker id="154-oc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-oper"/></marker></defs>
+  <rect x="20" y="16" width="200" height="50" rx="8" class="c-red"/>
+  <text x="120.0" y="38.5" class="t-s t-b k-red" text-anchor="middle">Agente administrativo</text>
+  <text x="120.0" y="51.5" class="t-s k-red" text-anchor="middle">propone</text>
+  <rect x="20" y="150" width="220" height="100" rx="8" class="caja"/>
+  <text x="130.0" y="184.5" class="t-s t-b" text-anchor="middle">Repositorio de la plataforma</text>
+  <text x="130.0" y="197.5" class="t-s" text-anchor="middle">enterprise-ai-platform</text>
+  <text x="130.0" y="210.5" class="t-s" text-anchor="middle">rama main protegida</text>
+  <text x="130.0" y="223.5" class="t-s" text-anchor="middle">ESTADO DESEADO</text>
+  <rect x="330" y="150" width="200" height="100" rx="8" class="c-enl"/>
+  <text x="430.0" y="191.0" class="t-s t-b k-enl" text-anchor="middle">Ejecutor GitOps</text>
+  <text x="430.0" y="204.0" class="t-s k-enl" text-anchor="middle">Argo CD o Flux</text>
+  <text x="430.0" y="217.0" class="t-s k-enl" text-anchor="middle">compara y converge</text>
+  <rect x="620" y="150" width="220" height="100" rx="8" class="d-oper"/>
+  <text x="730.0" y="184.5" class="t-s t-b k-oper" text-anchor="middle">Servicios en ejecución</text>
+  <text x="730.0" y="197.5" class="t-s k-oper" text-anchor="middle">puerta de modelos, puerta MCP,</text>
+  <text x="730.0" y="210.5" class="t-s k-oper" text-anchor="middle">registro de skills</text>
+  <text x="730.0" y="223.5" class="t-s k-oper" text-anchor="middle">ESTADO REAL</text>
+  <line x1="120" y1="66" x2="120" y2="148" class="ln s-red" style="stroke-width:2" marker-end="url(#154-ag)"/>
+  <text x="130" y="104" class="t t-s">pull request aprobado y fusionado</text>
+  <line x1="330" y1="180" x2="242" y2="180" class="ln s-enl" style="stroke-width:2" marker-end="url(#154-ej)"/>
+  <text x="286" y="172" class="t t-s t-b k-enl" text-anchor="middle">① consulta</text>
+  <text x="286" y="196" class="t t-s t-m" text-anchor="middle">cada pocos min</text>
+  <line x1="530" y1="180" x2="618" y2="180" class="ln s-enl" style="stroke-width:2" marker-end="url(#154-ej)"/>
+  <text x="574" y="172" class="t t-s t-b k-enl" text-anchor="middle">② aplica</text>
+  <text x="574" y="196" class="t t-s t-m" text-anchor="middle">la diferencia</text>
+  <line x1="618" y1="226" x2="532" y2="226" class="ln  ln-d" style="stroke-width:2;stroke:var(--d-oper)" marker-end="url(#154-oc)"/>
+  <text x="574" y="246" class="t t-s t-m" text-anchor="middle">③ lee el estado</text>
+  <rect x="620" y="300" width="220" height="50" rx="8" class="c-apl"/>
+  <text x="730.0" y="322.5" class="t-s t-b k-apl" text-anchor="middle">Cambio hecho a mano</text>
+  <text x="730.0" y="335.5" class="t-s k-apl" text-anchor="middle">deriva (drift)</text>
+  <line x1="730" y1="300" x2="730" y2="252" class="ln s-apl ln-d" style="stroke-width:2" marker-end="url(#154-al)"/>
+  <text x="722" y="284" class="t t-s k-apl" text-anchor="end">se detecta y se corrige o se alerta</text>
+  <path d="M220 41 H410 V90 H730 V146" class="ln  ln-d" style="stroke-width:2"/>
+  <text x="420" y="62" class="t t-s t-b k-apl">camino directo a los servicios: no existe</text>
+  <path d="M258 36l14 10m0-10l-14 10" class="ln s-apl" style="stroke-width:3"/>
+  <rect x="20" y="296" width="540" height="70" rx="8" class="c-tra"/>
+  <text x="290.0" y="322.0" class="t-s t-b k-tra" text-anchor="middle">Por qué importa</text>
+  <text x="290.0" y="335.0" class="t-s k-tra" text-anchor="middle">Git guarda quién, qué y cuándo; la aprobación vive en el pull request;</text>
+  <text x="290.0" y="348.0" class="t-s k-tra" text-anchor="middle">y volver atrás es un git revert.</text>
+</svg></div><figcaption><b>Cómo funciona GitOps.</b> El agente solo llega hasta el repositorio (por pull request). El ejecutor GitOps lee la rama principal cada pocos minutos, compara con los servicios y aplica la diferencia. Si alguien cambia un servicio a mano, aparece una deriva (<i>drift</i>) y el ejecutor la corrige o la reporta. El camino directo del agente a los servicios no existe, y eso es lo que se quiere demostrar.</figcaption></figure><div class="prose"><p>Dos proyectos del mercado implementan esto, ambos de código abierto y graduados en la CNCF: <b>Argo CD</b> y <b>Flux</b>. Los dos leen un repositorio de Git, comparan con el clúster y aplican la diferencia; Argo CD ofrece una interfaz web y un modelo de «aplicaciones», y Flux se arma con piezas pequeñas (fuentes, kustomizaciones) manejadas por línea de comandos. Son ejemplos, no recomendaciones.</p><p>Una aclaración honesta: ambos están pensados para <b>Kubernetes</b>. El catálogo del capítulo 3 dice que Kubernetes no se introduce sin necesidad demostrada, y que el piloto puede correr sobre contenedores simples en pocas máquinas. En ese caso el ejecutor GitOps puede ser un flujo propio (un trabajo de Ansible, un flujo de Temporal) que hace lo mismo: leer la rama principal, comparar y converger. Lo que importa es el <b>patrón</b>: el repositorio manda, el ejecutor aplica, el agente no toca nada más.</p><p>Qué se gana con esto, en concreto:</p><ul><li><b>Auditoría gratis</b>: cada cambio tiene autor, fecha, motivo y aprobación en el historial.</li><li><b>Vuelta atrás barata</b>: revertir es un <code>git revert</code> y esperar a que el ejecutor lo aplique.</li><li><b>Detección de deriva</b>: lo que alguien cambió a mano no pasa desapercibido.</li><li><b>Un solo canal</b>: no hay «excepciones» por la puerta de atrás.</li></ul><p>El curso de DevOps desarrolla la entrega continua y los cambios en producción en general: <a href="https://aaramirez.github.io/devops/06-entrega-continua.html" target="_blank" rel="noopener">entrega continua</a> y <a href="https://aaramirez.github.io/devops/11-cambios-en-produccion.html" target="_blank" rel="noopener">cambios en producción</a>. Aquí solo interesa lo que añade la presencia de agentes.</p></div></section>
+<section><h2>Aprobaciones atadas a parámetros, identidad y expiración</h2><div class="prose"><p>Una aprobación que dice «sí, adelante» sin más es peligrosa: podría usarse para otra cosa, otro día o por otra persona. Por eso una aprobación en la plataforma es un <b>documento estructurado</b> que liga cuatro cosas:</p><ol class="steps"><li><span><b>Los parámetros exactos</b> del cambio. Se guarda un <b>hash</b> (<i>hash</i>, huella criptográfica) de los parámetros; si cambia una coma, el hash cambia y la aprobación no vale.</span></li><li><span><b>La identidad</b> de quien propone y de quien aprueba, que deben ser distintas.</span></li><li><span><b>Un vencimiento</b>: horas, no semanas.</span></li><li><span><b>Un solo uso</b>: una vez consumida, no se reutiliza.</span></li></ol></div><figure class="fig fig-esquema" id="15-diagrama-6"><div class="lienzo"><svg viewBox="0 0 860 416" style="min-width:720px" role="img" aria-label="Esquema de una aprobación atada a parámetros, identidad y expiración: a la izquierda la tarjeta de aprobación con operación, destino, versiones, hash de parámetros, quien pidió, quien aprobó, vencimiento y uso único; a la derecha cuatro intentos de abuso (cambiar el destino, usarla vencida, usarla dos veces, aprobarla quien la propuso) y por qué cada uno es rechazado">
+  <defs><marker id="156-ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-red"/></marker><marker id="156-hu" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-fis"/></marker><marker id="156-ej" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-enl"/></marker><marker id="156-po" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-tra"/></marker><marker id="156-al" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-apl"/></marker><marker id="156-re" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-sis"/></marker><marker id="156-in" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-inet"/></marker><marker id="156-ca" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-casa"/></marker><marker id="156-cj" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="t-m"/></marker><marker id="156-oc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-oper"/></marker></defs>
+  <text x="20" y="24" class="t t-xs t-b t-m">LA APROBACIÓN (APR-0187)</text>
+  <rect x="20" y="36" width="360" height="330" rx="10" class="c-fis"/>
+  <text x="36" y="66" class="t t-s t-mono t-m">operation</text>
+  <text x="170" y="66" class="t t-s t-mono t-b">deployments_rollback</text>
+  <text x="36" y="98" class="t t-s t-mono t-m">target</text>
+  <text x="170" y="98" class="t t-s t-mono t-b">agente-atencion</text>
+  <text x="36" y="130" class="t t-s t-mono t-m">from_version</text>
+  <text x="170" y="130" class="t t-s t-mono t-b">1.3.0</text>
+  <text x="36" y="162" class="t t-s t-mono t-m">to_version</text>
+  <text x="170" y="162" class="t t-s t-mono t-b">1.2.0</text>
+  <text x="36" y="194" class="t t-s t-mono t-m">params_sha256</text>
+  <text x="170" y="194" class="t t-s t-mono t-b">9f2c…a41e</text>
+  <text x="36" y="226" class="t t-s t-mono t-m">requested_by</text>
+  <text x="170" y="226" class="t t-s t-mono t-b">svc-platform-manager</text>
+  <text x="36" y="258" class="t t-s t-mono t-m">approved_by</text>
+  <text x="170" y="258" class="t t-s t-mono t-b">raldana</text>
+  <text x="36" y="290" class="t t-s t-mono t-m">expires_at</text>
+  <text x="170" y="290" class="t t-s t-mono t-b">2026-12-12 12:50</text>
+  <text x="36" y="322" class="t t-s t-mono t-m">single_use</text>
+  <text x="170" y="322" class="t t-s t-mono t-b">true</text>
+  <text x="400" y="24" class="t t-xs t-b t-m">LO QUE SE INTENTA</text>
+  <text x="660" y="24" class="t t-xs t-b t-m">LO QUE PASA</text>
+  <rect x="400" y="40" width="220" height="64" rx="8" class="c-apl"/>
+  <text x="510.0" y="69.5" class="t-s k-apl" text-anchor="middle">Cambiar el destino a</text>
+  <text x="510.0" y="82.5" class="t-s k-apl" text-anchor="middle">agente-finanzas</text>
+  <line x1="620" y1="72" x2="654" y2="72" class="ln" style="stroke-width:2" marker-end="url(#156-cj)"/>
+  <rect x="660" y="40" width="190" height="64" rx="8" class="c-enl"/>
+  <text x="755.0" y="69.5" class="t-s k-enl" text-anchor="middle">Rechazada: el hash de los</text>
+  <text x="755.0" y="82.5" class="t-s k-enl" text-anchor="middle">parámetros no coincide</text>
+  <rect x="400" y="122" width="220" height="64" rx="8" class="c-apl"/>
+  <text x="510.0" y="151.5" class="t-s k-apl" text-anchor="middle">Usarla a las 18:00</text>
+  <text x="510.0" y="164.5" class="t-s k-apl" text-anchor="middle">con la aprobación vencida</text>
+  <line x1="620" y1="154" x2="654" y2="154" class="ln" style="stroke-width:2" marker-end="url(#156-cj)"/>
+  <rect x="660" y="122" width="190" height="64" rx="8" class="c-enl"/>
+  <text x="755.0" y="151.5" class="t-s k-enl" text-anchor="middle">Rechazada: la aprobación</text>
+  <text x="755.0" y="164.5" class="t-s k-enl" text-anchor="middle">ya venció</text>
+  <rect x="400" y="204" width="220" height="64" rx="8" class="c-apl"/>
+  <text x="510.0" y="233.5" class="t-s k-apl" text-anchor="middle">Usarla una segunda vez</text>
+  <text x="510.0" y="246.5" class="t-s k-apl" text-anchor="middle">para otro rollback</text>
+  <line x1="620" y1="236" x2="654" y2="236" class="ln" style="stroke-width:2" marker-end="url(#156-cj)"/>
+  <rect x="660" y="204" width="190" height="64" rx="8" class="c-enl"/>
+  <text x="755.0" y="233.5" class="t-s k-enl" text-anchor="middle">Rechazada: ya fue</text>
+  <text x="755.0" y="246.5" class="t-s k-enl" text-anchor="middle">consumida (uso único)</text>
+  <rect x="400" y="286" width="220" height="64" rx="8" class="c-apl"/>
+  <text x="510.0" y="315.5" class="t-s k-apl" text-anchor="middle">Que la apruebe quien</text>
+  <text x="510.0" y="328.5" class="t-s k-apl" text-anchor="middle">la propuso</text>
+  <line x1="620" y1="318" x2="654" y2="318" class="ln" style="stroke-width:2" marker-end="url(#156-cj)"/>
+  <rect x="660" y="286" width="190" height="64" rx="8" class="c-enl"/>
+  <text x="755.0" y="315.5" class="t-s k-enl" text-anchor="middle">Rechazada: proponente y</text>
+  <text x="755.0" y="328.5" class="t-s k-enl" text-anchor="middle">aprobador no pueden coincidir</text>
+  <text x="20" y="394" class="t t-s t-m">Horas en la hora local de la empresa: emitida a las 10:50, vence a las 12:50.</text>
+</svg></div><figcaption><b>Una aprobación atada.</b> A la izquierda, la tarjeta de aprobación del caso del capítulo (la APR-0187). A la derecha, cuatro intentos de abuso y por qué cada uno se rechaza: cambiar el destino rompe el hash, usarla vencida falla por tiempo, usarla dos veces falla por uso único y aprobar lo propio falla por identidad. Los valores son del ejemplo.</figcaption></figure><div class="prose"><p>En un repositorio alojado, el equivalente natural son las <b>revisiones requeridas</b> del pull request (que en un repositorio como GitHub se pueden configurar para que se invaliden si se sube un commit nuevo) y las <b>aprobaciones de entorno</b> del sistema de CI. Para operaciones que no pasan por un pull request, como la revocación de una clave, las aprobaciones son un servicio propio que firma sus documentos. Lo siguiente lo reproduce con la biblioteca estándar de Python.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Firma una aprobación y trata de abusar de ella</h3></div><p>Vas a implementar, en unas 50 líneas de Python estándar, el servicio de aprobaciones del diagrama: emite una aprobación firmada con un secreto de demostración y un verificador que la comprueba antes de ejecutar. No usa red ni claves reales. Guarda este archivo como <code>aprobacion.py</code>:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">import hashlib</span>
+<span class="ln">import hmac</span>
+<span class="ln">import json</span>
+<span class="ln">import time</span>
+<span class="ln"></span>
+<span class="ln">CLAVE = b"clave-de-demostracion-del-servicio-de-aprobaciones"</span>
+<span class="ln">USADAS = set()</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def firmar(a):</span>
+<span class="ln">    cuerpo = json.dumps(a, sort_keys=True).encode()</span>
+<span class="ln">    return hmac.new(CLAVE, cuerpo, hashlib.sha256).hexdigest()</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def hash_parametros(p):</span>
+<span class="ln">    return hashlib.sha256(json.dumps(p, sort_keys=True).encode()).hexdigest()</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def emitir(operacion, parametros, solicita, aprueba, vigencia_s):</span>
+<span class="ln">    a = {"id": "APR-0187", "operacion": operacion, "params_sha256": hash_parametros(parametros),</span>
+<span class="ln">         "solicitado_por": solicita, "aprobado_por": aprueba,</span>
+<span class="ln">         "vence": time.time() + vigencia_s, "un_solo_uso": True}</span>
+<span class="ln">    return a, firmar(a)</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def verificar(a, firma, operacion, parametros, ejecutor):</span>
+<span class="ln">    if not hmac.compare_digest(firma, firmar(a)):</span>
+<span class="ln">        return "RECHAZADA: la firma no coincide (el documento fue alterado)"</span>
+<span class="ln">    if a["operacion"] != operacion:</span>
+<span class="ln">        return "RECHAZADA: es otra operación"</span>
+<span class="ln">    if a["params_sha256"] != hash_parametros(parametros):</span>
+<span class="ln">        return "RECHAZADA: los parámetros no son los aprobados"</span>
+<span class="ln">    if time.time() &gt; a["vence"]:</span>
+<span class="ln">        return "RECHAZADA: la aprobación venció"</span>
+<span class="ln">    if a["solicitado_por"] == a["aprobado_por"]:</span>
+<span class="ln">        return "RECHAZADA: quien propone no puede aprobar"</span>
+<span class="ln">    if a["id"] in USADAS:</span>
+<span class="ln">        return "RECHAZADA: ya fue usada"</span>
+<span class="ln">    USADAS.add(a["id"])</span>
+<span class="ln">    return f"ACEPTADA: {ejecutor} puede ejecutar {operacion}"</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">P = {"agente": "agente-atencion", "desde": "1.3.0", "hacia": "1.2.0"}</span>
+<span class="ln">a, f = emitir("deployments_rollback", P, "svc-platform-manager", "raldana", 7200)</span>
+<span class="ln"></span>
+<span class="ln">print("1. igual a lo aprobado:", verificar(a, f, "deployments_rollback", P, "ejecutor-gitops"))</span>
+<span class="ln">print("2. segundo uso:        ", verificar(a, f, "deployments_rollback", P, "ejecutor-gitops"))</span>
+<span class="ln">USADAS.clear()</span>
+<span class="ln">print("3. otro destino:       ", verificar(a, f, "deployments_rollback", dict(P, agente="agente-finanzas"), "ejecutor-gitops"))</span>
+<span class="ln">a2 = dict(a, vence=time.time() - 1)</span>
+<span class="ln">print("4. vencida (firma vieja):", verificar(a2, f, "deployments_rollback", P, "ejecutor-gitops"))</span>
+<span class="ln">a3, f3 = emitir("deployments_rollback", P, "raldana", "raldana", 7200)</span>
+<span class="ln">print("5. se aprueba a sí misma:", verificar(a3, f3, "deployments_rollback", P, "ejecutor-gitops"))</span>
+<span class="ln">a4, f4 = emitir("deployments_rollback", P, "svc-platform-manager", "raldana", -1)</span>
+<span class="ln">print("6. emitida ya vencida:  ", verificar(a4, f4, "deployments_rollback", P, "ejecutor-gitops"))</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 55 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python aprobacion.py</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 aprobacion.py</code><button type="button" class="copiar">Copiar</button></div></div></div><p>Después modifica el programa: cambia <code>7200</code> (la vigencia en segundos) por <code>1</code>, agrega <code>time.sleep(2)</code> antes del primer <code>print</code>, y vuelve a ejecutarlo.</p><p><b>Qué observar:</b> de los seis casos solo el primero se acepta. Compara los mensajes: el segundo falla por uso único, el tercero por parámetros, el cuarto por firma (alterar el vencimiento cambia el documento y la firma deja de coincidir), el quinto por identidad y el sexto por tiempo. Con la vigencia de un segundo, el primer caso también falla. Fíjate en el orden de las comprobaciones: se verifica la firma antes de confiar en cualquier campo. Es una demostración: un servicio real guardaría el secreto en la bóveda, registraría las aprobaciones consumidas en una base y firmaría con claves asimétricas.</p></div></section>
+<section><h2>Caso: una anomalía de tokens que termina en una vuelta atrás aprobada</h2><div class="prose"><p>Todo lo anterior se junta en el caso que la empresa ficticia vivió en su piloto. Las horas son de un mismo día y de la misma zona horaria, la hora local de la empresa. El <b>agente de atención</b> (<code>agente-atencion</code>, usado por el grupo <code>grp-atencion</code>, con presupuesto de 15 USD por persona y acceso solo a <code>enterprise-fast</code>) se publicó con una versión nueva, la <b>1.3.0</b>, que se activó a las 10:00. Esa versión entra en un <b>bucle de reintentos</b> al buscar tickets: cuando una búsqueda devuelve pocos resultados, vuelve a intentarla con variaciones, una y otra vez. Cada reintento manda de nuevo toda la conversación al modelo, y el consumo de tokens se cuadruplica.</p><p>Las cifras de este escenario son ilustrativas. Con 90 personas en el grupo y 15 USD de presupuesto cada una, el tope del mes es de unos 1.350 USD, o unos 45 USD por día. Digamos que el consumo normal ronda los 38 USD diarios y que con la 1.3.0 sube a unos 152. A ese ritmo el presupuesto se agotaría en unos nueve días, y mucho antes los agentes del centro de atención empezarían a recibir cortes por cuota.</p></div><figure class="fig fig-flujo" id="15-diagrama-5"><div class="lienzo"><svg viewBox="0 0 900 590" style="min-width:760px" role="img" aria-label="Diagrama de secuencia del caso de la anomalía de tokens: observabilidad alerta a Matías (10:20); el agente de FinOps investiga (informe a las 10:40) y encuentra un bucle de reintentos en la versión 1.3.0 de agente-atencion; el agente de plataforma propone volver a la 1.2.0 con un pull request; CI y política lo validan; Rubén aprueba a las 10:50, atada a parámetros; el ejecutor GitOps lo aplica y observabilidad verifica a las 11:05 que el consumo vuelve a lo normal">
+  <defs><marker id="155-ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-red"/></marker><marker id="155-hu" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-fis"/></marker><marker id="155-ej" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-enl"/></marker><marker id="155-po" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-tra"/></marker><marker id="155-al" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-apl"/></marker><marker id="155-re" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-sis"/></marker><marker id="155-in" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-inet"/></marker><marker id="155-ca" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-casa"/></marker><marker id="155-cj" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="t-m"/></marker><marker id="155-oc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-oper"/></marker></defs>
+  <rect x="6.0" y="14" width="118" height="46" rx="8" class="d-inet"/>
+  <text x="65.0" y="41.0" class="t t-b k-inet" text-anchor="middle">Observabilidad</text>
+  <line x1="65" y1="60" x2="65" y2="575" class="vida ln" style="stroke-width:1.4;stroke:var(--line)"/>
+  <rect x="131.0" y="14" width="118" height="46" rx="8" class="c-red"/>
+  <text x="190.0" y="41.0" class="t t-b k-red" text-anchor="middle">finops-manager</text>
+  <line x1="190" y1="60" x2="190" y2="575" class="vida ln" style="stroke-width:1.4;stroke:var(--line)"/>
+  <rect x="256.0" y="14" width="118" height="46" rx="8" class="c-red"/>
+  <text x="315.0" y="41.0" class="t t-b k-red" text-anchor="middle">platform-manager</text>
+  <line x1="315" y1="60" x2="315" y2="575" class="vida ln" style="stroke-width:1.4;stroke:var(--line)"/>
+  <rect x="381.0" y="14" width="118" height="46" rx="8" class="caja"/>
+  <text x="440.0" y="33.5" class="t t-b" text-anchor="middle">Repositorio</text>
+  <text x="440.0" y="48.5" class="t" text-anchor="middle">(Git)</text>
+  <line x1="440" y1="60" x2="440" y2="575" class="vida ln" style="stroke-width:1.4;stroke:var(--line)"/>
+  <rect x="506.0" y="14" width="118" height="46" rx="8" class="c-tra"/>
+  <text x="565.0" y="33.5" class="t t-b k-tra" text-anchor="middle">CI y política</text>
+  <text x="565.0" y="48.5" class="t k-tra" text-anchor="middle">(OPA)</text>
+  <line x1="565" y1="60" x2="565" y2="575" class="vida ln" style="stroke-width:1.4;stroke:var(--line)"/>
+  <rect x="631.0" y="14" width="118" height="46" rx="8" class="c-fis"/>
+  <text x="690.0" y="33.5" class="t t-b k-fis" text-anchor="middle">Humano</text>
+  <text x="690.0" y="48.5" class="t k-fis" text-anchor="middle">(Rubén)</text>
+  <line x1="690" y1="60" x2="690" y2="575" class="vida ln" style="stroke-width:1.4;stroke:var(--line)"/>
+  <rect x="756.0" y="14" width="118" height="46" rx="8" class="c-enl"/>
+  <text x="815.0" y="33.5" class="t t-b k-enl" text-anchor="middle">Ejecutor</text>
+  <text x="815.0" y="48.5" class="t k-enl" text-anchor="middle">(GitOps)</text>
+  <line x1="815" y1="60" x2="815" y2="575" class="vida ln" style="stroke-width:1.4;stroke:var(--line)"/>
+  <line x1="65" y1="100" x2="188" y2="100" class="ln" style="stroke-width:2;stroke:var(--d-inet)" marker-end="url(#155-in)"/>
+  <text x="71" y="78" class="t t-s t-m">10:00 · se activa la versión 1.3.0</text>
+  <text x="71" y="93" class="t t-s">① 10:20 alerta a Matías, que pide el informe</text>
+  <rect x="184" y="114" width="12" height="46" rx="3" class="c-red"/>
+  <text x="204" y="128" class="t t-s">② 10:40 informe: bucle de reintentos en</text>
+  <text x="204" y="144" class="t t-s">ticket_search desde la versión 1.3.0</text>
+  <line x1="190" y1="196" x2="313" y2="196" class="ln s-red" style="stroke-width:2" marker-end="url(#155-ag)"/>
+  <text x="196" y="189" class="t t-s">③ recomienda volver a la 1.2.0 (L1)</text>
+  <line x1="315" y1="244" x2="438" y2="244" class="ln s-red" style="stroke-width:2" marker-end="url(#155-ag)"/>
+  <text x="321" y="237" class="t t-s">④ abre el pull request (L2)</text>
+  <line x1="440" y1="288" x2="563" y2="288" class="ln" style="stroke-width:2" marker-end="url(#155-cj)"/>
+  <text x="446" y="281" class="t t-s">⑤ corren pruebas y política</text>
+  <line x1="565" y1="332" x2="688" y2="332" class="ln s-tra" style="stroke-width:2" marker-end="url(#155-po)"/>
+  <text x="571" y="325" class="t t-s">⑥ pide aprobar: 1.3.0 a 1.2.0, 2 h</text>
+  <line x1="690" y1="380" x2="442" y2="380" class="ln s-fis" style="stroke-width:2" marker-end="url(#155-hu)"/>
+  <text x="684" y="359" class="t t-s" text-anchor="end">⑦ 10:50 aprueba APR-0187 (vence 12:50)</text>
+  <text x="684" y="373" class="t t-s" text-anchor="end">y se fusiona en main</text>
+  <line x1="815" y1="428" x2="442" y2="428" class="ln s-enl" style="stroke-width:2" marker-end="url(#155-ej)"/>
+  <text x="809" y="421" class="t t-s" text-anchor="end">⑧ ve el cambio en main (pull)</text>
+  <rect x="809" y="442" width="12" height="40" rx="3" class="c-enl"/>
+  <text x="702" y="462" class="t t-s">⑨ aplica 1.2.0</text>
+  <line x1="815" y1="528" x2="67" y2="528" class="ln s-enl" style="stroke-width:2" marker-end="url(#155-ej)"/>
+  <text x="809" y="521" class="t t-s" text-anchor="end">⑩ 11:05 verifica: vuelve a la 1.2.0 y el consumo, a lo normal</text>
+</svg></div><figcaption><b>La anomalía de tokens, de la alerta a la verificación.</b> La versión 1.3.0 se activa a las 10:00. A las 10:20 la observabilidad alerta a Matías, que pide el informe; a las 10:40 el agente de FinOps lo entrega con la causa; el agente de plataforma abre el pull request que vuelve a la 1.2.0; CI y política lo validan; a las 10:50 Rubén aprueba con parámetros atados; el ejecutor GitOps lo aplica y a las 11:05 la observabilidad confirma que el consumo regresa a lo normal. Ningún agente tocó producción.</figcaption></figure><div class="prose"><p>La secuencia, vista con lo aprendido:</p><ol class="steps"><li><span><b>Observabilidad alerta (L0), 10:20.</b> Una regla de presupuesto («consumo por hora del grupo mayor al doble de lo habitual») envía la alerta a Matías Ochoa. <code>finops-manager</code> todavía no corre solo (su disparador es <code>manual_request</code>, capítulo 13): Matías le pide el informe.</span></li><li><span><b>El agente de FinOps investiga (L0 y L1), 10:40.</b> Con el skill <code>cost-anomaly-investigation</code> revisa las trazas (capítulo 18) y encuentra que los tokens se disparan solo en las conversaciones con <code>agente-atencion</code> desde la versión 1.3.0, con series de llamadas repetidas a <code>ticket_search</code>. <b>Recomienda</b> volver a la 1.2.0. Matías Ochoa, su dueño humano, ve la recomendación en el informe.</span></li><li><span><b>El agente de plataforma prepara (L2), entre las 10:40 y las 10:50.</b> <code>platform-manager</code> cambia en el repositorio el manifiesto del agente (una línea: <code>version: 1.2.0</code>) y abre el pull request, con la evidencia enlazada.</span></li><li><span><b>Las pruebas y la política (etapas 3 y 4).</b> CI valida el manifiesto; la política confirma que el agente no cambió permisos y que la versión destino existe y está firmada en el registro.</span></li><li><span><b>Una persona aprueba (L3), 10:50.</b> Rubén Aldana, ingeniero de plataforma y dueño humano de <code>platform-manager</code>, firma la aprobación APR-0187, atada a: operación <code>deployments_rollback</code>, agente <code>agente-atencion</code>, de 1.3.0 a 1.2.0. Vence a las 12:50, dos horas después. La separación de funciones es por identidad, no por cargo: propone <code>svc-platform-manager</code> (la identidad de servicio del agente), aprueba la persona <code>raldana</code> y ejecuta el flujo GitOps, otra identidad distinta. Que Rubén sea el dueño del agente no lo convierte en su autor, y la plataforma solo exige que quien aprueba no sea quien propone.</span></li><li><span><b>El ejecutor aplica.</b> El ejecutor GitOps (en el piloto, un flujo propio sin Kubernetes; Argo CD o Flux serían los ejemplos del mercado) ve el cambio en la rama principal y aplica la 1.2.0.</span></li><li><span><b>Se verifica, 11:05.</b> La observabilidad comprueba que los tokens por conversación regresan a su nivel normal. Queda registrado todo el camino. Desde la alerta hasta la vuelta a la 1.2.0 pasaron 45 minutos.</span></li></ol><p>¿Por qué no se hizo en L5, sin preguntar a nadie? Porque <code>agente-atencion</code> atiende a clientes: volver atrás una versión es reversible, pero cambia lo que ve el centro de atención, y eso merece una persona que lo decida. En cambio, la <b>investigación</b> (L0 y L1) sí es totalmente autónoma, y es donde un agente ahorra más horas. Y mira la causa raíz: la 1.3.0 se publicó con una evaluación que no incluía el caso de pocos resultados. Ese aprendizaje no se resuelve con la vuelta atrás; se resuelve en el ciclo de mejora (capítulos 20 y 21).</p></div><div class="caso"><b>Un caso real</b><p>Un operador FTTH de la región dejó que un agente de apoyo propusiera cambios de configuración y encontró que lo que más le importaba no era la inteligencia del agente sino el recorrido de sus cambios. Cuando una propuesta mal formada llegó a revisión, fue la etapa de pruebas la que la detuvo, y a nadie hubo que explicarle un incidente. Concluyeron que un agente propone con mucha más soltura cuando sabe que hay una red debajo: la autonomía crece donde el costo de equivocarse es bajo y está contenido.</p></div><div class="ml"><b>En la práctica</b><p>El riesgo que este capítulo ataca tiene nombre en el proyecto OWASP: <b>agencia excesiva</b> (<i>excessive agency</i>), la situación en que un sistema con IA tiene más funciones, permisos o autonomía de los que necesita, de modo que un fallo o una manipulación causan daño. Sus mitigaciones (limitar las herramientas, exigir aprobación humana en acciones de alto impacto, autorizar en el servidor y no en el modelo) son, casi punto por punto, lo que hacen los niveles, la separación de tres actores y el camino de un cambio.</p></div></section>
+<section><h2>El principio</h2><div class="prose"><p><b>Los agentes investigan y proponen; Git, las políticas y los ejecutores deterministas deciden y aplican.</b></p><p>Que un agente razone bien no es la garantía; lo que protege es el camino. Cada cambio pasa por revisión, pruebas, política y una aprobación atada a sus parámetros, y solo entonces lo aplica un ejecutor que no improvisa.</p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>¿Por qué la autonomía se asigna por operación y no por agente?</summary><p>Porque el riesgo depende de lo que se hace: el mismo agente puede reiniciar un servicio sin preguntar (efecto acotado) y necesitar aprobación para tocar un presupuesto (efecto mayor).</p></details><details><summary>Si un skill declara L5 y la política dice «solo con aprobación», ¿qué ocurre?</summary><p>Gana la política, que es el permiso efectivo. El nivel es un techo de diseño; no otorga permisos.</p></details><details><summary>¿Qué se compromete si el mismo actor propone y ejecuta?</summary><p>La aprobación pasa a ser una formalidad que se puede saltar por un error o una instrucción inyectada; por eso proponer, aprobar y ejecutar son tres actores distintos.</p></details><details><summary>¿Qué cuatro cosas liga una aprobación bien hecha?</summary><p>Los parámetros exactos (por su hash), la identidad de quien propone y de quien aprueba (distintas), un vencimiento y un solo uso.</p></details><details><summary>¿Qué es la deriva (<i>drift</i>) en GitOps y qué hace el ejecutor ante ella?</summary><p>Es la diferencia entre el estado deseado en Git y el estado real, por ejemplo por un cambio manual; el ejecutor la corrige o la reporta.</p></details><details><summary>En el caso de la anomalía de tokens, ¿por qué la vuelta atrás es L3 y no L5?</summary><p>Porque cambia lo que ve el centro de atención; aunque es reversible, afecta a personas y merece una aprobación humana atada a parámetros.</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es HMAC, en qué se diferencia de un hash simple y por qué un servicio real preferiría firmar con claves asimétricas?<small>Pista: busca «HMAC <a href="https://www.rfc-editor.org/rfc/rfc2104" target="_blank" rel="noopener">RFC 2104</a>» y «HMAC vs digital signature».</small></li><li>¿Qué es un controlador de reconciliación (<i>reconciliation loop</i>) en Kubernetes y por qué Argo CD y Flux se apoyan en esa idea?</li><li>¿Qué son las reglas de protección de rama (<i>branch protection</i>) y las aprobaciones de entorno en un sistema de CI, y cómo ayudan a que se cumpla un CODEOWNERS?<small>Pista: busca «GitHub branch protection rules required reviewers».</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://opengitops.dev/" target="_blank" rel="noopener">OpenGitOps: los principios <small>sitio, en inglés</small></a><a class="vid" href="https://argo-cd.readthedocs.io/en/stable/" target="_blank" rel="noopener">Argo CD <small>documentación, en inglés</small></a><a class="vid" href="https://fluxcd.io/flux/" target="_blank" rel="noopener">Flux <small>documentación, en inglés</small></a><a class="vid" href="https://genai.owasp.org/llmrisk/llm062025-excessive-agency/" target="_blank" rel="noopener">OWASP LLM06: agencia excesiva <small>referencia, en inglés</small></a><a class="vid" href="https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners" target="_blank" rel="noopener">Acerca de CODEOWNERS <small>documentación, en inglés</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const $=s=>document.querySelector(s);
+  const O=[
+    {t:'litellm_get_usage',n:'Consultar consumo',r:1,c:5,m:60},
+    {t:'policies_validate',n:'Validar una política',r:1,c:5,m:20},
+    {t:'services_restart',n:'Reiniciar servicio no crítico',r:2,c:5,m:12},
+    {t:'skills_publish',n:'Publicar un skill',r:3,c:3,m:8},
+    {t:'agents_update',n:'Actualizar un agente',r:3,c:3,m:6},
+    {t:'users_provision',n:'Alta de empleado',r:3,c:3,m:25},
+    {t:'budgets_update',n:'Ajustar un presupuesto',r:3,c:3,m:10},
+    {t:'models_configure',n:'Configurar un modelo',r:4,c:3,m:3},
+    {t:'credentials_rotate',n:'Rotar una credencial',r:4,c:3,m:4},
+    {t:'deployments_rollback',n:'Volver atrás un despliegue',r:4,c:3,m:3}
+  ];
+  const lv=O.map(()=>2);
+  const P={p:[1,1,1,1,1,1,1,0,1,1],e:[5,5,5,3,3,3,3,2,3,3],a:[5,5,5,5,5,5,5,5,5,5]};
+  const tb=$('#c15a-b');
+  O.forEach((o,i)=>{const tr=document.createElement('tr');
+    tr.innerHTML=`<td>${o.n}<br><code>${o.t}</code></td><td>${'●'.repeat(o.r)}${'○'.repeat(5-o.r)}</td><td><select aria-label="Nivel de ${o.n}">${[0,1,2,3,4,5].map(x=>`<option value="${x}">L${x}</option>`).join('')}</select></td><td>L${o.c}</td><td class="ef"></td>`;
+    const s=tr.querySelector('select');s.value=2;s.addEventListener('change',()=>{lv[i]=+s.value;pintar();});o.tr=tr;o.sel=s;tb.appendChild(tr);});
+  document.querySelectorAll('#c15a-b').length;
+  document.querySelectorAll('[id="15-lab-1"] [data-p]').forEach(b=>b.addEventListener('click',()=>{P[b.dataset.p].forEach((x,i)=>{lv[i]=x;O[i].sel.value=x;});pintar();}));
+  function pintar(){
+    let auto=0,apr=0,pre=0,inf=0,min=0,riesgo=0,cl=0;
+    O.forEach((o,i)=>{
+      const pedido=lv[i],ef=Math.min(pedido,o.c);const clip=pedido>o.c;if(clip)cl++;
+      let txt,peso;
+      if(ef>=4){auto+=o.m;txt='lo hace solo, dentro de límites';peso=1;min+=0;}
+      else if(ef===3){apr+=o.m;txt='pide aprobación atada a parámetros';peso=.35;min+=o.m*2;}
+      else if(ef===2){pre+=o.m;txt='deja un pull request; una persona lo revisa y lo aplica';peso=.15;min+=o.m*6;}
+      else{inf+=o.m;txt=ef===1?'recomienda; una persona lo hace a mano':'solo observa';peso=0;min+=o.m*(ef===1?15:o.r<=1?3:15);}
+      riesgo+=o.r*peso*o.m/10;
+      o.tr.querySelector('.ef').innerHTML=(clip?`<span class="cl">La política lo baja de L${pedido} a L${o.c}.</span> `:'')+txt;
+    });
+    const tot=auto+apr+pre+inf,w=x=>(x/tot*100)+'%';
+    $('#c15a-bar').innerHTML=`<i style="width:${w(auto)};background:var(--warm)"></i><i style="width:${w(apr)};background:var(--c-fis)"></i><i style="width:${w(pre)};background:var(--c-red)"></i><i style="width:${w(inf)};background:var(--muted);opacity:.6"></i>`;
+    $('#c15a-leg').innerHTML=`<span><b style="color:var(--warm)">■</b> solas ${auto}</span> <span><b style="color:var(--c-fis)">■</b> con aprobación ${apr}</span> <span><b style="color:var(--c-red)">■</b> preparadas ${pre}</span> <span><b style="color:var(--muted)">■</b> a mano ${inf}</span>`;
+    $('#c15a-out').innerHTML=`<span class="big">${tot} operaciones al mes (ilustrativo): ${auto} solas, ${apr} con aprobación</span><span>Trabajo humano estimado: ${Math.round(min/60)} h al mes · riesgo residual: ${riesgo.toFixed(1)} (escala relativa)</span>`+(cl?`<span class="warn">${cl} operación(es) pidieron más nivel del que la política permite: el nivel no otorga permisos.</span>`:'<span class="ok">Ninguna operación supera su techo.</span>')+`<span>Más autonomía baja el trabajo humano, pero sube el riesgo en las operaciones de efecto grande. Compara «Prudente» con «Equilibrado».</span>`;
+  }
+  pintar();
+})();
+</script>
+<script>
+(function(){
+  const $=s=>document.querySelector(s);
+  const E=['El agente propone','Pull request','Pruebas de CI','Política (OPA)','Aprobación','Ejecutor GitOps','Verificación','Auditoría'];
+  const F=[
+    {n:'Nada: el cambio es correcto',e:-1,t:'Llega hasta el final: el consumo vuelve a lo normal y todo queda en la auditoría.'},
+    {n:'El pull request toca policies/',e:1,t:'CODEOWNERS exige la revisión de seguridad. Sin ella el pull request no se puede fusionar.'},
+    {n:'Falla una prueba del manifiesto',e:2,t:'El manifiesto del agente no cumple el esquema. CI lo rechaza y avisa a quien propuso.'},
+    {n:'El escaneo encuentra una clave pegada',e:2,t:'El escaneo de secretos detiene el cambio antes de que se fusione.'},
+    {n:'La política niega: el agente sube su propio límite',e:3,t:'La regla «nadie amplía sus propios permisos» se evalúa por código y el cambio se niega.'},
+    {n:'La aprobación venció',e:4,t:'La aprobación tenía 2 horas de vida. Hay que pedir otra, con los mismos parámetros a la vista.'},
+    {n:'La aprobación es de otros parámetros',e:4,t:'El hash de los parámetros no coincide con el cambio real: la aprobación no sirve.'},
+    {n:'Quien propone intenta aprobar',e:4,t:'Proponente y aprobador deben ser actores distintos. Se rechaza.'},
+    {n:'Alguien cambió el servicio a mano',e:5,t:'El estado real no es el esperado (deriva). El ejecutor se detiene y alerta en lugar de pisar el cambio.'},
+    {n:'La verificación posterior empeora',e:6,t:'Las métricas empeoran tras aplicar. Se revierte con git revert y se escala a una persona.'}
+  ];
+  const sel=$('#c15b-f');F.forEach((f,i)=>{const o=document.createElement('option');o.value=i;o.textContent=f.n;sel.appendChild(o);});
+  const at=$('#c15b-at');
+  at.addEventListener('click',()=>{const v=at.getAttribute('aria-pressed')==='true';at.setAttribute('aria-pressed',v?'false':'true');at.textContent='Atajo: el agente escribe directo en producción: '+(v?'no':'sí');pintar();});
+  sel.addEventListener('change',pintar);
+  function pintar(){
+    const f=F[+sel.value],atajo=at.getAttribute('aria-pressed')==='true';
+    let h='',out='';
+    E.forEach((n,i)=>{
+      let c='ok';
+      if(atajo){ c=(i===0||i===5)?'ok':'sk'; if(i===6||i===7)c='sk'; }
+      else if(f.e>=0){ if(i===f.e)c='no'; else if(i>f.e)c='sk'; }
+      h+=`<div class="c15b-e ${c}"><b>${i+1}</b>${n}${c==='no'?'<br>se detiene aquí':''}</div>`;
+    });
+    $('#c15b-fila').innerHTML=h;
+    if(atajo){
+      out=`<span class="big">Sin camino de cambio: producción cambia ya</span><span class="warn">«${f.n}» ya no se detiene en ningún lado: no hubo pull request, pruebas, política ni aprobación. Lo único que frena al agente es su propio prompt, y un prompt no es un control.</span>`;
+    }else if(f.e<0){
+      out=`<span class="big">Cambio aplicado y verificado</span><span class="ok">${f.t}</span>`;
+    }else{
+      out=`<span class="big">Se detiene en la etapa ${f.e+1}: ${E[f.e]}</span><span>${f.t}</span><span class="ok">Producción sigue como estaba${f.e===6?' (se revirtió)':''}. Lo que quedó escrito: el pull request, la causa del rechazo y quién tiene que actuar.</span>`;
+    }
+    $('#c15b-out').innerHTML=out;
+  }
+  pintar();
+})();
+</script>
+</body>
+</html>

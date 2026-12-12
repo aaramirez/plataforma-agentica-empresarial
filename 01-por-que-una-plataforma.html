@@ -1,0 +1,550 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Por qué una plataforma · Plataforma agéntica empresarial · Plataforma agéntica empresarial</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="La plataforma interna que lleva la IA a todos los empleados con seguridad: identidad, puerta a los modelos, credenciales por persona, skills, herramientas y agentes como código, administración con agentes de autonomía gobernada, recuperación independiente, observabilidad, FinOps y el ciclo que evalúa y mejora el comportamiento de cada agente.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="por-que-una-plataforma">
+<header class="topbar"><a class="brand" href="index.html">Plataforma <b>agéntica</b> empresarial</a><span class="eyebrow">Curso visual e interactivo · Datos e inteligencia artificial</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 01 DE 25</span><h1>De licencias sueltas a una plataforma interna de IA</h1><p class="lede">Cuando cada área usa la IA por su cuenta, la empresa no sabe qué datos salen, cuánto cuesta ni quién puede cortar un acceso. Este capítulo explica qué problema resuelve una plataforma interna de IA, los principios con que se construye, el primer hito que demuestra su valor y la empresa ficticia que la levanta a lo largo del curso.</p><p class="descargas"><a href="01-por-que-una-plataforma.md" download>Descargar en Markdown (.md)</a><a href="curso-completo.md" download>El curso completo (.md)</a></p></header>
+<section><h2>Lo que pasa sin plataforma: cuentas personales, claves compartidas, datos que salen y costos que nadie ve</h2><div class="prose"><p>Un año después de empezar a adoptar la IA, la empresa de servicios ficticia (800 empleados, 150.000 clientes) tiene algo que pocas empresas pueden decir: casos que funcionan. El centro de atención usa un asistente para resumir tickets, los técnicos consultan manuales desde el celular y finanzas redacta con ayuda los textos de cobranza. La historia de cómo se llegó ahí está en <a href="https://aaramirez.github.io/adopcion-de-ia/temario.html" target="_blank" rel="noopener">IA en la empresa</a>; este curso empieza donde ese termina, cuando la directora de operaciones hace una pregunta incómoda: «Si mañana un proveedor de modelos sube sus precios o sufre una filtración, ¿qué usamos, quién lo usa y qué datos tienen?».</p><p>Nadie sabe responderla, y no por descuido. Cada área resolvió su necesidad con lo que tenía a mano, y de esas soluciones sueltas salen cuatro problemas que se repiten en casi todas las organizaciones:</p><ol class="steps"><li><span><b>Cuentas personales.</b> Una persona abre una cuenta gratuita con su correo personal y empieza a pegar trabajo. La empresa no la dio de alta y tampoco puede darla de baja: cuando esa persona se va, se lleva el historial. Se le conoce como <b>IA en la sombra</b> (<i>shadow AI</i>): uso que la empresa no ve ni controla.</span></li><li><span><b>Claves compartidas.</b> Un equipo de desarrollo contrata un modelo por API y todos usan la misma <b>clave de API</b> (<i>API key</i>), el secreto con que un programa se identifica ante el proveedor. La clave termina en un archivo <code>.env</code>, en un chat del equipo y, con mala suerte, en un repositorio. Si alguien se va, no se puede revocar su acceso sin cortar el de todos, y si el gasto sube, nadie sabe quién lo causó.</span></li><li><span><b>Datos que salen.</b> Un analista de cobranzas pega una lista de clientes con teléfonos y deudas en un chat público para que le ordene los casos. Esa lista ahora está en los servidores de un tercero, sin contrato, sin retención definida y sin que nadie en seguridad lo sepa.</span></li><li><span><b>Costos que nadie ve.</b> Los modelos se cobran por <b>token</b> (la unidad en que el modelo cuenta el texto, más o menos una sílaba o una palabra corta). La factura llega por proveedor, sumada, sin saber qué persona, equipo o proyecto la generó. Un agente que entra en un bucle puede gastar en una noche lo de un mes.</span></li></ol></div><div class="analogia"><b>Imagínalo así</b><p>Piensa en un edificio donde cada oficina hizo copias de la llave maestra «para no depender de nadie». Funciona un tiempo: todos entran. Pero cuando se pierde una llave no hay forma de saber quién entró, ni de quitarle el acceso a una persona sin cambiar todas las cerraduras. La alternativa no es prohibir las llaves, sino una tarjeta individual por persona, con un registro de quién abrió qué puerta y la posibilidad de desactivar una tarjeta en un minuto. Una plataforma interna de IA es ese sistema de tarjetas: no impide usar la IA, hace que cada uso tenga una identidad, una regla y un registro.</p></div><figure class="fig fig-comparacion" id="01-diagrama-1"><div class="lienzo"><svg viewBox="0 0 900 450" style="min-width:700px" role="img" aria-label="Comparación en dos paneles. Sin plataforma: cuatro áreas (atención, técnicos, finanzas y sistemas) conectan cada una por su cuenta con una cuenta personal, una clave compartida o un servicio sin contrato; la empresa solo ve la factura sumada. Con plataforma: las mismas áreas pasan por una puerta corporativa con identidad individual, reglas y filtros, clave propia por persona y registro con costo; detrás de la puerta están los proveedores de modelos. La empresa ve quién, qué y cuánto, y puede cortar un acceso.">
+  <defs><marker id="d1-m-s-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-warm"/></marker><marker id="d1-m-s-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-enl"/></marker></defs>
+<rect x="10" y="10" width="425" height="430" rx="12" class="caja" />
+  <rect x="465" y="10" width="425" height="430" rx="12" class="caja" />
+  <text x="26" y="36" class="t t-xs t-b k-warm">SIN PLATAFORMA</text>
+  <text x="481" y="36" class="t t-xs t-b k-enl">CON PLATAFORMA</text>
+  <rect x="28" y="70" width="96" height="42" rx="10" class="d-casa" />
+  <text x="76.0" y="95.5" class="t t-b k-casa" text-anchor="middle">Atención</text>
+  <rect x="482" y="70" width="92" height="42" rx="10" class="d-casa" />
+  <text x="528.0" y="95.5" class="t t-b k-casa" text-anchor="middle">Atención</text>
+  <rect x="28" y="136" width="96" height="42" rx="10" class="d-casa" />
+  <text x="76.0" y="161.5" class="t t-b k-casa" text-anchor="middle">Técnicos</text>
+  <rect x="482" y="136" width="92" height="42" rx="10" class="d-casa" />
+  <text x="528.0" y="161.5" class="t t-b k-casa" text-anchor="middle">Técnicos</text>
+  <rect x="28" y="202" width="96" height="42" rx="10" class="d-casa" />
+  <text x="76.0" y="227.5" class="t t-b k-casa" text-anchor="middle">Finanzas</text>
+  <rect x="482" y="202" width="92" height="42" rx="10" class="d-casa" />
+  <text x="528.0" y="227.5" class="t t-b k-casa" text-anchor="middle">Finanzas</text>
+  <rect x="28" y="268" width="96" height="42" rx="10" class="d-casa" />
+  <text x="76.0" y="293.5" class="t t-b k-casa" text-anchor="middle">Sistemas</text>
+  <rect x="482" y="268" width="92" height="42" rx="10" class="d-casa" />
+  <text x="528.0" y="293.5" class="t t-b k-casa" text-anchor="middle">Sistemas</text>
+  <rect x="290" y="66" width="130" height="48" rx="10" class="d-inet" />
+  <text x="355.0" y="86.5" class="t t-b k-inet" text-anchor="middle">Cuenta personal</text>
+  <text x="355.0" y="102.5" class="t t-s" text-anchor="middle">gratuita</text>
+  <rect x="290" y="156" width="130" height="48" rx="10" class="d-inet" />
+  <text x="355.0" y="176.5" class="t t-b k-inet" text-anchor="middle">Clave compartida</text>
+  <text x="355.0" y="192.5" class="t t-s" text-anchor="middle">de un equipo</text>
+  <rect x="290" y="246" width="130" height="48" rx="10" class="d-inet" />
+  <text x="355.0" y="266.5" class="t t-b k-inet" text-anchor="middle">Sin contrato</text>
+  <text x="355.0" y="282.5" class="t t-s" text-anchor="middle">servicio web</text>
+  <line x1="124" y1="91" x2="288" y2="90" class="ln s-warm" style="stroke-width:1.5" marker-end="url(#d1-m-s-warm)"/>
+  <line x1="124" y1="91" x2="288" y2="270" class="ln s-warm" style="stroke-width:1.5" marker-end="url(#d1-m-s-warm)"/>
+  <line x1="124" y1="157" x2="288" y2="90" class="ln s-warm" style="stroke-width:1.5" marker-end="url(#d1-m-s-warm)"/>
+  <line x1="124" y1="223" x2="288" y2="270" class="ln s-warm" style="stroke-width:1.5" marker-end="url(#d1-m-s-warm)"/>
+  <line x1="124" y1="289" x2="288" y2="180" class="ln s-warm" style="stroke-width:1.5" marker-end="url(#d1-m-s-warm)"/>
+  <line x1="124" y1="223" x2="288" y2="90" class="ln s-warm" style="stroke-width:1.5" marker-end="url(#d1-m-s-warm)"/>
+  <rect x="40" y="352" width="380" height="70" rx="10" class="d-sis" />
+  <text x="230.0" y="383.5" class="t t-b k-sis" text-anchor="middle">La empresa solo ve la factura, sumada</text>
+  <text x="230.0" y="399.5" class="t t-s" text-anchor="middle">No sabe quién, qué datos ni cuánto por persona</text>
+  <rect x="614" y="62" width="160" height="268" rx="12" class="c-enl" />
+  <text x="694" y="84" class="t t-b k-enl" text-anchor="middle">Puerta corporativa</text>
+  <rect x="626" y="98" width="136" height="44" rx="8" class="caja" />
+  <text x="694" y="125" class="t t-s" text-anchor="middle">identidad individual</text>
+  <rect x="626" y="154" width="136" height="44" rx="8" class="caja" />
+  <text x="694" y="181" class="t t-s" text-anchor="middle">reglas y filtros</text>
+  <rect x="626" y="210" width="136" height="44" rx="8" class="caja" />
+  <text x="694" y="237" class="t t-s" text-anchor="middle">clave propia</text>
+  <rect x="626" y="266" width="136" height="44" rx="8" class="caja" />
+  <text x="694" y="293" class="t t-s" text-anchor="middle">registro y costo</text>
+  <line x1="574" y1="91" x2="612" y2="190" class="ln s-enl" style="stroke-width:1.5" marker-end="url(#d1-m-s-enl)"/>
+  <line x1="574" y1="157" x2="612" y2="190" class="ln s-enl" style="stroke-width:1.5" marker-end="url(#d1-m-s-enl)"/>
+  <line x1="574" y1="223" x2="612" y2="190" class="ln s-enl" style="stroke-width:1.5" marker-end="url(#d1-m-s-enl)"/>
+  <line x1="574" y1="289" x2="612" y2="190" class="ln s-enl" style="stroke-width:1.5" marker-end="url(#d1-m-s-enl)"/>
+  <rect x="796" y="82" width="84" height="42" rx="10" class="d-inet" />
+  <text x="838.0" y="107.5" class="t t-b k-inet" text-anchor="middle">Modelo A</text>
+  <line x1="774" y1="190" x2="794" y2="103" class="ln s-enl" style="stroke-width:1.5" marker-end="url(#d1-m-s-enl)"/>
+  <rect x="796" y="162" width="84" height="42" rx="10" class="d-inet" />
+  <text x="838.0" y="187.5" class="t t-b k-inet" text-anchor="middle">Modelo B</text>
+  <line x1="774" y1="190" x2="794" y2="183" class="ln s-enl" style="stroke-width:1.5" marker-end="url(#d1-m-s-enl)"/>
+  <rect x="796" y="242" width="84" height="42" rx="10" class="d-inet" />
+  <text x="838.0" y="267.5" class="t t-b k-inet" text-anchor="middle">Modelo C</text>
+  <line x1="774" y1="190" x2="794" y2="263" class="ln s-enl" style="stroke-width:1.5" marker-end="url(#d1-m-s-enl)"/>
+  <rect x="492" y="352" width="380" height="70" rx="10" class="c-enl" />
+  <text x="682.0" y="383.5" class="t t-b k-enl" text-anchor="middle">La empresa ve quién, qué y cuánto</text>
+  <text x="682.0" y="399.5" class="t t-s" text-anchor="middle">Y puede cortar un acceso en minutos</text>
+</svg></div><figcaption><b>Sin plataforma y con plataforma.</b> A la izquierda, cada empleado habla por su cuenta con distintos proveedores de modelos: una cuenta personal, una clave compartida de un equipo, un servicio sin contrato. Las líneas llegan directo a los proveedores, la empresa solo ve la factura sumada y no hay un punto donde mirar o cortar. A la derecha, todos pasan por una misma puerta corporativa: identidad individual, reglas, claves propias de cada persona, registro y costo por persona. Los proveedores siguen ahí, pero detrás de la puerta y con un alias que se puede cambiar.</figcaption></figure><div class="prose"><p>Los cuatro problemas tienen una raíz común: la IA se consume sin una capa de la empresa entre la persona y el modelo. Esa capa es la que el laboratorio siguiente hace visible. Sigue a un empleado en cuatro situaciones y mira qué puede responder la empresa con y sin los cuatro controles básicos de una plataforma.</p></div><div class="lab" id="01-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Con y sin plataforma: qué ve y qué controla la empresa</h3></div><p class="hint">Elige una situación y enciende o apaga los controles de la plataforma (identidad individual, puerta de modelos, filtro de datos personales, auditoría y costos). Cada pregunta que la empresa querría poder contestar cambia de «no sé» a una respuesta concreta, y el marcador cuenta cuántas puede responder.</p><style>
+[id="01-lab-1"] .c1l1-rot{font:700 .7rem var(--f-display);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:6px}
+[id="01-lab-1"] .c1l1-sit{display:grid;gap:6px}
+[id="01-lab-1"] .c1l1-sit button{text-align:left;font-size:.86rem;line-height:1.35}
+[id="01-lab-1"] .c1l1-lst{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+[id="01-lab-1"] .c1l1-lst li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);font:500 .86rem var(--f-display)}
+[id="01-lab-1"] .c1l1-lst li.no{border-style:dashed}
+[id="01-lab-1"] .c1l1-lst .a{grid-column:1/-1;font:500 .8rem/1.4 var(--f-body);color:var(--muted)}
+[id="01-lab-1"] .c1l1-chip{font:700 .66rem var(--f-display);letter-spacing:.05em;text-transform:uppercase;padding:2px 7px;border-radius:4px;color:var(--card);white-space:nowrap}
+[id="01-lab-1"] .c1l1-marc{display:flex;align-items:baseline;gap:10px;font-family:var(--f-mono)}
+[id="01-lab-1"] .c1l1-marc b{font-size:1.5rem}
+</style>
+<span class="c1l1-rot">Situación</span>
+<div class="c1l1-sit" id="c1l1-sit" role="group" aria-label="Situación"></div>
+<span class="c1l1-rot">Controles de la plataforma</span>
+<div class="btns" role="group" aria-label="Controles de la plataforma">
+  <button type="button" data-c="ident" aria-pressed="false">Identidad individual</button>
+  <button type="button" data-c="puerta" aria-pressed="false">Puerta de modelos</button>
+  <button type="button" data-c="filtro" aria-pressed="false">Filtro de datos personales</button>
+  <button type="button" data-c="audit" aria-pressed="false">Auditoría y costos</button>
+</div>
+<div class="btns" role="group" aria-label="Atajos">
+  <button type="button" id="c1l1-sin">Sin plataforma</button>
+  <button type="button" id="c1l1-con">Con los cuatro controles</button>
+</div>
+<div class="c1l1-marc" aria-live="polite"><b id="c1l1-n">0</b><span id="c1l1-t"></span></div>
+<ul class="c1l1-lst" id="c1l1-lst"></ul>
+<div class="readout texto" id="c1l1-out" aria-live="polite"></div></div><div class="prose"><p>Antes de construir nada conviene medir el punto de partida. La práctica siguiente simula el registro de un proxy de salida (el servidor por el que pasa el tráfico web de la empresa hacia Internet) y lo analiza con un script. Es la misma pregunta que se hace en la fase 0 de la hoja de ruta (capítulo 24): ¿quién usa qué?</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Inventario de IA en la sombra con un registro simulado</h3></div><p>Vas a crear una carpeta con un entorno virtual de Python y a correr un script que simula una semana de tráfico de una empresa pequeña (32 personas en cuatro áreas) hacia servicios de IA, y luego lo analiza como lo haría quien recibe el registro por primera vez. Todo es inventado y local: los dominios terminan en <code>.ejemplo</code> y no se conecta a nada. Necesitas Python 3.10 o más reciente.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>mkdir $HOME\plataforma</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>cd $HOME\plataforma</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python -m venv .venv</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>.venv\Scripts\activate</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>mkdir -p ~/plataforma</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>cd ~/plataforma</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python3 -m venv .venv</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>source .venv/bin/activate</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Guarda este programa como <code>inventario.py</code> dentro de <code>plataforma</code>:</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">"""Inventario de IA en la sombra: ¿quién usa qué, con qué clave y cuántos datos salen?</span>
+<span class="ln"></span>
+<span class="ln">Genera un registro simulado del proxy de salida de la empresa (proxy.csv) y lo analiza.</span>
+<span class="ln">Todo es inventado: los dominios terminan en .ejemplo. Uso: python inventario.py</span>
+<span class="ln">"""</span>
+<span class="ln">import csv</span>
+<span class="ln">import random</span>
+<span class="ln">from collections import Counter, defaultdict</span>
+<span class="ln"></span>
+<span class="ln">random.seed(7)</span>
+<span class="ln">APROBADO = "llm.empresa.ejemplo"                      # la puerta corporativa (aún casi sin uso)</span>
+<span class="ln">PUBLICOS = ["chat-gratis.ejemplo", "asistente-personal.ejemplo", "codigo-rapido.ejemplo"]</span>
+<span class="ln">AREAS = {"atencion": 12, "tecnicos": 6, "finanzas": 5, "sistemas": 9}</span>
+<span class="ln"></span>
+<span class="ln"># 1. Simular una semana de tráfico: persona, área, destino, clave usada y kilobytes enviados.</span>
+<span class="ln">filas = []</span>
+<span class="ln">for area, n in AREAS.items():</span>
+<span class="ln">    for i in range(n):</span>
+<span class="ln">        persona = f"{area}{i:02d}"</span>
+<span class="ln">        clave = "sk-...a91f" if area == "sistemas" and i &lt; 5 else f"sk-...{persona[-4:]}"  # cinco comparten una clave</span>
+<span class="ln">        for _ in range(random.randint(8, 40)):</span>
+<span class="ln">            if area == "sistemas" and i &lt; 2 and random.random() &lt; 0.3:</span>
+<span class="ln">                destino = APROBADO                       # el piloto ya usa la puerta corporativa</span>
+<span class="ln">            else:</span>
+<span class="ln">                destino = random.choice(PUBLICOS)</span>
+<span class="ln">            kb = random.randint(2, 40) * (6 if area in ("atencion", "finanzas") else 1)  # pegan tablas y correos</span>
+<span class="ln">            filas.append({"persona": persona, "area": area, "destino": destino, "clave": clave, "kb": kb})</span>
+<span class="ln"></span>
+<span class="ln">with open("proxy.csv", "w", newline="", encoding="utf-8") as f:</span>
+<span class="ln">    w = csv.DictWriter(f, fieldnames=["persona", "area", "destino", "clave", "kb"])</span>
+<span class="ln">    w.writeheader()</span>
+<span class="ln">    w.writerows(filas)</span>
+<span class="ln"></span>
+<span class="ln"># 2. Analizar el archivo como lo haría quien recibe el registro por primera vez.</span>
+<span class="ln">with open("proxy.csv", newline="", encoding="utf-8") as f:</span>
+<span class="ln">    datos = list(csv.DictReader(f))</span>
+<span class="ln"></span>
+<span class="ln">total = len(datos)</span>
+<span class="ln">fuera = [d for d in datos if d["destino"] != APROBADO]</span>
+<span class="ln">print(f"Peticiones a servicios de IA: {total}")</span>
+<span class="ln">print(f"  por la puerta corporativa: {total - len(fuera)} ({(total - len(fuera)) / total:.0%})")</span>
+<span class="ln">print(f"  a servicios sin contrato:  {len(fuera)} ({len(fuera) / total:.0%})")</span>
+<span class="ln">print(f"Datos enviados fuera: {sum(int(d['kb']) for d in fuera) / 1024:.1f} MB\n")</span>
+<span class="ln"></span>
+<span class="ln">print("Por área (peticiones fuera de la puerta corporativa y MB enviados):")</span>
+<span class="ln">por_area = defaultdict(lambda: [0, 0])</span>
+<span class="ln">for d in fuera:</span>
+<span class="ln">    por_area[d["area"]][0] += 1</span>
+<span class="ln">    por_area[d["area"]][1] += int(d["kb"])</span>
+<span class="ln">for area, (n, kb) in sorted(por_area.items(), key=lambda x: -x[1][1]):</span>
+<span class="ln">    print(f"  {area:10} {n:4} peticiones  {kb / 1024:5.1f} MB")</span>
+<span class="ln"></span>
+<span class="ln">usuarios_por_clave = defaultdict(set)</span>
+<span class="ln">for d in datos:</span>
+<span class="ln">    usuarios_por_clave[d["clave"]].add(d["persona"])</span>
+<span class="ln">print("\nClaves usadas por más de una persona (no se puede saber quién hizo qué):")</span>
+<span class="ln">for clave, quienes in usuarios_por_clave.items():</span>
+<span class="ln">    if len(quienes) &gt; 1:</span>
+<span class="ln">        print(f"  {clave}: {len(quienes)} personas -&gt; {', '.join(sorted(quienes))}")</span>
+<span class="ln"></span>
+<span class="ln">print("\nPeticiones por destino:")</span>
+<span class="ln">for destino, n in Counter(d["destino"] for d in datos).most_common():</span>
+<span class="ln">    print(f"  {destino:30} {n}")</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 63 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps" start="2" style="counter-reset:st 1"><li><span>Córrelo:</span></li></ol><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python inventario.py</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 inventario.py</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps" start="3" style="counter-reset:st 2"><li><span>Abre <code>proxy.csv</code> en una hoja de cálculo o en un editor: son las filas que analizó el script.</span></li></ol><p><b>Qué observar:</b> con la semilla fija salen 861 peticiones, de las cuales solo el 3 % (30) pasa por la puerta corporativa, y unos 66 MB enviados a servicios sin contrato (las cifras pueden variar un poco según la versión de Python). Atención es el área que más peticiones hace (344, frente a 225 de sistemas) y la que más datos envía: 41,1 MB. Finanzas hace menos peticiones que sistemas (150), pero envía 18,0 MB frente a 4,5, porque pegan tablas y correos y no fragmentos de código. Es decir, lo que más datos saca no es lo que más peticiones hace. Y hay una clave usada por cinco personas: en un incidente, el registro no permite saber cuál de las cinco hizo qué. Son los cuatro problemas de la sección, medidos.</p></div></section>
+<section><h2>Qué es la ingeniería de plataformas (<i>platform engineering</i>) y qué cambia cuando la plataforma sirve IA</h2><div class="prose"><p>La <b>ingeniería de plataformas</b> (<i>platform engineering</i>) es la disciplina de construir y operar una <b>plataforma interna</b> (<i>internal developer platform</i>, IDP): un conjunto de servicios, herramientas y reglas que la empresa ofrece a sus propios equipos para que obtengan lo que necesitan sin reinventarlo cada vez. La idea central es tratar la plataforma como un <b>producto interno</b>: tiene clientes (los empleados), un equipo dueño, un catálogo de lo que ofrece y una forma de medir si se usa y si sirve. Se resume en <b>autoservicio</b> (<i>self-service</i>) y en un <b>camino pavimentado</b> (<i>golden path</i>): la forma más fácil de hacer algo es también la que cumple las reglas de la empresa. Si el camino seguro es el incómodo, la gente toma el atajo, y el atajo son las cuentas personales.</p></div><div class="analogia"><b>Imagínalo así</b><p>Una ciudad no le pide a cada casa que perfore su propio pozo, trate su agua y revise su propia tubería. Ofrece una red de agua potable: la casa abre la llave y sale agua con una calidad, una presión y un medidor que alguien más garantiza. Si la red falla, hay un equipo responsable; si alguien conecta una tubería ilegal, el medidor lo delata. La plataforma interna es esa red: el empleado «abre la llave» de la IA y recibe modelos, herramientas y agentes con las garantías de la empresa, sin armarlos por su cuenta.</p></div><div class="prose"><p>Los capítulos de DevOps del curso <a href="https://aaramirez.github.io/devops/temario.html" target="_blank" rel="noopener">DevOps</a> explican la entrega continua y la infraestructura como código en general; aquí se da por sabido que existen y se mira qué agrega la IA. La <a href="https://tag-app-delivery.cncf.io/whitepapers/platforms/" target="_blank" rel="noopener">publicación de CNCF sobre plataformas</a> es la referencia pública para el concepto general. Lo que cambia cuando la plataforma sirve IA se ve en una tabla:</p><div class="tbl"><table><thead><tr><th>Rasgo</th><th>Plataforma de aplicaciones</th><th>Plataforma de IA</th></tr></thead><tbody><tr><td>Qué ofrece</td><td>Entornos, despliegues, bases de datos</td><td>Modelos, skills, herramientas, agentes y conocimiento</td></tr><tr><td>Quién la usa</td><td>Equipos de desarrollo</td><td>Todos los empleados, técnicos o no</td></tr><tr><td>Cómo se cobra</td><td>Infraestructura reservada, costo estable</td><td>Por token, variable: un bucle puede dispararlo</td></tr><tr><td>Qué sale de la empresa</td><td>Datos entre sistemas propios</td><td>Texto a modelos que suelen ser de terceros</td></tr><tr><td>Cómo se comporta</td><td>Determinista: misma entrada, misma salida</td><td>Probabilístico: la misma pregunta puede dar respuestas distintas</td></tr><tr><td>Quién decide qué se ejecuta</td><td>El programa que alguien escribió</td><td>Un agente que elige herramientas en el momento</td></tr><tr><td>Qué se versiona</td><td>Código</td><td>Código, pero también instrucciones (skills) y modelos que cambian detrás de un nombre</td></tr></tbody></table></div><p>Esas diferencias explican por qué no basta con instalar una herramienta de chat. Un <b>agente</b> (<i>agent</i>), el programa que usa un modelo para decidir qué pasos dar y qué herramientas llamar, puede tocar el CRM (<i>Customer Relationship Management</i>, el sistema donde se guarda la información de cada cliente), el sistema de tickets o un repositorio. Eso exige controles que una plataforma de aplicaciones no necesitaba: identidad individual en cada llamada, permisos por herramienta, un tope de gasto por persona y un registro que permita reconstruir qué hizo cada agente y por qué. El arnés que gobierna a <b>un</b> agente se estudia en <a href="https://aaramirez.github.io/arneses/temario.html" target="_blank" rel="noopener">Cómo construir un arnés</a>; aquí se construye lo que rodea a <b>todos</b> los agentes de la empresa.</p></div></section>
+<section><h2>Los principios: infraestructura, skills, agentes, políticas y evaluaciones como código; operaciones como skills</h2><div class="prose"><p>El diseño que sigue el curso se apoya en seis principios, todos variaciones de una misma idea: lo que importa vive escrito en archivos, versionado, revisable y reproducible. Esa idea se conoce como <b>«como código»</b> (<i>as code</i>) y es la razón por la que se puede cambiar una regla en un minuto y saber quién la cambió.</p><div class="tbl"><table><thead><tr><th>Principio</th><th>Qué significa</th><th>Qué vive en Git (ejemplo)</th><th>Capítulo</th></tr></thead><tbody><tr><td>Infraestructura como código (<i>Infrastructure as Code</i>, IaC)</td><td>Los servicios se describen y despliegan desde archivos</td><td>La configuración de la puerta de modelos y de la identidad</td><td>15</td></tr><tr><td>Skills como código (<i>Skills as Code</i>)</td><td>Un <b>skill</b> (<i>skill</i>) es un paquete de instrucciones y procedimientos que un agente carga para hacer una tarea; aquí se escribe, revisa y publica como software</td><td><code>architecture-review/SKILL.md</code></td><td>9</td></tr><tr><td>Agentes como código (<i>Agents as Code</i>)</td><td>Un agente es una composición declarada de modelo, skills, herramientas y límites</td><td>El manifiesto de <code>agente-atencion</code></td><td>11</td></tr><tr><td>Políticas como código (<i>Policies as Code</i>)</td><td>Quién puede qué se escribe en un lenguaje de reglas y se prueba</td><td>La política de la puerta de herramientas</td><td>10</td></tr><tr><td>Evaluaciones como código (<i>Evaluations as Code</i>)</td><td>Los casos de prueba que dicen si un cambio es aceptable están versionados</td><td>El conjunto de prueba de <code>react-development</code></td><td>20</td></tr><tr><td>Operaciones como skills (<i>Operations as Skills</i>)</td><td>Cada procedimiento de operación (dar de alta a alguien, rotar una credencial) se escribe como skill que un agente ejecuta con precondiciones y vuelta atrás</td><td><code>employee-offboarding</code></td><td>14</td></tr></tbody></table></div><p>Un ejemplo pequeño muestra cómo se ve «política como código». El presupuesto del grupo piloto no vive en la cabeza de alguien ni en una pantalla de administración que nadie recuerda haber tocado: es un archivo.</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln"># policies/budgets/grp-ai-piloto.yml   (formato corporativo propuesto, no un estándar)</span>
+<span class="ln">grupo: grp-ai-piloto</span>
+<span class="ln">modelos: [enterprise-fast, enterprise-code, enterprise-reasoning]</span>
+<span class="ln">presupuesto_mensual_usd: 50   # por persona</span>
+<span class="ln">alerta_al_porcentaje: 80</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Para subir ese presupuesto hay que cambiar el archivo y abrir una <b>solicitud de cambio</b> (<i>pull request</i>, PR) que alguien revisa, pasa pruebas y queda en el historial. Ganas cuatro cosas a la vez: <b>revisión</b> (nadie cambia una regla a solas), <b>historia</b> (cada cambio tiene autor, fecha y motivo), <b>reproducibilidad</b> (si se pierde el servidor, se reconstruye desde Git) y <b>vuelta atrás</b> (volver a la versión anterior es un cambio de archivo, no una emergencia). Sin eso, aparece la <b>deriva de configuración</b> (<i>configuration drift</i>): lo que corre ya no coincide con lo que se cree que corre.</p></div><figure class="fig fig-esquema" id="01-diagrama-2"><div class="lienzo"><svg viewBox="0 0 900 440" style="min-width:700px" role="img" aria-label="Esquema de izquierda a derecha. A la izquierda, un repositorio privado con seis tipos de artefacto: infraestructura, skills, agentes, políticas, evaluaciones y operaciones como skills. En el centro, una cadena de cinco pasos: solicitud de cambio, pruebas y escaneos, evaluación, aprobación y publicación. A la derecha, tres destinos: los registros de la plataforma, los servicios configurados y el empleado, que recibe lo asignado a su grupo. Una línea punteada de retorno indica la vuelta atrás: publicar de nuevo una versión anterior.">
+  <defs><marker id="d2-m-s-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-red"/></marker><marker id="d2-m-s-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-warm"/></marker></defs>
+<rect x="10" y="20" width="240" height="350" rx="12" class="d-sis" />
+  <text x="130" y="44" class="t t-b k-sis" text-anchor="middle">Repositorio privado</text>
+  <text x="130" y="60" class="t t-s t-mono" text-anchor="middle">enterprise-ai-platform</text>
+  <rect x="24" y="76" width="212" height="38" rx="8" class="caja" />
+  <text x="130" y="99" class="t t-s" text-anchor="middle">infraestructura</text>
+  <rect x="24" y="124" width="212" height="38" rx="8" class="caja" />
+  <text x="130" y="147" class="t t-s" text-anchor="middle">skills</text>
+  <rect x="24" y="172" width="212" height="38" rx="8" class="caja" />
+  <text x="130" y="195" class="t t-s" text-anchor="middle">agentes</text>
+  <rect x="24" y="220" width="212" height="38" rx="8" class="caja" />
+  <text x="130" y="243" class="t t-s" text-anchor="middle">políticas</text>
+  <rect x="24" y="268" width="212" height="38" rx="8" class="caja" />
+  <text x="130" y="291" class="t t-s" text-anchor="middle">evaluaciones</text>
+  <rect x="24" y="316" width="212" height="38" rx="8" class="caja" />
+  <text x="130" y="339" class="t t-s" text-anchor="middle">operaciones (skills operativos)</text>
+  <rect x="310" y="30" width="200" height="46" rx="10" class="c-red" />
+  <text x="410.0" y="57.5" class="t t-b k-red" text-anchor="middle">1 · Solicitud de cambio</text>
+  <rect x="310" y="100" width="200" height="46" rx="10" class="c-red" />
+  <text x="410.0" y="127.5" class="t t-b k-red" text-anchor="middle">2 · Pruebas y escaneos</text>
+  <line x1="410" y1="76" x2="410" y2="99" class="ln s-red" style="stroke-width:2" marker-end="url(#d2-m-s-red)"/>
+  <rect x="310" y="170" width="200" height="46" rx="10" class="c-red" />
+  <text x="410.0" y="197.5" class="t t-b k-red" text-anchor="middle">3 · Evaluación</text>
+  <line x1="410" y1="146" x2="410" y2="169" class="ln s-red" style="stroke-width:2" marker-end="url(#d2-m-s-red)"/>
+  <rect x="310" y="240" width="200" height="46" rx="10" class="c-red" />
+  <text x="410.0" y="267.5" class="t t-b k-red" text-anchor="middle">4 · Aprobación</text>
+  <line x1="410" y1="216" x2="410" y2="239" class="ln s-red" style="stroke-width:2" marker-end="url(#d2-m-s-red)"/>
+  <rect x="310" y="310" width="200" height="46" rx="10" class="c-red" />
+  <text x="410.0" y="337.5" class="t t-b k-red" text-anchor="middle">5 · Publicación</text>
+  <line x1="410" y1="286" x2="410" y2="309" class="ln s-red" style="stroke-width:2" marker-end="url(#d2-m-s-red)"/>
+  <line x1="250" y1="190" x2="308" y2="190" class="ln s-red" style="stroke-width:2" marker-end="url(#d2-m-s-red)"/>
+  <rect x="600" y="50" width="280" height="64" rx="10" class="c-tra" />
+  <text x="740.0" y="78.5" class="t t-b k-tra" text-anchor="middle">Registros</text>
+  <text x="740.0" y="94.5" class="t t-s" text-anchor="middle">qué existe y quién lo usa</text>
+  <line x1="510" y1="330" x2="598" y2="82" class="ln s-red" style="stroke-width:1.6" marker-end="url(#d2-m-s-red)"/>
+  <rect x="600" y="160" width="280" height="64" rx="10" class="c-enl" />
+  <text x="740.0" y="188.5" class="t t-b k-enl" text-anchor="middle">Servicios configurados</text>
+  <text x="740.0" y="204.5" class="t t-s" text-anchor="middle">puerta de modelos, identidad…</text>
+  <line x1="510" y1="330" x2="598" y2="192" class="ln s-red" style="stroke-width:1.6" marker-end="url(#d2-m-s-red)"/>
+  <rect x="600" y="270" width="280" height="64" rx="10" class="d-casa" />
+  <text x="740.0" y="298.5" class="t t-b k-casa" text-anchor="middle">Empleado</text>
+  <text x="740.0" y="314.5" class="t t-s" text-anchor="middle">recibe lo asignado a su grupo</text>
+  <line x1="510" y1="330" x2="598" y2="302" class="ln s-red" style="stroke-width:1.6" marker-end="url(#d2-m-s-red)"/>
+  <path d="M740 334 V404 H130 V372" class="ln s-warm ln-d" style="stroke-width:1.8" marker-end="url(#d2-m-s-warm)" fill="none"/>
+  <text x="440" y="396" class="t t-s k-warm" text-anchor="middle">vuelta atrás: publicar de nuevo una versión anterior</text>
+</svg></div><figcaption><b>Todo como código: de un archivo a lo que usa el empleado.</b> A la izquierda, los seis tipos de artefacto viven en un repositorio privado (<code>enterprise-ai-platform</code>). En el centro, la misma cadena para todos: solicitud de cambio, pruebas y escaneos, evaluación, aprobación y publicación. A la derecha, los destinos: los registros de la plataforma (qué existe), los servicios configurados y el empleado, que recibe lo que su grupo tiene asignado sin tocar el repositorio. La línea de retorno marca la vuelta atrás: volver a una versión anterior es publicar de nuevo.</figcaption></figure><div class="prose"><p>El último principio, <b>operaciones como skills</b>, es el que más sorprende y el que permite que la plataforma se administre con sus propios agentes. Un procedimiento de operación que hoy vive en una wiki («para dar de baja a alguien: 1, 2, 3, 4…») se escribe como un skill con precondiciones, pasos, criterios de éxito y vuelta atrás. Un agente puede ejecutarlo, un humano puede leerlo y una política puede limitarlo. Los capítulos 13 y 14 lo desarrollan.</p></div></section>
+<section><h2>Mínimo privilegio y autonomía gobernada: los agentes proponen, lo determinista ejecuta</h2><div class="prose"><p>Dos principios más gobiernan quién puede hacer qué. El <b>mínimo privilegio</b> (<i>least privilege</i>) dice que cada persona, servicio o agente recibe solo los permisos que su tarea necesita y solo mientras los necesita. Un agente de atención que lee tickets no recibe permiso para modificar facturas «por si acaso». La <b>autonomía gobernada</b> (<i>governed autonomy</i>) dice cuánto se le deja hacer a un agente sin pedir permiso, y que ese «cuánto» se decide por operación, no por simpatía hacia el agente: reiniciar un servicio de pruebas puede hacerlo solo, cambiar un presupuesto requiere que una persona lo apruebe, y borrar un registro de auditoría no puede hacerlo nunca, con ninguna aprobación.</p></div><div class="analogia"><b>Imagínalo así</b><p>En una empresa seria, quien prepara un pago no es quien lo autoriza, ni quien lo ejecuta en el banco. Un analista prepara la orden de pago con su soporte, un gerente la aprueba con su firma y el sistema del banco la ejecuta si la firma es válida y el monto está dentro del límite. Ninguno puede hacer los tres pasos. Si el analista se equivoca, el gerente lo detecta; si el gerente se distrae, el banco aplica sus límites. Con los agentes pasa igual: el agente es el analista brillante pero falible, y alrededor de él hay controles que no se equivocan de la misma manera.</p></div><div class="prose"><p>De ahí sale la frase que organiza todo el curso: <b>los agentes investigan, interpretan y proponen; los mecanismos deterministas validan y ejecutan.</b> Un <b>mecanismo determinista</b> (<i>deterministic mechanism</i>) es código que, con la misma entrada, siempre produce la misma salida: una política escrita en reglas, una prueba automatizada, un controlador de <b>GitOps</b> (la práctica de usar Git como fuente de verdad de lo que debe correr, con un programa que lo aplica; capítulo 15) que aplica lo que dice el repositorio. A un agente, en cambio, un modelo le da respuestas probabilísticas: puede equivocarse, puede alucinar un parámetro y, como se verá en el capítulo 10, puede ser manipulado por un texto malicioso escondido en un documento. Por eso lo que el agente produce es una <b>propuesta</b>, y la decisión de aplicarla la toman piezas que se pueden probar.</p></div><figure class="fig fig-flujo" id="01-diagrama-3"><div class="lienzo"><svg viewBox="0 0 900 500" style="min-width:700px" role="img" aria-label="Diagrama en tres carriles. Carril del agente: finops-manager detecta una anomalía de costo y propone un cambio mediante una solicitud de cambio. Carril de los mecanismos deterministas: pruebas y política validan, y una persona aprueba si el cambio lo exige. Carril del ejecutor: el controlador de GitOps aplica el cambio y se verifica el resultado. Todo queda en el registro de auditoría. Un recuadro indica lo que el agente nunca hace: aplicar el cambio, aprobarlo o apagar los controles que lo vigilan.">
+  <defs><marker id="d3-m-s-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-apl"/></marker><marker id="d3-m-s-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-red"/></marker><marker id="d3-m-s-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-enl"/></marker></defs>
+<rect x="10" y="14" width="660" height="120" rx="12" class="caja" />
+  <rect x="20" y="26" width="150" height="96" rx="10" class="c-apl" />
+  <text x="95.0" y="70.5" class="t t-b k-apl" text-anchor="middle">Agente</text>
+  <text x="95.0" y="86.5" class="t t-xs k-apl" text-anchor="middle">PROPONE</text>
+  <rect x="10" y="148" width="660" height="120" rx="12" class="caja" />
+  <rect x="20" y="160" width="150" height="96" rx="10" class="c-red" />
+  <text x="95.0" y="204.5" class="t t-b k-red" text-anchor="middle">Lo determinista</text>
+  <text x="95.0" y="220.5" class="t t-xs k-red" text-anchor="middle">VALIDA Y APRUEBA</text>
+  <rect x="10" y="282" width="660" height="120" rx="12" class="caja" />
+  <rect x="20" y="294" width="150" height="96" rx="10" class="c-enl" />
+  <text x="95.0" y="338.5" class="t t-b k-enl" text-anchor="middle">Ejecutor</text>
+  <text x="95.0" y="354.5" class="t t-xs k-enl" text-anchor="middle">APLICA Y VERIFICA</text>
+  <rect x="210" y="38" width="190" height="70" rx="10" class="c-apl" />
+  <text x="305.0" y="61.5" class="t t-b k-apl" text-anchor="middle">finops-manager</text>
+  <text x="305.0" y="77.5" class="t t-s" text-anchor="middle">detecta la anomalía</text>
+  <text x="305.0" y="93.5" class="t t-s" text-anchor="middle">de costo</text>
+  <rect x="450" y="38" width="200" height="70" rx="10" class="c-apl" />
+  <text x="550.0" y="61.5" class="t t-b k-apl" text-anchor="middle">Solicitud de cambio</text>
+  <text x="550.0" y="77.5" class="t t-s" text-anchor="middle">baja un presupuesto</text>
+  <text x="550.0" y="93.5" class="t t-s" text-anchor="middle">(el agente no lo aplica)</text>
+  <rect x="210" y="172" width="190" height="70" rx="10" class="c-red" />
+  <text x="305.0" y="195.5" class="t t-b k-red" text-anchor="middle">Pruebas y política</text>
+  <text x="305.0" y="211.5" class="t t-s" text-anchor="middle">¿el cambio cumple</text>
+  <text x="305.0" y="227.5" class="t t-s" text-anchor="middle">las reglas?</text>
+  <rect x="450" y="172" width="200" height="70" rx="10" class="c-red" />
+  <text x="550.0" y="195.5" class="t t-b k-red" text-anchor="middle">Aprobación humana</text>
+  <text x="550.0" y="211.5" class="t t-s" text-anchor="middle">Matías, con límite y</text>
+  <text x="550.0" y="227.5" class="t t-s" text-anchor="middle">vencimiento</text>
+  <rect x="210" y="306" width="190" height="70" rx="10" class="c-enl" />
+  <text x="305.0" y="329.5" class="t t-b k-enl" text-anchor="middle">Controlador GitOps</text>
+  <text x="305.0" y="345.5" class="t t-s" text-anchor="middle">aplica lo que dice</text>
+  <text x="305.0" y="361.5" class="t t-s" text-anchor="middle">el repositorio</text>
+  <rect x="450" y="306" width="200" height="70" rx="10" class="c-enl" />
+  <text x="550.0" y="329.5" class="t t-b k-enl" text-anchor="middle">Verificación</text>
+  <text x="550.0" y="345.5" class="t t-s" text-anchor="middle">¿mejoró el costo?</text>
+  <text x="550.0" y="361.5" class="t t-s" text-anchor="middle">si no, vuelta atrás</text>
+  <line x1="400" y1="73" x2="448" y2="73" class="ln s-apl" style="stroke-width:2" marker-end="url(#d3-m-s-apl)"/>
+  <line x1="550" y1="108" x2="550" y2="160" class="ln s-apl" style="stroke-width:2" marker-end="url(#d3-m-s-apl)"/>
+  <line x1="550" y1="160" x2="305" y2="160" class="ln s-apl" style="stroke-width:2"/>
+  <line x1="305" y1="160" x2="305" y2="170" class="ln s-apl" style="stroke-width:2" marker-end="url(#d3-m-s-apl)"/>
+  <line x1="400" y1="207" x2="448" y2="207" class="ln s-red" style="stroke-width:2" marker-end="url(#d3-m-s-red)"/>
+  <line x1="550" y1="242" x2="550" y2="294" class="ln s-red" style="stroke-width:2"/>
+  <line x1="550" y1="294" x2="305" y2="294" class="ln s-red" style="stroke-width:2"/>
+  <line x1="305" y1="294" x2="305" y2="304" class="ln s-red" style="stroke-width:2" marker-end="url(#d3-m-s-red)"/>
+  <line x1="400" y1="341" x2="448" y2="341" class="ln s-enl" style="stroke-width:2" marker-end="url(#d3-m-s-enl)"/>
+  <rect x="690" y="38" width="190" height="338" rx="12" class="d-sis" />
+  <text x="785" y="62" class="t t-xs t-b k-sis" text-anchor="middle">EL AGENTE NUNCA</text>
+  <text x="706" y="96" class="t t-s">✕ aplica el cambio</text>
+  <text x="706" y="134" class="t t-s">✕ lo aprueba él mismo</text>
+  <text x="706" y="172" class="t t-s">✕ cambia sus políticas</text>
+  <text x="706" y="210" class="t t-s">✕ amplía sus permisos</text>
+  <text x="706" y="248" class="t t-s">✕ borra la auditoría</text>
+  <text x="706" y="286" class="t t-s">✕ apaga sus controles</text>
+  <rect x="10" y="420" width="880" height="64" rx="10" class="d-inet" />
+  <text x="450.0" y="448.5" class="t t-b k-inet" text-anchor="middle">Registro de auditoría</text>
+  <text x="450.0" y="464.5" class="t t-s" text-anchor="middle">cada paso deja un evento: quién propuso, qué se probó, quién aprobó y qué se aplicó</text>
+  <line x1="305" y1="376" x2="305" y2="418" class="ln ln-d"/>
+  <line x1="550" y1="376" x2="550" y2="418" class="ln ln-d"/>
+</svg></div><figcaption><b>Quién propone, quién aprueba y quién ejecuta.</b> Tres carriles. El agente administrativo (por ejemplo <code>finops-manager</code>, cuando ya sube al peldaño en que puede proponer: hoy es de solo lectura, capítulo 13) detecta una anomalía de costo y propone un cambio, como bajar un presupuesto, y lo único que produce es una solicitud de cambio. Los mecanismos deterministas validan: pruebas, política de la plataforma y, si el cambio lo exige, la aprobación de una persona con nombre. Solo después, un ejecutor automático (el controlador de GitOps) aplica el cambio y se verifica el resultado. Cada paso deja un registro. Las flechas de abajo muestran lo que el agente nunca hace: aplicar el cambio, aprobarlo o apagar los controles que lo vigilan.</figcaption></figure><div class="prose"><p>En el capítulo 15 se desarrolla la escala completa de niveles de autonomía, de L0 (solo observar) a L5 (remediar lo preautorizado), con una regla que conviene adelantar: <b>un nivel de autonomía no otorga permisos</b>. La autorización siempre depende de la identidad, el recurso, la operación, el contexto y la política. Una persona o agente con autonomía L4 para reindexar una fuente de conocimiento sigue necesitando que la política le permita esa fuente, ahora y en ese contexto.</p></div></section>
+<section><h2>Lo que la empresa conserva: sus skills, políticas, configuraciones, evaluaciones y conocimiento</h2><div class="prose"><p>Una plataforma se arma con piezas de muchos proyectos y proveedores, y eso plantea una pregunta de negocio: ¿qué pasa si alguna deja de servir? La respuesta del diseño es separar lo que la empresa <b>conserva</b> de lo que <b>alquila</b>. Lo que conserva es lo que de verdad tiene valor y cuesta tiempo acumular; lo que alquila debe poder cambiarse sin perderlo.</p><div class="tbl"><table><thead><tr><th>La empresa conserva</th><th>Dónde vive</th><th>Por qué importa</th></tr></thead><tbody><tr><td>Skills</td><td>Repositorio privado y registro de skills</td><td>Son su manera de hacer las cosas: estándares, revisiones, procedimientos</td></tr><tr><td>Políticas</td><td>Repositorio privado</td><td>Dicen quién puede qué; no deben depender de un proveedor</td></tr><tr><td>Configuraciones</td><td>Repositorio privado</td><td>Permiten reconstruir la plataforma</td></tr><tr><td>Evaluaciones</td><td>Repositorio privado</td><td>Miden si un cambio de modelo o de skill es una mejora</td></tr><tr><td>Conocimiento</td><td>Los sistemas de origen, con sus permisos</td><td>La plataforma lo consulta, no lo vuelve a poseer</td></tr></tbody></table></div><div class="tbl"><table><thead><tr><th>La empresa alquila (y puede cambiar)</th><th>Cómo se protege el cambio</th></tr></thead><tbody><tr><td>Modelos de lenguaje</td><td>Los empleados piden un <b>alias</b> (<code>enterprise-code</code>), no un proveedor; el alias apunta a otro modelo si hace falta (capítulo 5)</td></tr><tr><td>Clientes (agente de código, chat)</td><td>Hablan con una API que muchos productos entienden; se reemplazan sin tocar las reglas (capítulo 7)</td></tr><tr><td>Puerta de modelos, de herramientas, identidad, bóveda</td><td>Cada una es una pieza con alternativas, elegida por un registro de decisión (capítulo 3)</td></tr></tbody></table></div></div><figure class="fig fig-capas" id="01-diagrama-4"><div class="lienzo"><svg viewBox="0 0 900 470" style="min-width:700px" role="img" aria-label="Diagrama de tres franjas. Arriba, lo que la empresa conserva: skills, políticas, configuraciones, evaluaciones y los registros de conocimiento y decisiones. En el centro, los contratos que permiten cambiar piezas: el alias de modelo, la API compatible con OpenAI y el protocolo de herramientas MCP. Abajo, lo que se alquila y se puede cambiar: modelos externos, clientes como OpenCode y LibreChat, la puerta de modelos, la identidad y la bóveda de secretos, con ejemplos del mercado.">
+  <rect x="10" y="10" width="880" height="150" rx="12" class="d-sis" />
+  <text x="26" y="34" class="t t-xs t-b k-sis">LA EMPRESA CONSERVA Y VERSIONA</text>
+  <rect x="24" y="52" width="160" height="88" rx="10" class="caja" />
+  <text x="104.0" y="92.5" class="t t-b k-sis" text-anchor="middle">Skills</text>
+  <text x="104.0" y="108.5" class="t t-s" text-anchor="middle">su manera de trabajar</text>
+  <rect x="196" y="52" width="160" height="88" rx="10" class="caja" />
+  <text x="276.0" y="92.5" class="t t-b k-sis" text-anchor="middle">Políticas</text>
+  <text x="276.0" y="108.5" class="t t-s" text-anchor="middle">quién puede qué</text>
+  <rect x="368" y="52" width="160" height="88" rx="10" class="caja" />
+  <text x="448.0" y="92.5" class="t t-b k-sis" text-anchor="middle">Configuraciones</text>
+  <text x="448.0" y="108.5" class="t t-s" text-anchor="middle">reconstruir la plataforma</text>
+  <rect x="540" y="52" width="160" height="88" rx="10" class="caja" />
+  <text x="620.0" y="92.5" class="t t-b k-sis" text-anchor="middle">Evaluaciones</text>
+  <text x="620.0" y="108.5" class="t t-s" text-anchor="middle">qué es una mejora</text>
+  <rect x="712" y="52" width="160" height="88" rx="10" class="caja" />
+  <text x="792.0" y="92.5" class="t t-b k-sis" text-anchor="middle">Registros</text>
+  <text x="792.0" y="108.5" class="t t-s" text-anchor="middle">qué existe y por qué</text>
+  <rect x="10" y="180" width="880" height="120" rx="12" class="c-tra" />
+  <text x="26" y="204" class="t t-xs t-b k-tra">CONTRATOS: LAS COSTURAS DONDE SE CAMBIA UNA PIEZA</text>
+  <rect x="30" y="222" width="270" height="62" rx="10" class="caja" />
+  <text x="165.0" y="249.5" class="t t-b k-tra" text-anchor="middle">Alias de modelo</text>
+  <text x="165.0" y="265.5" class="t t-s" text-anchor="middle">enterprise-code</text>
+  <rect x="320" y="222" width="270" height="62" rx="10" class="caja" />
+  <text x="455.0" y="249.5" class="t t-b k-tra" text-anchor="middle">API compatible con OpenAI</text>
+  <text x="455.0" y="265.5" class="t t-s" text-anchor="middle">/v1/chat/completions</text>
+  <rect x="610" y="222" width="270" height="62" rx="10" class="caja" />
+  <text x="745.0" y="249.5" class="t t-b k-tra" text-anchor="middle">Protocolo de herramientas</text>
+  <text x="745.0" y="265.5" class="t t-xs k-tra" text-anchor="middle">MCP</text>
+  <rect x="10" y="320" width="880" height="140" rx="12" class="d-inet" />
+  <text x="26" y="344" class="t t-xs t-b k-inet">LA EMPRESA ALQUILA Y PUEDE CAMBIAR (EJEMPLOS DEL MERCADO)</text>
+  <rect x="24" y="360" width="160" height="80" rx="10" class="caja" />
+  <text x="104.0" y="396.5" class="t t-b k-inet" text-anchor="middle">Modelos externos</text>
+  <text x="104.0" y="412.5" class="t t-s" text-anchor="middle">varios proveedores</text>
+  <rect x="196" y="360" width="160" height="80" rx="10" class="caja" />
+  <text x="276.0" y="396.5" class="t t-b k-inet" text-anchor="middle">Clientes</text>
+  <text x="276.0" y="412.5" class="t t-s" text-anchor="middle">OpenCode, LibreChat</text>
+  <rect x="368" y="360" width="160" height="80" rx="10" class="caja" />
+  <text x="448.0" y="396.5" class="t t-b k-inet" text-anchor="middle">Puerta de modelos</text>
+  <text x="448.0" y="412.5" class="t t-s" text-anchor="middle">LiteLLM</text>
+  <rect x="540" y="360" width="160" height="80" rx="10" class="caja" />
+  <text x="620.0" y="396.5" class="t t-b k-inet" text-anchor="middle">Identidad</text>
+  <text x="620.0" y="412.5" class="t t-s" text-anchor="middle">Keycloak</text>
+  <rect x="712" y="360" width="160" height="80" rx="10" class="caja" />
+  <text x="792.0" y="396.5" class="t t-b k-inet" text-anchor="middle">Bóveda</text>
+  <text x="792.0" y="412.5" class="t t-s" text-anchor="middle">OpenBao</text>
+  <line x1="104" y1="140" x2="104" y2="178" class="ln ln-d"/>
+  <line x1="104" y1="300" x2="104" y2="358" class="ln ln-d"/>
+  <line x1="276" y1="140" x2="276" y2="178" class="ln ln-d"/>
+  <line x1="276" y1="300" x2="276" y2="358" class="ln ln-d"/>
+  <line x1="448" y1="140" x2="448" y2="178" class="ln ln-d"/>
+  <line x1="448" y1="300" x2="448" y2="358" class="ln ln-d"/>
+  <line x1="620" y1="140" x2="620" y2="178" class="ln ln-d"/>
+  <line x1="620" y1="300" x2="620" y2="358" class="ln ln-d"/>
+  <line x1="792" y1="140" x2="792" y2="178" class="ln ln-d"/>
+  <line x1="792" y1="300" x2="792" y2="358" class="ln ln-d"/>
+</svg></div><figcaption><b>Lo que se conserva y lo que se alquila.</b> Dos franjas. Arriba, lo que la empresa posee y versiona: skills, políticas, configuraciones, evaluaciones y los registros que dicen qué existe. Abajo, lo que es reemplazable: modelos externos, clientes y servicios de la plataforma, con ejemplos del mercado. Entre ambas hay una capa de <b>contratos</b>: el alias de modelo, la API compatible con OpenAI y el protocolo de herramientas, que son las costuras donde se cambia una pieza sin tocar lo de arriba.</figcaption></figure><div class="prose"><p>Dos matices evitan que esto suene a una promesa vacía. Primero, conservar no significa que nadie más pueda leerlo: un skill instalado en el portátil de un empleado es legible y copiable, y la lógica sensible tiene que vivir en un servicio remoto con permisos (capítulo 9). Segundo, la empresa sigue dependiendo de los términos de cada proveedor de modelos: qué retiene, si entrena con los datos, en qué región procesa. Por eso la lista de <b>proveedores aprobados</b> es un control de seguridad desde el primer piloto (capítulo 17) y no un detalle de compras.</p></div></section>
+<section><h2>El primer hito, de punta a punta: entrar, recibir modelos, instalar un skill, trabajar, auditar y revocar</h2><div class="prose"><p>Una plataforma completa tiene decenas de piezas. Construirlas todas antes de que alguien la use es la receta para un proyecto que nunca termina. Por eso el curso la arma alrededor de un <b>primer hito</b> (<i>first milestone</i>): una demostración corta, de punta a punta, que prueba que la idea funciona sin esperar a que esté completa. El hito es un recorrido de una persona, no un inventario de servicios.</p><p>Lo protagoniza Adrián Cuéllar (<code>acuellar</code>), desarrollador de backend del grupo piloto <code>grp-ai-piloto</code>. Estos son los siete pasos, con la pieza que entra en cada uno y el capítulo que la explica:</p><ol class="steps"><li><span><b>Entrar.</b> Adrián ejecuta el comando <code>empresa-ai login</code>. Se abre el navegador, inicia sesión con su identidad corporativa en <code>https://sso.empresa.ejemplo/realms/empresa</code> y el comando guarda un token de identidad. No creó ninguna cuenta nueva (capítulo 4).</span></li><li><span><b>Recibir modelos.</b> Con el token del login, <code>empresa-ai</code> obtiene de la plataforma una <b>clave virtual</b> (<i>virtual API key</i>) suya, que solo sirve en <code>https://llm.empresa.ejemplo/v1</code>, con los tres alias de su grupo y un presupuesto de 50 USD al mes. No conoce ninguna clave de proveedor (capítulo 5).</span></li><li><span><b>Instalar un skill.</b> <code>empresa-ai sync</code> descarga los skills asignados a su grupo desde <code>https://skills.empresa.ejemplo</code>, entre ellos <code>architecture-review</code> versión <code>1.2.0</code>, y verifica su firma. Adrián no tiene acceso al repositorio privado ni a GitHub (capítulo 9).</span></li><li><span><b>Trabajar.</b> Abre el agente de código con <code>empresa-ai launch</code> y le pide revisar la arquitectura de un cambio. El agente usa <code>enterprise-code</code> por la puerta de modelos y, con el skill, llama a herramientas de negocio como <code>repository_read</code> y <code>ticket_search</code> por la <b>puerta MCP</b> (MCP, <i>Model Context Protocol</i>, es el estándar con que los agentes descubren y llaman herramientas), que decide en cada llamada si se permite. La puerta de modelos recibe la clave virtual; la puerta MCP, el token del login (capítulos 4, 7 y 10).</span></li><li><span><b>Auditar.</b> Cada llamada deja un evento que une persona, alias, skill, herramienta y costo. La empresa puede reconstruir la sesión (capítulo 18).</span></li><li><span><b>Observar.</b> Un agente administrativo de <b>solo lectura</b>, <code>finops-manager</code>, analiza el consumo de la semana y entrega un informe con recomendaciones, como pasar tareas simples a <code>enterprise-fast</code>, que cuesta una fracción. No propone ni cambia nada: una persona convierte la recomendación en un cambio (capítulo 13).</span></li><li><span><b>Revocar.</b> Valeria pide la baja de la identidad de Adrián como prueba. La clave virtual se revoca al instante y deja de servir; el token del login, que dura minutos, deja de valer en la puerta MCP en 5 minutos como máximo. El siguiente intento recibe un rechazo. Un administrador también puede volver <code>architecture-review</code> a una versión anterior con un cambio en Git (capítulos 4 y 15).</span></li></ol><p>Una advertencia de licencia antes de seguir: la puerta de modelos del ejemplo, LiteLLM, es de código abierto en su núcleo, pero según su documentación pública su inicio de sesión único (SSO) es gratuito solo hasta 5 usuarios, y el uso de tokens JWT, los registros de auditoría y el control de acceso por roles son de su edición empresarial. El piloto tiene 8 personas, así que ya supera ese límite. Por eso la partida de licencia aparece desde el piloto y se decide en un registro de decisión (el ADR-0006) antes de la semana 2 del plan (capítulo 3).</p></div><figure class="fig fig-flujo" id="01-diagrama-5"><div class="lienzo"><svg viewBox="0 0 860 610" style="min-width:700px" role="img" aria-label="Diagrama de secuencia del primer hito con siete pasos. Uno: Adrián inicia sesión en la identidad corporativa y recibe un token. Dos: con el token pide a la puerta de modelos su clave virtual, los tres alias de su grupo y su presupuesto de 50 USD. Tres: sincroniza y baja del registro el skill architecture-review versión 1.2.0, firmado, y verifica la firma. Cuatro: trabaja con el alias enterprise-code. Cinco: el skill llama a las herramientas repository_read y ticket_search por la puerta de herramientas, que autoriza cada llamada. Seis: las puertas escriben eventos en la auditoría. Siete: una baja de la identidad revoca la clave virtual.">
+  <defs><marker id="d5-m-s-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-apl"/></marker><marker id="d5-m-s-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-tra"/></marker><marker id="d5-m-s-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-red"/></marker><marker id="d5-m-s-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-enl"/></marker><marker id="d5-m-s-inet" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-inet"/></marker><marker id="d5-m-s-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-warm"/></marker></defs>
+<rect x="8" y="10" width="128" height="52" rx="10" class="d-casa" />
+  <text x="72" y="31" class="t t-b k-casa" text-anchor="middle">Adrián</text>
+  <text x="72" y="48" class="t t-xs t-m" text-anchor="middle">acuellar · cliente</text>
+  <line x1="72" y1="62" x2="72" y2="595" class="vida"/>
+  <rect x="150" y="10" width="128" height="52" rx="10" class="c-apl" />
+  <text x="214" y="31" class="t t-b k-apl" text-anchor="middle">Identidad</text>
+  <text x="214" y="48" class="t t-xs t-m" text-anchor="middle">Keycloak</text>
+  <line x1="214" y1="62" x2="214" y2="595" class="vida"/>
+  <rect x="292" y="10" width="128" height="52" rx="10" class="c-tra" />
+  <text x="356" y="31" class="t t-b k-tra" text-anchor="middle">Modelos</text>
+  <text x="356" y="48" class="t t-xs t-m" text-anchor="middle">puerta · LiteLLM</text>
+  <line x1="356" y1="62" x2="356" y2="595" class="vida"/>
+  <rect x="442" y="10" width="128" height="52" rx="10" class="c-red" />
+  <text x="506" y="31" class="t t-b k-red" text-anchor="middle">Skills</text>
+  <text x="506" y="48" class="t t-xs t-m" text-anchor="middle">registro privado</text>
+  <line x1="506" y1="62" x2="506" y2="595" class="vida"/>
+  <rect x="586" y="10" width="128" height="52" rx="10" class="c-enl" />
+  <text x="650" y="31" class="t t-b k-enl" text-anchor="middle">Herramientas</text>
+  <text x="650" y="48" class="t t-xs t-m" text-anchor="middle">puerta MCP</text>
+  <line x1="650" y1="62" x2="650" y2="595" class="vida"/>
+  <rect x="722" y="10" width="128" height="52" rx="10" class="d-inet" />
+  <text x="786" y="31" class="t t-b k-inet" text-anchor="middle">Auditoría</text>
+  <text x="786" y="48" class="t t-xs t-m" text-anchor="middle">registro de eventos</text>
+  <line x1="786" y1="62" x2="786" y2="595" class="vida"/>
+  <line x1="72" y1="96" x2="212" y2="96" class="ln s-apl" style="stroke-width:2" marker-end="url(#d5-m-s-apl)"/>
+  <text x="78" y="89" class="t t-s">① empresa-ai login</text>
+  <line x1="214" y1="128" x2="74" y2="128" class="ln s-apl" style="stroke-width:2" marker-end="url(#d5-m-s-apl)"/>
+  <text x="78" y="121" class="t t-s">token de identidad</text>
+  <line x1="72" y1="172" x2="354" y2="172" class="ln s-tra" style="stroke-width:2" marker-end="url(#d5-m-s-tra)"/>
+  <text x="78" y="165" class="t t-s">② pide su clave virtual (con el token)</text>
+  <line x1="356" y1="204" x2="74" y2="204" class="ln s-tra" style="stroke-width:2" marker-end="url(#d5-m-s-tra)"/>
+  <text x="78" y="197" class="t t-s">clave propia · 3 alias · 50 USD/mes</text>
+  <line x1="72" y1="248" x2="504" y2="248" class="ln s-red" style="stroke-width:2" marker-end="url(#d5-m-s-red)"/>
+  <text x="78" y="241" class="t t-s">③ empresa-ai sync</text>
+  <line x1="506" y1="280" x2="74" y2="280" class="ln s-red" style="stroke-width:2" marker-end="url(#d5-m-s-red)"/>
+  <text x="78" y="273" class="t t-s">architecture-review 1.2.0 firmado</text>
+  <rect x="10" y="290" width="150" height="26" rx="6" class="caja"/>
+  <text x="85" y="307" class="t t-s" text-anchor="middle">verifica la firma</text>
+  <line x1="72" y1="346" x2="354" y2="346" class="ln s-tra" style="stroke-width:2" marker-end="url(#d5-m-s-tra)"/>
+  <text x="78" y="339" class="t t-s">④ trabaja con enterprise-code</text>
+  <line x1="72" y1="392" x2="648" y2="392" class="ln s-enl" style="stroke-width:2" marker-end="url(#d5-m-s-enl)"/>
+  <text x="78" y="385" class="t t-s">⑤ repository_read · ticket_search (la política decide cada llamada)</text>
+  <line x1="356" y1="440" x2="784" y2="440" class="ln s-inet ln-d" style="stroke-width:2" marker-end="url(#d5-m-s-inet)"/>
+  <text x="362" y="433" class="t t-s">⑥ evento</text>
+  <line x1="650" y1="464" x2="784" y2="464" class="ln s-inet ln-d" style="stroke-width:2" marker-end="url(#d5-m-s-inet)"/>
+  <text x="656" y="457" class="t t-s">evento</text>
+  <line x1="214" y1="520" x2="354" y2="520" class="ln s-warm" style="stroke-width:2" marker-end="url(#d5-m-s-warm)"/>
+  <text x="220" y="513" class="t t-s">⑦ baja → revoca clave</text>
+  <rect x="14" y="540" width="330" height="34" rx="6" class="caja"/>
+  <text x="24" y="561" class="t t-s">el siguiente intento de Adrián recibe un rechazo</text>
+</svg></div><figcaption><b>El primer hito como diagrama de secuencia.</b> Los participantes son Adrián con su cliente, la identidad corporativa, la puerta de modelos, el registro de skills, la puerta de herramientas y el registro de auditoría. ① Adrián inicia sesión y recibe un token. ② Pide su configuración y recibe la clave virtual. ③ Sincroniza y baja el skill firmado. ④ Pide un trabajo: la puerta de modelos aplica alias y presupuesto. ⑤ El skill llama a una herramienta y la puerta de herramientas autoriza esa llamada. ⑥ Cada puerta escribe en la auditoría. ⑦ Al final, la revocación corta la clave. El tiempo corre hacia abajo.</figcaption></figure><div class="prose"><p>Lo que queda del hito es un rastro. Un evento de auditoría de la puerta de modelos podría verse así (formato ilustrativo, del curso):</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">{</span>
+<span class="ln">  "ts": "2027-01-14T14:03:21Z",</span>
+<span class="ln">  "ejecucion": "run-7f3a",</span>
+<span class="ln">  "usuario": "acuellar",</span>
+<span class="ln">  "grupo": "grp-ai-piloto",</span>
+<span class="ln">  "puerta": "modelos",</span>
+<span class="ln">  "alias": "enterprise-code",</span>
+<span class="ln">  "skill": "architecture-review@1.2.0",</span>
+<span class="ln">  "tokens_entrada": 18240,</span>
+<span class="ln">  "tokens_salida": 1530,</span>
+<span class="ln">  "costo_usd": 0.078,</span>
+<span class="ln">  "decision": "permitida"</span>
+<span class="ln">}</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>El costo sale de las tarifas del ejemplo: 18.240 tokens de entrada a 3 USD por millón y 1.530 de salida a 15 USD por millón suman unos 0,078 USD. Esos precios son del curso, no de un proveedor. Observa lo que el registro permite contestar: quién, con qué modelo, con qué versión de skill, cuánto costó y si se permitió. Eso, repetido en cada puerta, es lo que la directora de operaciones no podía contestar.</p></div><div class="lab" id="01-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>El primer hito paso a paso</h3></div><p class="hint">Avanza el recorrido de Adrián con los botones. En cada paso se enciende la pieza que entra, se ve qué credencial circula y cuál no sale nunca, y la lectura dice qué capítulo la explica. Al final, el marcador cuenta cuántas piezas de la plataforma ya participaron.</p><style>
+[id="01-lab-2"] .c1l2-rot{font:700 .7rem var(--f-display);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:6px}
+[id="01-lab-2"] .c1l2-pasos{display:flex;flex-wrap:wrap;gap:6px}
+[id="01-lab-2"] .c1l2-pasos button{min-width:2.6em}
+[id="01-lab-2"] .c1l2-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px}
+[id="01-lab-2"] .c1l2-p{border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--card);opacity:.55;transition:opacity .2s,border-color .2s,background .2s}
+[id="01-lab-2"] .c1l2-p b{display:block;font:700 .84rem var(--f-display)}
+[id="01-lab-2"] .c1l2-p span{display:block;font:500 .72rem var(--f-mono);color:var(--muted);margin-top:2px}
+[id="01-lab-2"] .c1l2-p.ya{opacity:1;background:var(--good-soft);border-color:var(--good)}
+[id="01-lab-2"] .c1l2-p.on{opacity:1;background:var(--accent-soft);border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
+[id="01-lab-2"] .c1l2-cred{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:8px}
+[id="01-lab-2"] .c1l2-cred div{border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:var(--card);font:500 .84rem/1.4 var(--f-body)}
+[id="01-lab-2"] .c1l2-cred .si{border-left:4px solid var(--good)}
+[id="01-lab-2"] .c1l2-cred .no{border-left:4px solid var(--warm)}
+[id="01-lab-2"] .c1l2-cred b{display:block;font:700 .66rem var(--f-display);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+</style>
+<span class="c1l2-rot">Paso del recorrido de Adrián</span>
+<div class="c1l2-pasos" id="c1l2-pasos" role="group" aria-label="Pasos del recorrido"></div>
+<div class="btns">
+  <button type="button" id="c1l2-ant">Anterior</button>
+  <button type="button" id="c1l2-sig">Siguiente</button>
+  <button type="button" id="c1l2-rei">Reiniciar</button>
+</div>
+<div class="c1l2-grid" id="c1l2-grid"></div>
+<div class="c1l2-cred" id="c1l2-cred"></div>
+<div class="readout texto" id="c1l2-out" aria-live="polite"></div></div><div class="prose"><p>El valor del hito no está en que cada pieza sea sofisticada, sino en que <b>un recorrido completo ya funciona</b>: Adrián entró con su identidad, trabajó con un modelo y un skill gobernados y dejó rastro, y un administrador puede cortarlo. Todo lo demás del curso agrega capas sin cambiar esa forma. Una advertencia de honestidad: lo que sigue es una <b>arquitectura propuesta</b>, no una instalación probada. Las cifras, los formatos y los nombres de las herramientas son ejemplos del curso; antes de adoptar cualquiera hace falta una prueba de concepto contra las versiones reales (capítulo 3).</p></div></section>
+<section><h2>La empresa ficticia: de los pilotos sueltos de IA en la empresa a su plataforma</h2><div class="prose"><p>La empresa de este curso es la misma de <a href="https://aaramirez.github.io/adopcion-de-ia/temario.html" target="_blank" rel="noopener">IA en la empresa</a>: vende un servicio por suscripción a hogares y pequeños comercios, lo instala, lo mantiene y lo cobra cada mes. Tiene 800 empleados y 150.000 clientes activos. Su centro de atención tiene 90 agentes y atiende unos 40.000 contactos al mes; 120 técnicos hacen unas 9.000 visitas mensuales. Sus sistemas son un CRM, un sistema de tickets, el de órdenes de trabajo de los técnicos, la facturación y carpetas compartidas con manuales y políticas. La directora de operaciones, que patrocinó la adopción, patrocina también la plataforma.</p><p>Todos los datos son inventados. La diferencia con el curso anterior es el punto de vista: allá se decidía <b>qué casos</b> atacar y cómo adoptarlos; aquí se construye <b>la plataforma</b> que los sostiene. El equipo que la construye es pequeño:</p><div class="tbl"><table><thead><tr><th>Persona</th><th>Papel en el curso</th><th>Usuario</th></tr></thead><tbody><tr><td>Valeria Quintero</td><td>Dueña de la plataforma (<i>Platform Owner</i>): presenta el primer hito y decide el paso de cada fase</td><td><code>vquintero</code></td></tr><tr><td>Rubén Aldana</td><td>Ingeniero de plataforma: instala la puerta de modelos, el registro y GitOps</td><td><code>raldana</code></td></tr><tr><td>Irene Castaño</td><td>Seguridad y gobierno: escribe las políticas y aprueba los cambios críticos</td><td><code>icastano</code></td></tr><tr><td>Matías Ochoa</td><td>FinOps (<i>Financial Operations</i>, la gestión del costo en la nube): revisa presupuestos y consumo</td><td><code>mochoa</code></td></tr></tbody></table></div><p>Y estos son los empleados que usan la plataforma a lo largo del curso: Adrián Cuéllar (desarrollador del piloto), Celia Bastidas (supervisora del centro de atención, referente de IA de su área), Óscar Lizarazo (analista de finanzas), Germán Toledo (jefe de técnicos) y Horacio Benítez (contratista de sistemas, cuya baja ilustra el capítulo 4). Los ocho desarrolladores del grupo piloto, Adrián y Horacio entre ellos, son los primeros usuarios.</p><p>El curso sigue un plan de 24 semanas dividido en nueve fases, de 0 a 8, cada una con un criterio de salida que se puede probar (capítulo 24). Los capítulos no siguen esas fases uno a uno; siguen las capas de la plataforma, en este orden:</p><ul><li><b>Parte 1 (capítulos 1 a 3):</b> la arquitectura y cómo elegir sus piezas. Este capítulo da el porqué; el 2, los planos y las puertas; el 3, el catálogo y las decisiones.</li><li><b>Parte 2 (4 a 7):</b> acceso: identidad, puerta de modelos, credenciales y clientes.</li><li><b>Parte 3 (8 a 12):</b> capacidades como código: registros, skills, herramientas, agentes y conocimiento.</li><li><b>Parte 4 (13 a 16):</b> la plataforma que se administra con agentes, con su plano de recuperación.</li><li><b>Parte 5 (17 a 19):</b> seguridad, observabilidad y operación confiable.</li><li><b>Parte 6 (20 a 23):</b> evaluar y mejorar el comportamiento de los agentes.</li><li><b>Parte 7 (24 y 25):</b> la hoja de ruta, el modelo operativo y la lista de aceptación.</li></ul></div><div class="ml"><b>En la práctica</b><p><b>La reunión de arranque.</b> Valeria llevó a la directora de operaciones una pregunta y una propuesta. La pregunta: «¿preferimos una plataforma de 24 semanas o dejar que cada área compre lo suyo?». La propuesta: no construir nada grande antes de demostrar algo pequeño. Acordaron el primer hito del capítulo (un desarrollador, un skill, un modelo, un rastro y un botón de revocar), un grupo piloto de ocho desarrolladores y una regla: los controles de seguridad entran con el primer usuario, no en la fase cinco. Rubén se llevó la puerta de modelos; Irene, la política de datos; Matías, la línea base de costos. Adrián, que ya usaba una clave compartida de su equipo, fue el primero en probar el camino nuevo.</p></div><div class="prose"><p>La plataforma no resuelve por sí sola los problemas de personas y procesos que trata <a href="https://aaramirez.github.io/adopcion-de-ia/temario.html" target="_blank" rel="noopener">IA en la empresa</a>, ni los de regulación y sesgo de <a href="https://aaramirez.github.io/ia-responsable/temario.html" target="_blank" rel="noopener">IA responsable</a>. Resuelve una cosa concreta: que una capacidad de IA se construya una vez, se gobierne en un solo lugar y llegue a todos los que deban recibirla.</p></div></section>
+<section><h2>El principio</h2><div class="prose"><p><b>Una capacidad de IA se construye una vez, se gobierna en un solo lugar y llega a todos.</b></p><p>Cada área que arma su propia solución repite el mismo trabajo y deja sus propios huecos de identidad, costo y datos. Una plataforma lo hace una vez: cada persona entra con su identidad, cada uso pasa por una regla escrita en un archivo y deja un registro. El resto del curso construye esa plataforma pieza por pieza, empezando en el capítulo 2 por el mapa de sus planos y puertas.</p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>¿Cuáles son los cuatro problemas que aparecen cuando cada área usa la IA por su cuenta?</summary><p>Cuentas personales (IA en la sombra), claves compartidas, datos que salen a terceros sin contrato y costos que nadie puede atribuir a una persona, equipo o proyecto.</p></details><details><summary>¿Por qué la IA en una empresa exige controles que una plataforma de aplicaciones tradicional no tenía?</summary><p>Porque se cobra por uso (un bucle dispara el costo), manda texto a modelos de terceros, tiene comportamiento probabilístico y los agentes eligen herramientas por su cuenta: hacen falta identidad individual por llamada, permisos por herramienta, topes de gasto y registro.</p></details><details><summary>¿Qué ganas al escribir una política, un skill o un agente «como código»?</summary><p>Revisión antes de aplicar, historial de quién cambió qué y por qué, reproducibilidad (la plataforma se reconstruye desde Git) y vuelta atrás con un cambio de archivo. También evita la deriva de configuración.</p></details><details><summary>¿Qué quiere decir que los agentes proponen y lo determinista ejecuta?</summary><p>Que lo que produce un agente es una propuesta (por ejemplo, una solicitud de cambio), y la validación, la aprobación y la ejecución las hacen piezas que dan siempre el mismo resultado con la misma entrada: pruebas, políticas y un ejecutor automático.</p></details><details><summary>Un agente tiene autonomía L4 para reindexar una fuente de conocimiento. ¿Puede reindexar cualquier fuente?</summary><p>No. Un nivel de autonomía no otorga permisos: la política sigue evaluando identidad, recurso, operación y contexto, y puede negar una fuente concreta.</p></details><details><summary>¿Qué conserva la empresa y qué alquila?</summary><p>Conserva sus skills, políticas, configuraciones, evaluaciones y los registros de conocimiento y decisiones; alquila los modelos, los clientes y las piezas de la plataforma, que debe poder cambiar mediante alias y contratos estables.</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Cómo detecta una herramienta de GitOps que lo que corre difiere del repositorio, y cuándo conviene que corrija sola la diferencia y cuándo solo avise?<small>Pista: busca «Argo CD self-heal drift detection».</small></li><li>¿Qué es un proxy de salida (<i>egress proxy</i>) y qué puede ver del tráfico HTTPS de la empresa?<small>Pista: busca «forward proxy TLS inspection».</small></li><li>¿Cómo convierte un modelo de lenguaje un texto en tokens y por qué se cobra por token?<small>Pista: busca «tokenización byte pair encoding».</small></li><li>¿Cómo se comprueba, con evidencia, que la separación de funciones (quien propone no aprueba ni ejecuta) se cumple en un proceso real de una empresa?<small>Pista: busca «segregation of duties audit evidence».</small></li><li>¿Qué es un inicio de sesión único (SSO) y qué problema resuelve frente a una cuenta por aplicación?<small>Pista: busca «single sign-on qué es».</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://tag-app-delivery.cncf.io/whitepapers/platforms/" target="_blank" rel="noopener">CNCF Platforms White Paper <small>qué es una plataforma interna y qué capacidades ofrece, en inglés</small></a><a class="vid" href="https://platformengineering.org/" target="_blank" rel="noopener">Platform Engineering Community <small>artículos y casos sobre ingeniería de plataformas, en inglés</small></a><a class="vid" href="https://owasp.org/www-project-top-10-for-large-language-model-applications/" target="_blank" rel="noopener">OWASP Top 10 para aplicaciones con modelos de lenguaje <small>riesgos de seguridad de la IA generativa, en inglés</small></a><a class="vid" href="https://www.nist.gov/itl/ai-risk-management-framework" target="_blank" rel="noopener">NIST AI Risk Management Framework <small>marco de gestión de riesgos de IA, en inglés</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const $=s=>document.querySelector(s);
+  const NOM={ident:'identidad individual',puerta:'puerta de modelos',filtro:'filtro de datos personales',audit:'auditoría y costos'};
+  const S=[
+    {t:'Una analista de cobranzas pega una lista de clientes con teléfonos y deudas para que la ordenen.',q:[
+      ['¿Quién lo hizo?',['ident'],'Sí: la petición lleva la identidad de la analista.','No: llegó desde una cuenta personal; la empresa no sabe quién fue.'],
+      ['¿A qué proveedor llegaron los datos?',['puerta'],'Sí: salieron por la puerta corporativa hacia un modelo aprobado y con contrato.','No: fueron a un servicio público sin contrato ni retención definida.'],
+      ['¿Se detuvo o se enmascaró lo sensible?',['puerta','filtro'],'Sí: el filtro enmascaró teléfonos y montos antes de salir.','No: la lista completa salió tal cual.'],
+      ['¿Cuánto costó y a quién se atribuye?',['puerta','audit'],'Sí: tokens y costo quedan atribuidos a la analista.','No: no hay nada que atribuir.'],
+      ['¿Se puede cortar a esa persona sin afectar a otras?',['ident','puerta'],'Sí: se revoca su clave virtual y nadie más lo nota.','No: no hay una clave propia que revocar.']]},
+    {t:'Cinco desarrolladores comparten una clave de API y uno de ellos deja la empresa.',q:[
+      ['¿Quién usó la clave la semana pasada?',['ident','puerta'],'Sí: cada persona tiene su clave virtual y el registro las distingue.','No: cinco personas, una clave; el proveedor no las distingue.'],
+      ['¿Se puede cortar a quien se va sin afectar a los demás?',['ident','puerta'],'Sí: se revoca su clave virtual y las otras siguen funcionando.','No: hay que rotar la clave de todo el equipo y reconfigurar a cada uno.'],
+      ['¿Dónde está guardada la clave del proveedor?',['puerta'],'Solo en la bóveda de la plataforma; nadie la ve.','En archivos .env, chats y portátiles.'],
+      ['¿Cuánto gastó esa persona?',['puerta','audit'],'Sí: el gasto por persona está en el registro.','No: el gasto llega sumado en la factura.'],
+      ['¿Queda rastro de lo que hizo?',['audit'],'Sí: eventos con persona, alias y herramienta.','No: solo la factura mensual.']]},
+    {t:'Un agente entra en un bucle de reintentos durante la noche y consume tokens sin parar.',q:[
+      ['¿Qué agente fue y de quién es?',['ident','audit'],'Sí: el evento trae la identidad del agente y su dueño.','No: aparece como «una clave» sin dueño.'],
+      ['¿Se frenó solo al pasar un tope?',['puerta'],'Sí: el presupuesto cortó las llamadas al llegar al límite.','No: siguió hasta que alguien miró la factura.'],
+      ['¿Se avisó a alguien a tiempo?',['puerta','audit'],'Sí: hubo una alerta al 80 % del presupuesto.','No: se supo a fin de mes.'],
+      ['¿Cuánto costó la noche?',['audit'],'Sí: se calcula con los tokens registrados por llamada.','No hay detalle, solo el total mensual.'],
+      ['¿Se puede apagar ese agente sin apagar todo?',['ident','puerta'],'Sí: se revoca su clave y los demás siguen.','No: comparte clave con otros.']]},
+    {t:'Fin de mes: la directora de operaciones pregunta cuánto costó la IA y en qué.',q:[
+      ['¿Cuánto costó por persona?',['ident','puerta','audit'],'Sí: cada petición está atribuida a una persona.','No: solo hay una factura por proveedor.'],
+      ['¿Cuánto por equipo o proyecto?',['ident','puerta','audit'],'Sí: se agrupa por grupo y proyecto.','No: no hay forma de agrupar.'],
+      ['¿Qué modelos y proveedores se usaron?',['puerta'],'Sí: todo pasa por un solo lugar.','No: cada área contrató por su lado.'],
+      ['¿Qué parte es uso real y cuál licencias sin uso?',['audit'],'Sí: se cruzan las licencias con el uso registrado.','No: no se sabe quién usa qué.'],
+      ['¿Qué tipos de dato sensible salieron?',['puerta','filtro','audit'],'Sí: el filtro registra qué tipos de dato detectó.','No: nadie lo sabe.']]}
+  ];
+  const on={ident:false,puerta:false,filtro:false,audit:false};
+  let cur=0;
+  const bs=$('#c1l1-sit');
+  S.forEach((s,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-pressed',i===0?'true':'false');b.textContent=s.t;b.addEventListener('click',()=>{cur=i;[...bs.children].forEach((x,j)=>x.setAttribute('aria-pressed',j===i?'true':'false'));pintar();});bs.appendChild(b);});
+  document.querySelectorAll('[id="01-lab-1"] [data-c]').forEach(b=>b.addEventListener('click',()=>{on[b.dataset.c]=!on[b.dataset.c];pintar();}));
+  $('#c1l1-sin').addEventListener('click',()=>{Object.keys(on).forEach(k=>on[k]=false);pintar();});
+  $('#c1l1-con').addEventListener('click',()=>{Object.keys(on).forEach(k=>on[k]=true);pintar();});
+  function pintar(){
+    document.querySelectorAll('[id="01-lab-1"] [data-c]').forEach(b=>b.setAttribute('aria-pressed',on[b.dataset.c]?'true':'false'));
+    const s=S[cur];let ok=0;const falta=new Set();let h='';
+    s.q.forEach(([q,req,si,no])=>{
+      const m=req.filter(r=>!on[r]);const r=m.length===0;if(r)ok++;else m.forEach(x=>falta.add(x));
+      h+=`<li class="${r?'':'no'}"><span>${q}</span><span class="c1l1-chip" style="background:var(${r?'--good':'--warm'})">${r?'se sabe':'no se sabe'}</span><span class="a">${r?si:no}${r?'':' <em>(le faltaría: '+m.map(x=>NOM[x]).join(' y ')+')</em>'}</span></li>`;
+    });
+    $('#c1l1-lst').innerHTML=h;
+    $('#c1l1-n').textContent=ok+' de 5';
+    $('#c1l1-t').textContent='preguntas que la empresa puede contestar';
+    let o;
+    if(ok===0)o='<span class="warn">Sin ningún control, la empresa no puede reconstruir lo que pasó: tiene que creerle a quien lo hizo.</span><span>Enciende un control a la vez y mira qué preguntas pasan de «no se sabe» a una respuesta.</span>';
+    else if(ok===5)o='<span class="ok">Las cinco preguntas tienen respuesta.</span><span>Ningún control resuelve esto solo: la identidad dice quién, la puerta dice por dónde pasó, el filtro limita qué sale y la auditoría guarda el rastro y el costo.</span>';
+    else o=`<span class="big">${ok} de 5 respondidas</span><span>Para contestar las demás hace falta: ${[...falta].map(x=>NOM[x]).join(', ')}.</span><span>Observa que varias preguntas necesitan dos o tres controles a la vez: una pieza suelta no basta.</span>`;
+    $('#c1l1-out').innerHTML=o;
+  }
+  pintar();
+})();
+</script>
+<script>
+(function(){
+  const $=s=>document.querySelector(s);
+  const P=[['id','Identidad','Keycloak'],['cli','CLI corporativo','empresa-ai'],['mod','Puerta de modelos','LiteLLM'],['bov','Bóveda de secretos','OpenBao'],['ski','Registro de skills','skills.empresa.ejemplo'],['ocd','Cliente de código','OpenCode'],['mcp','Puerta de herramientas','MCP'],['aud','Auditoría y costos','registro de eventos'],['fin','Agente FinOps','finops-manager, solo lectura'],['git','Git y GitOps','cambios y vuelta atrás']];
+  const NOMP=Object.fromEntries(P.map(p=>[p[0],p[1]]));
+  const T=[
+    {n:'Entrar',on:['cli','id'],si:'Un token de identidad de Adrián, corto y firmado por la identidad corporativa.',no:'Su contraseña: solo la ve el proveedor de identidad, ninguna otra pieza de la plataforma.',tx:'<b>1. Entrar.</b> <code>empresa-ai login</code> abre el navegador y Adrián inicia sesión con su identidad corporativa. La plataforma no le creó ninguna cuenta nueva. Explica el capítulo 4.'},
+    {n:'Recibir modelos',on:['cli','mod','bov'],si:'Una clave virtual de Adrián: sirve solo en la puerta de modelos, con tres alias y 50 USD al mes.',no:'Las claves de los proveedores de modelos: viven en la bóveda y la puerta las usa por él.',tx:'<b>2. Recibir modelos.</b> Con el token, la puerta le entrega una clave propia. Si Adrián la pierde, se revoca esa y ninguna otra. Explica el capítulo 5.'},
+    {n:'Instalar un skill',on:['cli','ski'],si:'El paquete de <code>architecture-review</code> 1.2.0 con su firma, que el CLI verifica antes de instalarlo.',no:'El acceso al repositorio privado y a GitHub: Adrián solo habla con el registro.',tx:'<b>3. Instalar un skill.</b> <code>empresa-ai sync</code> baja los skills asignados a su grupo. Si la firma no coincide, no se instala. Explica el capítulo 9.'},
+    {n:'Trabajar',on:['ocd','mod','mcp','bov'],si:'La clave virtual hacia los modelos y, hacia la puerta de herramientas, un token de acceso a herramientas. La puerta resuelve una credencial corta para cada sistema.',no:'La credencial original del repositorio y del sistema de tickets: nunca llega al skill ni al portátil.',tx:'<b>4. Trabajar.</b> En OpenCode, el agente usa <code>enterprise-code</code> y, con el skill, llama a <code>repository_read</code> y <code>ticket_search</code>. La puerta decide cada llamada. Explican los capítulos 7 y 10.'},
+    {n:'Auditar',on:['aud','mod','mcp'],si:'Eventos: persona, alias, skill y versión, herramienta, tokens y costo.',no:'Secretos o contenido sensible innecesario: lo que no hace falta para reconstruir, no se guarda.',tx:'<b>5. Auditar.</b> Cada puerta escribe su evento y un identificador de ejecución los une. Con eso la empresa puede reconstruir la sesión. Explica el capítulo 18.'},
+    {n:'Observar',on:['fin','aud','mod'],si:'Una credencial de servicio propia del agente, de solo lectura, para consultar el consumo.',no:'Ningún permiso de escritura: el agente entrega un informe con recomendaciones; no propone cambios ni cambia presupuestos ni modelos.',tx:'<b>6. Observar.</b> <code>finops-manager</code> analiza el consumo de la semana y recomienda en un informe, por ejemplo, pasar tareas simples a <code>enterprise-fast</code>. Explica el capítulo 13.'},
+    {n:'Revocar',on:['id','mod','git'],si:'Una orden de baja de la identidad, y un cambio en Git para volver un skill a una versión anterior.',no:'Ninguna copia de la clave virtual sigue funcionando: la puerta la rechaza.',tx:'<b>7. Revocar.</b> Se deshabilita la identidad de Adrián y su clave virtual deja de servir. Un token ya emitido puede seguir válido hasta que expire. Para volver a una versión anterior de un skill se hace un cambio en Git. Explican los capítulos 4 y 15.'}
+  ];
+  let k=0;
+  const pas=$('#c1l2-pasos');
+  T.forEach((t,i)=>{const b=document.createElement('button');b.type='button';b.textContent=(i+1)+' · '+t.n;b.addEventListener('click',()=>{k=i;pintar();});pas.appendChild(b);});
+  $('#c1l2-ant').addEventListener('click',()=>{if(k>0){k--;pintar();}});
+  $('#c1l2-sig').addEventListener('click',()=>{if(k<T.length-1){k++;pintar();}});
+  $('#c1l2-rei').addEventListener('click',()=>{k=0;pintar();});
+  function pintar(){
+    [...pas.children].forEach((b,i)=>b.setAttribute('aria-pressed',i===k?'true':'false'));
+    const ya=new Set();for(let i=0;i<k;i++)T[i].on.forEach(x=>ya.add(x));
+    const ahora=new Set(T[k].on);
+    $('#c1l2-grid').innerHTML=P.map(([id,n,s])=>`<div class="c1l2-p ${ahora.has(id)?'on':(ya.has(id)?'ya':'')}"><b>${n}</b><span>${s}</span></div>`).join('');
+    $('#c1l2-cred').innerHTML=`<div class="si"><b>Circula</b>${T[k].si}</div><div class="no"><b>No sale nunca</b>${T[k].no}</div>`;
+    const usadas=new Set([...ya,...ahora]);
+    $('#c1l2-out').innerHTML=`<span class="big">Piezas que ya participaron: ${usadas.size} de ${P.length}</span><span>${T[k].tx}</span><span>Se enciende en este paso: ${T[k].on.map(x=>NOMP[x]).join(', ')}.</span>`;
+    $('#c1l2-ant').disabled=k===0;$('#c1l2-sig').disabled=k===T.length-1;
+  }
+  pintar();
+})();
+</script>
+</body>
+</html>

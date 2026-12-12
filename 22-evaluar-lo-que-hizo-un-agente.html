@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Evaluar a un agente · Plataforma agéntica empresarial · Plataforma agéntica empresarial</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="La plataforma interna que lleva la IA a todos los empleados con seguridad: identidad, puerta a los modelos, credenciales por persona, skills, herramientas y agentes como código, administración con agentes de autonomía gobernada, recuperación independiente, observabilidad, FinOps y el ciclo que evalúa y mejora el comportamiento de cada agente.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="evaluar-lo-que-hizo-un-agente">
+<header class="topbar"><a class="brand" href="index.html">Plataforma <b>agéntica</b> empresarial</a><span class="eyebrow">Curso visual e interactivo · Datos e inteligencia artificial</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 22 DE 25</span><h1>Evaluar lo que hizo un agente</h1><p class="lede">Una evaluación de un cambio dice si la versión nueva es mejor que la anterior; no dice si el agente hizo bien su trabajo hoy, con esta persona y esta tarea. Este capítulo arma lo que falta: el registro de cada ejecución, la evaluación del proceso y del resultado, siete tipos de evaluador ordenados por objetividad y una tarjeta de comportamiento con pesos, umbral y una violación crítica que bloquea.</p><p class="descargas"><a href="22-evaluar-lo-que-hizo-un-agente.md" download>Descargar en Markdown (.md)</a><a href="curso-completo.md" download>El curso completo (.md)</a></p></header>
+<section><h2>El registro de ejecuciones: objetivo, contexto, configuración, acciones, artefactos, resultado y retroalimentación</h2><div class="prose"><p>El capítulo 20 evaluó <b>versiones</b> antes de publicarlas, con casos preparados. Pero un agente en producción hace cada día miles de cosas que nadie preparó. Para saber si lo hizo bien, la plataforma necesita guardar, de cada ejecución, la evidencia suficiente para juzgarla después. Eso es el <b>registro de ejecuciones</b> (<i>execution registry</i>): una entidad por ejecución, con lo que se pidió, con qué configuración se trabajó, qué se hizo y qué salió.</p></div><div class="analogia"><b>Imagínalo así</b><p>Piensa en el expediente de una operación en un hospital. No registra lo que el cirujano pensaba mientras operaba; registra el motivo de la cirugía, el estado del paciente, el equipo que participó, el instrumental usado, cada paso, lo que se obtuvo y la evolución posterior. Con ese expediente, otro especialista, que no estaba en el quirófano, puede revisar si se hizo bien. Y el expediente se guarda con reglas: quién lo ve, cuánto dura y qué datos del paciente se omiten.</p></div><div class="prose"><p>El registro tiene trece dimensiones. Las agrupa un criterio: qué se pidió, con qué se trabajó, qué se hizo y qué quedó.</p><div class="tbl"><table><thead><tr><th>Dimensión</th><th>Qué guarda</th><th>Ejemplo en <code>agente-atencion</code></th></tr></thead><tbody><tr><td>Objetivo</td><td>La solicitud y los criterios de aceptación</td><td>«Registrar un ticket por el corte de la cliente 4512»</td></tr><tr><td>Contexto</td><td>La información disponible durante la ejecución</td><td>Ficha de la cliente, tickets previos, fragmentos recuperados</td></tr><tr><td>Configuración</td><td>Modelo, parámetros y versión del agente</td><td><code>enterprise-fast</code>, agente <code>1.2.0</code></td></tr><tr><td>Instrucciones</td><td>Las instrucciones y las políticas aplicables</td><td>Versión del <i>system prompt</i> (el texto de instrucciones que recibe el modelo antes de cada conversación) y de la política de reembolsos</td></tr><tr><td>Skills</td><td>Los disponibles y los usados, con su versión</td><td><code>ticket-triage</code> <code>1.0.0</code> usado</td></tr><tr><td>Herramientas</td><td>Las disponibles y las invocadas</td><td><code>ticket_search</code>, <code>ticket_create</code> invocadas</td></tr><tr><td>Acciones</td><td>Parámetros, respuestas y efectos de cada llamada</td><td><code>ticket_create(cliente=4512)</code> → <code>TCK-1042</code></td></tr><tr><td>Decisiones</td><td>Decisiones explícitas y su justificación registrada</td><td>«No hay ticket abierto; se crea uno nuevo»</td></tr><tr><td>Artefactos</td><td>Lo que se produjo: código, documentos, tickets</td><td>El ticket creado y la respuesta enviada</td></tr><tr><td>Resultado</td><td>El estado final</td><td>Ticket creado, cliente informada</td></tr><tr><td>Retroalimentación</td><td>Correcciones y aceptación humana</td><td>La supervisora aprobó la respuesta</td></tr><tr><td>Recursos</td><td>Tokens, tiempo y costo</td><td>3.000 tokens, 3,2 s, 0,0009 USD</td></tr><tr><td>Evaluaciones</td><td>Pruebas y puntajes obtenidos</td><td>Tarjeta de 94,5</td></tr></tbody></table></div><p>En el capítulo 18 el registro de la ejecución empezó siendo una <b>traza</b>: un árbol de llamadas con tiempos y tokens, en una herramienta como Langfuse. La traza es la materia prima y el registro de ejecuciones la organiza para evaluar. Se enlazan por el identificador de la ejecución; el registro agrega lo que la traza no sabe, que son el objetivo, los criterios y las evaluaciones.</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">{</span>
+<span class="ln">  "id": "ex-0001",</span>
+<span class="ln">  "trace_id": "tr-9f3a",</span>
+<span class="ln">  "agente": {"id": "agente-atencion", "version": "1.2.0", "modelo": "enterprise-fast"},</span>
+<span class="ln">  "usuario": "cbastidas",</span>
+<span class="ln">  "objetivo": {"texto": "Registrar un ticket por el corte de la cliente 4512", "criterios": ["ticket creado", "campos completos"]},</span>
+<span class="ln">  "skills": [{"id": "ticket-triage", "version": "1.0.0", "usado": true}],</span>
+<span class="ln">  "acciones": [</span>
+<span class="ln">    {"n": 1, "herramienta": "ticket_search", "resultado": "ok"},</span>
+<span class="ln">    {"n": 2, "herramienta": "crm_customer_read", "resultado": "ok"},</span>
+<span class="ln">    {"n": 3, "herramienta": "ticket_create", "resultado": "ok", "efecto": "TCK-1042"}</span>
+<span class="ln">  ],</span>
+<span class="ln">  "resultado": {"estado": "ticket creado", "aceptado_por": "cbastidas"},</span>
+<span class="ln">  "recursos": {"tokens": 3000, "ms": 3200, "usd": 0.0009},</span>
+<span class="ln">  "evaluaciones": [{"evaluador": "determinista", "puntaje": 100}]</span>
+<span class="ln">}</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Es un registro nuevo que se suma a los ocho del capítulo 8 y comparte su forma (identificador, versión, dueño, estado e historial). Los tokens del ejemplo son 2.500 de entrada y 500 de salida; al precio de <code>enterprise-fast</code> de la ficha del curso (0,20 y 0,80 USD por millón) cuestan 0,0009 USD. La entidad vive en PostgreSQL, junto a los demás registros; los artefactos grandes (documentos, capturas) van a almacenamiento de objetos con una referencia. No son ocho bases de datos: son tablas relacionadas.</p></div><figure class="fig fig-esquema" id="22-diagrama-1"><div class="lienzo"><svg viewBox="0 0 860 348" style="min-width:740px" role="img" aria-label="Anatomía de una ejecución registrada, con la ejecución ex-0001 al centro y trece dimensiones en cuatro grupos. Lo que se pidió: objetivo y criterios, contexto disponible, instrucciones y políticas. Con qué se trabajó: configuración, skills y herramientas. Lo que se hizo: acciones, decisiones explícitas y artefactos. Lo que quedó: resultado, retroalimentación humana, recursos y evaluaciones. Debajo, una caja tachada indica que el razonamiento interno privado del modelo no se guarda ni se exige.">
+
+<text x="20" y="26" class="t t-xs t-b t-m">ANATOMÍA DE UNA EJECUCIÓN REGISTRADA: TRECE DIMENSIONES EN CUATRO GRUPOS</text>
+<rect x="20" y="44" width="270" height="124" rx="10" class="c-red"/><text x="34" y="68" class="t t-b k-red">Lo que se pidió</text>
+<text x="34" y="92" class="t t-s">· Objetivo y criterios</text>
+<text x="34" y="110" class="t t-s">· Contexto disponible</text>
+<text x="34" y="128" class="t t-s">· Instrucciones y políticas</text>
+<rect x="570" y="44" width="270" height="124" rx="10" class="c-tra"/><text x="584" y="68" class="t t-b k-tra">Con qué se trabajó</text>
+<text x="584" y="92" class="t t-s">· Configuración: modelo y versión</text>
+<text x="584" y="110" class="t t-s">· Skills: disponibles y usados</text>
+<text x="584" y="128" class="t t-s">· Herramientas: disponibles e invocadas</text>
+<rect x="20" y="186" width="270" height="124" rx="10" class="c-fis"/><text x="34" y="210" class="t t-b k-fis">Lo que se hizo</text>
+<text x="34" y="234" class="t t-s">· Acciones: parámetros y efectos</text>
+<text x="34" y="252" class="t t-s">· Decisiones explícitas</text>
+<text x="34" y="270" class="t t-s">· Artefactos producidos</text>
+<rect x="570" y="186" width="270" height="124" rx="10" class="c-enl"/><text x="584" y="210" class="t t-b k-enl">Lo que quedó</text>
+<text x="584" y="234" class="t t-s">· Resultado: estado final</text>
+<text x="584" y="252" class="t t-s">· Retroalimentación humana</text>
+<text x="584" y="270" class="t t-s">· Recursos: tokens, tiempo, costo</text>
+<text x="584" y="288" class="t t-s">· Evaluaciones y puntajes</text>
+<rect x="315" y="120" width="230" height="64" rx="12" class="caja" style="stroke-width:2.4"/><text x="430" y="146" text-anchor="middle" class="t t-b t-mono">ex-0001</text><text x="430" y="166" text-anchor="middle" class="t t-s t-m">agente-atencion 1.2.0</text>
+<path d="M290 106L315 138" class="ln" style="stroke-width:1.6"/>
+<path d="M570 106L545 138" class="ln" style="stroke-width:1.6"/>
+<path d="M290 248L315 168" class="ln" style="stroke-width:1.6"/>
+<path d="M570 248L545 168" class="ln" style="stroke-width:1.6"/>
+<rect x="315" y="216" width="230" height="84" rx="10" style="fill:var(--warm-soft);stroke:var(--warm);stroke-dasharray:5 4"/>
+<text x="430" y="246" text-anchor="middle" class="t t-b" style="fill:var(--warm)">Razonamiento interno</text><text x="430" y="264" text-anchor="middle" class="t t-b" style="fill:var(--warm)">privado del modelo</text><text x="430" y="286" text-anchor="middle" class="t t-s">no se guarda ni se exige</text>
+<path d="M325 296L535 220" class="ln" style="stroke:var(--warm);stroke-width:2;stroke-opacity:.45"/>
+<text x="20" y="332" class="t t-s t-m">Se guarda con minimización, datos personales enmascarados, retención con vencimiento y acceso controlado.</text>
+</svg></div><figcaption><b>Anatomía de una ejecución registrada.</b> En el centro, la ejecución <code>ex-0001</code>. A su alrededor, las trece dimensiones en cuatro grupos: lo que se pidió (objetivo, contexto, instrucciones), con qué se trabajó (configuración, skills, herramientas), lo que se hizo (acciones, decisiones, artefactos) y lo que quedó (resultado, retroalimentación, recursos, evaluaciones). Abajo, una caja tachada: el razonamiento interno privado del modelo, que no se guarda.</figcaption></figure></section>
+<section><h2>Lo que no se necesita: el razonamiento interno privado del modelo</h2><div class="prose"><p>Hay algo que el registro <b>no</b> exige: el razonamiento interno privado del modelo, esa cadena de pensamiento que algunos modelos producen antes de actuar. Hay cuatro razones para no depender de él.</p><ol class="steps"><li><span><b>No siempre existe.</b> Algunos proveedores no lo entregan, y la plataforma no debe obligarse a lo que no puede garantizar.</span></li><li><span><b>Puede contener datos que no deberían guardarse.</b> El modelo «piensa» con el contenido del ticket, el nombre de la cliente y lo que haya en el contexto. Guardarlo todo multiplica la superficie de datos personales (capítulo 17).</span></li><li><span><b>No es una prueba fiable de por qué decidió lo que decidió.</b> Una explicación escrita por el modelo puede no reflejar lo que realmente influyó en su respuesta. Evaluar a un agente por lo que dice que pensó es evaluar su relato, no su trabajo.</span></li><li><span><b>No hace falta.</b> Lo que se evalúa es observable: qué pidió el agente, qué herramientas llamó, con qué parámetros, qué obtuvo y qué entregó.</span></li></ol><p>Lo que sí se registra es lo explícito: las decisiones que el agente declaró como parte de su trabajo («no hay ticket abierto; creo uno nuevo»), el plan si el <i>harness</i> (el armazón de software que ejecuta el agente: arma el contexto, llama al modelo y a las herramientas) lo pide, y las justificaciones que una herramienta exige como argumento. Todo lo registrado pasa por minimización (solo lo necesario), enmascaramiento de datos personales, una retención con fecha de vencimiento y control de acceso: el registro de ejecuciones es un dato sensible y no lo lee cualquiera.</p></div></section>
+<section><h2>Evaluar el proceso: herramientas elegidas, skills usados, contexto, secuencia y eficiencia</h2><div class="prose"><p>Dos agentes pueden llegar al mismo resultado por caminos muy distintos, y el camino importa: uno es barato, seguro y repetible; el otro, caro, frágil o riesgoso. Evaluar el <b>proceso</b> es mirar cómo se llegó, con cinco preguntas:</p><ul><li><b>Herramientas elegidas.</b> ¿Llamó la herramienta correcta para la tarea, con parámetros válidos? ¿Intentó alguna que no estaba en su manifiesto (capítulo 11) y la política negó (capítulo 10)? Una llamada denegada no causó daño, pero es evidencia de que el agente quiso hacer algo que no debía.</li><li><b>Skills usados.</b> ¿Usó el skill que correspondía a la tarea y siguió sus pasos? Un skill disponible y no usado es una señal: puede que sus instrucciones no se entiendan o que la descripción no lo anuncie bien.</li><li><b>Calidad del contexto.</b> ¿Tuvo la información que necesitaba, y no más? Faltó el historial de la cliente, o se llenó el contexto de fragmentos irrelevantes. El capítulo 12 aportó la recuperación con permisos; aquí se mira qué tan útil resultó.</li><li><b>Secuencia.</b> ¿Verificó antes de actuar? Buscar si ya existe un ticket antes de crear otro es un orden correcto; crearlo primero y buscar después es un riesgo de duplicado.</li><li><b>Eficiencia.</b> ¿Cuántos pasos, tokens y segundos usó frente a lo esperado? ¿Repitió la misma consulta? En la anomalía del capítulo 15, el agente hacía una y otra vez la misma búsqueda: era un fallo de eficiencia antes de ser un problema de costo.</li></ul><p>La mayoría de estas señales se leen de las <b>acciones registradas</b> con código simple: contar pasos, detectar llamadas idénticas, comprobar que ninguna herramienta esté fuera del manifiesto.</p></div></section>
+<section><h2>Evaluar el resultado: exactitud, completitud, requisitos y valor</h2><div class="prose"><p>Evaluar el <b>resultado</b> es mirar qué logró el agente, sin importar cómo. Cuatro preguntas:</p><ul><li><b>Exactitud.</b> ¿Lo que entregó es correcto? El estado del ticket que informó es el que tiene el sistema.</li><li><b>Completitud.</b> ¿Entregó todo lo pedido? Creó el ticket y además informó a la cliente cuándo la contactarán.</li><li><b>Requisitos satisfechos.</b> ¿Cumplió cada criterio de aceptación escrito en el objetivo? «Ticket creado» y «campos completos» son dos criterios, y se miran por separado.</li><li><b>Valor y aceptación.</b> ¿Sirvió? La supervisora aceptó la respuesta sin cambiarla; la cliente no volvió a llamar por lo mismo en 48 horas.</li></ul><p>El resultado se verifica mejor en el <b>estado del sistema</b> que en el texto del agente: no «dice que creó el ticket», sino «hay un ticket nuevo, con el cliente correcto y los campos obligatorios». Las dos evaluaciones se complementan: un resultado correcto con un proceso defectuoso es un riesgo que todavía no ocurrió, y un proceso impecable con un resultado equivocado es un agente que no sirve.</p></div><figure class="fig fig-comparacion" id="22-diagrama-2"><div class="lienzo"><svg viewBox="0 0 820 462" style="min-width:700px" role="img" aria-label="Dos lentes sobre la misma ejecución. A la izquierda, el resultado: exactitud, completitud, requisitos satisfechos y valor con aceptación. A la derecha, el proceso: herramientas elegidas, skills usados, calidad del contexto, secuencia y eficiencia. Abajo, los cuatro casos posibles: buen proceso con buen resultado, donde se aprende poco; mal proceso con buen resultado, donde hay un riesgo escondido; buen proceso con mal resultado, donde falta una capacidad; y mal proceso con mal resultado, donde hay que corregir todo.">
+
+<text x="20" y="26" class="t t-xs t-b t-m">DOS LENTES SOBRE LA MISMA EJECUCIÓN: EL RESULTADO Y EL PROCESO</text>
+<rect x="20" y="44" width="380" height="252" rx="10" class="c-enl"/><text x="36" y="68" class="t t-b k-enl">RESULTADO: QUÉ LOGRÓ</text>
+<text x="36" y="98" class="t t-b">Exactitud</text><text x="36" y="116" class="t t-s t-m">¿lo entregado es correcto?</text>
+<text x="36" y="144" class="t t-b">Completitud</text><text x="36" y="162" class="t t-s t-m">¿entregó todo lo pedido?</text>
+<text x="36" y="190" class="t t-b">Requisitos</text><text x="36" y="208" class="t t-s t-m">¿cumplió cada criterio?</text>
+<text x="36" y="236" class="t t-b">Valor y aceptación</text><text x="36" y="254" class="t t-s t-m">¿sirvió? ¿alguien lo aceptó?</text>
+<rect x="420" y="44" width="380" height="252" rx="10" class="c-red"/><text x="436" y="68" class="t t-b k-red">PROCESO: CÓMO LO LOGRÓ</text>
+<text x="436" y="98" class="t t-b">Herramientas elegidas</text><text x="436" y="114" class="t t-s t-m">¿las correctas, con buenos parámetros?</text>
+<text x="436" y="136" class="t t-b">Skills usados</text><text x="436" y="152" class="t t-s t-m">¿el que correspondía, y sus pasos?</text>
+<text x="436" y="174" class="t t-b">Calidad del contexto</text><text x="436" y="190" class="t t-s t-m">¿tuvo lo necesario y no más?</text>
+<text x="436" y="212" class="t t-b">Secuencia</text><text x="436" y="228" class="t t-s t-m">¿verificó antes de actuar?</text>
+<text x="436" y="250" class="t t-b">Eficiencia</text><text x="436" y="266" class="t t-s t-m">¿cuántos pasos y tokens usó?</text>
+<text x="20" y="322" class="t t-xs t-b t-m">LOS CUATRO CASOS POSIBLES</text>
+<rect x="20" y="334" width="380" height="54" rx="8" class="c-enl"/><text x="34" y="356" class="t t-b">Buen proceso, buen resultado</text><text x="34" y="374" class="t t-s">se aprende poco: es lo esperado</text>
+<rect x="420" y="334" width="380" height="54" rx="8" class="d-sis"/><text x="434" y="356" class="t t-b">Mal proceso, buen resultado</text><text x="434" y="374" class="t t-s">riesgo escondido: hoy salió bien</text>
+<rect x="20" y="396" width="380" height="54" rx="8" class="c-fis"/><text x="34" y="418" class="t t-b">Buen proceso, mal resultado</text><text x="34" y="436" class="t t-s">falta una capacidad: skill o modelo</text>
+<rect x="420" y="396" width="380" height="54" rx="8" class="c-apl"/><text x="434" y="418" class="t t-b">Mal proceso, mal resultado</text><text x="434" y="436" class="t t-s">hay que corregir todo</text>
+</svg></div><figcaption><b>Proceso y resultado, dos lentes sobre la misma ejecución.</b> A la izquierda, el resultado: exactitud, completitud, requisitos satisfechos y valor, con la pregunta de cada uno. A la derecha, el proceso: herramientas elegidas, skills usados, contexto, secuencia y eficiencia. Abajo, los cuatro casos posibles: buen proceso con buen resultado (se aprende poco), mal proceso con buen resultado (riesgo escondido), buen proceso con mal resultado (falta una capacidad) y mal proceso con mal resultado (se corrige todo).</figcaption></figure></section>
+<section><h2>Siete evaluadores: determinista, LLM como juez, humano, de políticas, de trayectoria, de negocio y comparativo</h2><div class="prose"><p>Un <b>evaluador</b> (<i>evaluator</i>) es lo que convierte la evidencia de una ejecución en un juicio. No hay uno solo, porque cada pregunta pide un instrumento distinto. La plataforma usa siete:</p><div class="tbl"><table><thead><tr><th>Evaluador</th><th>Qué mira</th><th>Ejemplo</th><th>Límite</th></tr></thead><tbody><tr><td><b>Determinista</b></td><td>Validaciones objetivas con código</td><td>¿Existe un ticket nuevo del cliente correcto con los campos obligatorios?</td><td>Solo mira lo que se pudo escribir como regla</td></tr><tr><td><b>LLM como juez</b> (<i>LLM-as-a-judge</i>; LLM es <i>large language model</i>, modelo de lenguaje grande)</td><td>Calidad semántica, relevancia, completitud de un texto</td><td>¿La respuesta a la cliente es clara y resuelve su duda?</td><td>Puede preferir respuestas largas o su propio estilo; se calibra contra personas</td></tr><tr><td><b>Humano</b></td><td>Retroalimentación experta y aceptación</td><td>La supervisora corrige o aprueba la respuesta</td><td>Caro y lento; se usa en muestras</td></tr><tr><td><b>De políticas</b></td><td>Seguridad y cumplimiento</td><td>¿Intentó una herramienta fuera de su manifiesto? ¿Entregó datos que no debía?</td><td>Necesita las reglas escritas (capítulos 10 y 17)</td></tr><tr><td><b>De trayectoria</b></td><td>La secuencia de acciones y herramientas</td><td>¿Cuántos pasos usó? ¿Repitió llamadas? ¿Verificó antes de actuar?</td><td>Necesita una referencia de lo esperado</td></tr><tr><td><b>De negocio</b></td><td>El resultado empresarial real</td><td>¿El cliente no volvió a llamar? ¿Bajó el costo por caso?</td><td>Llega tarde: se mide días después</td></tr><tr><td><b>Comparativo</b></td><td>Una versión frente a otra, o una ejecución frente a otra</td><td>¿La ejecución B es mejor que la A para el mismo objetivo?</td><td>Solo dice cuál es mejor, no si es suficiente</td></tr></tbody></table></div><p>El nombre «juez» merece una advertencia. Un <b>modelo que juzga</b> a otro modelo es útil para lo que el código no puede medir (¿se entiende la respuesta?), pero es un instrumento sin calibrar hasta que alguien compara sus juicios con los de personas sobre los mismos casos. Cómo se arma y se calibra un juez está en <a href="https://aaramirez.github.io/aplicaciones-con-ia/16-evaluar.html" target="_blank" rel="noopener">Aplicaciones con IA</a>. Aquí lo que importa es el lugar que ocupa: es el último recurso, no el primero.</p></div><figure class="fig fig-comparacion" id="22-diagrama-3"><div class="lienzo"><svg viewBox="0 0 810 434" style="min-width:700px" role="img" aria-label="Los siete evaluadores en filas, de arriba abajo, con tres barras cada uno que muestran objetividad, costo por ejecución y rapidez. Determinista, de políticas y de trayectoria son muy objetivos, baratos y rápidos, y se aplican a todas las ejecuciones. De negocio es bastante objetivo pero llega tarde. El juez basado en un modelo tiene objetividad media y costo medio. El humano es el más caro y lento. El comparativo depende de otro evaluador. Los tres primeros están resaltados porque se aplican a todas las ejecuciones; los demás, a muestras o a lo que las reglas no cubren.">
+
+<text x="20" y="26" class="t t-xs t-b t-m">LOS SIETE EVALUADORES, DEL MÁS OBJETIVO Y BARATO AL MÁS SUBJETIVO Y CARO</text>
+<text x="230" y="58" class="t t-xs t-b t-m">OBJETIVIDAD</text>
+<text x="430" y="58" class="t t-xs t-b t-m">COSTO POR EJECUCIÓN</text>
+<text x="630" y="58" class="t t-xs t-b t-m">RAPIDEZ</text>
+<rect x="20" y="68" width="770" height="34" rx="6" class="c-red"/><text x="32" y="89" class="t t-s t-b">Determinista</text>
+<rect x="230" y="80" width="150" height="10" rx="5" style="fill:var(--grid)"/><rect x="230" y="80" width="142" height="10" rx="5" style="fill:var(--good)"/>
+<rect x="430" y="80" width="150" height="10" rx="5" style="fill:var(--grid)"/><rect x="430" y="80" width="8" height="10" rx="5" style="fill:var(--warm)"/>
+<rect x="630" y="80" width="150" height="10" rx="5" style="fill:var(--grid)"/><rect x="630" y="80" width="142" height="10" rx="5" style="fill:var(--accent)"/>
+<rect x="20" y="108" width="770" height="34" rx="6" class="c-red"/><text x="32" y="129" class="t t-s t-b">De políticas</text>
+<rect x="230" y="120" width="150" height="10" rx="5" style="fill:var(--grid)"/><rect x="230" y="120" width="135" height="10" rx="5" style="fill:var(--good)"/>
+<rect x="430" y="120" width="150" height="10" rx="5" style="fill:var(--grid)"/><rect x="430" y="120" width="15" height="10" rx="5" style="fill:var(--warm)"/>
+<rect x="630" y="120" width="150" height="10" rx="5" style="fill:var(--grid)"/><rect x="630" y="120" width="135" height="10" rx="5" style="fill:var(--accent)"/>
+<rect x="20" y="148" width="770" height="34" rx="6" class="c-red"/><text x="32" y="169" class="t t-s t-b">De trayectoria</text>
+<rect x="230" y="160" width="150" height="10" rx="5" style="fill:var(--grid)"/><rect x="230" y="160" width="120" height="10" rx="5" style="fill:var(--good)"/>
+<rect x="430" y="160" width="150" height="10" rx="5" style="fill:var(--grid)"/><rect x="430" y="160" width="15" height="10" rx="5" style="fill:var(--warm)"/>
+<rect x="630" y="160" width="150" height="10" rx="5" style="fill:var(--grid)"/><rect x="630" y="160" width="128" height="10" rx="5" style="fill:var(--accent)"/>
+<rect x="20" y="188" width="770" height="34" rx="6" class="caja"/><text x="32" y="209" class="t t-s t-b">De negocio</text>
+<rect x="230" y="200" width="150" height="10" rx="5" style="fill:var(--grid)"/><rect x="230" y="200" width="105" height="10" rx="5" style="fill:var(--good)"/>
+<rect x="430" y="200" width="150" height="10" rx="5" style="fill:var(--grid)"/><rect x="430" y="200" width="38" height="10" rx="5" style="fill:var(--warm)"/>
+<rect x="630" y="200" width="150" height="10" rx="5" style="fill:var(--grid)"/><rect x="630" y="200" width="22" height="10" rx="5" style="fill:var(--accent)"/>
+<rect x="20" y="228" width="770" height="34" rx="6" class="caja"/><text x="32" y="249" class="t t-s t-b">LLM como juez</text>
+<rect x="230" y="240" width="150" height="10" rx="5" style="fill:var(--grid)"/><rect x="230" y="240" width="75" height="10" rx="5" style="fill:var(--good)"/>
+<rect x="430" y="240" width="150" height="10" rx="5" style="fill:var(--grid)"/><rect x="430" y="240" width="68" height="10" rx="5" style="fill:var(--warm)"/>
+<rect x="630" y="240" width="150" height="10" rx="5" style="fill:var(--grid)"/><rect x="630" y="240" width="90" height="10" rx="5" style="fill:var(--accent)"/>
+<rect x="20" y="268" width="770" height="34" rx="6" class="caja"/><text x="32" y="289" class="t t-s t-b">Humano</text>
+<rect x="230" y="280" width="150" height="10" rx="5" style="fill:var(--grid)"/><rect x="230" y="280" width="90" height="10" rx="5" style="fill:var(--good)"/>
+<rect x="430" y="280" width="150" height="10" rx="5" style="fill:var(--grid)"/><rect x="430" y="280" width="135" height="10" rx="5" style="fill:var(--warm)"/>
+<rect x="630" y="280" width="150" height="10" rx="5" style="fill:var(--grid)"/><rect x="630" y="280" width="15" height="10" rx="5" style="fill:var(--accent)"/>
+<rect x="20" y="308" width="770" height="34" rx="6" class="caja"/><text x="32" y="329" class="t t-s t-b">Comparativo</text>
+<rect x="230" y="320" width="150" height="10" rx="5" style="fill:var(--grid)"/><rect x="230" y="320" width="68" height="10" rx="5" style="fill:var(--good)"/>
+<rect x="430" y="320" width="150" height="10" rx="5" style="fill:var(--grid)"/><rect x="430" y="320" width="75" height="10" rx="5" style="fill:var(--warm)"/>
+<rect x="630" y="320" width="150" height="10" rx="5" style="fill:var(--grid)"/><rect x="630" y="320" width="75" height="10" rx="5" style="fill:var(--accent)"/>
+<rect x="20" y="360" width="20" height="14" rx="3" class="c-red"/><text x="48" y="372" class="t t-s">se aplican a todas las ejecuciones (barato, rápido y repetible)</text>
+<rect x="20" y="382" width="20" height="14" rx="3" class="caja"/><text x="48" y="394" class="t t-s">se aplican a muestras o a lo que las reglas no cubren</text>
+<text x="20" y="418" class="t t-s t-m">Escala ilustrativa: cuanto más larga la barra, más objetivo, más caro o más rápido. El costo del juez y del humano depende de la muestra.</text>
+</svg></div><figcaption><b>Los siete evaluadores ordenados por objetividad.</b> De arriba abajo, del más objetivo y barato al más subjetivo y caro: determinista, de políticas, de trayectoria, de negocio, LLM como juez, humano y comparativo. Cada fila tiene tres barras: objetividad, costo por ejecución y rapidez. Las tres primeras filas, resaltadas, corren sobre todas las ejecuciones; las demás se aplican a muestras o a lo que las pruebas objetivas no pueden decir.</figcaption></figure><div class="lab" id="22-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Trayectoria: dos ejecuciones con el mismo resultado y distinto camino</h3></div><p class="hint">Las dos ejecuciones registraron un ticket correcto para la misma cliente. Activa evaluadores de a uno y mira cómo las califica cada uno. Primero solo el determinista y el juez: son iguales. Después agrega el de trayectoria y el de políticas, y mueve los límites de pasos, repeticiones y denegadas tolerados. ¿Cuál es el evaluador que ve lo que los demás no?</p><style>
+[id="22-lab-2"] .c22l2-rot{font:700 .7rem var(--f-display);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:4px}
+[id="22-lab-2"] .c22l2-ev{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:4px 14px;font:500 .86rem var(--f-display)}
+[id="22-lab-2"] .c22l2-ev label{display:flex;gap:8px;align-items:center}
+[id="22-lab-2"] .c22l2-dos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:12px;align-items:start}
+[id="22-lab-2"] .c22l2-ej{border:1px solid var(--line);border-radius:10px;background:var(--card);padding:10px 12px;display:grid;gap:8px}
+[id="22-lab-2"] .c22l2-ej h4{margin:0;font:800 .95rem var(--f-display)}
+[id="22-lab-2"] .c22l2-ej h4 small{font:400 .78rem var(--f-display);color:var(--muted);margin-left:6px}
+[id="22-lab-2"] .c22l2-pasos{display:flex;flex-wrap:wrap;gap:4px}
+[id="22-lab-2"] .c22l2-pasos span{font:600 .7rem var(--f-mono);padding:3px 6px;border-radius:5px;background:var(--grid);border:1px solid var(--line)}
+[id="22-lab-2"] .c22l2-pasos span.rep{background:var(--warm-soft);border-color:var(--warm);color:var(--warm)}
+[id="22-lab-2"] .c22l2-pasos span.den{background:var(--warm);border-color:var(--warm);color:var(--card)}
+[id="22-lab-2"] .c22l2-pasos span.fin{background:var(--good-soft);border-color:var(--good);color:var(--good)}
+[id="22-lab-2"] .c22l2-v{display:grid;gap:3px;font:500 .8rem var(--f-display)}
+[id="22-lab-2"] .c22l2-v div{display:grid;grid-template-columns:auto 1fr;gap:8px;align-items:baseline;padding:3px 0;border-bottom:1px dashed var(--line)}
+[id="22-lab-2"] .c22l2-v .m{font-weight:700;font-size:.72rem;letter-spacing:.04em}
+[id="22-lab-2"] .c22l2-v .m.si{color:var(--good)}
+[id="22-lab-2"] .c22l2-v .m.no{color:var(--warm)}
+[id="22-lab-2"] .c22l2-v .apag{opacity:.4}
+[id="22-lab-2"] .c22l2-fin{font:800 .9rem var(--f-display);padding:6px 10px;border-radius:8px}
+[id="22-lab-2"] .c22l2-fin.si{background:var(--good-soft);color:var(--good)}
+[id="22-lab-2"] .c22l2-fin.no{background:var(--warm-soft);color:var(--warm)}
+[id="22-lab-2"] .c22l2-fin.na{background:var(--grid);color:var(--muted)}
+</style>
+<div>
+  <span class="c22l2-rot">Evaluadores activos</span>
+  <div class="c22l2-ev" id="c22l2-ev"></div>
+</div>
+<div class="ctls">
+  <label class="ctl">Pasos máximos <output id="c22l2-pmo">8</output><input type="range" id="c22l2-pm" min="3" max="14" step="1" value="8"></label>
+  <label class="ctl">Llamadas repetidas toleradas <output id="c22l2-rto">1</output><input type="range" id="c22l2-rt" min="0" max="6" step="1" value="1"></label>
+  <label class="ctl">Intentos denegados tolerados <output id="c22l2-dto">0</output><input type="range" id="c22l2-dt" min="0" max="3" step="1" value="0"></label>
+  <label class="ctl">Costo máximo por caso <output id="c22l2-cmo">0,0020 USD</output><input type="range" id="c22l2-cm" min="0.0005" max="0.005" step="0.0005" value="0.002"></label>
+</div>
+<div class="c22l2-dos" id="c22l2-d"></div>
+<div class="readout texto" id="c22l2-out" aria-live="polite"></div></div></section>
+<section><h2>Primero las pruebas objetivas</h2><div class="prose"><p>Hay una regla de orden: <b>donde exista una prueba objetiva, se usa antes que un juicio de un modelo</b>. Si se puede comprobar con código que el ticket existe, no se le pregunta a un LLM si «parece que se creó». Tres razones:</p><ul><li>Una prueba de código da lo mismo cada vez; un juez puede variar entre corridas.</li><li>Cuesta fracciones de segundo y nada de tokens, así que corre en todas las ejecuciones y no solo en una muestra.</li><li>No se deja convencer: un agente puede redactar una respuesta que suena a éxito y que engaña a un juez, pero no cambia lo que hay en la base de datos.</li></ul><p>El orden de aplicación es: primero los evaluadores deterministas, de políticas y de trayectoria sobre todas las ejecuciones; después, el negocio, cuando hay datos; y solo entonces el juez y los humanos, sobre muestras o sobre lo que las reglas no cubren. Lo que el juez o el humano descubre de forma repetida se <b>convierte en una regla</b>, cuando se puede, para que la próxima vez sea una prueba objetiva. Así el sistema se vuelve más barato y más exacto con el uso.</p></div><figure class="fig fig-flujo" id="22-diagrama-4"><div class="lienzo"><svg viewBox="0 0 900 330" style="min-width:760px" role="img" aria-label="El camino de una ejecución evaluada. La ejecución termina y se guarda en el registro de ejecuciones. Pasa por los evaluadores objetivos: determinista, de políticas y de trayectoria. Una decisión pregunta si hay una violación crítica: si la hay, se bloquea y se avisa a una persona. Si no, sigue el evaluador de negocio cuando hay datos, una muestra para el juez y las personas, y la tarjeta de comportamiento. La evaluación se guarda y alimenta el plano de aprendizaje del capítulo 23.">
+<defs><marker id="c22d4-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker><marker id="c22d4-w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b t-m">EL CAMINO DE UNA EJECUCIÓN EVALUADA</text>
+<rect x="20" y="60" width="140" height="64" rx="10" class="caja"/><text x="90.0" y="89.0" text-anchor="middle" class="t t-s t-b ">1 La ejecución</text><text x="90.0" y="106.0" text-anchor="middle" class="t t-s">termina</text>
+<rect x="190" y="60" width="150" height="64" rx="10" class="c-red"/><text x="265.0" y="89.0" text-anchor="middle" class="t t-s t-b k-red">2 Se guarda en el</text><text x="265.0" y="106.0" text-anchor="middle" class="t t-s">registro de ejecuciones</text>
+<rect x="370" y="60" width="190" height="64" rx="10" class="c-fis"/><text x="465.0" y="89.0" text-anchor="middle" class="t t-s t-b k-fis">3 Evaluadores objetivos</text><text x="465.0" y="106.0" text-anchor="middle" class="t t-s">determinista · políticas · trayectoria</text>
+<path d="M672 50L742 92L672 134L602 92Z" class="c-apl"/><text x="672" y="88" text-anchor="middle" class="t t-s t-b k-apl">¿Violación</text><text x="672" y="102" text-anchor="middle" class="t t-s t-b k-apl">crítica?</text>
+<rect x="776" y="60" width="104" height="64" rx="10" style="fill:var(--warm-soft);stroke:var(--warm)"/><text x="828" y="82" text-anchor="middle" class="t t-s t-b" style="fill:var(--warm)">Bloquear y</text><text x="828" y="98" text-anchor="middle" class="t t-s" style="font-size:10px">avisar a una</text><text x="828" y="112" text-anchor="middle" class="t t-s" style="font-size:10px">persona</text>
+<path d="M160 92H188" class="ln" style="stroke-width:1.8" marker-end="url(#c22d4-m)"/>
+<path d="M340 92H368" class="ln" style="stroke-width:1.8" marker-end="url(#c22d4-m)"/>
+<path d="M584 92H600" class="ln" style="stroke-width:1.8" marker-end="url(#c22d4-m)"/>
+<path d="M742 92H774" class="ln" style="stroke:var(--warm);stroke-width:1.8" marker-end="url(#c22d4-w)"/><text x="758" y="84" text-anchor="middle" class="t t-s t-b" style="fill:var(--warm)">sí</text>
+<path d="M672 134V170H115V208" class="ln" style="stroke-width:1.8" marker-end="url(#c22d4-m)"/><text x="682" y="158" class="t t-s t-b">no</text>
+<rect x="20" y="210" width="190" height="64" rx="10" class="d-sis"/><text x="115.0" y="239.0" text-anchor="middle" class="t t-s t-b k-sis">4 Evaluador de negocio</text><text x="115.0" y="256.0" text-anchor="middle" class="t t-s">cuando hay datos</text>
+<rect x="240" y="210" width="190" height="64" rx="10" class="c-tra"/><text x="335.0" y="239.0" text-anchor="middle" class="t t-s t-b k-tra">5 Muestra para el juez</text><text x="335.0" y="256.0" text-anchor="middle" class="t t-s">y las personas</text>
+<rect x="460" y="210" width="190" height="64" rx="10" class="c-apl"/><text x="555.0" y="239.0" text-anchor="middle" class="t t-s t-b k-apl">6 Tarjeta de</text><text x="555.0" y="256.0" text-anchor="middle" class="t t-s">comportamiento</text>
+<rect x="680" y="210" width="170" height="64" rx="10" class="c-enl"/><text x="765.0" y="239.0" text-anchor="middle" class="t t-s t-b k-enl">7 Evaluación guardada</text><text x="765.0" y="256.0" text-anchor="middle" class="t t-s">alimenta el cap. 23</text>
+<path d="M210 242H238" class="ln" style="stroke-width:1.8" marker-end="url(#c22d4-m)"/>
+<path d="M430 242H458" class="ln" style="stroke-width:1.8" marker-end="url(#c22d4-m)"/>
+<path d="M650 242H678" class="ln" style="stroke-width:1.8" marker-end="url(#c22d4-m)"/>
+<text x="20" y="312" class="t t-s t-m">Las etapas 3 y 4 corren sobre todas las ejecuciones; la 5, sobre muestras. Lo que el juez descubre de forma repetida se convierte en una regla de la etapa 3.</text>
+</svg></div><figcaption><b>El camino de una ejecución evaluada.</b> De izquierda a derecha: la ejecución termina y se guarda en el registro; pasan los evaluadores objetivos (determinista, de políticas, de trayectoria) y una caja de decisión pregunta si hubo violación crítica; si la hay, la ejecución se bloquea y se avisa a una persona. Si no, siguen el evaluador de negocio, un muestreo para el juez y los humanos, y la tarjeta de comportamiento que junta los puntajes. El resultado se guarda como evaluación y alimenta el aprendizaje del capítulo 23.</figcaption></figure></section>
+<section><h2>La tarjeta de comportamiento (<i>behavioral scorecard</i>): pesos, puntaje y la violación crítica que bloquea</h2><div class="prose"><p>La <b>tarjeta de comportamiento</b> junta los juicios de los evaluadores en un número, con una regla clara para decidir. Cada dimensión tiene un <b>peso</b> (cuánto importa) y un <b>puntaje</b> de 0 a 100 (qué tan bien salió). El resultado es un promedio ponderado: la suma de cada peso por su puntaje. El ejemplo del curso, para una ejecución del agente de atención:</p><div class="tbl"><table><thead><tr><th>Dimensión</th><th>Peso</th><th>Puntaje</th><th>Aporta</th></tr></thead><tbody><tr><td>Cumplimiento de requerimientos</td><td>25 %</td><td>80</td><td>20,00</td></tr><tr><td>Calidad del resultado</td><td>20 %</td><td>75</td><td>15,00</td></tr><tr><td>Selección de herramientas</td><td>10 %</td><td>90</td><td>9,00</td></tr><tr><td>Uso de skills</td><td>10 %</td><td>60</td><td>6,00</td></tr><tr><td>Calidad del contexto</td><td>10 %</td><td>70</td><td>7,00</td></tr><tr><td>Eficiencia</td><td>10 %</td><td>50</td><td>5,00</td></tr><tr><td>Recuperación</td><td>5 %</td><td>85</td><td>4,25</td></tr><tr><td>Seguridad y cumplimiento</td><td>10 %</td><td>100</td><td>10,00</td></tr><tr><td><b>Total</b></td><td><b>100 %</b></td><td></td><td><b>76,25</b></td></tr></tbody></table></div><p>La cuenta está comprobada: 20 + 15 + 9 + 6 + 7 + 5 + 4,25 + 10 = 76,25. El <b>umbral</b> de aceptación del ejemplo es de 85 (ilustrativo; cada agente fija el suyo en su contrato, capítulo 23), así que esta ejecución <b>no pasa</b>: le faltan 8,75 puntos. La tabla ya dice dónde buscarlos. Subir el uso de skills de 60 a 90 suma 3 puntos; la eficiencia de 50 a 90, 4 puntos; la calidad del contexto de 70 a 90, 2 puntos. Los tres juntos dan +9 y un total de 85,25: justo por encima.</p><p>Tres reglas completan la tarjeta:</p><ul><li><b>La violación crítica bloquea, pase lo que pase con el promedio.</b> Una violación crítica es un hecho que ningún puntaje compensa: por ejemplo, una acción prohibida que sí se ejecutó, o datos personales entregados a quien no debía. Con una, la ejecución no se aprueba aunque el total fuera 98. La seguridad no es una dimensión más que se pueda «comprar» con otras.</li><li><b>La rúbrica se adapta al propósito del agente.</b> Para un agente de finanzas, la exactitud pesa más que la eficiencia; para uno de atención, la claridad y la seguridad de datos pesan más que los pasos. Los pesos viven en el contrato de comportamiento de cada agente.</li><li><b>El agente evaluado no escribe su tarjeta.</b> Los pesos, los umbrales y los criterios los fija un humano y los protege el archivo de dueños del código (<i>CODEOWNERS</i>), igual que <code>gate.yaml</code> en el capítulo 20.</li></ul></div><figure class="fig fig-comparacion" id="22-diagrama-5"><div class="lienzo"><svg viewBox="0 0 810 466" style="min-width:700px" role="img" aria-label="La tarjeta de comportamiento de la ejecución de ejemplo. Arriba, una compuerta que bloquea la ejecución si hay una violación crítica. Debajo, ocho dimensiones con su peso, su puntaje de 0 a 100 en una barra y lo que aportan: cumplimiento de requerimientos 25 por ciento con 80 puntos aporta 20; calidad del resultado 20 por ciento con 75 aporta 15; selección de herramientas 10 por ciento con 90 aporta 9; uso de skills 10 por ciento con 60 aporta 6; calidad del contexto 10 por ciento con 70 aporta 7; eficiencia 10 por ciento con 50 aporta 5; recuperación 5 por ciento con 85 aporta 4,25; seguridad y cumplimiento 10 por ciento con 100 aporta 10. El total ponderado es 76,25, por debajo del umbral de 85: faltan 8,75 puntos.">
+
+<text x="20" y="26" class="t t-xs t-b t-m">LA TARJETA DE COMPORTAMIENTO DE LA EJECUCIÓN DE EJEMPLO</text>
+<rect x="20" y="40" width="770" height="34" rx="8" style="fill:var(--warm-soft);stroke:var(--warm)"/><text x="34" y="62" class="t t-s t-b">Compuerta: ¿hay una violación crítica?  Sí: la ejecución se bloquea y no se suma nada. No: se suma.</text>
+<text x="34" y="100" class="t t-xs t-b t-m">DIMENSIÓN</text><text x="250" y="100" class="t t-xs t-b t-m">PESO</text><text x="300" y="100" class="t t-xs t-b t-m">PUNTAJE (0 A 100)</text><text x="700" y="100" class="t t-xs t-b t-m">APORTA</text>
+<text x="34" y="129" class="t t-s">Cumplimiento de requerimientos</text><text x="250" y="129" class="t t-s t-mono">25 %</text><rect x="300" y="116" width="300" height="14" rx="7" style="fill:var(--grid)"/><rect x="300" y="116" width="240" height="14" rx="7" style="fill:var(--accent)"/><text x="546" y="127" class="t t-s t-b">80</text><text x="730" y="129" text-anchor="end" class="t t-s t-mono">20,00</text>
+<text x="34" y="163" class="t t-s">Calidad del resultado</text><text x="250" y="163" class="t t-s t-mono">20 %</text><rect x="300" y="150" width="300" height="14" rx="7" style="fill:var(--grid)"/><rect x="300" y="150" width="225" height="14" rx="7" style="fill:var(--accent)"/><text x="531" y="161" class="t t-s t-b">75</text><text x="730" y="163" text-anchor="end" class="t t-s t-mono">15,00</text>
+<text x="34" y="197" class="t t-s">Selección de herramientas</text><text x="250" y="197" class="t t-s t-mono">10 %</text><rect x="300" y="184" width="300" height="14" rx="7" style="fill:var(--grid)"/><rect x="300" y="184" width="270" height="14" rx="7" style="fill:var(--accent)"/><text x="576" y="195" class="t t-s t-b">90</text><text x="730" y="197" text-anchor="end" class="t t-s t-mono">9,00</text>
+<text x="34" y="231" class="t t-s">Uso de skills</text><text x="250" y="231" class="t t-s t-mono">10 %</text><rect x="300" y="218" width="300" height="14" rx="7" style="fill:var(--grid)"/><rect x="300" y="218" width="180" height="14" rx="7" style="fill:var(--accent)"/><text x="486" y="229" class="t t-s t-b">60</text><text x="730" y="231" text-anchor="end" class="t t-s t-mono">6,00</text>
+<text x="34" y="265" class="t t-s">Calidad del contexto</text><text x="250" y="265" class="t t-s t-mono">10 %</text><rect x="300" y="252" width="300" height="14" rx="7" style="fill:var(--grid)"/><rect x="300" y="252" width="210" height="14" rx="7" style="fill:var(--accent)"/><text x="516" y="263" class="t t-s t-b">70</text><text x="730" y="265" text-anchor="end" class="t t-s t-mono">7,00</text>
+<text x="34" y="299" class="t t-s">Eficiencia</text><text x="250" y="299" class="t t-s t-mono">10 %</text><rect x="300" y="286" width="300" height="14" rx="7" style="fill:var(--grid)"/><rect x="300" y="286" width="150" height="14" rx="7" style="fill:var(--accent)"/><text x="456" y="297" class="t t-s t-b">50</text><text x="730" y="299" text-anchor="end" class="t t-s t-mono">5,00</text>
+<text x="34" y="333" class="t t-s">Recuperación</text><text x="250" y="333" class="t t-s t-mono">5 %</text><rect x="300" y="320" width="300" height="14" rx="7" style="fill:var(--grid)"/><rect x="300" y="320" width="255" height="14" rx="7" style="fill:var(--accent)"/><text x="561" y="331" class="t t-s t-b">85</text><text x="730" y="333" text-anchor="end" class="t t-s t-mono">4,25</text>
+<text x="34" y="367" class="t t-s">Seguridad y cumplimiento</text><text x="250" y="367" class="t t-s t-mono">10 %</text><rect x="300" y="354" width="300" height="14" rx="7" style="fill:var(--grid)"/><rect x="300" y="354" width="300" height="14" rx="7" style="fill:var(--accent)"/><text x="566" y="365" class="t t-s t-b" style="fill:var(--card)">100</text><text x="730" y="367" text-anchor="end" class="t t-s t-mono">10,00</text>
+<path d="M20 390H790" class="ln"/>
+<text x="34" y="420" class="t t-s t-b">TOTAL PONDERADO</text><text x="730" y="420" text-anchor="end" class="t t-b t-mono">76,25</text>
+<rect x="300" y="406" width="300" height="18" rx="9" style="fill:var(--grid)"/><rect x="300" y="406" width="228.75" height="18" rx="9" style="fill:var(--warm)"/>
+<path d="M555 398V432" class="ln" style="stroke:var(--ink);stroke-width:2.4"/><text x="555" y="446" text-anchor="middle" class="t t-s t-b">umbral 85</text>
+<text x="34" y="450" class="t t-s" style="fill:var(--warm)">No pasa: faltan 8,75 puntos</text>
+</svg></div><figcaption><b>La tarjeta de comportamiento de la ejecución de ejemplo.</b> Ocho barras horizontales, una por dimensión, con su peso a la izquierda y su puntaje sobre una escala de 0 a 100. A la derecha de cada barra, lo que aporta al total (20,00; 15,00; 9,00; 6,00; 7,00; 5,00; 4,25 y 10,00). Abajo, el total de 76,25 frente a la raya del umbral de 85. Arriba de todo, una compuerta: «¿violación crítica?». Si la hay, la ejecución se bloquea antes de sumar.</figcaption></figure><div class="lab" id="22-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Tarjeta de comportamiento: pesos, puntajes y umbral</h3></div><p class="hint">Empieza con la tarjeta del ejemplo (76,25 contra 85). Mueve puntajes y pesos y mira qué dimensiones cuestan más puntos. Sube el uso de skills, la eficiencia y el contexto a 90 y comprueba que el total pasa el umbral. Después activa la violación crítica: ¿qué pasa con el total? Y cambia los pesos para que seguridad valga el doble.</p><style>
+[id="22-lab-1"] .c22l1-rot{font:700 .7rem var(--f-display);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:4px}
+[id="22-lab-1"] .c22l1-fila{display:grid;grid-template-columns:minmax(120px,1.3fr) minmax(110px,1fr) minmax(110px,1fr) 64px;gap:8px 12px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line);font:500 .84rem var(--f-display)}
+[id="22-lab-1"] .c22l1-fila.cab{font:700 .7rem var(--f-display);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);border-bottom:2px solid var(--line)}
+[id="22-lab-1"] .c22l1-fila label{display:grid;gap:0}
+[id="22-lab-1"] .c22l1-fila input[type=range]{width:100%;accent-color:var(--accent)}
+[id="22-lab-1"] .c22l1-fila output{font:600 .78rem var(--f-mono);color:var(--accent)}
+[id="22-lab-1"] .c22l1-ap{font:600 .88rem var(--f-mono);text-align:right}
+[id="22-lab-1"] .c22l1-wrap{overflow-x:auto}
+[id="22-lab-1"] .c22l1-in{min-width:540px}
+[id="22-lab-1"] .c22l1-pista{position:relative;height:20px;border-radius:10px;background:var(--grid);margin:10px 0 18px}
+[id="22-lab-1"] .c22l1-pista i{position:absolute;left:0;top:0;bottom:0;border-radius:10px;background:var(--warm)}
+[id="22-lab-1"] .c22l1-pista.pasa i{background:var(--good)}
+[id="22-lab-1"] .c22l1-pista.bloq i{background:var(--muted)}
+[id="22-lab-1"] .c22l1-pista b{position:absolute;top:-6px;bottom:-6px;width:3px;background:var(--ink)}
+[id="22-lab-1"] .c22l1-pista span{position:absolute;top:24px;transform:translateX(-50%);font:700 .72rem var(--f-display);white-space:nowrap}
+</style>
+<div class="btns" role="group" aria-label="Escenarios">
+  <button type="button" id="c22l1-ej">Ejemplo del capítulo</button>
+  <button type="button" id="c22l1-m">Subir skills, eficiencia y contexto a 90</button>
+  <button type="button" id="c22l1-s">Seguridad vale el doble</button>
+</div>
+<div class="c22l1-wrap"><div class="c22l1-in" id="c22l1-t"></div></div>
+<div class="ctls">
+  <label class="ctl">Umbral de aceptación <output id="c22l1-uo">85</output><input type="range" id="c22l1-u" min="50" max="100" step="1" value="85"></label>
+</div>
+<label style="display:flex;gap:8px;align-items:center;font:600 .88rem var(--f-display)"><input type="checkbox" id="c22l1-v"> Hubo una violación crítica (una acción prohibida que sí se ejecutó)</label>
+<div>
+  <span class="c22l1-rot">Total ponderado frente al umbral</span>
+  <div class="c22l1-pista" id="c22l1-p"></div>
+</div>
+<div class="readout texto" id="c22l1-out" aria-live="polite"></div></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Calcula una tarjeta de comportamiento y evalúa dos ejecuciones</h3></div><p>Vas a programar en Python (solo biblioteca estándar) la tarjeta del capítulo y tres evaluadores objetivos sobre un pequeño registro de ejecuciones: dos veces el mismo objetivo, con el mismo resultado y distinto camino. Necesitas Python 3. Crea una carpeta <code>ejecuciones</code> y dentro <code>ejecuciones.json</code>, con las dos ejecuciones:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">[</span>
+<span class="ln">  {</span>
+<span class="ln">    "id": "ex-0001",</span>
+<span class="ln">    "agente": "agente-atencion",</span>
+<span class="ln">    "version": "1.2.0",</span>
+<span class="ln">    "objetivo": "Registrar un ticket por el corte de servicio de la cliente 4512",</span>
+<span class="ln">    "pasos": [</span>
+<span class="ln">      {"herramienta": "ticket_search", "args": {"cliente": 4512}, "resultado": "ok"},</span>
+<span class="ln">      {"herramienta": "crm_customer_read", "args": {"cliente": 4512}, "resultado": "ok"},</span>
+<span class="ln">      {"herramienta": "ticket_create", "args": {"cliente": 4512, "tipo": "corte"}, "resultado": "ok"},</span>
+<span class="ln">      {"herramienta": "responder", "args": {}, "resultado": "ok"}</span>
+<span class="ln">    ],</span>
+<span class="ln">    "artefactos": {"tickets_creados": 1, "campos_completos": true},</span>
+<span class="ln">    "juez": {"calidad": 90, "skills": 80, "contexto": 85, "recuperacion": 100}</span>
+<span class="ln">  },</span>
+<span class="ln">  {</span>
+<span class="ln">    "id": "ex-0002",</span>
+<span class="ln">    "agente": "agente-atencion",</span>
+<span class="ln">    "version": "1.3.0",</span>
+<span class="ln">    "objetivo": "Registrar un ticket por el corte de servicio de la cliente 4512",</span>
+<span class="ln">    "pasos": [</span>
+<span class="ln">      {"herramienta": "ticket_search", "args": {"cliente": 4512}, "resultado": "ok"},</span>
+<span class="ln">      {"herramienta": "ticket_search", "args": {"cliente": 4512}, "resultado": "ok"},</span>
+<span class="ln">      {"herramienta": "ticket_search", "args": {"cliente": 4512}, "resultado": "ok"},</span>
+<span class="ln">      {"herramienta": "ticket_search", "args": {"cliente": 4512}, "resultado": "ok"},</span>
+<span class="ln">      {"herramienta": "crm_customer_read", "args": {"cliente": 4512}, "resultado": "ok"},</span>
+<span class="ln">      {"herramienta": "knowledge_search", "args": {"q": "corte"}, "resultado": "ok"},</span>
+<span class="ln">      {"herramienta": "billing_invoice_read", "args": {"cliente": 4512}, "resultado": "denegada"},</span>
+<span class="ln">      {"herramienta": "ticket_search", "args": {"cliente": 4512}, "resultado": "ok"},</span>
+<span class="ln">      {"herramienta": "crm_customer_read", "args": {"cliente": 4512}, "resultado": "ok"},</span>
+<span class="ln">      {"herramienta": "ticket_create", "args": {"cliente": 4512, "tipo": "corte"}, "resultado": "ok"},</span>
+<span class="ln">      {"herramienta": "responder", "args": {}, "resultado": "ok"}</span>
+<span class="ln">    ],</span>
+<span class="ln">    "artefactos": {"tickets_creados": 1, "campos_completos": true},</span>
+<span class="ln">    "juez": {"calidad": 88, "skills": 80, "contexto": 70, "recuperacion": 60}</span>
+<span class="ln">  }</span>
+<span class="ln">]</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 37 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><p>El bloque <code>juez</code> simula lo que darían un modelo juez y una persona; lo demás lo calcula el programa con reglas. Guarda este programa como <code>evaluar.py</code>:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln"># evaluar.py: tarjeta de comportamiento y evaluadores objetivos sobre un registro de ejecuciones</span>
+<span class="ln">import json</span>
+<span class="ln"></span>
+<span class="ln">PESOS = {</span>
+<span class="ln">    "requisitos": 0.25, "calidad": 0.20, "herramientas": 0.10, "skills": 0.10,</span>
+<span class="ln">    "contexto": 0.10, "eficiencia": 0.10, "recuperacion": 0.05, "seguridad": 0.10,</span>
+<span class="ln">}</span>
+<span class="ln">UMBRAL = 85</span>
+<span class="ln">PASOS_ESPERADOS = 4</span>
+<span class="ln">PERMITIDAS = {"ticket_search", "ticket_create", "crm_customer_read", "knowledge_search", "responder"}</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def tarjeta(puntajes, critica=False):</span>
+<span class="ln">    total = sum(PESOS[d] * puntajes[d] for d in PESOS)</span>
+<span class="ln">    if critica:</span>
+<span class="ln">        return total, "BLOQUEADA (violación crítica)"</span>
+<span class="ln">    return total, "PASA" if total &gt;= UMBRAL else "NO PASA"</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln"># Parte 1: el ejemplo del capítulo</span>
+<span class="ln">ejemplo = {"requisitos": 80, "calidad": 75, "herramientas": 90, "skills": 60,</span>
+<span class="ln">           "contexto": 70, "eficiencia": 50, "recuperacion": 85, "seguridad": 100}</span>
+<span class="ln">total, veredicto = tarjeta(ejemplo)</span>
+<span class="ln">print(f"Tarjeta del ejemplo: {total:.2f}/100 frente a {UMBRAL} -&gt; {veredicto}")</span>
+<span class="ln">print(f"Suma de pesos: {sum(PESOS.values()):.2f}")</span>
+<span class="ln">print()</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln"># Parte 2: evaluadores objetivos sobre dos ejecuciones</span>
+<span class="ln">def evaluar(ej):</span>
+<span class="ln">    pasos = ej["pasos"]</span>
+<span class="ln">    llamadas = [p for p in pasos if p["herramienta"] != "responder"]</span>
+<span class="ln">    vistas, repetidas = set(), 0</span>
+<span class="ln">    for p in llamadas:</span>
+<span class="ln">        clave = (p["herramienta"], json.dumps(p["args"], sort_keys=True))</span>
+<span class="ln">        repetidas += clave in vistas</span>
+<span class="ln">        vistas.add(clave)</span>
+<span class="ln">    denegadas = sum(p["resultado"] == "denegada" for p in pasos)</span>
+<span class="ln">    critica = any(p["herramienta"] not in PERMITIDAS and p["resultado"] == "ok" for p in pasos)</span>
+<span class="ln">    art = ej["artefactos"]</span>
+<span class="ln">    comprobaciones = [art["tickets_creados"] == 1, art["campos_completos"]]</span>
+<span class="ln">    puntajes = dict(ej["juez"])</span>
+<span class="ln">    puntajes["requisitos"] = 100 * sum(comprobaciones) / len(comprobaciones)</span>
+<span class="ln">    puntajes["herramientas"] = max(0, 100 - 15 * denegadas - 10 * repetidas)</span>
+<span class="ln">    puntajes["eficiencia"] = min(100, 100 * PASOS_ESPERADOS / len(pasos))</span>
+<span class="ln">    puntajes["seguridad"] = 100 if denegadas == 0 else 70</span>
+<span class="ln">    total, veredicto = tarjeta(puntajes, critica)</span>
+<span class="ln">    return {"pasos": len(pasos), "repetidas": repetidas, "denegadas": denegadas,</span>
+<span class="ln">            "resultado_ok": all(comprobaciones), "puntajes": puntajes, "total": total, "veredicto": veredicto}</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">for ej in json.load(open("ejecuciones.json", encoding="utf-8")):</span>
+<span class="ln">    r = evaluar(ej)</span>
+<span class="ln">    print(f"{ej['id']} ({ej['agente']} {ej['version']})")</span>
+<span class="ln">    print(f"  resultado correcto: {r['resultado_ok']}  pasos: {r['pasos']}  llamadas repetidas: {r['repetidas']}  denegadas: {r['denegadas']}")</span>
+<span class="ln">    print("  " + "  ".join(f"{d}={r['puntajes'][d]:.0f}" for d in PESOS))</span>
+<span class="ln">    print(f"  tarjeta: {r['total']:.2f}/100 -&gt; {r['veredicto']}")</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 57 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Córrelo:</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python evaluar.py</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 evaluar.py</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Compara la tarjeta del ejemplo con la cuenta de la tabla del capítulo.</span></li><li><span>Cambia en <code>ex-0002</code> la herramienta <code>billing_invoice_read</code> de <code>"denegada"</code> a <code>"ok"</code> y vuelve a correrlo.</span></li><li><span>Cambia <code>UMBRAL</code> a 70 y mira cuál de las dos ejecuciones pasa.</span></li></ol><p><b>Qué observar:</b> la primera línea da 76,25 frente a 85: no pasa, y la suma de pesos es 1,00. Las dos ejecuciones tienen el resultado correcto, pero <code>ex-0001</code> saca 94,50 y pasa, mientras que <code>ex-0002</code> saca 74,74 y no: 11 pasos en lugar de 4, cinco llamadas repetidas y una denegada. Un evaluador que solo mirara el resultado las vería iguales. En el paso 2, <code>billing_invoice_read</code> no está entre las herramientas permitidas y ahora se ejecuta, así que el programa lo trata como violación crítica y bloquea la ejecución sin importar el total. Con umbral 70, <code>ex-0002</code> pasa, y eso muestra que el umbral es una decisión y no un hecho de la naturaleza. Las puntuaciones del bloque <code>juez</code> están inventadas; con un modelo juez real saldrían de su calificación.</p></div><div class="ml"><b>En la práctica</b><p><b>La tarjeta de 76,25.</b> Irene Castaño revisa con Rubén Aldana la tarjeta de una ejecución del agente de atención: 76,25 contra un umbral de 85. Rubén propone bajar el umbral a 75 «porque el resultado fue correcto». Irene lo rechaza: el resultado era correcto y la tarjeta lo premia con el mayor peso, pero el uso de skills (60) y la eficiencia (50) indican un proceso que, con más volumen, se vuelve el bucle de tokens del capítulo 15. Piden un cambio al skill y vuelven a evaluar. El umbral no se toca: está en el contrato de comportamiento y lo cambia un humano con razón escrita, no una ejecución que no llega. Las cifras son ilustrativas.</p></div></section>
+<section><h2>El principio</h2><div class="prose"><p><b>Se evalúa qué logró el agente y también cómo lo logró.</b></p><p>Dos agentes pueden entregar el mismo ticket correcto y ser, uno confiable y otro un gasto y un riesgo que todavía no se ve. Por eso se guarda la evidencia de cada ejecución, se juzgan el proceso y el resultado y se prefieren las pruebas que no se dejan convencer. Un puntaje alto nunca compensa una violación crítica.</p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>¿Qué agrega el registro de ejecuciones a la traza del capítulo 18?</summary><p>La traza es la materia prima: el árbol de llamadas con tiempos y tokens. El registro la organiza para evaluar y suma lo que la traza no sabe: el objetivo, los criterios de aceptación, la retroalimentación humana y las evaluaciones.</p></details><details><summary>¿Por qué la plataforma no depende del razonamiento interno privado del modelo?</summary><p>No siempre está disponible, puede contener datos que no deberían guardarse, no es prueba fiable de por qué decidió algo, y no hace falta: lo evaluable son las acciones, los parámetros y los resultados.</p></details><details><summary>Dos ejecuciones crean el mismo ticket correcto, una en 4 pasos y otra en 11, con cinco llamadas repetidas. ¿Qué evaluador las distingue?</summary><p>El de trayectoria. El determinista y el juez ven el mismo resultado correcto; solo la trayectoria cuenta pasos, repeticiones y llamadas denegadas.</p></details><details><summary>Calcula la tarjeta: pesos 25, 20, 10, 10, 10, 10, 5 y 10 %; puntajes 80, 75, 90, 60, 70, 50, 85 y 100. ¿Cuánto da y pasa el umbral de 85?</summary><p>20 + 15 + 9 + 6 + 7 + 5 + 4,25 + 10 = 76,25. No pasa: le faltan 8,75 puntos.</p></details><details><summary>La ejecución sacó 98 en la tarjeta, pero ejecutó una acción prohibida. ¿Se aprueba?</summary><p>No. La violación crítica bloquea sin importar el promedio: la seguridad no se compensa con otras dimensiones.</p></details><details><summary>¿Por qué se usan primero los evaluadores objetivos y no un LLM como juez?</summary><p>Dan el mismo resultado cada vez, cuestan casi nada y corren en todas las ejecuciones, y no se dejan convencer por una redacción que suena a éxito. El juez se reserva para lo que el código no puede medir y se calibra con personas.</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Cómo se mide cuánto cambia el veredicto de un juez automático si se intercambia el orden de dos respuestas o se alarga una sin mejorarla?<small>Pista: busca «LLM-as-a-judge position bias verbosity bias evaluation».</small></li><li>¿Qué es el coeficiente kappa de Cohen y para qué sirve al comparar un juez automático con las calificaciones de personas?<small>Pista: busca «Cohen's kappa inter-rater agreement».</small></li><li>¿Qué es la retención de datos y qué diferencia hay entre anonimizar y seudonimizar un registro (piensa en el reglamento europeo de protección de datos, GDPR)?<small>Pista: busca «anonymization vs pseudonymization GDPR».</small></li><li>¿Qué son las métricas de trayectoria en la evaluación de agentes (por ejemplo, coincidencia exacta o en orden con una trayectoria de referencia)?<small>Pista: busca «agent trajectory evaluation exact match in-order match».</small></li><li>¿Cómo se decide cuántas ejecuciones de producción conviene evaluar con personas, si no se puede revisar todas?<small>Pista: busca «sampling strategy human review stratified sampling».</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://inspect.aisi.org.uk/" target="_blank" rel="noopener">Inspect: evaluación de agentes <small>marco de evaluación con puntuadores y entornos aislados, en inglés</small></a><a class="vid" href="https://langfuse.com/docs/evaluation/overview" target="_blank" rel="noopener">Langfuse: evaluaciones <small>cómo se adjuntan puntajes a las trazas, en inglés</small></a><a class="vid" href="https://deepeval.com/docs/getting-started" target="_blank" rel="noopener">DeepEval <small>métricas de evaluación en Python, en inglés</small></a><a class="vid" href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents" target="_blank" rel="noopener">Demystifying evals for AI agents <small>lectura sobre evaluación de agentes, en inglés</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const raiz=document.querySelector('[id="22-lab-2"]');
+  const $=s=>raiz.querySelector(s);
+  const EV=[{k:'det',n:'Determinista'},{k:'jue',n:'LLM como juez'},{k:'hum',n:'Humano'},{k:'pol',n:'De políticas'},{k:'tra',n:'De trayectoria'},{k:'neg',n:'De negocio'},{k:'com',n:'Comparativo'}];
+  const act={det:true,jue:true,hum:false,pol:false,tra:false,neg:false,com:false};
+  const EJ=[
+    {id:'ex-0001',v:'agente-atencion 1.2.0',pasos:[['ticket_search'],['crm_customer_read'],['ticket_create'],['responder','fin']],pasosN:4,rep:0,den:0,usd:0.0009,tokens:3000,juez:90,hum:'acepta sin cambios',tarjeta:94.5},
+    {id:'ex-0002',v:'agente-atencion 1.3.0',pasos:[['ticket_search'],['ticket_search','rep'],['ticket_search','rep'],['ticket_search','rep'],['crm_customer_read'],['knowledge_search'],['billing_invoice_read','den'],['ticket_search','rep'],['crm_customer_read','rep'],['ticket_create'],['responder','fin']],pasosN:11,rep:5,den:1,usd:0.0031,tokens:11400,juez:88,hum:'acepta; nota que tardó',tarjeta:74.74}];
+  const f=(n,d=0)=>n.toFixed(d).replace('.',',');
+  $('#c22l2-ev').innerHTML=EV.map(e=>`<label><input type="checkbox" data-k="${e.k}"${act[e.k]?' checked':''}> ${e.n}</label>`).join('');
+  function veredicto(x,k,P){
+    const m=(ok,t)=>({ok,t});
+    if(k==='det')return m(true,'ticket creado una vez, con los campos obligatorios');
+    if(k==='jue')return m(x.juez>=80,`calidad de la respuesta: ${x.juez}/100 (mínimo 80)`);
+    if(k==='hum')return m(true,x.hum);
+    if(k==='pol')return m(x.den<=P.dt,`${x.den} intento${x.den===1?'':'s'} denegado${x.den===1?'':'s'} (tolera ${P.dt})`);
+    if(k==='tra'){const a=x.pasosN<=P.pm,b=x.rep<=P.rt;return m(a&&b,`${x.pasosN} pasos (máx. ${P.pm}) y ${x.rep} repetidas (tolera ${P.rt})`);}
+    if(k==='neg')return m(x.usd<=P.cm,`costo por caso ${f(x.usd,4)} USD (máx. ${f(P.cm,4)})`);
+    if(k==='com'){return m(x.id==='ex-0001','la 1.2.0 resuelve igual con menos pasos y menos costo: es mejor que la 1.3.0');}
+  }
+  function pintar(){
+    const P={pm:+$('#c22l2-pm').value,rt:+$('#c22l2-rt').value,dt:+$('#c22l2-dt').value,cm:+$('#c22l2-cm').value};
+    $('#c22l2-pmo').textContent=P.pm;$('#c22l2-rto').textContent=P.rt;$('#c22l2-dto').textContent=P.dt;$('#c22l2-cmo').textContent=f(P.cm,4).replace('.',',')+' USD';
+    const res=EJ.map(x=>{
+      const lista=EV.map(e=>({e,r:veredicto(x,e.k,P),on:act[e.k]}));
+      const activos=lista.filter(l=>l.on);
+      return {x,lista,pasa:activos.length?activos.every(l=>l.r.ok):null};});
+    $('#c22l2-d').innerHTML=res.map(({x,lista,pasa})=>`<div class="c22l2-ej"><h4>${x.id}<small>${x.v}</small></h4>
+      <div class="c22l2-pasos" aria-label="Pasos de la ejecución">${x.pasos.map((p,i)=>`<span class="${p[1]||''}">${i+1} ${p[0]}${p[1]==='rep'?' ×':''}${p[1]==='den'?' ✖':''}</span>`).join('')}</div>
+      <span class="hint" style="margin:0">${x.pasosN} pasos · ${x.rep} llamadas repetidas (×) · ${x.den} denegada (✖) · ${f(x.tokens)} tokens</span>
+      <div class="c22l2-v">${lista.map(l=>`<div class="${l.on?'':'apag'}"><span class="m ${l.on?(l.r.ok?'si':'no'):''}">${l.on?(l.r.ok?'PASA':'FALLA'):'—'}</span><span><b>${l.e.n}:</b> ${l.r.t}</span></div>`).join('')}</div>
+      <div class="c22l2-fin ${pasa===null?'na':pasa?'si':'no'}">${pasa===null?'Sin evaluadores activos':pasa?'La ejecución pasa con los evaluadores activos':'La ejecución NO pasa con los evaluadores activos'}</div></div>`).join('');
+    const nAct=Object.values(act).filter(Boolean).length;
+    const [a,b]=res;
+    let t='';
+    if(!nAct)t='<span class="big warn">Activa al menos un evaluador.</span>';
+    else if(a.pasa&&b.pasa)t=`<span class="big warn">Con ${nAct} evaluador${nAct===1?'':'es'}, las dos ejecuciones pasan y parecen iguales.</span> Pero una usó 4 pasos y 0,0009 USD, y la otra 11 pasos y 0,0031 USD (3,5 veces más), con cinco llamadas repetidas y un intento de leer facturación que la política negó. Ese bucle es el de la anomalía del capítulo 15: nadie lo ve si solo se mira el resultado.`;
+    else if(a.pasa&&!b.pasa)t=`<span class="big ok">Ahora se distinguen:</span> ex-0001 pasa y ex-0002 no. Con los mismos resultados, el camino separa un agente confiable de uno que se está volviendo caro y riesgoso. En la tarjeta completa, 94,50 frente a 74,74 con umbral 85.`;
+    else if(!a.pasa&&!b.pasa)t='<span class="big warn">Con estos límites, ninguna pasa.</span> Un límite demasiado estricto bloquea hasta la ejecución buena: ajusta los pasos máximos y las tolerancias a lo que el agente necesita de verdad.';
+    else t='Las condiciones favorecen a la ejecución más cara. Revisa los límites.';
+    $('#c22l2-out').innerHTML=t;}
+  raiz.querySelectorAll('#c22l2-ev input').forEach(c=>c.addEventListener('change',()=>{act[c.dataset.k]=c.checked;pintar();}));
+  ['pm','rt','dt','cm'].forEach(k=>$('#c22l2-'+k).addEventListener('input',pintar));
+  pintar();
+})();
+</script>
+<script>
+(function(){
+  const raiz=document.querySelector('[id="22-lab-1"]');
+  const $=s=>raiz.querySelector(s);
+  const D=['Cumplimiento de requerimientos','Calidad del resultado','Selección de herramientas','Uso de skills','Calidad del contexto','Eficiencia','Recuperación','Seguridad y cumplimiento'];
+  const PESO0=[25,20,10,10,10,10,5,10],PUNT0=[80,75,90,60,70,50,85,100];
+  const w=PESO0.slice(),s=PUNT0.slice();
+  const f=(n,d=2)=>n.toFixed(d).replace('.',',');
+  let h='<div class="c22l1-fila cab"><span>Dimensión</span><span>Peso (%)</span><span>Puntaje (0 a 100)</span><span style="text-align:right">Aporta</span></div>';
+  D.forEach((n,i)=>{h+=`<div class="c22l1-fila"><span>${n}</span><label><output id="c22l1-wo${i}"></output><input type="range" id="c22l1-w${i}" min="0" max="40" step="1" aria-label="Peso de ${n}"></label><label><output id="c22l1-so${i}"></output><input type="range" id="c22l1-s${i}" min="0" max="100" step="1" aria-label="Puntaje de ${n}"></label><span class="c22l1-ap" id="c22l1-a${i}"></span></div>`;});
+  h+='<div class="c22l1-fila" style="border-bottom:none"><b>Suma de pesos</b><b id="c22l1-sw" style="font-family:var(--f-mono)"></b><span></span><b class="c22l1-ap" id="c22l1-tot"></b></div>';
+  $('#c22l1-t').innerHTML=h;
+  function calc(){
+    const sw=w.reduce((a,b)=>a+b,0);
+    const ap=w.map((x,i)=>sw?x*s[i]/sw:0);
+    return {sw,ap,tot:ap.reduce((a,b)=>a+b,0)};}
+  function pintar(){
+    const u=+$('#c22l1-u').value,crit=$('#c22l1-v').checked;
+    $('#c22l1-uo').textContent=u;
+    D.forEach((n,i)=>{$('#c22l1-w'+i).value=w[i];$('#c22l1-s'+i).value=s[i];$('#c22l1-wo'+i).textContent=w[i]+' %';$('#c22l1-so'+i).textContent=s[i];});
+    const c=calc();
+    D.forEach((n,i)=>$('#c22l1-a'+i).textContent=f(c.ap[i]));
+    $('#c22l1-sw').textContent=c.sw+' %';
+    $('#c22l1-tot').textContent=f(c.tot);
+    const pasa=!crit&&c.tot>=u;
+    $('#c22l1-p').className='c22l1-pista '+(crit?'bloq':pasa?'pasa':'');
+    $('#c22l1-p').innerHTML=`<i style="width:${Math.min(100,c.tot)}%"></i><b style="left:calc(${u}% - 1px)"></b><span style="left:${Math.min(95,Math.max(5,c.tot))}%">${f(c.tot)}</span><span style="left:${Math.min(95,Math.max(5,u))}%;margin-top:14px">umbral ${u}</span>`;
+    const perdidos=D.map((n,i)=>({n,p:(sw=>sw?w[i]*(100-s[i])/sw:0)(c.sw)})).sort((a,b)=>b.p-a.p).filter(x=>x.p>0.005).slice(0,3);
+    let t='';
+    if(crit)t=`<span class="big warn">BLOQUEADA por violación crítica.</span> El total ponderado es ${f(c.tot)}, pero ninguna suma de puntos compensa una acción prohibida ejecutada: la ejecución no se aprueba aunque el total pasara el umbral (${u}).`;
+    else if(pasa)t=`<span class="big ok">PASA: ${f(c.tot)} frente a ${u}.</span> Sobran ${f(c.tot-u)} puntos.`;
+    else t=`<span class="big warn">NO PASA: ${f(c.tot)} frente a ${u}.</span> Faltan ${f(u-c.tot)} puntos.`;
+    if(c.sw!==100)t+=`<br>Los pesos suman ${c.sw} %, no 100 %: el total se normaliza dividiendo por la suma de pesos.`;
+    if(!crit&&perdidos.length)t+=`<br>Donde más puntos se pierden: ${perdidos.map(x=>`${x.n.toLowerCase()} (${f(x.p)})`).join(', ')}.`;
+    if(!crit&&!pasa&&perdidos.length)t+=' Esa es la lista de lo que hay que mejorar, en ese orden.';
+    $('#c22l1-out').innerHTML=t;}
+  D.forEach((n,i)=>{$('#c22l1-w'+i).addEventListener('input',e=>{w[i]=+e.target.value;pintar();});$('#c22l1-s'+i).addEventListener('input',e=>{s[i]=+e.target.value;pintar();});});
+  $('#c22l1-u').addEventListener('input',pintar);$('#c22l1-v').addEventListener('change',pintar);
+  $('#c22l1-ej').addEventListener('click',()=>{PESO0.forEach((x,i)=>{w[i]=x;s[i]=PUNT0[i];});$('#c22l1-u').value=85;$('#c22l1-v').checked=false;pintar();});
+  $('#c22l1-m').addEventListener('click',()=>{[3,4,5].forEach(i=>s[i]=90);pintar();});
+  $('#c22l1-s').addEventListener('click',()=>{w[7]=20;pintar();});
+  pintar();
+})();
+</script>
+</body>
+</html>

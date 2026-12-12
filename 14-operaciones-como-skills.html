@@ -1,0 +1,570 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Operaciones como skills · Plataforma agéntica empresarial · Plataforma agéntica empresarial</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="La plataforma interna que lleva la IA a todos los empleados con seguridad: identidad, puerta a los modelos, credenciales por persona, skills, herramientas y agentes como código, administración con agentes de autonomía gobernada, recuperación independiente, observabilidad, FinOps y el ciclo que evalúa y mejora el comportamiento de cada agente.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="operaciones-como-skills">
+<header class="topbar"><a class="brand" href="index.html">Plataforma <b>agéntica</b> empresarial</a><span class="eyebrow">Curso visual e interactivo · Datos e inteligencia artificial</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 14 DE 25</span><h1>Operaciones como skills: los runbooks que ejecuta un agente</h1><p class="lede">Una operación que solo existe en la cabeza de alguien, o en una página de wiki que cada quien interpreta a su manera, no la puede ejecutar un agente con seguridad. Escrita como skill, con precondiciones, herramientas permitidas, verificación, errores, escalamiento y vuelta atrás, se vuelve un procedimiento que se prueba, se versiona y se ejecuta igual cada vez.</p><p class="descargas"><a href="14-operaciones-como-skills.md" download>Descargar en Markdown (.md)</a><a href="curso-completo.md" download>El curso completo (.md)</a></p></header>
+<section><h2>Del runbook en una wiki al skill operativo</h2><div class="prose"><p>Un <b>runbook</b> (<i>runbook</i>, manual operativo) es la receta escrita de una operación repetible: dar de alta a un empleado, rotar una clave, reiniciar un servicio. Casi toda empresa los tiene, y casi todos viven en una wiki, como prosa. Funcionan mientras los lea una persona que ya sabe de qué se trata: quien lee «borra la clave vieja» entiende, sin que nadie se lo diga, que antes debe asegurarse de que la nueva ya funciona.</p></div><div class="analogia"><b>Imagínalo así</b><p>Piensa en la diferencia entre una receta de la abuela y la lista de comprobación de un piloto antes del despegue. La receta dice «agrega sal al gusto» y confía en el cocinero. La lista de comprobación dice qué se verifica, en qué orden, qué hacer si una luz no se enciende y a quién llamar. A un agente de IA hay que darle la lista, no la receta: no tiene el «gusto» que da la experiencia, y es capaz de ejecutar con total aplomo un paso mal entendido.</p></div><div class="prose"><p>El capítulo 13 presentó a los <b>agentes administrativos</b> (<i>management agents</i>) y a la puerta por la que administran. Este capítulo responde la pregunta siguiente: ¿qué hacen exactamente cuando administran? La respuesta de la plataforma es el principio de <b>operaciones como skills</b> (<i>operations as skills</i>): cada procedimiento de operación se escribe como un skill, con la misma disciplina que un skill de negocio (capítulo 9): vive en Git, tiene versión y dueño, pasa por evaluación y se publica por la misma cadena. Lo que cambia es el contenido. Un skill de negocio enseña a hacer bien una tarea; un <b>skill operativo</b> (<i>operational skill</i>) enseña a cambiar la plataforma sin romperla.</p></div><figure class="fig fig-comparacion" id="14-diagrama-1"><div class="lienzo"><svg viewBox="0 0 860 360" style="min-width:700px" role="img" aria-label="Comparación: a la izquierda un runbook en una wiki, cinco pasos en prosa que una persona interpreta, sin precondiciones, sin criterio de éxito y con un borrado sin vuelta atrás; a la derecha el mismo procedimiento como skill operativo, con precondiciones, herramientas permitidas, pasos con verificación, aprobación en el paso irreversible, errores con escalamiento y vuelta atrás, dueño y versión">
+  <defs><marker id="141-ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-red"/></marker><marker id="141-hu" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-fis"/></marker><marker id="141-ej" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-enl"/></marker><marker id="141-po" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-tra"/></marker><marker id="141-al" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-apl"/></marker><marker id="141-re" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-sis"/></marker><marker id="141-in" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-inet"/></marker><marker id="141-ca" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-casa"/></marker><marker id="141-cj" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="t-m"/></marker><marker id="141-oc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-oper"/></marker></defs>
+  <text x="20" y="26" class="t t-xs t-b t-m">RUNBOOK EN UNA WIKI</text>
+  <rect x="20" y="40" width="340" height="190" rx="8" class="caja"/>
+  <text x="36" y="72" class="t t-s t-mono">1. Entra al panel del proveedor</text>
+  <text x="36" y="102" class="t t-s t-mono">2. Crea una clave nueva</text>
+  <text x="36" y="132" class="t t-s t-mono">3. Pégala donde corresponda</text>
+  <text x="36" y="162" class="t t-s t-mono">4. Avisa en el chat del equipo</text>
+  <text x="36" y="192" class="t t-s t-mono">5. Borra la clave vieja</text>
+  <text x="190" y="215" class="t t-s t-m" text-anchor="middle">texto libre, sin estructura</text>
+  <rect x="20" y="246" width="166" height="36" rx="8" class="c-apl"/>
+  <text x="103.0" y="268.0" class="t-s k-apl" text-anchor="middle">Sin precondiciones</text>
+  <rect x="194" y="246" width="166" height="36" rx="8" class="c-apl"/>
+  <text x="277.0" y="268.0" class="t-s k-apl" text-anchor="middle">Sin criterio de éxito</text>
+  <rect x="20" y="292" width="166" height="36" rx="8" class="c-apl"/>
+  <text x="103.0" y="314.0" class="t-s k-apl" text-anchor="middle">El paso 5 no se deshace</text>
+  <rect x="194" y="292" width="166" height="36" rx="8" class="c-apl"/>
+  <text x="277.0" y="314.0" class="t-s k-apl" text-anchor="middle">Una persona interpreta</text>
+  <text x="190" y="346" class="t t-s t-m" text-anchor="middle">Lo ejecuta una persona que sabe</text>
+  <path d="M376 136 H474" class="ln s-red" style="stroke-width:3" marker-end="url(#141-ag)"/>
+  <text x="425" y="124" class="t t-s t-b k-red" text-anchor="middle">se reescribe</text>
+  <text x="490" y="26" class="t t-xs t-b t-m">SKILL OPERATIVO</text>
+  <rect x="490" y="40" width="350" height="28" rx="8" class="c-enl"/>
+  <text x="665.0" y="58.0" class="t-s k-enl" text-anchor="middle">Precondiciones comprobables</text>
+  <rect x="490" y="72" width="350" height="28" rx="8" class="c-enl"/>
+  <text x="665.0" y="90.0" class="t-s k-enl" text-anchor="middle">Herramientas permitidas: solo 3</text>
+  <rect x="490" y="104" width="350" height="28" rx="8" class="c-enl"/>
+  <text x="665.0" y="122.0" class="t-s k-enl" text-anchor="middle">Pasos con su verificación</text>
+  <rect x="490" y="136" width="350" height="28" rx="8" class="c-fis"/>
+  <text x="665.0" y="154.0" class="t-s k-fis" text-anchor="middle">Aprobación en el paso irreversible</text>
+  <rect x="490" y="168" width="350" height="28" rx="8" class="c-tra"/>
+  <text x="665.0" y="186.0" class="t-s k-tra" text-anchor="middle">Error: escala o vuelve atrás</text>
+  <rect x="490" y="200" width="350" height="28" rx="8" class="c-red"/>
+  <text x="665.0" y="218.0" class="t-s k-red" text-anchor="middle">Dueño, versión y evaluación</text>
+  <rect x="490" y="244" width="350" height="38" rx="8" class="c-red"/>
+  <text x="665.0" y="260.5" class="t-s k-red" text-anchor="middle">Lo ejecuta un agente por la puerta de</text>
+  <text x="665.0" y="273.5" class="t-s k-red" text-anchor="middle">administración; un ejecutor lo comprueba</text>
+  <text x="665" y="346" class="t t-s t-m" text-anchor="middle">Lo puede ejecutar un agente, con límites</text>
+</svg></div><figcaption><b>Del runbook en la wiki al skill operativo.</b> A la izquierda, un runbook típico: cinco pasos en texto libre, sin condiciones de partida, sin forma de saber si salió bien y con un último paso que no se puede deshacer. A la derecha, el mismo procedimiento reescrito: cada parte responde por escrito una pregunta que antes quedaba en la cabeza de quien lo ejecutaba, y el paso irreversible lleva aprobación explícita.</figcaption></figure><div class="prose"><p>Escribirlo así tiene tres ventajas que no dependen de los agentes. Primero, <b>obliga a decidir</b>: al llenar «criterio de éxito» alguien descubre que nadie había acordado cuál era. Segundo, <b>se puede probar</b>: un skill operativo se ejecuta en un entorno de pruebas (capítulo 19) y se evalúa (capítulo 20) antes de que toque producción. Tercero, <b>sirve a las personas</b>: el mismo archivo es el manual de un administrador humano a las tres de la mañana y la instrucción de un agente.</p><p>Una advertencia sobre el formato. El formato de ficha que se usa en este capítulo (<code>owner_agent</code>, <code>max_autonomy</code>, <code>tools_allowed</code>, <code>rollback</code>) es un <b>formato corporativo propuesto</b>, no un estándar. El formato abierto de skills (<i>Agent Skills</i>) define un archivo <code>SKILL.md</code> con nombre y descripción, y un cuerpo de instrucciones; los campos operativos de abajo son una extensión que esta plataforma agrega y que valida su propia cadena de publicación.</p></div></section>
+<section><h2>La anatomía de un skill operativo</h2><div class="prose"><p>Un skill operativo tiene nueve partes. Ninguna es opcional, porque cada una cierra una forma concreta de fallar.</p></div><figure class="fig fig-esquema" id="14-diagrama-2"><div class="lienzo"><svg viewBox="0 0 860 470" style="min-width:680px" role="img" aria-label="Esquema de la anatomía de un skill operativo: nueve partes de arriba abajo (ficha, precondiciones, entradas, herramientas permitidas, pasos, criterio de éxito, errores, escalamiento y vuelta atrás), cada una con la pregunta que responde; los pasos irreversibles llevan aprobación explícita">
+  <defs><marker id="142-ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-red"/></marker><marker id="142-hu" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-fis"/></marker><marker id="142-ej" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-enl"/></marker><marker id="142-po" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-tra"/></marker><marker id="142-al" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-apl"/></marker><marker id="142-re" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-sis"/></marker><marker id="142-in" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-inet"/></marker><marker id="142-ca" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-casa"/></marker><marker id="142-cj" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="t-m"/></marker><marker id="142-oc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-oper"/></marker></defs>
+  <text x="20" y="24" class="t t-xs t-b t-m">EL ARCHIVO DEL SKILL OPERATIVO</text>
+  <text x="350" y="24" class="t t-xs t-b t-m">LA PREGUNTA QUE RESPONDE CADA PARTE</text>
+  <rect x="14" y="34" width="316" height="430" rx="12" class="caja"/>
+  <rect x="26" y="46" width="292" height="36" rx="8" class="c-red"/>
+  <text x="172.0" y="68.0" class="t t-b k-red" text-anchor="middle">1  Ficha</text>
+  <line x1="318" y1="64" x2="346" y2="64" class="ln  ln-d" style="stroke-width:1.4"/>
+  <text x="354" y="69" class="t t-s">¿Quién responde por él y hasta dónde llega? (dueño, versión, nivel máximo)</text>
+  <rect x="26" y="92" width="292" height="36" rx="8" class="c-enl"/>
+  <text x="172.0" y="114.0" class="t t-b k-enl" text-anchor="middle">2  Precondiciones</text>
+  <line x1="318" y1="110" x2="346" y2="110" class="ln  ln-d" style="stroke-width:1.4"/>
+  <text x="354" y="115" class="t t-s">¿Es seguro empezar ahora? Se comprueban, no se suponen</text>
+  <rect x="26" y="138" width="292" height="36" rx="8" class="c-enl"/>
+  <text x="172.0" y="160.0" class="t t-b k-enl" text-anchor="middle">3  Entradas</text>
+  <line x1="318" y1="156" x2="346" y2="156" class="ln  ln-d" style="stroke-width:1.4"/>
+  <text x="354" y="161" class="t t-s">¿Qué datos hacen falta y cómo se validan antes de usarlos?</text>
+  <rect x="26" y="184" width="292" height="36" rx="8" class="c-tra"/>
+  <text x="172.0" y="206.0" class="t t-b k-tra" text-anchor="middle">4  Herramientas permitidas</text>
+  <line x1="318" y1="202" x2="346" y2="202" class="ln  ln-d" style="stroke-width:1.4"/>
+  <text x="354" y="207" class="t t-s">¿Qué puede tocar? Solo esa lista, y nada más</text>
+  <rect x="26" y="230" width="292" height="36" rx="8" class="c-enl"/>
+  <text x="172.0" y="252.0" class="t t-b k-enl" text-anchor="middle">5  Pasos</text>
+  <line x1="318" y1="248" x2="346" y2="248" class="ln  ln-d" style="stroke-width:1.4"/>
+  <text x="354" y="253" class="t t-s">¿Qué se hace, en orden, y cómo se comprueba cada paso?</text>
+  <rect x="26" y="276" width="292" height="36" rx="8" class="c-enl"/>
+  <text x="172.0" y="298.0" class="t t-b k-enl" text-anchor="middle">6  Criterio de éxito</text>
+  <line x1="318" y1="294" x2="346" y2="294" class="ln  ln-d" style="stroke-width:1.4"/>
+  <text x="354" y="299" class="t t-s">¿Cuándo se da por terminado? Una prueba, no una impresión</text>
+  <rect x="26" y="322" width="292" height="36" rx="8" class="c-tra"/>
+  <text x="172.0" y="344.0" class="t t-b k-tra" text-anchor="middle">7  Errores</text>
+  <line x1="318" y1="340" x2="346" y2="340" class="ln  ln-d" style="stroke-width:1.4"/>
+  <text x="354" y="345" class="t t-s">¿Qué pasa si un paso falla: reintento, pausa o vuelta atrás?</text>
+  <rect x="26" y="368" width="292" height="36" rx="8" class="c-fis"/>
+  <text x="172.0" y="390.0" class="t t-b k-fis" text-anchor="middle">8  Escalamiento</text>
+  <line x1="318" y1="386" x2="346" y2="386" class="ln  ln-d" style="stroke-width:1.4"/>
+  <text x="354" y="391" class="t t-s">¿A quién se llama y con qué evidencia en la mano?</text>
+  <rect x="26" y="414" width="292" height="36" rx="8" class="c-fis"/>
+  <text x="172.0" y="436.0" class="t t-b k-fis" text-anchor="middle">9  Vuelta atrás</text>
+  <line x1="318" y1="432" x2="346" y2="432" class="ln  ln-d" style="stroke-width:1.4"/>
+  <text x="354" y="437" class="t t-s">¿Cómo se deshace lo hecho, y qué no se puede deshacer?</text>
+</svg></div><figcaption><b>Las nueve partes de un skill operativo.</b> A la izquierda, el archivo, de arriba abajo; a la derecha, la pregunta que responde cada parte. Los colores agrupan lo que responde por el skill (azul), lo que se comprueba y ejecuta (verde), lo que se limita (violeta) y lo que se decide con personas (naranja).</figcaption></figure><div class="prose"><ol class="steps"><li><span><b>Ficha</b>: nombre, versión, agente dueño y <b>nivel máximo de autonomía</b> (el capítulo 15 explica los niveles). Dice quién responde y hasta dónde llega el skill.</span></li><li><span><b>Precondiciones</b> (<i>preconditions</i>): condiciones que se <b>comprueban</b> antes de empezar, no que se suponen. «No hay un incidente abierto», «la clave actual está activa», «hay una aprobación vigente».</span></li><li><span><b>Entradas</b> (<i>inputs</i>): los datos que recibe, cada uno con una regla de validación. Un nombre de secreto escrito con un error de dedo no puede apuntar a la credencial equivocada.</span></li><li><span><b>Herramientas permitidas</b> (<i>allowed tools</i>): la lista cerrada de herramientas que puede invocar. Todo lo demás está prohibido para este skill, aunque el agente tenga permiso de usarlo en otro (mínimo privilegio, capítulo 13).</span></li><li><span><b>Pasos</b>: en orden, y cada uno con su <b>verificación</b>: cómo se comprueba, mirando el estado real, que el paso quedó hecho.</span></li><li><span><b>Criterio de éxito</b> (<i>success criteria</i>): una condición medible que dice cuándo terminó. Si no se puede medir, no es un criterio.</span></li><li><span><b>Errores</b> (<i>error handling</i>): qué pasa si un paso falla. Se distingue el fallo transitorio (un tiempo de espera de red: se reintenta un número limitado de veces) del persistente (se vuelve atrás o se escala).</span></li><li><span><b>Escalamiento</b> (<i>escalation</i>): a quién se avisa y con qué evidencia: el registro de la ejecución y el estado en que quedó todo.</span></li><li><span><b>Vuelta atrás</b> (<i>rollback</i>): cómo se deshace cada paso reversible y, con la misma honestidad, qué no se puede deshacer.</span></li></ol><p>Conviene separar dos cosas: <b>declarar</b> la lista y <b>hacerla cumplir</b>. Que el skill diga «solo tres herramientas» no es suficiente. La puerta de administración (capítulo 13) y la política (capítulo 10) son quienes comprueban, en cada llamada, que el agente que ejecuta este skill sólo usa esas herramientas. El skill declara; la puerta hace cumplir. Un texto en un archivo es una intención; el control está en otro lado.</p><h3>Un revisor automático para los skills operativos</h3><p>Como el formato es estructurado, se puede revisar con una máquina antes de que una persona lo lea. La cadena de publicación (capítulo 9) corre una revisión parecida a esta: ¿están las secciones? ¿cada paso dice cómo se verifica? ¿las herramientas de los pasos están en la lista permitida? ¿un paso irreversible tiene aprobación?</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Escribe un linter de runbooks y rómpelo a propósito</h3></div><p>Vas a escribir un skill operativo completo y un revisor de 30 líneas. Necesitas Python 3.9 o superior. El revisor usa una biblioteca pública (PyYAML) que se instala en un entorno virtual, sin tocar el resto de tu máquina. No se conecta a nada y no necesita cuentas ni claves.</p><p>Crea una carpeta nueva y dentro guarda este archivo como <code>credential-rotation.yml</code>:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">name: credential-rotation</span>
+<span class="ln">version: 1.0.0</span>
+<span class="ln">owner_agent: security-manager</span>
+<span class="ln">max_autonomy: L3</span>
+<span class="ln">preconditions:</span>
+<span class="ln">  - no_open_incidents</span>
+<span class="ln">  - current_key_active</span>
+<span class="ln">  - approval_valid</span>
+<span class="ln">inputs:</span>
+<span class="ln">  secret_path: "^providers/[a-z-]+$"</span>
+<span class="ln">  provider_alias: "^enterprise-[a-z]+$"</span>
+<span class="ln">tools_allowed:</span>
+<span class="ln">  - credentials_rotate</span>
+<span class="ln">  - policies_validate</span>
+<span class="ln">steps:</span>
+<span class="ln">  - id: validate_policy</span>
+<span class="ln">    tool: policies_validate</span>
+<span class="ln">    verify: policy_allows</span>
+<span class="ln">  - id: create_v2</span>
+<span class="ln">    tool: credentials_rotate</span>
+<span class="ln">    args: {phase: create}</span>
+<span class="ln">    verify: new_version_exists</span>
+<span class="ln">  - id: canary</span>
+<span class="ln">    tool: credentials_rotate</span>
+<span class="ln">    args: {phase: canary, traffic_pct: 5}</span>
+<span class="ln">    verify: error_rate_below_1pct</span>
+<span class="ln">  - id: cutover</span>
+<span class="ln">    tool: credentials_rotate</span>
+<span class="ln">    args: {phase: cutover}</span>
+<span class="ln">    verify: traffic_on_new_key</span>
+<span class="ln">  - id: observe</span>
+<span class="ln">    wait: 15m</span>
+<span class="ln">    verify: errors_not_higher</span>
+<span class="ln">  - id: revoke_v1</span>
+<span class="ln">    tool: credentials_rotate</span>
+<span class="ln">    args: {phase: revoke}</span>
+<span class="ln">    irreversible: true</span>
+<span class="ln">    verify: old_key_rejected</span>
+<span class="ln">success:</span>
+<span class="ln">  - requests_with_new_key_gt_0</span>
+<span class="ln">  - old_key_requests_eq_0</span>
+<span class="ln">on_error:</span>
+<span class="ln">  transient: retry(2)</span>
+<span class="ln">  persistent: rollback_or_escalate</span>
+<span class="ln">escalate_to: security-oncall</span>
+<span class="ln">approval:</span>
+<span class="ln">  step: revoke_v1</span>
+<span class="ln">  required: explicit</span>
+<span class="ln">rollback:</span>
+<span class="ln">  cutover: back_to_v1</span>
+<span class="ln">  create_v2: delete_v2</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 51 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Guarda este otro como <code>lint_runbook.py</code>:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">import sys</span>
+<span class="ln">import yaml</span>
+<span class="ln"></span>
+<span class="ln">REQUERIDAS = ["name", "version", "owner_agent", "max_autonomy", "preconditions",</span>
+<span class="ln">              "inputs", "tools_allowed", "steps", "success", "on_error",</span>
+<span class="ln">              "escalate_to", "rollback"]</span>
+<span class="ln"></span>
+<span class="ln">doc = yaml.safe_load(open(sys.argv[1], encoding="utf-8"))</span>
+<span class="ln">errores = []</span>
+<span class="ln"></span>
+<span class="ln">for clave in REQUERIDAS:</span>
+<span class="ln">    if clave not in doc:</span>
+<span class="ln">        errores.append(f"falta la sección «{clave}»")</span>
+<span class="ln"></span>
+<span class="ln">permitidas = set(doc.get("tools_allowed", []))</span>
+<span class="ln">hay_irreversible = False</span>
+<span class="ln">for paso in doc.get("steps", []):</span>
+<span class="ln">    pid = paso.get("id", "?")</span>
+<span class="ln">    if "verify" not in paso:</span>
+<span class="ln">        errores.append(f"el paso {pid} no dice cómo se verifica")</span>
+<span class="ln">    tool = paso.get("tool")</span>
+<span class="ln">    if tool and tool not in permitidas:</span>
+<span class="ln">        errores.append(f"el paso {pid} usa {tool}, que no está en tools_allowed")</span>
+<span class="ln">    if paso.get("irreversible"):</span>
+<span class="ln">        hay_irreversible = True</span>
+<span class="ln">        if doc.get("approval", {}).get("step") != pid:</span>
+<span class="ln">            errores.append(f"el paso {pid} es irreversible y no tiene aprobación explícita")</span>
+<span class="ln"></span>
+<span class="ln">if errores:</span>
+<span class="ln">    print(f"{sys.argv[1]}: NO se puede publicar")</span>
+<span class="ln">    for e in errores:</span>
+<span class="ln">        print("  -", e)</span>
+<span class="ln">    sys.exit(1)</span>
+<span class="ln">print(f"{sys.argv[1]}: completo ({len(doc['steps'])} pasos, irreversible: {hay_irreversible})")</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 34 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Prepara el entorno y revisa el skill:</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python -m venv .venv</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>.venv\Scripts\activate</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>pip install pyyaml</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python lint_runbook.py credential-rotation.yml</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 -m venv .venv</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>source .venv/bin/activate</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>pip install pyyaml</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python lint_runbook.py credential-rotation.yml</code><button type="button" class="copiar">Copiar</button></div></div></div><p>Ahora rómpelo, de a uno por vez, y vuelve a correr el revisor:</p><ol class="steps"><li><span>Borra la sección <code>rollback</code> completa.</span></li><li><span>Cambia <code>tool: credentials_rotate</code> del paso <code>canary</code> por <code>tool: services_restart</code>.</span></li><li><span>Borra el bloque <code>approval</code> (las tres últimas líneas antes de <code>rollback</code>).</span></li><li><span>Borra la línea <code>verify:</code> del paso <code>observe</code>.</span></li></ol><p><b>Qué observar:</b> cada cambio produce un mensaje distinto, y ninguno lo detecta un lector distraído: el skill «se ve bien». Un revisor automático convierte el contrato de las nueve partes en una puerta de la cadena de publicación. Fíjate en lo que <b>no</b> comprueba: no sabe si los pasos son sensatos. Eso lo cubren la evaluación y la revisión humana, por eso son puertas distintas.</p></div></section>
+<section><h2>Los doce skills operativos de la plataforma</h2><div class="prose"><p>El curso propone doce procedimientos que conviene tener como skills. Se reparten entre los cuatro agentes del equipo inicial (capítulo 13), de modo que cada skill tiene un solo agente dueño y cada agente un humano responsable.</p><div class="tbl"><table><thead><tr><th>Procedimiento</th><th>Skill</th><th>Agente dueño</th></tr></thead><tbody><tr><td>Alta de empleado</td><td><code>employee-onboarding</code></td><td><code>security-manager</code></td></tr><tr><td>Baja de empleado</td><td><code>employee-offboarding</code></td><td><code>security-manager</code></td></tr><tr><td>Rotar credenciales</td><td><code>credential-rotation</code></td><td><code>security-manager</code></td></tr><tr><td>Incidente de seguridad</td><td><code>security-incident-response</code></td><td><code>security-manager</code></td></tr><tr><td>Incorporar un modelo</td><td><code>model-onboarding</code></td><td><code>platform-manager</code></td></tr><tr><td>Recuperar un servicio</td><td><code>service-recovery</code></td><td><code>platform-manager</code></td></tr><tr><td>Actualizar infraestructura</td><td><code>infrastructure-upgrade</code></td><td><code>platform-manager</code></td></tr><tr><td>Reporte mensual de salud</td><td><code>platform-health-report</code></td><td><code>platform-manager</code></td></tr><tr><td>Volver atrás un despliegue</td><td><code>deployment-rollback</code></td><td><code>platform-manager</code></td></tr><tr><td>Publicar un skill</td><td><code>skill-release-management</code></td><td><code>capability-manager</code></td></tr><tr><td>Crear un agente</td><td><code>agent-provisioning</code></td><td><code>capability-manager</code></td></tr><tr><td>Investigar un costo anómalo</td><td><code>cost-anomaly-investigation</code></td><td><code>finops-manager</code></td></tr></tbody></table></div></div><figure class="fig fig-mapa" id="14-diagrama-3"><div class="lienzo"><svg viewBox="0 0 860 410" style="min-width:700px" role="img" aria-label="Mapa de los doce skills operativos de la plataforma agrupados por el agente administrativo dueño: plataforma con cinco, seguridad con cuatro, capacidades con dos y FinOps con uno; cuatro de ellos llevan algún paso irreversible con aprobación explícita">
+  <defs><marker id="143-ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-red"/></marker><marker id="143-hu" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-fis"/></marker><marker id="143-ej" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-enl"/></marker><marker id="143-po" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-tra"/></marker><marker id="143-al" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-apl"/></marker><marker id="143-re" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-sis"/></marker><marker id="143-in" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-inet"/></marker><marker id="143-ca" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-casa"/></marker><marker id="143-cj" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="t-m"/></marker><marker id="143-oc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-oper"/></marker></defs>
+  <rect x="14" y="14" width="200" height="44" rx="8" class="c-red"/>
+  <text x="114.0" y="33.5" class="t-s t-b k-red" text-anchor="middle">platform-manager</text>
+  <text x="114.0" y="46.5" class="t-s k-red" text-anchor="middle">dueño: Rubén Aldana</text>
+  <rect x="14" y="70" width="200" height="46" rx="8" class="c-tra"/>
+  <text x="114.0" y="90.5" class="t-s t-b k-tra" text-anchor="middle">model-onboarding</text>
+  <text x="114.0" y="103.5" class="t-s k-tra" text-anchor="middle">tope L3</text>
+  <rect x="14" y="126" width="200" height="46" rx="8" class="c-tra"/>
+  <text x="114.0" y="146.5" class="t-s t-b k-tra" text-anchor="middle">service-recovery</text>
+  <text x="114.0" y="159.5" class="t-s k-tra" text-anchor="middle">tope L3 a L5</text>
+  <rect x="14" y="182" width="200" height="46" rx="8" class="c-apl"/>
+  <text x="114.0" y="202.5" class="t-s t-b k-apl" text-anchor="middle">infrastructure-upgrade</text>
+  <text x="114.0" y="215.5" class="t-s k-apl" text-anchor="middle">tope L3 · irreversible</text>
+  <rect x="14" y="238" width="200" height="46" rx="8" class="c-tra"/>
+  <text x="114.0" y="258.5" class="t-s t-b k-tra" text-anchor="middle">platform-health-report</text>
+  <text x="114.0" y="271.5" class="t-s k-tra" text-anchor="middle">tope L1</text>
+  <rect x="14" y="294" width="200" height="46" rx="8" class="c-tra"/>
+  <text x="114.0" y="314.5" class="t-s t-b k-tra" text-anchor="middle">deployment-rollback</text>
+  <text x="114.0" y="327.5" class="t-s k-tra" text-anchor="middle">tope L3</text>
+  <rect x="226" y="14" width="200" height="44" rx="8" class="c-red"/>
+  <text x="326.0" y="33.5" class="t-s t-b k-red" text-anchor="middle">security-manager</text>
+  <text x="326.0" y="46.5" class="t-s k-red" text-anchor="middle">dueño: Irene Castaño</text>
+  <rect x="226" y="70" width="200" height="46" rx="8" class="c-tra"/>
+  <text x="326.0" y="90.5" class="t-s t-b k-tra" text-anchor="middle">employee-onboarding</text>
+  <text x="326.0" y="103.5" class="t-s k-tra" text-anchor="middle">tope L3</text>
+  <rect x="226" y="126" width="200" height="46" rx="8" class="c-apl"/>
+  <text x="326.0" y="146.5" class="t-s t-b k-apl" text-anchor="middle">employee-offboarding</text>
+  <text x="326.0" y="159.5" class="t-s k-apl" text-anchor="middle">tope L3 · irreversible</text>
+  <rect x="226" y="182" width="200" height="46" rx="8" class="c-apl"/>
+  <text x="326.0" y="202.5" class="t-s t-b k-apl" text-anchor="middle">credential-rotation</text>
+  <text x="326.0" y="215.5" class="t-s k-apl" text-anchor="middle">tope L3 · irreversible</text>
+  <rect x="226" y="238" width="200" height="46" rx="8" class="c-apl"/>
+  <text x="326.0" y="258.5" class="t-s t-b k-apl" text-anchor="middle">security-incident-response</text>
+  <text x="326.0" y="271.5" class="t-s k-apl" text-anchor="middle">tope L3 · irreversible</text>
+  <rect x="438" y="14" width="200" height="44" rx="8" class="c-red"/>
+  <text x="538.0" y="33.5" class="t-s t-b k-red" text-anchor="middle">capability-manager</text>
+  <text x="538.0" y="46.5" class="t-s k-red" text-anchor="middle">dueño: Rubén Aldana</text>
+  <rect x="438" y="70" width="200" height="46" rx="8" class="c-tra"/>
+  <text x="538.0" y="90.5" class="t-s t-b k-tra" text-anchor="middle">skill-release-management</text>
+  <text x="538.0" y="103.5" class="t-s k-tra" text-anchor="middle">tope L3</text>
+  <rect x="438" y="126" width="200" height="46" rx="8" class="c-tra"/>
+  <text x="538.0" y="146.5" class="t-s t-b k-tra" text-anchor="middle">agent-provisioning</text>
+  <text x="538.0" y="159.5" class="t-s k-tra" text-anchor="middle">tope L3</text>
+  <rect x="650" y="14" width="200" height="44" rx="8" class="c-red"/>
+  <text x="750.0" y="33.5" class="t-s t-b k-red" text-anchor="middle">finops-manager</text>
+  <text x="750.0" y="46.5" class="t-s k-red" text-anchor="middle">dueño: Matías Ochoa</text>
+  <rect x="650" y="70" width="200" height="46" rx="8" class="c-tra"/>
+  <text x="750.0" y="90.5" class="t-s t-b k-tra" text-anchor="middle">cost-anomaly-investigation</text>
+  <text x="750.0" y="103.5" class="t-s k-tra" text-anchor="middle">tope L1</text>
+  <text x="14" y="384" class="t t-s t-m">Violeta: sin pasos irreversibles. Rosa: al menos un paso irreversible, con aprobación explícita.</text>
+  <text x="14" y="402" class="t t-s t-m">Los niveles (L0 a L5) se explican en el capítulo 15; aquí solo marcan el tope de cada operación.</text>
+</svg></div><figcaption><b>Los doce skills, por agente dueño.</b> Cada columna es un agente administrativo con su humano responsable; cada recuadro, un skill con el nivel máximo de autonomía que se le permite. Los recuadros rosados tienen al menos un paso que no se puede deshacer y por eso exigen aprobación explícita. Es una propuesta de reparto para la empresa ficticia, no una regla.</figcaption></figure><div class="prose"><p>No hace falta escribir los doce el primer día. La hoja de ruta (capítulo 24) los va agregando junto con cada servicio nuevo: el primer agente que se crea es el de FinOps, de solo lectura (capítulo 13), y su primer skill es <code>cost-anomaly-investigation</code>, que solo investiga. El que más se parece a lo que el empleado ve en el primer hito es <code>employee-onboarding</code>, y el que más cuidado exige es <code>employee-offboarding</code>, porque revoca identidad, claves virtuales, conexiones y sesiones, y deja intacta la auditoría.</p></div></section>
+<section><h2>Acciones irreversibles: aprobación explícita</h2><div class="prose"><p>Casi toda operación mezcla pasos que se pueden deshacer con pasos que no. Crear una clave nueva se puede deshacer borrándola; cambiar el tráfico, volviendo al destino anterior. <b>Revocar</b> la clave vieja, no: una vez revocada, no hay botón para resucitarla. Lo mismo ocurre con borrar datos, rotar una clave de cifrado sin conservar la anterior, o aplicar una migración de base de datos sin vuelta.</p><p>La regla de la plataforma es simple: <b>una operación que un agente no puede deshacer, un agente no la ejecuta sin aprobación</b>. Por eso el skill marca el paso con <code>irreversible: true</code> y declara en <code>approval</code> cuál es. Tres detalles del diseño importan:</p><ul><li>La aprobación es <b>del paso</b>, no del skill completo. Quien aprueba la rotación (el primer sí) autoriza crear, probar y pasar el tráfico, que se pueden deshacer. Para revocar, el ejecutor vuelve a pedir un sí, ahora con evidencia fresca: la clave nueva lleva quince minutos sirviendo sin errores.</li><li>Se <b>retrasa lo irreversible lo más posible</b>. En el ejemplo, la revocación va al final y detrás de una espera de observación. Si algo sale mal antes, todo lo anterior se deshace y la clave vieja sigue ahí.</li><li>La aprobación está <b>atada a parámetros, identidad y vencimiento</b> (capítulo 15): un «sí» no se puede reutilizar para otra clave ni al día siguiente.</li></ul><p>El detector de runbooks incompletos del laboratorio siguiente lo muestra desde el otro lado: qué pasa cuando a un skill se le quita una parte.</p></div><div class="lab" id="14-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Detector de runbooks incompletos</h3></div><p class="hint">Desmarca una sección del skill <code>credential-rotation</code> y mira a la derecha cómo queda el archivo y qué riesgo concreto aparece. Las nueve partes son obligatorias, y la aprobación del paso irreversible también: sin cualquiera de ellas, el revisor automático no deja publicar. Prueba quitar solo la aprobación, o solo la vuelta atrás, y piensa en qué momento del incidente notarías la falta.</p><style>
+[id="14-lab-1"] .c14b-g{display:grid;grid-template-columns:1fr;gap:10px}
+@media(min-width:720px){[id="14-lab-1"] .c14b-g{grid-template-columns:1fr 1fr}}
+[id="14-lab-1"] .c14b-sec{display:grid;gap:6px}
+[id="14-lab-1"] .c14b-sec label{display:flex;gap:8px;align-items:center;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);font:500 .86rem var(--f-display);cursor:pointer}
+[id="14-lab-1"] .c14b-sec label.off{opacity:.55;border-style:dashed}
+[id="14-lab-1"] .c14b-sec small{color:var(--muted);font-weight:400}
+[id="14-lab-1"] .c14b-file{margin:0;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--paper);font:500 .78rem/1.45 var(--f-mono);overflow:auto;white-space:pre}
+[id="14-lab-1"] .c14b-file .x{color:var(--warm);text-decoration:line-through;opacity:.8}
+</style>
+<div class="c14b-g">
+  <div class="c14b-sec" id="c14b-sec" role="group" aria-label="Secciones del skill credential-rotation"></div>
+  <pre class="c14b-file" id="c14b-file" aria-label="Vista del archivo del skill"></pre>
+</div>
+<div class="readout texto" id="c14b-out" aria-live="polite"></div></div></section>
+<section><h2>Idempotencia: ejecutar dos veces no hace daño</h2><div class="prose"><p>Los pasos de una operación fallan: se corta la red, el servicio tarda, el agente se queda sin presupuesto a mitad de camino. Cuando eso pasa, alguien (una persona, un reintento automático, otro agente) vuelve a ejecutar el skill. Si el skill no está preparado, la segunda ejecución repite lo ya hecho: crea otra clave, pasa otra vez el tráfico, duplica un alta. A eso se opone la <b>idempotencia</b> (<i>idempotency</i>): una operación es idempotente si ejecutarla una vez o varias deja el sistema en el mismo estado.</p></div><div class="analogia"><b>Imagínalo así</b><p>El botón de un ascensor es idempotente: apretar el «3» cinco veces lleva al mismo piso que apretarlo una vez. El botón de «pedir una pizza» no lo es: cinco pulsaciones, cinco pizzas. Un skill operativo debe parecerse al ascensor.</p></div><div class="prose"><p>Se logra con dos prácticas que el skill escribe en cada paso:</p><ol class="steps"><li><span><b>Mirar el estado real antes de actuar</b> (<i>check before act</i>). El paso «crear la versión 2» no crea nada si la versión 2 ya existe. Esto es mejor que llevar la cuenta de «ya hice el paso 1» en la memoria del agente, porque el estado real es la única fuente fiable: la memoria puede perderse y el sistema no miente.</span></li><li><span><b>Una clave de ejecución</b> (<i>idempotency key</i>) que identifica la operación: por ejemplo <code>rotar:proveedor-razonamiento:2026-12-12</code>. Si llega una segunda petición con la misma clave, el ejecutor la reconoce como la misma operación y la <b>reanuda</b> en lugar de empezar otra. Es la misma técnica que usan las API de pagos para que un reintento no cobre dos veces.</span></li></ol></div><figure class="fig fig-comparacion" id="14-diagrama-4"><div class="lienzo"><svg viewBox="0 0 860 390" style="min-width:700px" role="img" aria-label="Comparación de dos ejecuciones de la rotación cuando la primera falla en la verificación: sin idempotencia la segunda crea otra clave, repite el cambio de tráfico y deja claves huérfanas; con idempotencia reconoce lo ya hecho, omite los pasos 1 y 2 y reanuda en el 3 con la misma clave de ejecución">
+  <defs><marker id="145-ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-red"/></marker><marker id="145-hu" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-fis"/></marker><marker id="145-ej" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-enl"/></marker><marker id="145-po" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-tra"/></marker><marker id="145-al" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-apl"/></marker><marker id="145-re" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-sis"/></marker><marker id="145-in" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-inet"/></marker><marker id="145-ca" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-casa"/></marker><marker id="145-cj" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="t-m"/></marker><marker id="145-oc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-oper"/></marker></defs>
+  <rect x="215" y="14" width="200" height="30" rx="8" class="c-red"/>
+  <text x="315.0" y="33.0" class="t-s t-b k-red" text-anchor="middle">1.ª ejecución</text>
+  <rect x="425" y="14" width="210" height="30" rx="8" class="c-apl"/>
+  <text x="530.0" y="33.0" class="t-s t-b k-apl" text-anchor="middle">2.ª sin idempotencia</text>
+  <rect x="645" y="14" width="195" height="30" rx="8" class="c-enl"/>
+  <text x="742.5" y="33.0" class="t-s t-b k-enl" text-anchor="middle">2.ª con idempotencia</text>
+  <rect x="20" y="56" width="185" height="56" rx="8" class="caja"/>
+  <text x="112.5" y="88.0" class="t t-b" text-anchor="middle">1 Crear la clave v2</text>
+  <rect x="215" y="56" width="200" height="56" rx="8" class="caja"/>
+  <text x="315.0" y="81.5" class="t-s" text-anchor="middle">crea v2</text>
+  <text x="315.0" y="94.5" class="t-s" text-anchor="middle">ok</text>
+  <rect x="425" y="56" width="210" height="56" rx="8" class="c-apl"/>
+  <text x="530.0" y="81.5" class="t-s k-apl" text-anchor="middle">crea v3: clave</text>
+  <text x="530.0" y="94.5" class="t-s k-apl" text-anchor="middle">huérfana</text>
+  <rect x="645" y="56" width="195" height="56" rx="8" class="c-enl"/>
+  <text x="742.5" y="81.5" class="t-s k-enl" text-anchor="middle">v2 ya existe:</text>
+  <text x="742.5" y="94.5" class="t-s k-enl" text-anchor="middle">la omite</text>
+  <rect x="20" y="124" width="185" height="56" rx="8" class="caja"/>
+  <text x="112.5" y="156.0" class="t t-b" text-anchor="middle">2 Pasar el tráfico</text>
+  <rect x="215" y="124" width="200" height="56" rx="8" class="caja"/>
+  <text x="315.0" y="149.5" class="t-s" text-anchor="middle">pasa a v2</text>
+  <text x="315.0" y="162.5" class="t-s" text-anchor="middle">ok</text>
+  <rect x="425" y="124" width="210" height="56" rx="8" class="c-apl"/>
+  <text x="530.0" y="149.5" class="t-s k-apl" text-anchor="middle">vuelve a cambiar</text>
+  <text x="530.0" y="162.5" class="t-s k-apl" text-anchor="middle">otro microcorte</text>
+  <rect x="645" y="124" width="195" height="56" rx="8" class="c-enl"/>
+  <text x="742.5" y="149.5" class="t-s k-enl" text-anchor="middle">ya está en v2:</text>
+  <text x="742.5" y="162.5" class="t-s k-enl" text-anchor="middle">la omite</text>
+  <rect x="20" y="192" width="185" height="56" rx="8" class="caja"/>
+  <text x="112.5" y="224.0" class="t t-b" text-anchor="middle">3 Verificar 15 min</text>
+  <rect x="215" y="192" width="200" height="56" rx="8" class="caja"/>
+  <text x="315.0" y="217.5" class="t-s" text-anchor="middle">falla por la red</text>
+  <text x="315.0" y="230.5" class="t-s" text-anchor="middle">se detiene</text>
+  <rect x="425" y="192" width="210" height="56" rx="8" class="c-apl"/>
+  <text x="530.0" y="217.5" class="t-s k-apl" text-anchor="middle">empieza de cero</text>
+  <text x="530.0" y="230.5" class="t-s k-apl" text-anchor="middle">sin saber el estado</text>
+  <rect x="645" y="192" width="195" height="56" rx="8" class="c-enl"/>
+  <text x="742.5" y="217.5" class="t-s k-enl" text-anchor="middle">reanuda aquí</text>
+  <text x="742.5" y="230.5" class="t-s k-enl" text-anchor="middle">con la misma clave</text>
+  <rect x="20" y="260" width="185" height="56" rx="8" class="caja"/>
+  <text x="112.5" y="292.0" class="t t-b" text-anchor="middle">Resultado</text>
+  <rect x="215" y="260" width="200" height="56" rx="8" class="caja"/>
+  <text x="315.0" y="285.5" class="t-s" text-anchor="middle">pausada, sin daño</text>
+  <text x="315.0" y="298.5" class="t-s" text-anchor="middle">estado conocido</text>
+  <rect x="425" y="260" width="210" height="56" rx="8" class="c-apl"/>
+  <text x="530.0" y="285.5" class="t-s k-apl" text-anchor="middle">tres claves vivas</text>
+  <text x="530.0" y="298.5" class="t-s k-apl" text-anchor="middle">y dos cortes</text>
+  <rect x="645" y="260" width="195" height="56" rx="8" class="c-enl"/>
+  <text x="742.5" y="285.5" class="t-s k-enl" text-anchor="middle">una clave nueva</text>
+  <text x="742.5" y="298.5" class="t-s k-enl" text-anchor="middle">un solo cambio</text>
+  <text x="20" y="346" class="t t-s">La clave de ejecución identifica la operación: rotar:proveedor-razonamiento:2026-12-12.</text>
+  <text x="20" y="366" class="t t-s t-m">Cada paso mira primero el estado real; solo actúa si todavía falta algo.</text>
+</svg></div><figcaption><b>Una rotación que falla en la verificación y se vuelve a ejecutar.</b> La primera ejecución completa los pasos 1 y 2 y se detiene en el 3. En la segunda ejecución, sin idempotencia, se repite todo: otra clave huérfana, otro cambio de tráfico y ningún conocimiento del estado. Con idempotencia, los pasos 1 y 2 se omiten porque el estado real ya los cumple, y la ejecución reanuda donde se quedó.</figcaption></figure><div class="prose"><p>Atención con el alcance: la idempotencia de <b>un runbook</b> es esta, la de cada paso de un skill que se puede reintentar. La de los flujos durables de toda la plataforma (reintentos limitados, duplicados en eventos, Temporal) la trata el capítulo 19. Aquí interesa la parte que escribe quien redacta el skill.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Ejecuta dos veces una rotación y compara con y sin idempotencia</h3></div><p>Vas a simular una bóveda de secretos con un archivo JSON y una rotación de tres pasos que falla a mitad de camino. Solo usa Python estándar, sin instalar nada y sin conectarse a ninguna parte. Guarda este archivo como <code>rotar.py</code>:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">import json</span>
+<span class="ln">import pathlib</span>
+<span class="ln">import sys</span>
+<span class="ln"></span>
+<span class="ln">ESTADO = pathlib.Path("boveda.json")</span>
+<span class="ln">args = sys.argv[1:]</span>
+<span class="ln">idem = "--sin-idempotencia" not in args</span>
+<span class="ln">falla = int(args[args.index("--falla-en") + 1]) if "--falla-en" in args else 0</span>
+<span class="ln">s = json.loads(ESTADO.read_text()) if ESTADO.exists() else {"claves": ["v1"], "trafico": "v1", "cambios": 0}</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def guardar():</span>
+<span class="ln">    ESTADO.write_text(json.dumps(s))</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def paso(n, nombre, ya_hecho, hacer):</span>
+<span class="ln">    if idem and ya_hecho():</span>
+<span class="ln">        print(f"{n}. {nombre}: ya estaba hecho, se omite")</span>
+<span class="ln">        return</span>
+<span class="ln">    if n == falla:</span>
+<span class="ln">        print(f"{n}. {nombre}: FALLA")</span>
+<span class="ln">        guardar()</span>
+<span class="ln">        sys.exit(1)</span>
+<span class="ln">    hacer()</span>
+<span class="ln">    guardar()</span>
+<span class="ln">    print(f"{n}. {nombre}: hecho")</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def crear():</span>
+<span class="ln">    s["claves"].append(f"v{len(s['claves']) + 1}")</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def pasar():</span>
+<span class="ln">    s["trafico"] = s["claves"][-1]</span>
+<span class="ln">    s["cambios"] += 1</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">paso(1, "crear la clave nueva", lambda: len(s["claves"]) &gt; 1, crear)</span>
+<span class="ln">paso(2, "pasar el tráfico", lambda: s["trafico"] == s["claves"][-1], pasar)</span>
+<span class="ln">paso(3, "verificar", lambda: False, lambda: None)</span>
+<span class="ln">print("estado final:", json.dumps(s))</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 41 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Primero, con idempotencia: falla en el paso 3 y se ejecuta otra vez.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python rotar.py --falla-en 3</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python rotar.py</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>Remove-Item boveda.json</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 rotar.py --falla-en 3</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python3 rotar.py</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>rm boveda.json</code><button type="button" class="copiar">Copiar</button></div></div></div><p>Después, sin idempotencia: misma falla, misma segunda ejecución.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python rotar.py --sin-idempotencia --falla-en 3</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python rotar.py --sin-idempotencia</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>Remove-Item boveda.json</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 rotar.py --sin-idempotencia --falla-en 3</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python3 rotar.py --sin-idempotencia</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>rm boveda.json</code><button type="button" class="copiar">Copiar</button></div></div></div><p><b>Qué observar:</b> en el primer caso la segunda ejecución imprime «ya estaba hecho, se omite» para los pasos 1 y 2 y el estado final tiene dos claves (<code>v1</code>, <code>v2</code>) y un solo cambio de tráfico. En el segundo aparece <code>v3</code>, hay dos cambios de tráfico y una clave que nadie usa. En producción, esa clave huérfana es una credencial viva que nadie vigila. Mira también la línea <code>lambda: False</code> del paso 3: «verificar» no tiene estado que consultar, así que siempre se ejecuta, y eso está bien: no cambia nada.</p></div></section>
+<section><h2>Ejemplo completo: rotar una credencial sin cortar el servicio</h2><div class="prose"><p>La plataforma de la empresa ficticia guarda en la bóveda (capítulo 6) la credencial del proveedor que respalda el alias <code>enterprise-reasoning</code>, el que usan los agentes administrativos y el equipo de finanzas (capítulo 5). Cada cierto tiempo hay que rotarla, y no se puede cortar el servicio: los agentes administrativos la usan todo el día. El skill <code>credential-rotation</code> del linter de arriba es exactamente ese procedimiento. Dueño: <code>security-manager</code>, cuya persona responsable es Irene Castaño. Nivel máximo: L3, ejecutar con aprobación.</p><p>La idea de fondo es el <b>cambio sin corte</b>: durante unos minutos conviven dos credenciales válidas, y el tráfico pasa de una a otra gradualmente. Solo cuando la nueva demostró que funciona se revoca la vieja.</p></div><figure class="fig fig-flujo" id="14-diagrama-5"><div class="lienzo"><svg viewBox="0 0 890 720" style="min-width:760px" role="img" aria-label="Diagrama de secuencia de la rotación de una credencial sin cortar el servicio: el agente de seguridad propone; la puerta de administración valida la política y pide aprobación a un humano; el ejecutor crea la versión nueva en la bóveda, la prueba en fase canary con poco tráfico, hace el corte del tráfico, espera y compara, pide aprobación para el paso irreversible y revoca la versión vieja; cada paso queda auditado">
+  <defs><marker id="144-ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-red"/></marker><marker id="144-hu" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-fis"/></marker><marker id="144-ej" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-enl"/></marker><marker id="144-po" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-tra"/></marker><marker id="144-al" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-apl"/></marker><marker id="144-re" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-sis"/></marker><marker id="144-in" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-inet"/></marker><marker id="144-ca" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-casa"/></marker><marker id="144-cj" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="t-m"/></marker><marker id="144-oc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-oper"/></marker></defs>
+  <rect x="11.0" y="14" width="118" height="46" rx="8" class="c-red"/>
+  <text x="70.0" y="33.5" class="t t-b k-red" text-anchor="middle">Agente de</text>
+  <text x="70.0" y="48.5" class="t k-red" text-anchor="middle">seguridad</text>
+  <line x1="70" y1="60" x2="70" y2="705" class="vida ln" style="stroke-width:1.4;stroke:var(--line)"/>
+  <rect x="141.0" y="14" width="118" height="46" rx="8" class="c-tra"/>
+  <text x="200.0" y="33.5" class="t t-b k-tra" text-anchor="middle">Puerta de</text>
+  <text x="200.0" y="48.5" class="t k-tra" text-anchor="middle">administración</text>
+  <line x1="200" y1="60" x2="200" y2="705" class="vida ln" style="stroke-width:1.4;stroke:var(--line)"/>
+  <rect x="271.0" y="14" width="118" height="46" rx="8" class="c-fis"/>
+  <text x="330.0" y="33.5" class="t t-b k-fis" text-anchor="middle">Humano</text>
+  <text x="330.0" y="48.5" class="t k-fis" text-anchor="middle">(Irene)</text>
+  <line x1="330" y1="60" x2="330" y2="705" class="vida ln" style="stroke-width:1.4;stroke:var(--line)"/>
+  <rect x="401.0" y="14" width="118" height="46" rx="8" class="c-enl"/>
+  <text x="460.0" y="33.5" class="t t-b k-enl" text-anchor="middle">Ejecutor</text>
+  <text x="460.0" y="48.5" class="t k-enl" text-anchor="middle">(flujo)</text>
+  <line x1="460" y1="60" x2="460" y2="705" class="vida ln" style="stroke-width:1.4;stroke:var(--line)"/>
+  <rect x="531.0" y="14" width="118" height="46" rx="8" class="d-sis"/>
+  <text x="590.0" y="33.5" class="t t-b k-sis" text-anchor="middle">Bóveda</text>
+  <text x="590.0" y="48.5" class="t k-sis" text-anchor="middle">(OpenBao)</text>
+  <line x1="590" y1="60" x2="590" y2="705" class="vida ln" style="stroke-width:1.4;stroke:var(--line)"/>
+  <rect x="661.0" y="14" width="118" height="46" rx="8" class="d-oper"/>
+  <text x="720.0" y="33.5" class="t t-b k-oper" text-anchor="middle">Puerta de</text>
+  <text x="720.0" y="48.5" class="t k-oper" text-anchor="middle">modelos</text>
+  <line x1="720" y1="60" x2="720" y2="705" class="vida ln" style="stroke-width:1.4;stroke:var(--line)"/>
+  <line x1="70" y1="100" x2="198" y2="100" class="ln s-red" style="stroke-width:2" marker-end="url(#144-ag)"/>
+  <text x="76" y="93" class="t t-s">① propone rotar la clave</text>
+  <rect x="194" y="114" width="12" height="34" rx="3" class="c-tra"/>
+  <text x="214" y="128" class="t t-s t-m">② la política valida rol, recurso y nivel</text>
+  <line x1="200" y1="180" x2="328" y2="180" class="ln s-tra" style="stroke-width:2" marker-end="url(#144-po)"/>
+  <text x="206" y="173" class="t t-s">③ pide aprobar (parámetros, 2 h)</text>
+  <line x1="330" y1="222" x2="458" y2="222" class="ln s-fis" style="stroke-width:2" marker-end="url(#144-hu)"/>
+  <text x="336" y="215" class="t t-s">④ aprueba, firmado</text>
+  <line x1="460" y1="270" x2="588" y2="270" class="ln s-enl" style="stroke-width:2" marker-end="url(#144-ej)"/>
+  <text x="466" y="263" class="t t-s">⑤ crea la versión 2 (la 1 sigue viva)</text>
+  <line x1="460" y1="316" x2="718" y2="316" class="ln s-enl" style="stroke-width:2" marker-end="url(#144-ej)"/>
+  <text x="466" y="309" class="t t-s">⑥ canary: la puerta lee v2 (5 %)</text>
+  <line x1="720" y1="352" x2="462" y2="352" class="ln" style="stroke-width:2;stroke:var(--d-oper)" marker-end="url(#144-oc)"/>
+  <text x="714" y="345" class="t t-s" text-anchor="end">⑦ prueba correcta</text>
+  <line x1="460" y1="392" x2="718" y2="392" class="ln s-enl" style="stroke-width:2" marker-end="url(#144-ej)"/>
+  <text x="466" y="385" class="t t-s">⑧ corte: todo el tráfico a v2</text>
+  <rect x="454" y="408" width="12" height="40" rx="3" class="c-enl"/>
+  <text x="474" y="428" class="t t-s t-m">⑨ espera 15 minutos y compara errores</text>
+  <line x1="460" y1="490" x2="332" y2="490" class="ln s-fis" style="stroke-width:2" marker-end="url(#144-hu)"/>
+  <text x="454" y="483" class="t t-s" text-anchor="end">⑩ pide aprobar: revocar v1</text>
+  <line x1="330" y1="524" x2="458" y2="524" class="ln s-fis" style="stroke-width:2" marker-end="url(#144-hu)"/>
+  <text x="336" y="517" class="t t-s">⑪ aprueba revocar v1</text>
+  <line x1="460" y1="570" x2="588" y2="570" class="ln" style="stroke-width:2;stroke:var(--d-sis)" marker-end="url(#144-re)"/>
+  <text x="466" y="563" class="t t-s">⑫ revoca la versión 1</text>
+  <line x1="460" y1="640" x2="72" y2="640" class="ln s-enl" style="stroke-width:2" marker-end="url(#144-ej)"/>
+  <text x="454" y="633" class="t t-s" text-anchor="end">⑬ informa el resultado y audita</text>
+  <path d="M810 86v104" class="ln s-red" style="stroke-width:3"/>
+  <text x="818" y="142" class="t t-xs t-b k-red">PROPONE</text>
+  <path d="M810 196v40" class="ln s-fis" style="stroke-width:3"/>
+  <text x="818" y="220" class="t t-xs t-b k-fis">APRUEBA</text>
+  <path d="M810 246v224" class="ln s-enl" style="stroke-width:3"/>
+  <text x="818" y="362" class="t t-xs t-b k-enl">EJECUTA</text>
+  <path d="M810 474v66" class="ln s-fis" style="stroke-width:3"/>
+  <text x="818" y="511" class="t t-xs t-b k-fis">APRUEBA</text>
+  <path d="M810 550v110" class="ln s-enl" style="stroke-width:3"/>
+  <text x="818" y="609" class="t t-xs t-b k-enl">EJECUTA</text>
+</svg></div><figcaption><b>La rotación de una credencial, de punta a punta.</b> El agente de seguridad propone; la puerta de administración valida con la política y pide aprobación a una persona; a partir de ahí el ejecutor, un flujo determinista, hace los cambios: crea la versión 2 en la bóveda, la prueba con poco tráfico en la puerta de modelos, pasa todo el tráfico y observa quince minutos. Antes del paso irreversible vuelve a pedir un sí. Cada paso queda en la auditoría. Los nombres de los participantes son los del ejemplo; las herramientas son las de administración de la plataforma.</figcaption></figure><div class="prose"><p>Recorrido paso a paso, con lo que podría salir mal:</p><ul><li><b>Propone (①).</b> El agente <code>security-manager</code> activa el skill por un calendario o a petición de Irene. Su primera acción no cambia nada: pide a la puerta de administración que valide la operación.</li><li><b>Valida (②) y pide aprobación (③).</b> La política decide, con identidad, recurso, operación y contexto, si esta operación se puede intentar. Como el skill está en L3, no ejecuta: pide a Irene una aprobación con parámetros concretos y dos horas de vigencia.</li><li><b>Crea (⑤) y prueba (⑥ y ⑦).</b> El ejecutor crea la versión 2 de la clave en la bóveda con <code>credentials_rotate</code>. La versión 1 sigue activa. En la fase <i>canary</i> (la prueba con poco tráfico), la puerta de modelos lee la versión 2 del secreto desde la bóveda y le manda un 5 % del tráfico. Si hay errores, vuelve atrás: borra la versión 2 y no ha pasado nada.</li><li><b>Hace el corte (⑧) y observa (⑨).</b> En la fase de corte, la puerta lee la versión 2 para todo el tráfico, y el ejecutor espera quince minutos comparando la tasa de errores con la de antes del cambio.</li><li><b>Revoca la vieja (⑩ a ⑫).</b> Antes del paso irreversible, pide la segunda aprobación. Con la sí, revoca la versión 1.</li><li><b>Cierra (⑬).</b> Informa el resultado y deja el registro completo.</li></ul><p>Un detalle importante: quien hace los cambios <b>no es el agente</b>. El agente razona, propone y observa; el ejecutor aplica pasos deterministas con la aprobación en la mano. Si el agente se confundiera a mitad del procedimiento, lo único que puede hacer es pedir un paso que la política puede negar. Esto es lo que el capítulo 15 formaliza como «proponer, aprobar y ejecutar».</p><p>Ahora ejecútalo tú, y rómpelo.</p></div><div class="lab" id="14-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Ejecuta un runbook: avanza, falla y mira cómo escala o vuelve atrás</h3></div><p class="hint">Ejecuta la rotación de siete etapas: los seis pasos del skill (el primero comprueba las precondiciones y valida la política) y el cierre con auditoría. Provoca una falla en el paso que quieras, transitoria o persistente, y elige si el runbook ante una falla persistente deshace lo hecho o pausa y escala. Apaga la aprobación de Irene y mira dónde se detiene. Desactiva la idempotencia, provoca una falla persistente con «pausa y escala» y ejecuta dos veces: aparecen las claves huérfanas.</p><style>
+[id="14-lab-2"] .c14a-pasos{display:grid;gap:6px;margin:10px 0}
+[id="14-lab-2"] .c14a-p{display:grid;grid-template-columns:auto 1fr auto;gap:4px 10px;align-items:center;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);font:500 .86rem var(--f-display)}
+[id="14-lab-2"] .c14a-p .n{font:700 .8rem var(--f-mono);color:var(--muted)}
+[id="14-lab-2"] .c14a-p .e{font:600 .74rem var(--f-mono);padding:2px 8px;border-radius:999px;background:var(--paper);color:var(--muted);white-space:nowrap}
+[id="14-lab-2"] .c14a-p.ok{border-color:var(--good)} [id="14-lab-2"] .c14a-p.ok .e{background:var(--good-soft);color:var(--good)}
+[id="14-lab-2"] .c14a-p.om .e{background:var(--accent-soft);color:var(--accent)}
+[id="14-lab-2"] .c14a-p.fa{border-color:var(--warm)} [id="14-lab-2"] .c14a-p.fa .e{background:var(--warm-soft);color:var(--warm)}
+[id="14-lab-2"] .c14a-p.de{opacity:.7;border-style:dashed}
+[id="14-lab-2"] .c14a-p .irr{font:600 .72rem var(--f-display);color:var(--warm);grid-column:2/-1}
+[id="14-lab-2"] .c14a-log{max-height:150px;overflow:auto;font:500 .8rem var(--f-mono);margin:0;padding:0;list-style:none;display:grid;gap:2px}
+[id="14-lab-2"] .c14a-sel{display:flex;flex-wrap:wrap;gap:10px 18px;margin:8px 0}
+[id="14-lab-2"] .c14a-sel label{display:grid;gap:3px;font:500 .82rem var(--f-display)}
+</style>
+<div class="c14a-sel">
+  <label>Falla en el paso <select id="c14a-f"><option value="-1">ninguno</option><option value="1">2 · crear v2</option><option value="2">3 · registrar y probar v2</option><option value="3">4 · pasar el tráfico</option><option value="4">5 · verificar 15 min</option><option value="5">6 · revocar v1</option></select></label>
+  <label>Tipo de falla <select id="c14a-t"><option value="t">transitoria (un reintento la resuelve)</option><option value="p">persistente (no se resuelve)</option></select></label>
+  <label>Ante una falla persistente <select id="c14a-m"><option value="v">vuelve atrás lo hecho</option><option value="e">pausa y escala, deja el estado</option></select></label>
+</div>
+<div class="btns" role="group" aria-label="Opciones del runbook">
+  <button type="button" id="c14a-id" aria-pressed="true">Idempotente: sí</button>
+  <button type="button" id="c14a-ap" aria-pressed="true">Irene aprueba revocar v1: sí</button>
+</div>
+<div class="btns" role="group" aria-label="Acciones">
+  <button type="button" id="c14a-run">Ejecutar</button>
+  <button type="button" id="c14a-rst">Reiniciar</button>
+</div>
+<div class="c14a-pasos" id="c14a-pasos"></div>
+<ul class="c14a-log" id="c14a-log" aria-label="Registro de la ejecución"></ul>
+<div class="readout texto" id="c14a-out" aria-live="polite"></div></div><div class="caso"><b>Un caso real</b><p>Un operador de servicios por suscripción de la región tenía como runbook de rotación de claves una página de wiki de doce pasos. En una rotación, la persona de guardia saltó un paso de verificación porque «siempre funciona»; la clave nueva tenía un permiso de menos y los agentes de atención empezaron a recibir errores. Como la vieja ya estaba revocada, no hubo vuelta atrás y la recuperación tomó horas. Al reescribir el runbook como skill operativo agregaron una precondición («la clave nueva pasa una llamada de prueba») y una espera de observación antes de la revocación. La lección no fue «el humano se equivocó», sino que el procedimiento permitía el error.</p></div><div class="ml"><b>En la práctica</b><p>Los runbooks como código tienen precedente en la operación de sistemas: los libros de <b>ingeniería de confiabilidad de sitios</b> (<i>Site Reliability Engineering</i>, SRE) de Google describen guías de actuación para quien está de guardia y recomiendan que sean precisas, verificables y que se automaticen de a poco. La novedad con agentes no es el runbook, sino quién lo ejecuta y por lo tanto el cuidado extra: la lista cerrada de herramientas, la aprobación en lo irreversible y el ejecutor determinista.</p></div></section>
+<section><h2>El principio</h2><div class="prose"><p><b>Una operación que un agente no puede deshacer, un agente no la ejecuta sin aprobación.</b></p><p>Un paso sin vuelta atrás es el que más cuidado exige, porque ya no admite corrección, solo reparación. Por eso el skill lo marca, lo deja al final y detrás de una espera, y pide un sí con evidencia fresca justo antes de ejecutarlo.</p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>¿Qué diferencia hay entre un runbook de wiki y un skill operativo?</summary><p>El skill declara por escrito, en una estructura que una máquina puede revisar, las precondiciones, las herramientas permitidas, la verificación de cada paso, el manejo de errores, el escalamiento y la vuelta atrás; el runbook de wiki depende de que quien lo lee sepa interpretar lo que falta.</p></details><details><summary>¿Por qué la lista de herramientas permitidas del skill no basta por sí sola para limitar al agente?</summary><p>Porque es texto: declara la intención. Quien la hace cumplir es la puerta de administración con la política, que comprueba cada llamada.</p></details><details><summary>¿Qué se aprueba en la rotación de ejemplo, y por qué se pide una segunda aprobación?</summary><p>La primera autoriza los pasos reversibles (crear, probar, pasar el tráfico); la segunda, el paso irreversible de revocar la clave vieja, con evidencia fresca de que la nueva funciona.</p></details><details><summary>¿Cómo logra un paso ser idempotente?</summary><p>Consultando el estado real antes de actuar y usando una clave de ejecución para reconocer que una petición repetida es la misma operación.</p></details><details><summary>Si una rotación falla en el paso 3 y se vuelve a ejecutar sin idempotencia, ¿qué queda en la bóveda?</summary><p>Una clave nueva de más sin dueño, además de un segundo cambio de tráfico: una credencial viva que nadie vigila.</p></details><details><summary>¿Por qué se pone la acción irreversible al final y detrás de una espera?</summary><p>Para que cualquier fallo anterior se pueda deshacer: mientras la clave vieja siga viva, siempre hay camino de vuelta.</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es un «tiempo de espera» (<i>timeout</i>) y por qué una llamada que expira no significa necesariamente que la operación no se ejecutó?<small>Pista: busca «timeout ambiguous failure idempotent retry».</small></li><li>¿Qué es un despliegue «canario» (<i>canary release</i>) y por qué se llama así?<small>Pista: busca «canary deployment origin».</small></li><li>¿Qué es el retroceso exponencial (<i>exponential backoff</i>) al reintentar y por qué se le añade un poco de azar (<i>jitter</i>)?<small>Pista: busca «exponential backoff and jitter».</small></li><li>¿Qué dice la ley de «mínimo privilegio» de Saltzer y Schroeder y de dónde viene?</li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://agentskills.io/specification" target="_blank" rel="noopener">Agent Skills: la especificación <small>documentación, en inglés</small></a><a class="vid" href="https://sre.google/sre-book/table-of-contents/" target="_blank" rel="noopener">Site Reliability Engineering: el libro <small>libro en línea, en inglés</small></a><a class="vid" href="https://docs.stripe.com/api/idempotent_requests" target="_blank" rel="noopener">Idempotent requests <small>documentación de una API de pagos, en inglés</small></a><a class="vid" href="https://aaramirez.github.io/devops/11-cambios-en-produccion.html" target="_blank" rel="noopener">Cambios en producción (DevOps) <small>otro curso de la biblioteca</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const $=s=>document.querySelector(s);
+  const S=[
+    {k:'ficha',n:'Ficha: dueño, versión, nivel',c:1,r:'Nadie responde por el skill y no se sabe hasta dónde puede llegar. No se puede asignar ni retirar con orden.',y:'name: credential-rotation\nversion: 1.0.0\nowner_agent: security-manager\nmax_autonomy: L3'},
+    {k:'pre',n:'Precondiciones',c:1,r:'El agente rota aunque haya un incidente abierto o la clave vieja ya esté revocada. Empieza sin comprobar si es seguro.',y:'preconditions:\n  - no_open_incidents\n  - current_key_active\n  - approval_valid'},
+    {k:'ent',n:'Entradas validadas',c:1,r:'Un nombre de secreto mal escrito apunta a otra credencial. No hay validación antes de actuar.',y:'inputs:\n  secret_path: ^providers/[a-z-]+$'},
+    {k:'her',n:'Herramientas permitidas',c:1,r:'Sin lista, el agente puede intentar cualquier herramienta de administración: el mínimo privilegio desaparece.',y:'tools_allowed:\n  - credentials_rotate\n  - policies_validate'},
+    {k:'pas',n:'Pasos con verificación',c:1,r:'Cada agente improvisa el orden. Un paso se da por hecho sin comprobar el estado real.',y:'steps:\n  1 validate_policy -> policy allows\n  2 create_v2 -> verify exists\n  3 canary    -> verify errors<1%\n  4 cutover   -> verify traffic\n  5 observe   -> compare 15 min\n  6 revoke_v1 [irreversible]'},
+    {k:'apr',n:'Aprobación en el paso irreversible',c:1,r:'Un agente podría revocar la clave vieja sin que nadie lo vea. Si falla la clave nueva, ya no hay vuelta.',y:'approval:\n  step: revoke_v1\n  required: explicit'},
+    {k:'exi',n:'Criterio de éxito',c:1,r:'Nadie sabe cuándo terminó. El agente puede declarar éxito sin una prueba.',y:'success:\n  - requests_with_new_key > 0\n  - old_key_requests == 0'},
+    {k:'err',n:'Errores',c:1,r:'Un fallo a mitad de camino no tiene regla: se reintenta sin fin o se abandona con el estado roto.',y:'on_error:\n  transient: retry(2)\n  persistent: rollback_or_escalate'},
+    {k:'esc',n:'Escalamiento',c:1,r:'Cuando falla, nadie recibe el aviso ni la evidencia. El incidente se descubre tarde.',y:'escalate_to: security-oncall\nwith: run_log, state'},
+    {k:'vue',n:'Vuelta atrás',c:1,r:'Un cambio malo no se puede deshacer. Hay que improvisar en pleno incidente.',y:'rollback:\n  cutover: back_to_v1\n  create: delete_v2'}
+  ];
+  const on={};S.forEach(s=>on[s.k]=true);
+  const box=$('#c14b-sec');
+  S.forEach(s=>{const l=document.createElement('label');l.innerHTML=`<input type="checkbox" checked> <span>${s.n} </span>`;
+    l.querySelector('input').addEventListener('change',e=>{on[s.k]=e.target.checked;pintar();});s.el=l;box.appendChild(l);});
+  function pintar(){
+    S.forEach(s=>s.el.classList.toggle('off',!on[s.k]));
+    $('#c14b-file').innerHTML=S.map(s=>on[s.k]?s.y:'<span class="x">'+s.y.split('\n')[0]+' ... (falta)</span>').join('\n');
+    const falt=S.filter(s=>!on[s.k]);
+    let v;
+    if(falt.length)v='<span class="warn">Bloqueado: el revisor automático no deja publicar. Todas las secciones son obligatorias y faltan: '+falt.map(s=>s.n).join(', ')+'.</span>';
+    else v='<span class="ok">Completo: publicable con su nivel máximo L3.</span>';
+    let h=`<span class="big">${S.length-falt.length} de ${S.length} secciones · ${falt.length?falt.length+' faltan':'ninguna falta'}</span>`+v;
+    h+=falt.map(s=>`<span>Sin «${s.n}»: ${s.r}</span>`).join('');
+    $('#c14b-out').innerHTML=h;
+  }
+  pintar();
+})();
+</script>
+<script>
+(function(){
+  const $=s=>document.querySelector(s);
+  const ST=[
+    {n:'Comprobar precondiciones y validar la política',u:0},
+    {n:'Crear la versión 2 de la clave en la bóveda',u:1},
+    {n:'Registrar v2 y probar con poco tráfico',u:1},
+    {n:'Pasar todo el tráfico a v2',u:1},
+    {n:'Esperar 15 minutos y comparar errores',u:0},
+    {n:'Revocar la versión 1',u:0,irr:1},
+    {n:'Auditar y cerrar',u:0}
+  ];
+  let S,log,intent;
+  function reset(){S={st:ST.map(()=>'pen'),keys:['v1'],reg:false,cut:0,traffic:'v1',revoked:false,fails:{},estado:'listo'};log=[];}
+  const idem=()=>$('#c14a-id').getAttribute('aria-pressed')==='true';
+  const apr=()=>$('#c14a-ap').getAttribute('aria-pressed')==='true';
+  const L=t=>log.push(t);
+  function act(i){
+    const last=S.keys[S.keys.length-1];
+    if(i===1){ if(idem()&&S.keys.length>1){L('2 · '+last+' ya existe: se omite');return 'om';} S.keys.push('v'+(S.keys.length+1));L('2 · crea '+S.keys[S.keys.length-1]);}
+    if(i===2){ if(idem()&&S.reg){L('3 · ya registrada: se omite');return 'om';} S.reg=true;L('3 · registra y prueba con poco tráfico');}
+    if(i===3){ if(idem()&&S.traffic===last){L('4 · el tráfico ya está en '+last+': se omite');return 'om';} S.traffic=last;S.cut++;L('4 · pasa el tráfico a '+last+' (cambio '+S.cut+')');}
+    if(i===5){ S.revoked=true;L('6 · revoca v1');}
+    if(i===0)L('1 · precondiciones: v1 activa, sin incidentes, aprobación vigente, política validada');
+    if(i===4)L('5 · 15 min sin aumento de errores');
+    if(i===6)L('7 · auditoría registrada');
+    return 'ok';
+  }
+  function undo(){
+    for(let i=ST.length-1;i>=0;i--){ if(S.st[i]!=='ok'&&S.st[i]!=='om')continue;
+      if(i===3){S.traffic='v1';L('vuelta atrás: el tráfico regresa a v1');S.st[i]='de';}
+      if(i===2){S.reg=false;L('vuelta atrás: se quita v2 del despliegue');S.st[i]='de';}
+      if(i===1){S.keys=['v1'];L('vuelta atrás: se borra la versión 2');S.st[i]='de';}
+    }
+  }
+  function run(){
+    if(S.estado==='ok'||S.estado==='revertida'){reset();}
+    S.estado='corriendo';
+    const fi=+$('#c14a-f').value,tipo=$('#c14a-t').value,modo=$('#c14a-m').value;
+    for(let i=0;i<ST.length;i++){
+      if(S.st[i]==='ok'&&idem()){continue;}
+      if(i===5&&!apr()){S.st[i]='pen';S.estado='espera';L('6 · espera la aprobación de Irene para revocar v1 (irreversible)');break;}
+      if(i===fi){
+        const k=i;S.fails[k]=(S.fails[k]||0)+1;
+        if(tipo==='t'&&S.fails[k]===1){L((i+1)+' · FALLA transitoria; reintento 1/2');S.fails[k]=1;
+          // el reintento funciona
+        }else if(tipo==='p'){
+          L((i+1)+' · FALLA persistente tras 2 reintentos');S.st[i]='fa';
+          if(i===5){S.estado='escalada';L('escala a una persona: v1 sigue viva, v2 sirve el tráfico (estado seguro)');}
+          else if(modo==='v'){undo();S.estado='revertida';L('estado final: v1 intacta, sin claves de más');}
+          else{S.estado='pausada';L('pausa y escala; estado conservado para reanudar');}
+          break;
+        }
+      }
+      S.st[i]=act(i);
+      if(i===ST.length-1)S.estado='ok';
+    }
+    pintar();
+  }
+  function pintar(){
+    $('#c14a-pasos').innerHTML=ST.map((s,i)=>{const e=S.st[i];const t={pen:'pendiente',ok:'hecho',om:'omitido (ya estaba)',fa:'falló',de:'deshecho'}[e];
+      return `<div class="c14a-p ${e}"><span class="n">${i+1}</span><span>${s.n}</span><span class="e">${t}</span>${s.irr?'<span class="irr">Irreversible: requiere aprobación explícita</span>':''}</div>`;}).join('');
+    $('#c14a-log').innerHTML=log.map(x=>'<li>'+x+'</li>').join('');
+    const huer=S.keys.length>2?S.keys.length-2:0;
+    let n={listo:'Elige una falla (o ninguna) y pulsa Ejecutar.',ok:'La rotación terminó: una clave nueva, un solo cambio de tráfico, la vieja revocada.',revertida:'Falló un paso intermedio y el runbook deshizo lo hecho: el servicio quedó como antes, sin claves de más.',pausada:'Se pausó con el estado a medias. Cambia la falla a «ninguno» y pulsa Ejecutar: con idempotencia reanuda; sin ella, repite pasos.',escalada:'El paso irreversible no se completó. Nada se perdió: v1 sigue viva y v2 sirve el tráfico. Una persona decide.',espera:'El runbook no revoca la clave vieja sin la aprobación explícita. Activa la aprobación y ejecuta de nuevo.',corriendo:''}[S.estado];
+    $('#c14a-out').innerHTML=`<span class="big">Estado: ${S.estado}</span><span>Claves creadas: ${S.keys.length-1} · cambios de tráfico: ${S.cut} · tráfico en ${S.traffic} · v1 ${S.revoked?'revocada':'activa'}</span>`+(huer?`<span class="warn">Claves huérfanas: ${huer} (ejecuciones repetidas sin idempotencia).</span>`:'')+`<span>${n}</span>`;
+  }
+  ['#c14a-id','#c14a-ap'].forEach(id=>$(id).addEventListener('click',e=>{const b=e.currentTarget;const v=b.getAttribute('aria-pressed')==='true';b.setAttribute('aria-pressed',v?'false':'true');
+    b.textContent=(id==='#c14a-id'?'Idempotente: ':'Irene aprueba revocar v1: ')+(v?'no':'sí');}));
+  $('#c14a-run').addEventListener('click',run);
+  $('#c14a-rst').addEventListener('click',()=>{reset();pintar();});
+  reset();pintar();
+})();
+</script>
+</body>
+</html>

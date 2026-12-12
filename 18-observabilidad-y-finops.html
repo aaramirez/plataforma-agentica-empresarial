@@ -1,0 +1,601 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Observabilidad y FinOps · Plataforma agéntica empresarial · Plataforma agéntica empresarial</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="La plataforma interna que lleva la IA a todos los empleados con seguridad: identidad, puerta a los modelos, credenciales por persona, skills, herramientas y agentes como código, administración con agentes de autonomía gobernada, recuperación independiente, observabilidad, FinOps y el ciclo que evalúa y mejora el comportamiento de cada agente.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="observabilidad-y-finops">
+<header class="topbar"><a class="brand" href="index.html">Plataforma <b>agéntica</b> empresarial</a><span class="eyebrow">Curso visual e interactivo · Datos e inteligencia artificial</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 18 DE 25</span><h1>Observabilidad y FinOps de la IA</h1><p class="lede">Cuando un agente tarda, falla o gasta de más, nadie puede arreglarlo si no ve qué pasó dentro. Este capítulo instrumenta la plataforma con OpenTelemetry, correlaciona cada traza con la ejecución, el usuario, el agente, el skill y la versión, cuida lo que no debe guardarse y convierte los tokens en costo con dueño. Termina con una advertencia: las horas recuperadas no son dinero ahorrado.</p><p class="descargas"><a href="18-observabilidad-y-finops.md" download>Descargar en Markdown (.md)</a><a href="curso-completo.md" download>El curso completo (.md)</a></p></header>
+<section><h2>Las tres señales: métricas, registros y trazas, con OpenTelemetry</h2><div class="prose"><p>El martes a las 10:20 sonó una alerta en el canal de la plataforma: los tokens por hora de <code>agente-atencion</code> llevaban veinte minutos por encima del doble de lo habitual. El <code>finops-manager</code>, el agente de FinOps (<i>financial operations</i>, la práctica de medir y repartir el costo de la tecnología), preparó el informe y Matías Ochoa lo revisó. El informe decía qué subía, pero no por qué: la latencia del proveedor era normal y las llamadas al modelo también. Sin ver <b>por dentro</b> de cada ejecución, habría tardado un día en descubrirlo. Con una traza, tardó un minuto: la herramienta <code>ticket_search</code> fallaba por tiempo de espera, y la versión nueva del agente la reintentaba con todo el contexto.</p><p><b>Observabilidad</b> (<i>observability</i>) es la capacidad de entender qué ocurre dentro de un sistema a partir de lo que emite. Se apoya en tres señales:</p><div class="tbl"><table><thead><tr><th>Señal</th><th>Qué responde</th><th>Ejemplo en la plataforma</th></tr></thead><tbody><tr><td><b>Métricas</b> (<i>metrics</i>)</td><td>¿Cuánto y a qué ritmo? Números agregados en el tiempo</td><td>Solicitudes por minuto, latencia p95 (el tiempo que no supera el 95 % de las solicitudes), tokens por hora, gasto por agente</td></tr><tr><td><b>Registros</b> (<i>logs</i>)</td><td>¿Qué pasó? Eventos con fecha y contexto</td><td>«Política negó <code>billing_invoice_read</code> a <code>agente-atencion</code>»</td></tr><tr><td><b>Trazas</b> (<i>traces</i>)</td><td>¿Por dónde pasó? El recorrido de una ejecución entre componentes</td><td>Una ejecución del agente: dos llamadas al modelo y una herramienta</td></tr></tbody></table></div></div><div class="analogia"><b>Imagínalo así</b><p>Piensa en una encomienda. Las métricas son el tablero de la empresa de mensajería: paquetes entregados por hora y tiempo medio. Los registros son las anotaciones sueltas: «puerta cerrada, se dejó aviso». La traza es el rastreo de <b>tu</b> paquete: salió de la bodega a las 8:10, pasó por el centro a las 9:40, estuvo 4 horas detenido en la aduana. Con solo el tablero sabes que algo anda mal; con el rastreo sabes dónde.</p></div><div class="prose"><p><b>OpenTelemetry</b> (<i>OpenTelemetry</i>, OTel, proyecto de la CNCF, la fundación de la nube nativa) es el estándar abierto para producir y mover esas tres señales sin atarse a un proveedor. Tiene cuatro piezas que conviene distinguir:</p><ul><li><b>API y SDK</b> (<i>software development kit</i>, kit de desarrollo): la biblioteca que se usa en el código (hay para Python, Java, JavaScript y otros). La API es lo que llama tu código; el SDK decide qué hacer con lo que se produce.</li><li><b>OTLP</b> (<i>OpenTelemetry Protocol</i>): el formato en que viajan las señales entre componentes.</li><li><b>Recolector</b> (<i>Collector</i>): un servicio intermedio que recibe señales, las procesa y las reenvía. Es el lugar para quitar datos sensibles, agrupar y decidir a qué destino va cada señal.</li><li><b>Convenciones semánticas</b> (<i>semantic conventions</i>): nombres estándar para los atributos, como <code>http.request.method</code> o, para IA generativa, <code>gen_ai.request.model</code>.</li></ul></div><figure class="fig fig-arquitectura" id="18-diagrama-1"><div class="lienzo"><svg viewBox="0 0 920 420" style="min-width:720px" role="img" aria-label="Tubería de observabilidad. A la izquierda, las fuentes: la puerta de modelos, la puerta MCP, los agentes con sus skills y los clientes. Todas envían señales con el protocolo OTLP al recolector de OpenTelemetry, que recibe, procesa (quita atributos sensibles, agrupa y muestrea) y exporta. A la derecha, un destino por señal: las métricas van a Prometheus, los registros a un almacén de registros y al SIEM, y las trazas a Langfuse o Tempo. Grafana lee de los tres y Alertmanager envía las alertas a personas y al agente FinOps.">
+<defs><marker id="c18d1-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker><marker id="c18d1-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-apl)"/></marker><marker id="c18d1-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-tra)"/></marker><marker id="c18d1-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-red)"/></marker><marker id="c18d1-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-enl)"/></marker><marker id="c18d1-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-fis)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b t-m" style="font-size:11px">TRES SEÑALES, UN RECOLECTOR Y UN DESTINO POR SEÑAL</text>
+<rect x="20" y="52" width="170" height="56" rx="10" class="caja"/>
+<text x="32" y="74" class="t t-b">Puerta de modelos</text>
+<text x="32" y="94" class="t t-s t-m" style="font-size:12px">LiteLLM</text>
+<path d="M190 80L250 206" class="ln" style="stroke-width:1.4" marker-end="url(#c18d1-muted)"/>
+<rect x="20" y="122" width="170" height="56" rx="10" class="caja"/>
+<text x="32" y="144" class="t t-b">Puerta MCP</text>
+<text x="32" y="164" class="t t-s t-m" style="font-size:12px">herramientas</text>
+<path d="M190 150L250 206" class="ln" style="stroke-width:1.4" marker-end="url(#c18d1-muted)"/>
+<rect x="20" y="192" width="170" height="56" rx="10" class="caja"/>
+<text x="32" y="214" class="t t-b">Agentes y skills</text>
+<text x="32" y="234" class="t t-s t-m" style="font-size:12px">negocio y admin.</text>
+<path d="M190 220L250 206" class="ln" style="stroke-width:1.4" marker-end="url(#c18d1-muted)"/>
+<rect x="20" y="262" width="170" height="56" rx="10" class="caja"/>
+<text x="32" y="284" class="t t-b">Clientes</text>
+<text x="32" y="304" class="t t-s t-m" style="font-size:12px">OpenCode, LibreChat</text>
+<path d="M190 290L250 206" class="ln" style="stroke-width:1.4" marker-end="url(#c18d1-muted)"/>
+<rect x="250" y="52" width="220" height="308" rx="10" class="c-red"/>
+<text x="262" y="74" class="t t-b k-red">Recolector OTel</text>
+<text x="262" y="94" class="t t-s t-b" style="font-size:12px">① Recibe OTLP</text>
+<text x="262" y="112" class="t t-s t-m" style="font-size:12px">de todas las fuentes</text>
+<rect x="262" y="128" width="196" height="112" rx="10" class="caja"/>
+<text x="274" y="150" class="t t-s t-b" style="font-size:12px">② Procesa</text>
+<text x="274" y="170" class="t t-s" style="font-size:12px">· quita atributos sensibles</text>
+<text x="274" y="186" class="t t-s" style="font-size:12px">· agrupa en lotes</text>
+<text x="274" y="202" class="t t-s" style="font-size:12px">· muestrea trazas largas</text>
+<text x="274" y="218" class="t t-s" style="font-size:12px">· etiqueta el entorno</text>
+<text x="262" y="266" class="t t-s t-b" style="font-size:12px">③ Exporta</text>
+<text x="262" y="284" class="t t-s t-m" style="font-size:12px">una copia a cada destino</text>
+<text x="262" y="302" class="t t-s t-m" style="font-size:12px">según la señal</text>
+<rect x="540" y="52" width="190" height="92" rx="10" class="c-fis"/>
+<text x="552" y="74" class="t t-b k-fis">Métricas</text>
+<text x="552" y="94" class="t t-s" style="font-size:12px">Prometheus</text>
+<text x="552" y="108" class="t t-s" style="font-size:12px">tasa, latencia, tokens</text>
+<text x="552" y="122" class="t t-s" style="font-size:12px">y gasto en el tiempo</text>
+<path d="M470 206L540 98" class="ln" style="stroke-width:1.4" marker-end="url(#c18d1-muted)"/>
+<rect x="540" y="152" width="190" height="92" rx="10" class="c-enl"/>
+<text x="552" y="174" class="t t-b k-enl">Registros</text>
+<text x="552" y="194" class="t t-s" style="font-size:12px">Loki o el SIEM</text>
+<text x="552" y="208" class="t t-s" style="font-size:12px">eventos con identidad</text>
+<text x="552" y="222" class="t t-s" style="font-size:12px">y ejecución, sin PII</text>
+<path d="M470 206L540 198" class="ln" style="stroke-width:1.4" marker-end="url(#c18d1-muted)"/>
+<rect x="540" y="252" width="190" height="92" rx="10" class="c-tra"/>
+<text x="552" y="274" class="t t-b k-tra">Trazas</text>
+<text x="552" y="294" class="t t-s" style="font-size:12px">Langfuse o Tempo</text>
+<text x="552" y="308" class="t t-s" style="font-size:12px">el árbol de cada</text>
+<text x="552" y="322" class="t t-s" style="font-size:12px">ejecución, con costo</text>
+<path d="M470 206L540 298" class="ln" style="stroke-width:1.4" marker-end="url(#c18d1-muted)"/>
+<rect x="780" y="130" width="120" height="148" rx="10" class="caja"/>
+<text x="792" y="152" class="t t-b">Grafana</text>
+<text x="792" y="172" class="t t-s" style="font-size:12px">paneles que</text>
+<text x="792" y="186" class="t t-s" style="font-size:12px">leen los tres</text>
+<text x="792" y="200" class="t t-s" style="font-size:12px">destinos</text>
+<path d="M730 98L780 204" class="ln" style="stroke-width:1.2" marker-end="url(#c18d1-muted)"/>
+<path d="M730 198L780 204" class="ln" style="stroke-width:1.2" marker-end="url(#c18d1-muted)"/>
+<path d="M730 298L780 204" class="ln" style="stroke-width:1.2" marker-end="url(#c18d1-muted)"/>
+<rect x="540" y="366" width="360" height="44" rx="10" class="caja"/>
+<text x="552" y="388" class="t t-s t-b k-apl" style="font-size:12px">Alertmanager → persona o agente FinOps</text>
+<path d="M840 278L840 366" class="ln" style="stroke:var(--c-apl);stroke-width:1.8" marker-end="url(#c18d1-apl)"/>
+</svg></div><figcaption><b>Tres señales, un recolector y un destino por señal.</b> A la izquierda, las fuentes: la puerta de modelos (LiteLLM), la puerta MCP, los agentes con sus skills y los clientes. Todas envían OTLP al recolector de OpenTelemetry, que recibe, procesa (quita atributos sensibles, agrupa en lotes, muestrea trazas largas, etiqueta el entorno) y exporta. A la derecha, un destino por señal: métricas a Prometheus (guarda números en el tiempo), registros a Loki (guarda eventos) o al SIEM (el sistema de seguridad del capítulo 17), trazas a Langfuse o Tempo (guardan los recorridos). Grafana (dibuja los paneles) lee de los tres, y Alertmanager (envía las alertas) avisa a una persona o al agente FinOps.</figcaption></figure><div class="prose"><p>La ventaja de poner el recolector en medio es práctica: si mañana la empresa cambia de Langfuse a otro destino, o si seguridad pide enviar los registros a su SIEM, se cambia <b>una configuración del recolector</b>, no el código de cada agente. En licencias: Prometheus y el recolector de OpenTelemetry son Apache 2.0, y Grafana, Loki y Tempo son AGPL 3.0 (<i>GNU Affero General Public License</i>), una licencia que obliga a publicar los cambios si se ofrece el servicio modificado a terceros. Las versiones comerciales de algunos productos agregan funciones de pago; el capítulo 3 explica qué revisar.</p></div></section>
+<section><h2>Trazas de LLM y de agentes: Langfuse y Phoenix como ejemplos</h2><div class="prose"><p>Una <b>traza</b> (<i>trace</i>) es el árbol de todo lo que ocurrió en una solicitud. Cada nodo del árbol es un <b>tramo</b> (<i>span</i>): una llamada al modelo, una herramienta, una consulta a la base de conocimiento. Cada tramo tiene inicio, duración, estado (éxito o error), un tramo padre y <b>atributos</b>: pares clave-valor con lo que se quiera registrar.</p><p>Una ejecución del agente de atención es un árbol de cuatro tramos:</p></div><figure class="fig fig-flujo" id="18-diagrama-2"><div class="lienzo"><svg viewBox="0 0 920 372" style="min-width:720px" role="img" aria-label="Una traza de una ejecución normal del agente de atención, en forma de cascada. El tramo raíz, invoke_agent agente-atencion, dura 2,9 segundos. Dentro de él, tres hijos en orden: una llamada al modelo enterprise-fast de 1,2 segundos con 820 tokens de entrada y 90 de salida, una herramienta ticket_search de 0,3 segundos, y una segunda llamada al modelo de 1,4 segundos con 1.400 tokens de entrada y 210 de salida. Cada tramo lleva atributos: modelo, tokens, costo, agente, versión y skill.">
+<defs><marker id="c18d2-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker><marker id="c18d2-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-apl)"/></marker><marker id="c18d2-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-tra)"/></marker><marker id="c18d2-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-red)"/></marker><marker id="c18d2-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-enl)"/></marker><marker id="c18d2-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-fis)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b t-m" style="font-size:11px">UNA EJECUCIÓN NORMAL DE agente-atencion 1.2.0 · TRAZA ej-2026-0001</text>
+<path d="M330 44L330 238" class="ln" style="stroke-width:1.4;stroke-dasharray:4 4"/>
+<text x="330" y="254" class="t t-s t-m" text-anchor="middle" style="font-size:12px">0 s</text>
+<path d="M520 44L520 238" class="ln" style="stroke-width:1.4;stroke-dasharray:4 4"/>
+<text x="520" y="254" class="t t-s t-m" text-anchor="middle" style="font-size:12px">1 s</text>
+<path d="M710 44L710 238" class="ln" style="stroke-width:1.4;stroke-dasharray:4 4"/>
+<text x="710" y="254" class="t t-s t-m" text-anchor="middle" style="font-size:12px">2 s</text>
+<path d="M900 44L900 238" class="ln" style="stroke-width:1.4;stroke-dasharray:4 4"/>
+<text x="900" y="254" class="t t-s t-m" text-anchor="middle" style="font-size:12px">3 s</text>
+<text x="20" y="78" class="t t-s t-b k-apl" style="font-size:12px">invoke_agent agente-atencion</text>
+<rect x="330" y="60" width="551" height="26" rx="5" class="c-apl"/>
+<text x="338" y="78" class="t t-s" style="font-size:12px">2,9 s en total</text>
+<text x="38" y="122" class="t t-s t-b k-red" style="font-size:12px">chat enterprise-fast</text>
+<rect x="330" y="104" width="228" height="26" rx="5" class="c-red"/>
+<text x="338" y="122" class="t t-s" style="font-size:12px">820 ent. · 90 sal.</text>
+<text x="38" y="166" class="t t-s t-b k-enl" style="font-size:12px">execute_tool ticket_search</text>
+<rect x="558" y="148" width="57" height="26" rx="5" class="c-enl"/>
+<text x="623.0" y="166" class="t t-s" style="font-size:12px">0,3 s</text>
+<text x="38" y="210" class="t t-s t-b k-red" style="font-size:12px">chat enterprise-fast</text>
+<rect x="615" y="192" width="266" height="26" rx="5" class="c-red"/>
+<text x="623.0" y="210" class="t t-s" style="font-size:12px">1.400 ent. · 210 sal.</text>
+<rect x="20" y="276" width="880" height="84" rx="10" class="caja"/>
+<text x="32" y="298" class="t t-s t-b k-fis" style="font-size:12px">Atributos de cada tramo (los de gen_ai.* siguen las convenciones de OpenTelemetry para IA generativa, en desarrollo)</text>
+<text x="34" y="316" class="t t-s t-mono" style="font-size:12px">gen_ai.request.model · gen_ai.usage.input_tokens · gen_ai.usage.output_tokens</text>
+<text x="34" y="334" class="t t-s t-mono" style="font-size:12px">empresa.costo_usd · empresa.agente · empresa.agente_version · empresa.skill</text>
+<text x="34" y="352" class="t t-s t-m" style="font-size:12px">El texto del pedido no se guarda: solo empresa.pedido_chars (su largo).</text>
+</svg></div><figcaption><b>Una ejecución normal de agente-atencion 1.2.0, en cascada.</b> El tiempo corre de izquierda a derecha, de 0 a 3 segundos. El tramo raíz (rosa) es la ejecución completa del agente, de 2,9 s. Dentro de él, tres hijos en orden: una llamada al modelo (azul) de 1,2 s con 820 tokens de entrada y 90 de salida; la herramienta <code>ticket_search</code> (verde) de 0,3 s; y una segunda llamada al modelo de 1,4 s con 1.400 tokens de entrada y 210 de salida. Abajo, los atributos que lleva cada tramo.</figcaption></figure><div class="prose"><p>Para IA generativa, OpenTelemetry está definiendo <b>convenciones semánticas para IA generativa</b> (<i>GenAI semantic conventions</i>): los tramos de una llamada al modelo se llaman <code>chat &lt;modelo&gt;</code>, el de un agente <code>invoke_agent &lt;nombre&gt;</code>, el de una herramienta <code>execute_tool &lt;herramienta&gt;</code>, y los atributos incluyen <code>gen_ai.request.model</code>, <code>gen_ai.usage.input_tokens</code> y <code>gen_ai.usage.output_tokens</code>. Es útil saber que esas convenciones aún tienen estado «en desarrollo» (<i>development</i>): los nombres pueden cambiar entre versiones, y la plataforma debe fijar la versión que usa.</p><p>Las trazas de IA tienen una diferencia con las de un servicio web: además de duración y error, importan <b>tokens, costo y contenido</b>. Dos productos de código abierto están hechos para eso, y los dos aceptan datos en el formato de OpenTelemetry:</p><ul><li><b>Langfuse</b> (<i>Langfuse</i>): plataforma de observabilidad para aplicaciones con modelos de lenguaje. Muestra trazas y sesiones, calcula el costo a partir de una tabla de precios por modelo, guarda evaluaciones y administra versiones de prompts. Puede instalarse en infraestructura propia, y recibe OTLP en su punto <code>/api/public/otel</code>. Su repositorio es MIT salvo las carpetas <code>ee</code>, de funciones empresariales con licencia comercial: un caso de <i>open core</i> (capítulo 3).</li><li><b>Phoenix</b> (<i>Arize Phoenix</i>): herramienta de trazas y evaluación, también autoalojable, que usa <b>OpenInference</b>, un conjunto de convenciones y bibliotecas de instrumentación de IA que se apoya en OpenTelemetry. Su licencia es Elastic License 2.0, de código disponible pero no abierto en el sentido estricto de la OSI (<i>Open Source Initiative</i>, la entidad que define qué es código abierto; <i>source available</i>).</li></ul><p>No se instalan los dos: el capítulo 3 recomienda una sola pieza por dominio. Si la empresa ya tiene Grafana y Tempo, las trazas de IA pueden ir allá con los atributos <code>gen_ai.*</code>, y se pierde solo la comodidad de una pantalla hecha para prompts y costos.</p></div><div class="lab" id="18-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Una traza por dentro: abre la ejecución de un agente y mira cada llamada, su latencia, sus tokens y su costo</h3></div><p class="hint">Abre las tres ejecuciones, una por una. En la primera, mira cómo se reparte el tiempo. En la segunda (versión 1.3.0), cuenta cuántos tokens trae cada llamada al modelo. En la tercera, compara el tiempo en el modelo con el tiempo en la herramienta. Toca un tramo para ver sus atributos y cambia la política del texto de los prompts.</p><style>
+[id="18-lab-1"] .c18l1-wf{border:1px solid var(--line);border-radius:10px;background:var(--card);padding:10px;display:grid;gap:4px}
+[id="18-lab-1"] .c18l1-row{display:grid;grid-template-columns:minmax(120px,210px) minmax(0,1fr);gap:8px;align-items:center;cursor:pointer;border-radius:6px;padding:2px 4px;border:0;background:none;text-align:left;font:500 .78rem var(--f-mono);color:var(--ink);width:100%}
+[id="18-lab-1"] .c18l1-row:hover,[id="18-lab-1"] .c18l1-row[aria-pressed="true"]{background:var(--accent-soft)}
+[id="18-lab-1"] .c18l1-nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+[id="18-lab-1"] .c18l1-tr{position:relative;height:20px;background:repeating-linear-gradient(90deg,transparent 0,transparent calc(25% - 1px),var(--line) calc(25% - 1px),var(--line) 25%)}
+[id="18-lab-1"] .c18l1-bar{position:absolute;top:2px;height:16px;border-radius:4px;min-width:3px}
+[id="18-lab-1"] .b-agente{background:var(--c-apl)} [id="18-lab-1"] .b-chat{background:var(--c-red)} [id="18-lab-1"] .b-tool{background:var(--c-enl)} [id="18-lab-1"] .b-err{background:var(--warm)}
+[id="18-lab-1"] .c18l1-ax{display:grid;grid-template-columns:minmax(120px,210px) minmax(0,1fr);gap:8px;font:600 .68rem var(--f-mono);color:var(--muted)}
+[id="18-lab-1"] .c18l1-ax div{display:flex;justify-content:space-between}
+[id="18-lab-1"] .c18l1-det{border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--card);display:grid;gap:3px;font:500 .8rem var(--f-mono)}
+[id="18-lab-1"] .c18l1-det h4{margin:0 0 4px;font:700 .8rem var(--f-display)}
+[id="18-lab-1"] .c18l1-det span b{color:var(--muted);font-weight:600}
+[id="18-lab-1"] .c18l1-kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px}
+[id="18-lab-1"] .c18l1-kpi div{border:1px solid var(--line);border-radius:8px;padding:6px 8px;background:var(--card);font:500 .72rem var(--f-display);color:var(--muted)}
+[id="18-lab-1"] .c18l1-kpi strong{display:block;font:700 1rem var(--f-mono);color:var(--ink)}
+[id="18-lab-1"] .c18l1-kpi .mal strong{color:var(--warm)}
+</style>
+<div class="opciones">
+<label>Ejecución
+    <select id="c18l1-ej" aria-label="Ejecución a abrir">
+      <option value="0">Normal · agente-atencion 1.2.0</option>
+      <option value="1">Bucle de reintentos · agente-atencion 1.3.0</option>
+      <option value="2">Herramienta lenta · agente-atencion 1.2.0</option>
+    </select>
+  </label>
+<label>Texto de los prompts en la traza
+    <select id="c18l1-txt" aria-label="Guardar el texto de los prompts">
+      <option value="no">No se guarda (solo el largo)</option>
+      <option value="si">Se guarda completo</option>
+    </select>
+  </label>
+</div>
+<div class="c18l1-kpi" id="c18l1-kpi"></div>
+<div class="c18l1-wf" id="c18l1-wf" role="group" aria-label="Cascada de tramos de la traza"></div>
+<div class="c18l1-det" id="c18l1-det" aria-live="polite"></div>
+<div class="readout texto" id="c18l1-out" aria-live="polite"></div>
+<p class="hint">Datos inventados con los precios del curso: enterprise-fast a 0,20 USD por millón de tokens de entrada y 0,80 de salida. Toca un tramo para ver sus atributos.</p></div></section>
+<section><h2>Correlacionar por ejecución, usuario, agente, skill y versión</h2><div class="prose"><p>Una traza aislada responde una pregunta. Para responder muchas hay que poder <b>correlacionar</b>: ¿cuánto gasta este skill? ¿Qué versión del agente tiene más errores? ¿Quién lanzó esta ejecución? La plataforma lo resuelve con seis claves que viajan en cada tramo, registro y cuenta de gasto:</p><ul><li><b><code>empresa.ejecucion_id</code></b>: identifica una ejecución completa (el mismo valor que usa el registro de ejecuciones del capítulo 22).</li><li><b><code>user.id</code></b>: la persona que lo pidió (en el ejemplo, <code>cbastidas</code>).</li><li><b><code>empresa.agente</code></b> y <b><code>empresa.agente_version</code></b>: qué agente y qué versión del manifiesto del capítulo 11.</li><li><b><code>empresa.skill</code></b>: el skill activo, con la versión del capítulo 9.</li><li><b>El alias de modelo</b>: <code>enterprise-fast</code>, <code>enterprise-code</code> o <code>enterprise-reasoning</code>, no el proveedor.</li></ul><p>Los nombres con prefijo <code>empresa.</code> son una convención propuesta para este curso, no un estándar; <code>user.id</code> sí es un atributo de OpenTelemetry (<code>enduser.id</code>, su nombre anterior, quedó obsoleto). La clave está en <b>propagarlas</b>: el agente las pone en el tramo raíz, y la puerta de modelos y la puerta MCP las reciben en un encabezado y las repiten. Así el tramo <code>chat enterprise-fast</code> de la puerta puede asociarse con el agente que lo pidió. Para que LiteLLM registre el gasto con la misma clave, el agente pasa etiquetas en la solicitud, y la puerta las suma a su registro de gasto.</p></div><figure class="fig fig-comparacion" id="18-diagrama-3"><div class="lienzo"><svg viewBox="0 0 920 392" style="min-width:720px" role="img" aria-label="Tabla de las seis claves de correlación y dónde se guarda cada una. El identificador de ejecución y el usuario van en trazas y registros pero no en las etiquetas de las métricas, porque tienen demasiados valores distintos y harían crecer la cantidad de series sin control. El agente, el skill, la versión y el alias de modelo tienen pocos valores y van en las cuatro: trazas, registros, métricas y el gasto de la puerta de modelos.">
+<defs><marker id="c18d3-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker><marker id="c18d3-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-apl)"/></marker><marker id="c18d3-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-tra)"/></marker><marker id="c18d3-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-red)"/></marker><marker id="c18d3-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-enl)"/></marker><marker id="c18d3-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-fis)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b t-m" style="font-size:11px">SEIS CLAVES Y DÓNDE VIVE CADA UNA</text>
+<text x="20" y="52" class="t t-xs t-b t-m" style="font-size:11px">CLAVE</text>
+<text x="190" y="52" class="t t-xs t-b t-m" style="font-size:11px">EJEMPLO</text>
+<text x="430" y="52" class="t t-xs t-b t-m" style="font-size:11px">TRAZAS</text>
+<text x="540" y="52" class="t t-xs t-b t-m" style="font-size:11px">REGISTROS</text>
+<text x="660" y="52" class="t t-xs t-b t-m" style="font-size:11px">MÉTRICAS</text>
+<text x="780" y="52" class="t t-xs t-b t-m" style="font-size:11px">GASTO</text>
+<rect x="14" y="64" width="892" height="38" rx="6" class="caja"/>
+<text x="26" y="88" class="t t-s t-b t-mono" style="font-size:12px">ejecucion_id</text>
+<text x="190" y="88" class="t t-s t-mono" style="font-size:12px">ej-2026-0001</text>
+<text x="452" y="89" class="t t-b k-enl" text-anchor="middle">✓</text>
+<text x="562" y="89" class="t t-b k-enl" text-anchor="middle">✓</text>
+<text x="682" y="89" class="t t-b k-apl" text-anchor="middle">✗</text>
+<text x="802" y="89" class="t t-b k-apl" text-anchor="middle">✗</text>
+<rect x="14" y="108" width="892" height="38" rx="6" class="caja"/>
+<text x="26" y="132" class="t t-s t-b t-mono" style="font-size:12px">usuario</text>
+<text x="190" y="132" class="t t-s t-mono" style="font-size:12px">cbastidas</text>
+<text x="452" y="133" class="t t-b k-enl" text-anchor="middle">✓</text>
+<text x="562" y="133" class="t t-b k-enl" text-anchor="middle">✓</text>
+<text x="682" y="133" class="t t-b k-apl" text-anchor="middle">✗</text>
+<text x="802" y="133" class="t t-b k-enl" text-anchor="middle">✓</text>
+<rect x="14" y="152" width="892" height="38" rx="6" class="caja"/>
+<text x="26" y="176" class="t t-s t-b t-mono" style="font-size:12px">agente</text>
+<text x="190" y="176" class="t t-s t-mono" style="font-size:12px">agente-atencion</text>
+<text x="452" y="177" class="t t-b k-enl" text-anchor="middle">✓</text>
+<text x="562" y="177" class="t t-b k-enl" text-anchor="middle">✓</text>
+<text x="682" y="177" class="t t-b k-enl" text-anchor="middle">✓</text>
+<text x="802" y="177" class="t t-b k-enl" text-anchor="middle">✓</text>
+<rect x="14" y="196" width="892" height="38" rx="6" class="caja"/>
+<text x="26" y="220" class="t t-s t-b t-mono" style="font-size:12px">skill</text>
+<text x="190" y="220" class="t t-s t-mono" style="font-size:12px">ticket-triage</text>
+<text x="452" y="221" class="t t-b k-enl" text-anchor="middle">✓</text>
+<text x="562" y="221" class="t t-b k-enl" text-anchor="middle">✓</text>
+<text x="682" y="221" class="t t-b k-enl" text-anchor="middle">✓</text>
+<text x="802" y="221" class="t t-b k-enl" text-anchor="middle">✓</text>
+<rect x="14" y="240" width="892" height="38" rx="6" class="caja"/>
+<text x="26" y="264" class="t t-s t-b t-mono" style="font-size:12px">version</text>
+<text x="190" y="264" class="t t-s t-mono" style="font-size:12px">1.2.0</text>
+<text x="452" y="265" class="t t-b k-enl" text-anchor="middle">✓</text>
+<text x="562" y="265" class="t t-b k-enl" text-anchor="middle">✓</text>
+<text x="682" y="265" class="t t-b k-enl" text-anchor="middle">✓</text>
+<text x="802" y="265" class="t t-b k-enl" text-anchor="middle">✓</text>
+<rect x="14" y="284" width="892" height="38" rx="6" class="caja"/>
+<text x="26" y="308" class="t t-s t-b t-mono" style="font-size:12px">alias de modelo</text>
+<text x="190" y="308" class="t t-s t-mono" style="font-size:12px">enterprise-fast</text>
+<text x="452" y="309" class="t t-b k-enl" text-anchor="middle">✓</text>
+<text x="562" y="309" class="t t-b k-enl" text-anchor="middle">✓</text>
+<text x="682" y="309" class="t t-b k-enl" text-anchor="middle">✓</text>
+<text x="802" y="309" class="t t-b k-enl" text-anchor="middle">✓</text>
+<rect x="14" y="340" width="892" height="44" rx="10" class="c-fis"/>
+<text x="26" y="359" class="t t-s" style="font-size:12px">✗ en métricas: cada valor distinto crea una serie nueva (cardinalidad). Con 800 empleados y miles</text>
+<text x="26" y="376" class="t t-s t-m" style="font-size:12px">de ejecuciones por día, la base de métricas se desbordaría. Lo de cada persona o ejecución se consulta en trazas y gasto.</text>
+</svg></div><figcaption><b>Seis claves y dónde vive cada una.</b> Una fila por clave: identificador de ejecución, usuario, agente, skill, versión y alias de modelo. Cuatro columnas de destino: trazas, registros, métricas y gasto de la puerta. Las seis claves van en trazas y registros; en las métricas solo van las que tienen pocos valores (agente, skill, versión, alias), porque la ejecución y el usuario tienen demasiados y harían crecer sin control la cantidad de series. Abajo, la explicación de la cardinalidad.</figcaption></figure><div class="prose"><p>Esa última distinción es un error frecuente. En un sistema de métricas como Prometheus, <b>cada combinación distinta de etiquetas es una serie</b> que se guarda por separado. Con las etiquetas <code>agente</code>, <code>skill</code>, <code>version</code> y <code>alias</code>, hay quizá cien series. Si alguien agrega <code>ejecucion_id</code> o <code>usuario</code>, hay una serie por ejecución o por persona: millones. A esa explosión se le llama <b>cardinalidad</b> (<i>cardinality</i>) y es la causa más común de que una base de métricas se caiga. Las preguntas por persona o por ejecución se responden en las trazas y en el gasto de la puerta, que están hechos para tener un registro por solicitud.</p></div></section>
+<section><h2>Lo que no se guarda: prompts sensibles sin necesidad</h2><div class="prose"><p>Una traza que guarda el texto completo de cada pedido y cada respuesta es la mejor herramienta de depuración que existe, y también el repositorio de datos personales más grande de la empresa. La regla del curso es la del capítulo 17: <b>por defecto se guardan los metadatos, no el contenido</b>.</p><div class="tbl"><table><thead><tr><th>Se guarda siempre</th><th>Se guarda solo con una razón</th><th>No se guarda</th></tr></thead><tbody><tr><td>Identificadores, tiempos, estado</td><td>El texto de un tramo concreto, para una ejecución en depuración, con caducidad corta</td><td>Claves, tokens y credenciales</td></tr><tr><td>Tokens y costo</td><td>Una muestra de ejecuciones con datos ya enmascarados, para evaluaciones</td><td>El razonamiento interno privado del modelo</td></tr><tr><td>Largo del pedido, tipos de datos detectados</td><td></td><td>Datos <code>restringido</code> sin enmascarar</td></tr></tbody></table></div><p>Tres mecanismos lo hacen cumplir. Primero, el agente <b>no pone el texto</b> en los atributos (como el ejemplo <code>empresa.pedido_chars</code>, solo el largo). Segundo, el <b>recolector</b> quita atributos que no deben pasar, como último filtro: si un desarrollador instrumenta mal una biblioteca, el recolector borra los campos que llevan el texto, como <code>gen_ai.input.messages</code> y <code>gen_ai.output.messages</code> (según la versión de las convenciones; antes se llamaban <code>gen_ai.prompt</code> y <code>gen_ai.completion</code>), antes de exportar. Tercero, <b>Presidio</b> pasa por el texto que de verdad se guarde (capítulo 17) y la <b>retención</b> del nivel de datos decide cuándo se borra. Que la plataforma quiera medir calidad con ejemplos reales (capítulos 20 a 22) no cambia la regla: esos ejemplos entran a un conjunto de evaluación <b>con los datos enmascarados y con dueño</b>, no por una traza abierta a todos.</p></div></section>
+<section><h2>Paneles y alertas con Prometheus y Grafana</h2><div class="prose"><p><b>Prometheus</b> (<i>Prometheus</i>, proyecto de la CNCF con licencia Apache 2.0) guarda métricas como series de tiempo y las consulta con su lenguaje de consultas, PromQL (<i>Prometheus Query Language</i>). <b>Grafana</b> (<i>Grafana</i>, AGPL 3.0) dibuja paneles sobre Prometheus, Loki, Tempo y muchas otras fuentes. <b>Alertmanager</b> envía las alertas que dispara Prometheus a una persona, un canal o, en esta plataforma, al <code>finops-manager</code>. LiteLLM publica métricas para Prometheus (solicitudes, tokens, latencia y gasto, por clave, equipo y modelo), aunque algunas son de las funciones de pago de LiteLLM: se revisa su documentación antes de depender de una.</p><p>Los paneles se organizan por <b>la pregunta de quien mira</b>, no por la herramienta:</p><div class="tbl"><table><thead><tr><th>Panel</th><th>Quién lo mira</th><th>Métricas principales</th></tr></thead><tbody><tr><td>Salud de la plataforma</td><td>Rubén, plataforma</td><td>Disponibilidad de cada puerta, latencia p95, errores por tipo, cola</td></tr><tr><td>Uso y adopción</td><td>Valeria, dueña de la plataforma</td><td>Usuarios activos por grupo, ejecuciones por agente, skills más usados</td></tr><tr><td>Costo</td><td>Matías, FinOps</td><td>Gasto por grupo, agente, skill y alias; proyección del mes; porcentaje del tope</td></tr><tr><td>Seguridad</td><td>Irene</td><td>Negaciones de política, detecciones de datos personales (PII), intentos de salida bloqueados</td></tr></tbody></table></div><p>Para las alertas, la regla que más sirve es esta: <b>alertar por el cambio de ritmo, no solo por el tope</b>. Una alerta «el grupo llegó al 100 % de su presupuesto» sirve para saber que el mes se acabó; una alerta «los tokens por hora de <code>agente-atencion</code> superan el doble de la semana anterior a la misma hora» sirve para parar un bucle antes de que cueste. La segunda se escribe en una línea de PromQL, y es la que habría detectado la anomalía de tokens:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln"># alerts/finops.yaml  (Prometheus, regla de alerta; los nombres de métrica son ilustrativos)</span>
+<span class="ln">groups:</span>
+<span class="ln">  - name: finops</span>
+<span class="ln">    rules:</span>
+<span class="ln">      - alert: ConsumoDeTokensAnomalo</span>
+<span class="ln">        expr: |</span>
+<span class="ln">          sum by (agente, version) (rate(tokens_total[15m]))</span>
+<span class="ln">            &gt; 2 * sum by (agente, version) (rate(tokens_total[15m] offset 1w))</span>
+<span class="ln">        for: 15m</span>
+<span class="ln">        labels: {severidad: aviso, dueno: finops-manager}</span>
+<span class="ln">        annotations:</span>
+<span class="ln">          resumen: "{{ $labels.agente }} {{ $labels.version }} gasta más del doble que hace una semana"</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Línea por línea: <code>rate(tokens_total[15m])</code> es el ritmo de tokens de los últimos 15 minutos; <code>offset 1w</code> mira el mismo dato de hace una semana; la comparación <code>&gt; 2 *</code> dispara cuando el ritmo actual es más del doble; <code>for: 15m</code> evita alertar por un pico breve; y <code>labels</code> envía la alerta al <code>finops-manager</code>, que prepara el informe (capítulo 15). La métrica se llama <code>tokens_total</code> porque el nombre real depende del exportador que se use.</p></div><figure class="fig fig-esquema" id="18-diagrama-4"><div class="lienzo"><svg viewBox="0 0 920 392" style="min-width:720px" role="img" aria-label="Gráfico de tokens por hora de agente-atencion entre las 8:00 y las 16:00. De 8:00 a 9:59 el consumo ronda los 5 millones de tokens por hora. A las 10:00 se activa la versión 1.3.0 y el consumo salta a 20 millones. A las 10:20 la alerta de que el consumo supera el doble de la línea base salta. A las 10:40 el agente FinOps entrega un informe con la versión como causa. A las 11:05 se aprueba y se aplica la vuelta a la versión 1.2.0 y el consumo regresa a 5 millones. La línea punteada es el umbral de alerta, de 10 millones.">
+<defs><marker id="c18d5-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker><marker id="c18d5-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-apl)"/></marker><marker id="c18d5-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-tra)"/></marker><marker id="c18d5-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-red)"/></marker><marker id="c18d5-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-enl)"/></marker><marker id="c18d5-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-fis)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b t-m" style="font-size:11px">LA ANOMALÍA DE TOKENS DE agente-atencion 1.3.0 (CIFRAS ILUSTRATIVAS)</text>
+<path d="M70 282.0L850 282.0" class="ln" style="stroke-width:1.4;stroke-dasharray:4 4"/>
+<text x="62" y="286.0" class="t t-s t-m" text-anchor="end" style="font-size:12px">0 M</text>
+<path d="M70 224.5L850 224.5" class="ln" style="stroke-width:1.4;stroke-dasharray:4 4"/>
+<text x="62" y="228.5" class="t t-s t-m" text-anchor="end" style="font-size:12px">5 M</text>
+<path d="M70 167.0L850 167.0" class="ln" style="stroke-width:1.4;stroke-dasharray:4 4"/>
+<text x="62" y="171.0" class="t t-s t-m" text-anchor="end" style="font-size:12px">10 M</text>
+<path d="M70 109.5L850 109.5" class="ln" style="stroke-width:1.4;stroke-dasharray:4 4"/>
+<text x="62" y="113.5" class="t t-s t-m" text-anchor="end" style="font-size:12px">15 M</text>
+<path d="M70 52.0L850 52.0" class="ln" style="stroke-width:1.4;stroke-dasharray:4 4"/>
+<text x="62" y="56.0" class="t t-s t-m" text-anchor="end" style="font-size:12px">20 M</text>
+<rect x="80" y="224" width="67" height="58" rx="4" class="c-red"/>
+<text x="113.33333333333334" y="300" class="t t-s t-m" text-anchor="middle" style="font-size:12px">8:00</text>
+<rect x="167" y="224" width="67" height="58" rx="4" class="c-red"/>
+<text x="200.00000000000003" y="300" class="t t-s t-m" text-anchor="middle" style="font-size:12px">9:00</text>
+<rect x="253" y="52" width="67" height="230" rx="4" class="c-apl"/>
+<text x="286.6666666666667" y="300" class="t t-s t-m" text-anchor="middle" style="font-size:12px">10:00</text>
+<rect x="340" y="190" width="67" height="92" rx="4" class="c-red"/>
+<text x="373.3333333333333" y="300" class="t t-s t-m" text-anchor="middle" style="font-size:12px">11:00</text>
+<rect x="427" y="224" width="67" height="58" rx="4" class="c-red"/>
+<text x="460.0" y="300" class="t t-s t-m" text-anchor="middle" style="font-size:12px">12:00</text>
+<rect x="513" y="224" width="67" height="58" rx="4" class="c-red"/>
+<text x="546.6666666666667" y="300" class="t t-s t-m" text-anchor="middle" style="font-size:12px">13:00</text>
+<rect x="600" y="224" width="67" height="58" rx="4" class="c-red"/>
+<text x="633.3333333333334" y="300" class="t t-s t-m" text-anchor="middle" style="font-size:12px">14:00</text>
+<rect x="687" y="224" width="67" height="58" rx="4" class="c-red"/>
+<text x="720.0000000000001" y="300" class="t t-s t-m" text-anchor="middle" style="font-size:12px">15:00</text>
+<rect x="773" y="224" width="67" height="58" rx="4" class="c-red"/>
+<text x="806.6666666666667" y="300" class="t t-s t-m" text-anchor="middle" style="font-size:12px">16:00</text>
+<path d="M70 167.0L850 167.0" class="ln" style="stroke:var(--c-fis);stroke-width:1.8;stroke-dasharray:4 4"/>
+<text x="846" y="161.0" class="t t-s k-fis t-b" text-anchor="end" style="font-size:12px">umbral de alerta: 2× la línea base</text>
+<text x="70" y="316" class="t t-s" style="font-size:12px">① 10:00 se activa 1.3.0</text>
+<text x="70" y="338" class="t t-s" style="font-size:12px">② 10:20 salta la alerta</text>
+<text x="420" y="316" class="t t-s" style="font-size:12px">③ 10:40 informe de FinOps: la causa es la versión</text>
+<text x="420" y="338" class="t t-s" style="font-size:12px">④ 11:05 aprobación humana y vuelta a 1.2.0</text>
+<text x="20" y="378" class="t t-s t-m" style="font-size:12px">Costo con la versión defectuosa: unos US$ 6,30 por hora en lugar de US$ 1,60 (≈152 frente a ≈38 por día), y límites de tasa agotados que afectan a todo el centro de atención.</text>
+</svg></div><figcaption><b>La anomalía de tokens de agente-atencion 1.3.0 (cifras ilustrativas).</b> Barras de tokens por hora de las 8:00 a las 16:00. Hasta las 10:00 el consumo ronda los 5 millones por hora (azul). A las 10:00 se activa la versión 1.3.0 y el consumo salta a 20 millones (rosa). La línea punteada es el umbral de alerta: el doble de la línea base. Debajo, la cronología: ① activación, ② alerta a las 10:20, ③ informe del agente FinOps a las 10:40 con la versión como causa, ④ aprobación humana y vuelta a 1.2.0 a las 11:05, tras lo cual el consumo regresa a lo normal.</figcaption></figure></section>
+<section><h2>El costo total: modelos, infraestructura, licencias, mantenimiento, personas y red</h2><div class="prose"><p>Cuando alguien dice «la IA nos cuesta tanto al mes», casi siempre se refiere a la factura de los modelos, que es lo único que llega con nombre y número. La plataforma tiene otros costos y, en la empresa ficticia, son mucho mayores:</p><p><b>costo total = modelos + infraestructura + licencias + mantenimiento + personas + red y almacenamiento</b></p><ul><li><b>Modelos</b>: los tokens, a los precios de los alias (capítulo 5).</li><li><b>Infraestructura</b>: servidores, base de datos, respaldos y el ambiente de pruebas.</li><li><b>Licencias y soporte</b>: funciones de pago de piezas con núcleo abierto, soporte comercial.</li><li><b>Mantenimiento</b>: actualizaciones de seguridad, guardias, formación y revisión de dependencias.</li><li><b>Personas</b>: el tiempo del equipo de plataforma, seguridad y FinOps, y el de los dueños federados.</li><li><b>Red y almacenamiento</b>: salida de datos, trazas y registros retenidos.</li></ul></div><figure class="fig fig-comparacion" id="18-diagrama-5"><div class="lienzo"><svg viewBox="0 0 920 380" style="min-width:720px" role="img" aria-label="Costo total mensual ilustrativo de la plataforma de la empresa ficticia, en dólares: modelos 2.000, infraestructura 1.000, licencias y soporte 500, mantenimiento 1.800, personas del equipo de plataforma 14.000 y red y almacenamiento 100, para un total de 19.400. Los modelos son cerca del 10 por ciento; las personas, cerca del 72 por ciento. Dividido entre 450 usuarios activos, son unos 43 dólares por usuario al mes.">
+<defs><marker id="c18d4-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker><marker id="c18d4-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-apl)"/></marker><marker id="c18d4-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-tra)"/></marker><marker id="c18d4-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-red)"/></marker><marker id="c18d4-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-enl)"/></marker><marker id="c18d4-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-fis)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b t-m" style="font-size:11px">COSTO TOTAL MENSUAL ILUSTRATIVO · 450 USUARIOS ACTIVOS</text>
+<text x="20" y="66" class="t t-s t-b" style="font-size:12px">Personas del equipo de plataforma</text>
+<text x="20" y="82" class="t t-s t-m" style="font-size:12px">2 personas de tiempo completo</text>
+<rect x="290" y="54" width="430" height="28" rx="5" class="c-apl"/>
+<text x="728" y="74" class="t t-s t-b" style="font-size:12px">US$ 14.000  (72 %)</text>
+<text x="20" y="112" class="t t-s t-b" style="font-size:12px">Modelos (tokens)</text>
+<text x="20" y="128" class="t t-s t-m" style="font-size:12px">lo que cobra el proveedor</text>
+<rect x="290" y="100" width="61" height="28" rx="5" class="c-red"/>
+<text x="359" y="120" class="t t-s t-b" style="font-size:12px">US$ 2.000  (10 %)</text>
+<text x="20" y="158" class="t t-s t-b" style="font-size:12px">Mantenimiento</text>
+<text x="20" y="174" class="t t-s t-m" style="font-size:12px">actualizaciones, guardias, formación</text>
+<rect x="290" y="146" width="55" height="28" rx="5" class="c-fis"/>
+<text x="353" y="166" class="t t-s t-b" style="font-size:12px">US$ 1.800  (9 %)</text>
+<text x="20" y="204" class="t t-s t-b" style="font-size:12px">Infraestructura</text>
+<text x="20" y="220" class="t t-s t-m" style="font-size:12px">servidores, base de datos, respaldos</text>
+<rect x="290" y="192" width="31" height="28" rx="5" class="c-enl"/>
+<text x="329" y="212" class="t t-s t-b" style="font-size:12px">US$ 1.000  (5 %)</text>
+<text x="20" y="250" class="t t-s t-b" style="font-size:12px">Licencias y soporte</text>
+<text x="20" y="266" class="t t-s t-m" style="font-size:12px">funciones de pago y soporte</text>
+<rect x="290" y="238" width="15" height="28" rx="5" class="c-tra"/>
+<text x="313" y="258" class="t t-s t-b" style="font-size:12px">US$ 500  (3 %)</text>
+<text x="20" y="296" class="t t-s t-b" style="font-size:12px">Red y almacenamiento</text>
+<text x="20" y="312" class="t t-s t-m" style="font-size:12px">salida de datos, trazas</text>
+<rect x="290" y="284" width="5" height="28" rx="5" class="caja"/>
+<text x="303" y="304" class="t t-s t-b" style="font-size:12px">US$ 100  (1 %)</text>
+<rect x="20" y="332" width="880" height="40" rx="10" class="caja"/>
+<text x="32" y="357" class="t t-s t-b" style="font-size:12px">Total: US$ 19.400 al mes  ·  unos US$ 43 por usuario activo  ·  cifras del curso, no de un caso real</text>
+</svg></div><figcaption><b>Costo total mensual ilustrativo para 450 usuarios activos.</b> Barras horizontales, de mayor a menor: personas del equipo de plataforma (US$ 14.000, el 72 %), modelos (2.000, cerca del 10 %), mantenimiento (1.800), infraestructura (1.000), licencias y soporte (500) y red y almacenamiento (100). Total: US$ 19.400 al mes, unos US$ 43 por usuario activo. Las cifras son del curso, no de un caso real.</figcaption></figure><div class="prose"><p>La lección del gráfico no es que las personas sean caras, sino que <b>optimizar solo los tokens optimiza una de las barras más cortas</b>. Cambiar de modelo para ahorrar un 20 % de los tokens ahorra unos US$ 400; que el equipo de plataforma no tenga que corregir a mano una anomalía cada semana puede ahorrar más. Medir el costo completo también protege de un error contrario: comparar la plataforma con un servicio comercial por usuario mirando solo la tarifa de este y no el trabajo que la plataforma propia exige.</p><p>La atribución completa del costo de modelos se hace con las seis claves: el gasto por persona y grupo ya lo lleva la puerta (capítulo 5); por agente, skill y versión sale de las etiquetas de la traza. <b>Cada token tiene dueño</b>: sin esa atribución, el presupuesto es un número sin responsable.</p></div><div class="lab" id="18-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Tablero FinOps: mueve modelos, usuarios y tareas y mira el costo por empleado, por agente y por skill</h3></div><p class="hint">Cambia el modo de agrupar (grupo, agente, skill o modelo) y mira cómo las mismas cifras se leen distinto. Cambia el alias del agente de finanzas: ¿cuánto sube? Pon la versión 1.3.0 de atención y mira por qué ninguna cuota la detiene a tiempo. Sube las tareas de código al día y mira cuándo el piloto choca con su tope.</p><style>
+[id="18-lab-2"] .c18l2-row{display:grid;grid-template-columns:minmax(96px,150px) minmax(0,1fr) minmax(96px,auto);gap:8px;align-items:center;font:500 .8rem var(--f-display);padding:3px 0}
+[id="18-lab-2"] .c18l2-tr{position:relative;height:20px;background:var(--paper);border-radius:4px;overflow:hidden}
+[id="18-lab-2"] .c18l2-b{position:absolute;left:0;top:0;bottom:0;background:var(--accent);border-radius:4px}
+[id="18-lab-2"] .c18l2-b.w{background:var(--warm)}
+[id="18-lab-2"] .c18l2-b.c{background:var(--c-fis)}
+[id="18-lab-2"] .c18l2-v{font:600 .78rem var(--f-mono);text-align:right}
+[id="18-lab-2"] .c18l2-card{border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--card);display:grid;gap:2px}
+[id="18-lab-2"] .c18l2-tab{width:100%;border-collapse:collapse;font:500 .8rem var(--f-display)}
+[id="18-lab-2"] .c18l2-tab th,[id="18-lab-2"] .c18l2-tab td{padding:4px 6px;border-bottom:1px solid var(--line);text-align:right}
+[id="18-lab-2"] .c18l2-tab th:first-child,[id="18-lab-2"] .c18l2-tab td:first-child{text-align:left}
+[id="18-lab-2"] .c18l2-tab th{font-size:.64rem;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+[id="18-lab-2"] .c18l2-tab td{font-family:var(--f-mono)}
+[id="18-lab-2"] .c18l2-tab td:first-child{font-family:var(--f-display)}
+[id="18-lab-2"] .tw{color:var(--warm);font-weight:700}
+</style>
+<div class="opciones">
+<label>Agrupar el costo por
+    <select id="c18l2-g" aria-label="Agrupar por">
+      <option value="grupo">Grupo (y costo por empleado)</option>
+      <option value="agente">Agente</option>
+      <option value="skill">Skill</option>
+      <option value="alias">Modelo (alias)</option>
+    </select>
+  </label>
+<label>Modelo del agente de atención
+    <select id="c18l2-a1" aria-label="Alias del agente de atención">
+      <option value="enterprise-fast">enterprise-fast</option>
+      <option value="enterprise-code">enterprise-code</option>
+      <option value="enterprise-reasoning">enterprise-reasoning</option>
+    </select>
+  </label>
+<label>Modelo del agente de finanzas
+    <select id="c18l2-a2" aria-label="Alias del agente de finanzas">
+      <option value="enterprise-fast">enterprise-fast</option>
+      <option value="enterprise-reasoning" selected>enterprise-reasoning</option>
+    </select>
+  </label>
+<label>Versión del agente de atención
+    <select id="c18l2-v" aria-label="Versión del agente de atención">
+      <option value="1">1.2.0 (normal)</option>
+      <option value="4">1.3.0 (bucle: 4× los tokens)</option>
+    </select>
+  </label>
+</div>
+<div class="ctls">
+<label class="ctl">Tareas de código por persona al día <output id="c18l2-to">3</output><input type="range" id="c18l2-t" min="0" max="8" step="1" value="3"></label>
+</div>
+<div class="c18l2-card" id="c18l2-kpi"></div>
+<div id="c18l2-bars" aria-label="Costo mensual por grupo"></div>
+<div class="tbl"><table class="c18l2-tab"><thead><tr><th>Grupo</th><th>Personas</th><th>Gasto por persona</th><th>Tope</th><th>Estado</th></tr></thead><tbody id="c18l2-tb"></tbody></table></div>
+<div class="readout texto" id="c18l2-out" aria-live="polite"></div>
+<p class="hint">Un mes de 22 días laborales (30 para el centro de atención, que trabaja todos los días; su consumo normal es de unos US$ 38 al día), con los precios del curso (enterprise-fast 0,20 / 0,80; enterprise-code 3 / 15; enterprise-reasoning 5 / 25 USD por millón de tokens, entrada / salida). Los tokens por tarea y las tareas por día son ilustrativos. Cuando la puerta aplica el tope por persona, el gasto se corta en ese valor.</p></div></section>
+<section><h2>Valor potencial y ahorro real: horas recuperadas no son dinero ahorrado</h2><div class="prose"><p>Cuando se presenta una plataforma de IA a la dirección, la cifra que más se usa es «las personas recuperan 12 horas al mes cada una». Multiplicada por el costo laboral, produce un número grande y atractivo: el <b>valor potencial</b> (<i>potential value</i>). La trampa es creer que ese número es <b>ahorro</b>.</p><p>Una hora recuperada solo se convierte en dinero si cambia un gasto: una hora extra que ya no se paga, un temporal que no se contrata, un servicio externo que se cancela. Si la persona usa esa hora para atender más casos, el beneficio es real pero <b>es otra clase de valor</b> (más servicio, menos espera), y se mide con otro indicador. Si la hora simplemente se disuelve en el día, no hay beneficio medible.</p></div><figure class="fig fig-esquema" id="18-diagrama-6"><div class="lienzo"><svg viewBox="0 0 920 380" style="min-width:720px" role="img" aria-label="De horas recuperadas a ahorro efectivo, con cifras ilustrativas. Se recuperan 5.400 horas al mes; a 12 dólares la hora, el valor potencial es 64.800 dólares. De esas horas, 3.700 se reabsorben en más trabajo (valor real, pero no dinero que deja de gastarse), 900 evitan horas extra pagadas con recargo (13.500 dólares) y 800 evitan contratar personal temporal (9.600 dólares). El ahorro efectivo es 23.100 dólares, que frente a un costo total de 19.400 deja un balance de 3.700 dólares al mes.">
+<defs><marker id="c18d6-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker><marker id="c18d6-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-apl)"/></marker><marker id="c18d6-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-tra)"/></marker><marker id="c18d6-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-red)"/></marker><marker id="c18d6-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-enl)"/></marker><marker id="c18d6-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-fis)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b t-m" style="font-size:11px">HORAS RECUPERADAS NO SON DINERO AHORRADO (CIFRAS ILUSTRATIVAS, POR MES)</text>
+<rect x="20" y="50" width="300" height="90" rx="10" class="c-red"/>
+<text x="32" y="72" class="t t-b k-red">Valor potencial</text>
+<text x="32" y="92" class="t t-s" style="font-size:12px">5.400 horas × US$ 12</text>
+<text x="32" y="106" class="t t-s" style="font-size:12px">= US$ 64.800</text>
+<text x="20" y="160" class="t t-s t-m" style="font-size:12px">Lo que la IA ahorra a las personas</text>
+<rect x="20" y="176" width="400" height="44" rx="8" class="c-fis"/>
+<text x="32" y="195" class="t t-s t-b k-fis" style="font-size:12px">3.700 h reabsorbidas</text>
+<text x="32" y="211" class="t t-s t-m" style="font-size:12px">más trabajo hecho, no gasto evitado</text>
+<path d="M420 198L470 198" class="ln" style="stroke-width:1.4" marker-end="url(#c18d6-muted)"/>
+<text x="480" y="203" class="t t-b">US$ 0 de caja</text>
+<rect x="20" y="228" width="400" height="44" rx="8" class="c-enl"/>
+<text x="32" y="247" class="t t-s t-b k-enl" style="font-size:12px">900 h evitan horas extra</text>
+<text x="32" y="263" class="t t-s t-m" style="font-size:12px">900 × US$ 12 × 1,25 de recargo</text>
+<path d="M420 250L470 250" class="ln" style="stroke-width:1.4" marker-end="url(#c18d6-muted)"/>
+<text x="480" y="255" class="t t-b">US$ 13.500</text>
+<rect x="20" y="280" width="400" height="44" rx="8" class="c-enl"/>
+<text x="32" y="299" class="t t-s t-b k-enl" style="font-size:12px">800 h evitan temporales</text>
+<text x="32" y="315" class="t t-s t-m" style="font-size:12px">800 × US$ 12</text>
+<path d="M420 302L470 302" class="ln" style="stroke-width:1.4" marker-end="url(#c18d6-muted)"/>
+<text x="480" y="307" class="t t-b">US$ 9.600</text>
+<path d="M320 95L420 95L420 168" class="ln" style="stroke-width:1.4" marker-end="url(#c18d6-muted)"/>
+<rect x="660" y="50" width="240" height="90" rx="10" class="c-enl"/>
+<text x="672" y="72" class="t t-b k-enl">Ahorro efectivo</text>
+<text x="672" y="92" class="t t-s" style="font-size:12px">13.500 + 9.600</text>
+<text x="672" y="106" class="t t-s" style="font-size:12px">= US$ 23.100</text>
+<rect x="660" y="176" width="240" height="150" rx="10" class="caja"/>
+<text x="672" y="198" class="t t-b k-fis">Balance</text>
+<text x="672" y="224" class="t t-s" style="font-size:12px">ahorro efectivo</text>
+<text x="888" y="224" class="t t-s t-mono" text-anchor="end" style="font-size:12px">23.100</text>
+<text x="672" y="248" class="t t-s" style="font-size:12px">costo total</text>
+<text x="888" y="248" class="t t-s t-mono" text-anchor="end" style="font-size:12px">− 19.400</text>
+<text x="672" y="272" class="t t-s t-b" style="font-size:12px">neto por mes</text>
+<text x="888" y="272" class="t t-s t-mono t-b" text-anchor="end" style="font-size:12px">+ 3.700</text>
+<path d="M672 255L888 255" class="ln" style="stroke-width:1"/>
+<text x="672" y="300" class="t t-s t-m" style="font-size:12px">las 3.700 h reabsorbidas</text>
+<text x="672" y="316" class="t t-s t-m" style="font-size:12px">se miden aparte, como valor</text>
+<text x="20" y="360" class="t t-s t-b" style="font-size:12px">Regla: se informa el valor potencial y el ahorro efectivo por separado, y solo el segundo entra al balance.</text>
+</svg></div><figcaption><b>Horas recuperadas no son dinero ahorrado (cifras ilustrativas, por mes).</b> A la izquierda, 5.400 horas recuperadas a US$ 12 por hora: valor potencial de US$ 64.800. De esas horas, 3.700 se reabsorben en más trabajo (US$ 0 de gasto evitado), 900 evitan horas extra con recargo de 25 % (US$ 13.500) y 800 evitan contratar personal temporal (US$ 9.600). El ahorro efectivo es de US$ 23.100, y frente a un costo total de US$ 19.400 el balance es de +3.700 al mes. La regla: valor potencial y ahorro efectivo se informan por separado y solo el segundo entra al balance.</figcaption></figure><div class="prose"><p>La regla del curso: <b>se informan las dos cifras, por separado, con su método</b>. El valor potencial se estima con encuestas y telemetría (por ejemplo, tiempo por ticket con y sin asistente). El ahorro efectivo se mide contra el presupuesto: horas extra pagadas, temporales, contratos. Una plataforma que muestra valor potencial de US$ 64.800 y ahorro efectivo de US$ 23.100 es creíble; una que presenta US$ 64.800 como ahorro pierde credibilidad cuando finanzas pregunta dónde se ve en el presupuesto. La adopción y el caso de negocio se tratan a fondo en <a href="https://aaramirez.github.io/adopcion-de-ia/temario.html" target="_blank" rel="noopener">IA en la empresa</a>; aquí solo importa que los datos para medirlos salgan de la plataforma.</p></div></section>
+<section><h2>Práctica: instrumentar una función en Python con OpenTelemetry y ver la traza en la consola</h2><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Una traza de agente con OpenTelemetry, a la consola</h3></div><p>Vas a instrumentar una ejecución simulada del agente de atención (dos llamadas al modelo y una herramienta) y a ver su traza impresa en la terminal, con tokens, costo y las claves de correlación. No necesita red ni claves: el exportador a consola solo imprime. Crea y activa un entorno virtual:</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python -m venv otel-env</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>otel-env\Scripts\activate</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 -m venv otel-env</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>source otel-env/bin/activate</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Instala el SDK de OpenTelemetry:</span></li></ol><div class="cmds"><div class="cmd-panel" data-so="win mac linux"><div class="cmd-l"><code>pip install opentelemetry-sdk</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps" start="2" style="counter-reset:st 1"><li><span>Guarda este programa como <code>traza_agente.py</code>:</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">"""Una ejecucion de agente simulada, instrumentada con OpenTelemetry y exportada a la consola."""</span>
+<span class="ln">import time</span>
+<span class="ln">from opentelemetry import trace</span>
+<span class="ln">from opentelemetry.sdk.resources import Resource</span>
+<span class="ln">from opentelemetry.sdk.trace import TracerProvider</span>
+<span class="ln">from opentelemetry.sdk.trace.export import ConsoleSpanExporter, SimpleSpanProcessor</span>
+<span class="ln"></span>
+<span class="ln"># Precios del curso (USD por millon de tokens, entrada / salida)</span>
+<span class="ln">PRECIOS = {"enterprise-fast": (0.20, 0.80)}</span>
+<span class="ln"></span>
+<span class="ln">recurso = Resource.create({"service.name": "agente-atencion", "service.version": "1.2.0"})</span>
+<span class="ln">proveedor = TracerProvider(resource=recurso)</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def una_linea(span):</span>
+<span class="ln">    """Una linea por tramo: su padre, su duracion y sus atributos."""</span>
+<span class="ln">    padre = f"{span.parent.span_id:016x}" if span.parent else "(raiz)"</span>
+<span class="ln">    ms = (span.end_time - span.start_time) / 1e6</span>
+<span class="ln">    return (f"{span.name}\n   traza={span.context.trace_id:032x}\n   tramo={span.context.span_id:016x}  padre={padre}  duracion={ms:.0f} ms\n"</span>
+<span class="ln">            + "".join(f"   {k} = {v}\n" for k, v in span.attributes.items()))</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">proveedor.add_span_processor(SimpleSpanProcessor(ConsoleSpanExporter(formatter=una_linea)))</span>
+<span class="ln">trace.set_tracer_provider(proveedor)</span>
+<span class="ln">tracer = trace.get_tracer("empresa.plataforma")</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def costo(alias, tokens_in, tokens_out):</span>
+<span class="ln">    p_in, p_out = PRECIOS[alias]</span>
+<span class="ln">    return (tokens_in * p_in + tokens_out * p_out) / 1_000_000</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def llamar_modelo(alias, tokens_in, tokens_out):</span>
+<span class="ln">    with tracer.start_as_current_span("chat " + alias) as span:</span>
+<span class="ln">        span.set_attribute("gen_ai.operation.name", "chat")</span>
+<span class="ln">        span.set_attribute("gen_ai.request.model", alias)</span>
+<span class="ln">        span.set_attribute("gen_ai.usage.input_tokens", tokens_in)</span>
+<span class="ln">        span.set_attribute("gen_ai.usage.output_tokens", tokens_out)</span>
+<span class="ln">        span.set_attribute("empresa.costo_usd", round(costo(alias, tokens_in, tokens_out), 6))</span>
+<span class="ln">        time.sleep(0.05)  # el modelo tarda</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def buscar_ticket(ticket_id):</span>
+<span class="ln">    with tracer.start_as_current_span("execute_tool ticket_search") as span:</span>
+<span class="ln">        span.set_attribute("gen_ai.tool.name", "ticket_search")</span>
+<span class="ln">        span.set_attribute("empresa.ticket_id", ticket_id)</span>
+<span class="ln">        time.sleep(0.02)</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def ejecutar_agente(usuario, pedido):</span>
+<span class="ln">    with tracer.start_as_current_span("invoke_agent agente-atencion") as span:</span>
+<span class="ln">        span.set_attribute("empresa.ejecucion_id", "ej-2026-0001")</span>
+<span class="ln">        span.set_attribute("user.id", usuario)</span>
+<span class="ln">        span.set_attribute("empresa.agente", "agente-atencion")</span>
+<span class="ln">        span.set_attribute("empresa.agente_version", "1.2.0")</span>
+<span class="ln">        span.set_attribute("empresa.skill", "ticket-triage")</span>
+<span class="ln">        # el texto del pedido NO se guarda: solo su largo</span>
+<span class="ln">        span.set_attribute("empresa.pedido_chars", len(pedido))</span>
+<span class="ln">        llamar_modelo("enterprise-fast", 820, 90)</span>
+<span class="ln">        buscar_ticket("TCK-1042")</span>
+<span class="ln">        llamar_modelo("enterprise-fast", 1400, 210)</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">ejecutar_agente("cbastidas", "El cliente dice que su factura de marzo esta duplicada")</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 64 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps" start="3" style="counter-reset:st 2"><li><span>Córrelo:</span></li></ol><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python traza_agente.py</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 traza_agente.py</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps" start="4" style="counter-reset:st 3"><li><span>Cambia el segundo <code>llamar_modelo</code> a <code>llamar_modelo("enterprise-fast", 5600, 210)</code> y vuelve a correrlo. Después cambia <code>empresa.pedido_chars</code> por <code>empresa.pedido</code> con el texto completo y piensa quién podría leerlo.</span></li></ol><p><b>Qué observar:</b> el programa imprime cuatro tramos. Los tres primeros que terminan (los dos <code>chat</code> y la herramienta) son hijos del cuarto, <code>invoke_agent</code>, que se imprime último porque es el que termina de último: los tres tienen su <code>padre</code> apuntando al <code>tramo</code> de <code>invoke_agent</code>, y los cuatro comparten la misma <code>traza</code>. Los costos de las dos llamadas son 0,000236 y 0,000448 dólares (820 × 0,20 + 90 × 0,80 = 236 millonésimas; 1.400 × 0,20 + 210 × 0,80 = 448). La duración de <code>invoke_agent</code> es la suma de sus hijos más un poco; en tu máquina será parecida a 120 ms. Con 5.600 tokens de entrada, el costo de la segunda llamada sube a 0,001288, casi el triple, y es visible sin abrir ningún panel. Los identificadores de traza y tramo cambian en cada corrida. El mismo programa, con un exportador OTLP en lugar del de consola, enviaría estas trazas a un recolector o a Langfuse sin tocar la lógica del agente.</p></div><div class="caso"><b>Un caso real</b><p>Un operador de servicios de la región llevaba tres meses con su asistente interno cuando el área de finanzas notó que la factura de modelos había subido más de un 60 % sin que el número de usuarios cambiara. El panel por grupo no ayudaba: todo estaba dentro de los topes. Al agrupar el gasto por agente y versión, apareció que una sola versión de un agente, publicada seis semanas antes, enviaba cada vez el historial completo de la conversación en lugar de un resumen, y lo hacía en cada paso. La corrección tomó una tarde; encontrarla, sin las claves de correlación, había tomado dos semanas de conjeturas. El equipo agregó desde entonces una alerta de cambio de ritmo por agente y versión, no solo por grupo.</p></div><div class="ml"><b>En la práctica</b><p><b>Matías y el informe de la primera semana.</b> Cuando Matías Ochoa, de FinOps, recibió su primer panel, abrió el costo por grupo y vio que <code>grp-finanzas</code> estaba al tope. Cambió la agrupación a agente y a skill: el tope se alcanzaba por un solo skill, <code>invoice-reconciliation</code>, que usaba <code>enterprise-reasoning</code> para tareas que <code>enterprise-fast</code> hacía igual de bien en las pruebas. Propuso cambiar el alias y el gasto del grupo bajó de US$ 360 al tope a unos US$ 20 al mes. Cuando le pidieron justificar el ahorro a la dirección, evitó la cifra de horas y presentó dos filas: «valor potencial, por estimación» y «ahorro efectivo, medido contra el presupuesto». Valeria Quintero usó la segunda en la presentación del primer hito.</p></div></section>
+<section><h2>El principio</h2><div class="prose"><p><b>Cada token tiene dueño: persona, proyecto, agente, skill y versión.</b></p><p>Con esas claves, una traza explica por qué subió el gasto y una alerta de cambio de ritmo lo detecta antes de que el tope llegue tarde. Y a la dirección le llegan el costo total, no solo los tokens, y el ahorro efectivo, no las horas recuperadas, cada uno con su método.</p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>¿Qué responde cada una de las tres señales y cuál usarías para saber por qué una ejecución concreta tardó 12 segundos?</summary><p>Las métricas responden cuánto y a qué ritmo, los registros qué pasó y las trazas por dónde pasó una ejecución. Para una ejecución concreta se usa la traza: muestra qué tramo consumió el tiempo.</p></details><details><summary>¿Para qué sirve poner un recolector de OpenTelemetry entre las aplicaciones y los destinos?</summary><p>Para procesar las señales en un solo lugar (quitar atributos sensibles, agrupar, muestrear) y para cambiar de destino sin modificar el código de los agentes.</p></details><details><summary>¿Por qué <code>ejecucion_id</code> y <code>usuario</code> no van como etiquetas de las métricas?</summary><p>Porque cada valor distinto crea una serie nueva y esos dos tienen millones de valores: la cardinalidad desbordaría la base de métricas. Esas preguntas se contestan con trazas y con el gasto de la puerta.</p></details><details><summary>Una alerta dispara cuando el grupo llega al 100 % de su presupuesto, y otra cuando los tokens por hora superan el doble de la semana pasada. ¿Cuál habría detectado antes la anomalía de tokens y por qué?</summary><p>La segunda: la versión defectuosa cuadruplica el consumo diario del grupo (de unos US$ 38 a unos US$ 152) y el tope del mes, de US$ 1.350, se agotaría en unos nueve días, cuando ya cortaría a todo el centro de atención. La primera salta tarde; la de cambio de ritmo salta a los 20 minutos.</p></details><details><summary>La plataforma cuesta US$ 19.400 al mes y los modelos son US$ 2.000. ¿Qué error se comete al decidir solo mirando los tokens?</summary><p>Se optimiza una de las barras más cortas: en el ejemplo, las personas son el 72 % del costo. El costo total incluye infraestructura, licencias, mantenimiento, personas y red.</p></details><details><summary>Un panel dice que la IA «recupera 5.400 horas al mes». ¿Por qué eso no son US$ 64.800 de ahorro?</summary><p>Porque una hora recuperada solo es ahorro si cambia un gasto (horas extra, temporales, contratos). Las horas que se reabsorben en más trabajo son valor, pero no dinero que deja de gastarse.</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es un percentil (p50, p95, p99) y por qué la latencia de un sistema se reporta con percentiles y no con el promedio?<small>Pista: busca «latency percentiles p95 p99 vs average».</small></li><li>¿Qué es el muestreo de trazas basado en la cola (<i>tail-based sampling</i>) y qué ventaja tiene frente al muestreo al inicio?<small>Pista: busca «OpenTelemetry tail sampling processor».</small></li><li>¿Qué es un histograma en Prometheus y por qué se usa para medir latencias en lugar de un contador?<small>Pista: busca «Prometheus histogram vs summary».</small></li><li>¿Qué es el costo unitario (por conversación o por ticket resuelto) y por qué FinOps lo prefiere al gasto total para juzgar un agente?<small>Pista: busca «FinOps unit economics cost per transaction».</small></li><li>¿Qué es OpenCost y qué parte del costo total de una plataforma ayuda a medir?<small>Pista: busca «OpenCost CNCF cost monitoring».</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://opentelemetry.io/docs/concepts/signals/" target="_blank" rel="noopener">OpenTelemetry: señales <small>métricas, registros y trazas, en inglés</small></a><a class="vid" href="https://opentelemetry.io/docs/languages/python/getting-started/" target="_blank" rel="noopener">OpenTelemetry para Python <small>primeros pasos con el SDK, en inglés</small></a><a class="vid" href="https://github.com/open-telemetry/semantic-conventions-genai" target="_blank" rel="noopener">Convenciones semánticas de IA generativa <small>repositorio con los atributos <code>gen_ai.*</code>, en inglés</small></a><a class="vid" href="https://langfuse.com/docs" target="_blank" rel="noopener">Langfuse <small>documentación de trazas, sesiones y costos, en inglés</small></a><a class="vid" href="https://prometheus.io/" target="_blank" rel="noopener">Prometheus <small>el sistema de métricas, en inglés</small></a><a class="vid" href="https://grafana.com/oss/" target="_blank" rel="noopener">Grafana <small>paneles de código abierto, en inglés</small></a><a class="vid" href="https://docs.litellm.ai/docs/proxy/prometheus" target="_blank" rel="noopener">Métricas de LiteLLM para Prometheus <small>qué publica la puerta de modelos, en inglés</small></a><a class="vid" href="https://www.opencost.io/" target="_blank" rel="noopener">OpenCost <small>monitoreo de costos de la CNCF, en inglés</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const $=s=>document.querySelector(s);
+  const P={in:0.20,out:0.80};
+  const base={agente:'agente-atencion',skill:'ticket-triage',usuario:'cbastidas'};
+  const EJ=[
+   {v:'1.2.0',id:'ej-2026-0001',t:2.9,s:[
+     {n:'invoke_agent agente-atencion',k:'agente',a:0,b:2.9,p:-1},
+     {n:'chat enterprise-fast',k:'chat',a:0,b:1.2,i:820,o:90,p:0},
+     {n:'execute_tool ticket_search',k:'tool',a:1.2,b:1.5,tool:'ticket_search',p:0},
+     {n:'chat enterprise-fast',k:'chat',a:1.5,b:2.9,i:1400,o:210,p:0}],
+    msg:'Una ejecución sana: dos llamadas al modelo y una herramienta. El costo es una fracción de centavo.'},
+   {v:'1.3.0',id:'ej-2026-0417',t:11.6,s:[
+     {n:'invoke_agent agente-atencion',k:'agente',a:0,b:11.6,p:-1},
+     {n:'chat enterprise-fast',k:'chat',a:0,b:1.2,i:820,o:90,p:0},
+     {n:'execute_tool ticket_search',k:'err',a:1.2,b:2.4,tool:'ticket_search',err:'timeout',p:0},
+     {n:'chat enterprise-fast',k:'chat',a:2.4,b:3.7,i:1400,o:85,p:0},
+     {n:'execute_tool ticket_search',k:'err',a:3.7,b:4.9,tool:'ticket_search',err:'timeout',p:0},
+     {n:'chat enterprise-fast',k:'chat',a:4.9,b:6.3,i:1980,o:85,p:0},
+     {n:'execute_tool ticket_search',k:'err',a:6.3,b:7.5,tool:'ticket_search',err:'timeout',p:0},
+     {n:'chat enterprise-fast',k:'chat',a:7.5,b:9.0,i:2560,o:85,p:0},
+     {n:'execute_tool ticket_search',k:'tool',a:9.0,b:9.6,tool:'ticket_search',p:0},
+     {n:'chat enterprise-fast',k:'chat',a:9.6,b:11.6,i:3140,o:210,p:0}],
+    msg:'La herramienta falla por tiempo de espera y la versión 1.3.0 la vuelve a llamar con todo el contexto cada vez: cada llamada al modelo trae más tokens que la anterior. Es el bucle de la anomalía de tokens.'},
+   {v:'1.2.0',id:'ej-2026-0233',t:6.8,s:[
+     {n:'invoke_agent agente-atencion',k:'agente',a:0,b:6.8,p:-1},
+     {n:'chat enterprise-fast',k:'chat',a:0,b:1.0,i:820,o:90,p:0},
+     {n:'execute_tool crm_customer_read',k:'tool',a:1.0,b:5.2,tool:'crm_customer_read',p:0},
+     {n:'chat enterprise-fast',k:'chat',a:5.2,b:6.8,i:1500,o:210,p:0}],
+    msg:'Aquí no hay exceso de tokens: la espera viene de una herramienta lenta (el CRM). Sin la traza, el usuario diría «el modelo está lento» y se culparía al proveedor.'}
+  ];
+  let sel=0,cur=0;
+  const f=(x,d)=>x.toFixed(d).replace('.',',');
+  const costo=s=>(s.i*P.in+s.o*P.out)/1e6;
+  function pintar(){
+    const e=EJ[cur];
+    const tot={i:0,o:0,c:0,modelo:0,herr:0};
+    e.s.forEach(s=>{if(s.k==='chat'){tot.i+=s.i;tot.o+=s.o;tot.c+=costo(s);tot.modelo+=s.b-s.a;}else if(s.k==='tool'||s.k==='err'){tot.herr+=s.b-s.a;}});
+    const base0=EJ[0].s.filter(s=>s.k==='chat').reduce((a,s)=>a+s.i+s.o,0);
+    const tt=tot.i+tot.o,razon=tt/base0;
+    $('#c18l1-kpi').innerHTML=
+      `<div>Latencia total<strong>${f(e.t,1)} s</strong></div>`+
+      `<div class="${tt>5000?'mal':''}">Tokens<strong>${tt.toLocaleString('es')}</strong></div>`+
+      `<div class="${tot.c>0.001?'mal':''}">Costo<strong>US$ ${f(tot.c,5)}</strong></div>`+
+      `<div>En el modelo<strong>${f(tot.modelo,1)} s</strong></div>`+
+      `<div class="${tot.herr>3?'mal':''}">En herramientas<strong>${f(tot.herr,1)} s</strong></div>`;
+    const wf=$('#c18l1-wf');
+    wf.innerHTML=e.s.map((s,i)=>{
+      const cls=s.k==='agente'?'b-agente':s.k==='chat'?'b-chat':s.k==='err'?'b-err':'b-tool';
+      return `<button type="button" class="c18l1-row" data-i="${i}" aria-pressed="${i===sel}"><span class="c18l1-nm" style="padding-left:${s.p+1>0?(s.k==='agente'?0:14):0}px" title="${s.n}">${s.n}</span><span class="c18l1-tr"><span class="c18l1-bar ${cls}" style="left:${s.a/e.t*100}%;width:${(s.b-s.a)/e.t*100}%"></span></span></button>`;
+    }).join('')+`<div class="c18l1-ax"><span></span><div><span>0 s</span><span>${f(e.t/2,1)} s</span><span>${f(e.t,1)} s</span></div></div>`;
+    wf.querySelectorAll('.c18l1-row').forEach(b=>b.addEventListener('click',()=>{sel=+b.dataset.i;pintar();}));
+    const s=e.s[sel];
+    let h=`<h4>${s.n}</h4><span><b>duración</b> ${f(s.b-s.a,1)} s (de ${f(s.a,1)} a ${f(s.b,1)} s)</span>`;
+    if(s.k==='agente'){
+      h+=`<span><b>empresa.ejecucion_id</b> ${e.id}</span><span><b>user.id</b> ${base.usuario}</span><span><b>empresa.agente</b> ${base.agente}</span><span><b>empresa.agente_version</b> ${e.v}</span><span><b>empresa.skill</b> ${base.skill}</span>`;
+      h+=$('#c18l1-txt').value==='si'?`<span style="color:var(--warm)"><b>pedido</b> «El cliente Fabián Lugo, cédula 52.341.876, dice que su factura de marzo está duplicada»</span>`:`<span><b>empresa.pedido_chars</b> 88</span>`;
+    }else if(s.k==='chat'){
+      h+=`<span><b>gen_ai.operation.name</b> chat</span><span><b>gen_ai.request.model</b> enterprise-fast</span><span><b>gen_ai.usage.input_tokens</b> ${s.i.toLocaleString('es')}</span><span><b>gen_ai.usage.output_tokens</b> ${s.o}</span><span><b>empresa.costo_usd</b> ${f(costo(s),6)}</span>`;
+      if($('#c18l1-txt').value==='si')h+=`<span style="color:var(--warm)"><b>prompt</b> contiene el historial completo, con nombres y cédulas de clientes</span>`;
+    }else{
+      h+=`<span><b>gen_ai.operation.name</b> execute_tool</span><span><b>gen_ai.tool.name</b> ${s.tool}</span><span><b>status</b> ${s.k==='err'?'ERROR · '+s.err:'OK'}</span>`;
+    }
+    $('#c18l1-det').innerHTML=h;
+    let o=`<span class="big">${e.v==='1.3.0'?'Consumo '+f(razon,1)+' veces el de la ejecución normal':'Consumo de una ejecución normal ('+tt.toLocaleString('es')+' tokens)'}</span><span>${e.msg}</span>`;
+    if($('#c18l1-txt').value==='si')o+=`<span class="warn">Con el texto completo en la traza, cualquiera con acceso a la herramienta de observabilidad ve datos de clientes. Es más cómodo para depurar y mucho más riesgoso: por eso la política por defecto solo guarda el largo.</span>`;
+    $('#c18l1-out').innerHTML=o;
+  }
+  $('#c18l1-ej').addEventListener('change',e=>{cur=+e.target.value;sel=0;pintar();});
+  $('#c18l1-txt').addEventListener('change',pintar);
+  pintar();
+})();
+</script>
+<script>
+(function(){
+  const $=s=>document.querySelector(s);
+  const PR={'enterprise-fast':[0.20,0.80],'enterprise-code':[3,15],'enterprise-reasoning':[5,25]};
+  // grupo, personas, agente, skill, tareas/día, días del mes, tokens in, out, tope (atención: una tarea es una conversación completa; trabaja 30 días)
+  const G=[
+   {g:'grp-ai-piloto',n:8,ag:'agente de código',sk:'architecture-review',d:3,dias:22,i:150000,o:12000,tope:50,al:'enterprise-code'},
+   {g:'grp-atencion',n:90,ag:'agente-atencion',sk:'ticket-triage',d:11,dias:30,i:152000,o:10000,tope:15,al:'enterprise-fast'},
+   {g:'grp-tecnicos',n:120,ag:'agente-tecnicos',sk:'workorder-summary',d:3,dias:22,i:12000,o:1000,tope:10,al:'enterprise-fast'},
+   {g:'grp-finanzas',n:12,ag:'agente-finanzas',sk:'invoice-reconciliation',d:5,dias:22,i:60000,o:4000,tope:30,al:'enterprise-reasoning'},
+   {g:'grp-plataforma-admin',n:4,ag:'agentes administrativos',sk:'cost-anomaly-investigation',d:6,dias:22,i:40000,o:3000,tope:100,al:'enterprise-reasoning'}
+  ];
+  const f0=x=>Math.round(x).toLocaleString('es');
+  const usd=x=>'US$ '+f0(x);
+  const usd2=x=>x.toFixed(2).replace('.',',');
+  function calc(){
+    const al1=$('#c18l2-a1').value,al2=$('#c18l2-a2').value,td=+$('#c18l2-t').value,mult=+$('#c18l2-v').value;
+    return G.map(r=>{
+      const x={...r};
+      if(r.g==='grp-atencion'){x.al=al1;x.i*=mult;x.o*=mult;}
+      if(r.g==='grp-finanzas')x.al=al2;
+      if(r.g==='grp-ai-piloto')x.d=td;
+      const [pi,po]=PR[x.al];
+      const porTarea=(x.i*pi+x.o*po)/1e6;
+      let pp=porTarea*x.d*x.dias;
+      x.sin=pp;x.cortado=pp>x.tope;if(x.cortado)pp=x.tope;
+      x.pp=pp;x.total=pp*x.n;x.tokens=(x.i+x.o)*x.d*x.dias*x.n;
+      return x;
+    });
+  }
+  function pintar(){
+    const D=calc(),modo=$('#c18l2-g').value;
+    $('#c18l2-to').textContent=$('#c18l2-t').value;
+    const total=D.reduce((a,x)=>a+x.total,0),tokens=D.reduce((a,x)=>a+x.tokens,0),personas=D.reduce((a,x)=>a+x.n,0);
+    let rows;
+    if(modo==='grupo')rows=D.map(x=>({k:x.g,v:x.total,w:x.cortado,c:x.pp>x.tope*0.8}));
+    else{
+      const m={};
+      D.forEach(x=>{const k=modo==='agente'?x.ag:modo==='skill'?x.sk:x.al;m[k]=(m[k]||0)+x.total;});
+      rows=Object.entries(m).map(([k,v])=>({k,v,w:false,c:false}));
+    }
+    rows.sort((a,b)=>b.v-a.v);
+    const mx=Math.max(...rows.map(r=>r.v),1);
+    $('#c18l2-bars').innerHTML=rows.map(r=>`<div class="c18l2-row"><span>${r.k}</span><span class="c18l2-tr"><span class="c18l2-b${r.w?' w':r.c?' c':''}" style="width:${r.v/mx*100}%"></span></span><span class="c18l2-v">${usd(r.v)}</span></div>`).join('');
+    $('#c18l2-kpi').innerHTML=`<span><b>Modelos este mes:</b> ${usd(total)} · ${f0(tokens/1e6)} millones de tokens · ${usd2(total/personas)} por empleado con acceso (${personas})</span>`;
+    $('#c18l2-tb').innerHTML=D.map(x=>{
+      const st=x.cortado?'<span class="tw">tope alcanzado</span>':x.pp>x.tope*0.8?'cerca del tope':'normal';
+      return `<tr><td>${x.g}</td><td>${x.n}</td><td>US$ ${usd2(x.pp)}</td><td>US$ ${x.tope}</td><td>${st}</td></tr>`;}).join('');
+    let h=`<span class="big">${usd(total)} en modelos por mes</span>`;
+    const cort=D.filter(x=>x.cortado);
+    if(cort.length)h+=`<span class="warn">${cort.map(x=>x.g).join(', ')}: la demanda real (US$ ${cort.map(x=>usd2(x.sin)).join(', ')} por persona) supera el tope y la puerta corta. O se sube el tope con una razón, o se cambia el modelo: el costo por tarea importa más que el número de tareas.</span>`;
+    if($('#c18l2-v').value==='4'){const dia=D[1].sin*D[1].n/D[1].dias,tp=D[1].tope*D[1].n;h+=`<span class="warn">Con la versión 1.3.0 el grupo de atención pasa de unos ${usd(dia/4)} a unos ${usd(dia)} al día, y su tope del mes (${usd(tp)}) se agotaría en unos ${f0(tp/dia)} días: ninguna cuota la detiene a tiempo, porque cuando actúa ya corta a todo el centro de atención. Por eso la alerta se escribe sobre el cambio de ritmo, no solo sobre el tope.</span>`;}
+    if(D[1].al!=='enterprise-fast'&&$('#c18l2-v').value==='1'){
+      const norm=G[1].n*((G[1].i*PR['enterprise-fast'][0]+G[1].o*PR['enterprise-fast'][1])/1e6*G[1].d*G[1].dias);
+      h+=`<span>Atención con ${D[1].al} cuesta ${usd(D[1].total)} al mes en lugar de ${usd(norm)}: la elección del modelo es la palanca de costo más fuerte.</span>`;
+    }
+    $('#c18l2-out').innerHTML=h;
+  }
+  ['#c18l2-g','#c18l2-a1','#c18l2-a2','#c18l2-v'].forEach(s=>$(s).addEventListener('change',pintar));
+  $('#c18l2-t').addEventListener('input',pintar);
+  pintar();
+})();
+</script>
+</body>
+</html>

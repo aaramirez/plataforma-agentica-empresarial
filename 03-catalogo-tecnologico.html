@@ -1,0 +1,594 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Elegir las piezas · Plataforma agéntica empresarial · Plataforma agéntica empresarial</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="La plataforma interna que lleva la IA a todos los empleados con seguridad: identidad, puerta a los modelos, credenciales por persona, skills, herramientas y agentes como código, administración con agentes de autonomía gobernada, recuperación independiente, observabilidad, FinOps y el ciclo que evalúa y mejora el comportamiento de cada agente.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="catalogo-tecnologico">
+<header class="topbar"><a class="brand" href="index.html">Plataforma <b>agéntica</b> empresarial</a><span class="eyebrow">Curso visual e interactivo · Datos e inteligencia artificial</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 03 DE 25</span><h1>El catálogo tecnológico: elegir sin instalarlo todo</h1><p class="lede">Para casi cada pieza de la plataforma hay varios proyectos de código abierto, con licencias distintas y funciones que se solapan. Este capítulo da el mapa de dominios, enseña a leer una licencia, a comparar candidatos con una matriz y a dejar cada decisión escrita en un registro, y a reconocer lo que todavía no conviene instalar.</p><p class="descargas"><a href="03-catalogo-tecnologico.md" download>Descargar en Markdown (.md)</a><a href="curso-completo.md" download>El curso completo (.md)</a></p></header>
+<section><h2>El mapa de dominios: agentes de código, chat, puerta a modelos, inferencia, registros, MCP, identidad, secretos, políticas y más</h2><div class="prose"><p>El capítulo 2 dejó un mapa de planos y puertas con huecos. Cada hueco se llena con una pieza de software, y para casi todos hay más de un candidato de código abierto. Este capítulo no dice «instala esto»: enseña a elegir. La diferencia importa, porque la plataforma de la empresa ficticia debe durar años y las herramientas de IA cambian cada trimestre.</p><p>Un <b>dominio</b> (<i>domain</i>) es una función que la plataforma necesita, como «puerta de modelos» o «bóveda de secretos». Cada dominio tiene un candidato que el curso usa de <b>ejemplo</b> y alternativas que hacen algo parecido. Los nombres son ejemplos del mercado, no recomendaciones: todos se verificaron contra su repositorio o documentación pública en diciembre de 2026, y todos pueden cambiar de licencia, de dueño o de rumbo.</p></div><div class="analogia"><b>Imagínalo así</b><p>Armar la plataforma es como equipar una cocina profesional. Hay una oferta enorme de equipos: hornos de tres marcas, licuadoras de cinco, sistemas de extracción de seis. Un cocinero novato compra todo «por si acaso» y termina con una cocina donde nada cabe y nadie sabe usar la mitad. Uno experimentado hace tres preguntas antes de cada compra: ¿qué plato lo necesita?, ¿ya tengo algo que lo hace?, ¿quién lo va a mantener? Este capítulo es esa lista de preguntas, aplicada a software.</p></div><div class="prose"><p>Los dominios se agrupan en seis familias. En cada fila, la tercera columna son alternativas y la cuarta, el capítulo donde se explica la pieza. Algunas siglas de las tablas: <b>MCP</b> (<i>Model Context Protocol</i>, el estándar con que los agentes llaman herramientas), <b>RAG</b> (<i>retrieval-augmented generation</i>, buscar fragmentos de documentos para que el modelo responda con ellos), <b>SBOM</b> (<i>Software Bill of Materials</i>, la lista de componentes de un software), <b>SIEM</b> (<i>Security Information and Event Management</i>, el sistema que reúne y analiza los eventos de seguridad), <b>Entra ID</b> (el directorio de identidad de Microsoft) y <b>Key Vault</b> (la bóveda de secretos de Azure).</p><p><b>Acceso: identidad, modelos y credenciales</b></p><div class="tbl"><table><thead><tr><th>Dominio</th><th>Ejemplo del curso</th><th>Alternativas</th><th>Cap.</th></tr></thead><tbody><tr><td>Agente de código</td><td>OpenCode</td><td>Aider, Cline</td><td>7</td></tr><tr><td>Chat empresarial</td><td>LibreChat</td><td>AnythingLLM</td><td>7</td></tr><tr><td>Puerta de modelos</td><td>LiteLLM</td><td>Bifrost, agentgateway</td><td>5</td></tr><tr><td>Inferencia propia</td><td>vLLM</td><td>SGLang, llama.cpp (solo si se justifica)</td><td>5</td></tr><tr><td>Identidad</td><td>Entra ID existente o Keycloak</td><td>authentik</td><td>4</td></tr><tr><td>Bóveda de secretos</td><td>Key Vault existente u OpenBao</td><td>Infisical</td><td>6</td></tr><tr><td>Broker de OAuth</td><td>Nango</td><td>integración propia</td><td>6</td></tr></tbody></table></div><p><b>Capacidades: registros, herramientas, agentes y conocimiento</b></p><div class="tbl"><table><thead><tr><th>Dominio</th><th>Ejemplo del curso</th><th>Alternativas</th><th>Cap.</th></tr></thead><tbody><tr><td>Registro de skills</td><td>SkillHub</td><td>Verdaccio, Harbor</td><td>9</td></tr><tr><td>Registro de herramientas y agentes</td><td>MCP Gateway &amp; Registry</td><td>evaluar la cobertura real</td><td>8</td></tr><tr><td>Puerta de herramientas (MCP)</td><td>ContextForge</td><td>agentgateway, MCPJungle, Obot, Archestra</td><td>10</td></tr><tr><td>Autorización</td><td>OPA</td><td>OpenFGA, Cedar</td><td>10</td></tr><tr><td>Entorno de agentes</td><td>LangGraph, PydanticAI</td><td>OpenHands, Semantic Kernel</td><td>11</td></tr><tr><td>RAG</td><td>RAGFlow</td><td>Haystack, LlamaIndex</td><td>12</td></tr><tr><td>Búsqueda y vectores</td><td>OpenSearch; pgvector o Qdrant</td><td>Solr, Milvus</td><td>12</td></tr><tr><td>Memoria</td><td>Mem0</td><td>Letta, PostgreSQL</td><td>12</td></tr></tbody></table></div><p><b>Operación</b></p><div class="tbl"><table><thead><tr><th>Dominio</th><th>Ejemplo del curso</th><th>Alternativas</th><th>Cap.</th></tr></thead><tbody><tr><td>Base de datos</td><td>PostgreSQL</td><td>MariaDB</td><td>varios</td></tr><tr><td>Caché</td><td>Valkey</td><td>Dragonfly</td><td>varios</td></tr><tr><td>GitOps</td><td>Argo CD</td><td>Flux CD</td><td>19</td></tr><tr><td>Infraestructura como código</td><td>OpenTofu</td><td>Ansible, para configuración</td><td>19</td></tr><tr><td>Flujos durables</td><td>Temporal</td><td>Argo Workflows</td><td>19</td></tr><tr><td>Eventos</td><td>NATS</td><td>Kafka</td><td>19</td></tr><tr><td>Banderas de funcionalidad</td><td>Unleash</td><td>OpenFeature</td><td>19</td></tr></tbody></table></div><p><b>Seguridad y calidad</b></p><div class="tbl"><table><thead><tr><th>Dominio</th><th>Ejemplo del curso</th><th>Alternativas</th><th>Cap.</th></tr></thead><tbody><tr><td>Datos personales</td><td>Presidio</td><td>DLP corporativo</td><td>17</td></tr><tr><td>Barandas</td><td>NeMo Guardrails</td><td>Guardrails AI</td><td>17</td></tr><tr><td>Secretos en el código</td><td>Gitleaks</td><td>TruffleHog</td><td>9</td></tr><tr><td>Vulnerabilidades y SBOM</td><td>Trivy, Syft, Grype</td><td>escáneres existentes</td><td>9</td></tr><tr><td>Firma de artefactos</td><td>Sigstore y Cosign</td><td>SLSA, in-toto</td><td>9</td></tr><tr><td>Aislamiento</td><td>gVisor</td><td>Firecracker, Kata</td><td>17</td></tr><tr><td>Monitoreo de seguridad</td><td>Wazuh</td><td>Falco, SIEM existente</td><td>17</td></tr><tr><td>Evaluaciones</td><td>Promptfoo</td><td>DeepEval, Ragas, Inspect AI</td><td>20</td></tr></tbody></table></div><p><b>Observabilidad y costos</b></p><div class="tbl"><table><thead><tr><th>Dominio</th><th>Ejemplo del curso</th><th>Alternativas</th><th>Cap.</th></tr></thead><tbody><tr><td>Trazas de LLM</td><td>Langfuse</td><td>Phoenix, OpenTelemetry</td><td>18</td></tr><tr><td>Métricas y paneles</td><td>Prometheus y Grafana</td><td>VictoriaMetrics, Perses</td><td>18</td></tr><tr><td>Costos</td><td>OpenCost</td><td>costos de la nube y de la puerta de modelos</td><td>18</td></tr></tbody></table></div><p><b>Recuperación y red</b></p><div class="tbl"><table><thead><tr><th>Dominio</th><th>Ejemplo del curso</th><th>Alternativas</th><th>Cap.</th></tr></thead><tbody><tr><td>Respaldos</td><td>Velero, Restic</td><td>respaldos nativos de las bases</td><td>16</td></tr><tr><td>Seguridad de red</td><td>Cilium</td><td>políticas de red existentes</td><td>17</td></tr></tbody></table></div></div><figure class="fig fig-esquema" id="03-diagrama-1"><div class="lienzo"><svg viewBox="0 0 900 580" style="min-width:700px" role="img" aria-label="Mapa de dominios en seis recuadros. Acceso: agente de código OpenCode, chat LibreChat, puerta de modelos LiteLLM, inferencia vLLM solo si se justifica, identidad Keycloak o Entra ID, secretos OpenBao o Key Vault y broker de OAuth Nango. Capacidades: registro de skills SkillHub, registro de herramientas MCP Gateway y Registry, puerta MCP ContextForge, autorización OPA, agentes LangGraph, RAG RAGFlow, búsqueda y vectores OpenSearch o pgvector y memoria Mem0. Operación: PostgreSQL, Valkey, Argo CD, OpenTofu, Temporal, NATS y Unleash. Seguridad y calidad: Presidio, NeMo Guardrails, Gitleaks, Trivy y Syft, Cosign, gVisor, Wazuh y Promptfoo. Observabilidad y costos: Langfuse, Prometheus, Grafana y OpenCost. Recuperación y red: Velero y Restic, y Cilium.">
+  <rect x="10" y="10" width="290" height="270" rx="12" class="c-enl" />
+  <text x="24" y="34" class="t t-xs t-b k-enl">ACCESO</text>
+  <rect x="20" y="48" width="270" height="24" rx="6" class="caja" />
+  <text x="28" y="64" class="t t-s">Agente de código</text>
+  <text x="282" y="64" class="t t-s t-b" text-anchor="end">OpenCode</text>
+  <rect x="20" y="76" width="270" height="24" rx="6" class="caja" />
+  <text x="28" y="92" class="t t-s">Chat empresarial</text>
+  <text x="282" y="92" class="t t-s t-b" text-anchor="end">LibreChat</text>
+  <rect x="20" y="104" width="270" height="24" rx="6" class="caja" />
+  <text x="28" y="120" class="t t-s">Puerta de modelos</text>
+  <text x="282" y="120" class="t t-s t-b" text-anchor="end">LiteLLM</text>
+  <rect x="20" y="132" width="270" height="24" rx="6" class="caja" />
+  <text x="28" y="148" class="t t-s">Inferencia propia</text>
+  <text x="282" y="148" class="t t-s t-b" text-anchor="end">vLLM, si se prueba</text>
+  <rect x="20" y="160" width="270" height="24" rx="6" class="caja" />
+  <text x="28" y="176" class="t t-s">Identidad</text>
+  <text x="282" y="176" class="t t-s t-b" text-anchor="end">Keycloak o Entra ID</text>
+  <rect x="20" y="188" width="270" height="24" rx="6" class="caja" />
+  <text x="28" y="204" class="t t-s">Secretos</text>
+  <text x="282" y="204" class="t t-s t-b" text-anchor="end">OpenBao o Key Vault</text>
+  <rect x="20" y="216" width="270" height="24" rx="6" class="caja" />
+  <text x="28" y="232" class="t t-s">Broker de OAuth</text>
+  <text x="282" y="232" class="t t-s t-b" text-anchor="end">Nango</text>
+  <rect x="305" y="10" width="290" height="270" rx="12" class="c-red" />
+  <text x="319" y="34" class="t t-xs t-b k-red">CAPACIDADES</text>
+  <rect x="315" y="48" width="270" height="24" rx="6" class="caja" />
+  <text x="323" y="64" class="t t-s">Registro de skills</text>
+  <text x="577" y="64" class="t t-s t-b" text-anchor="end">SkillHub</text>
+  <rect x="315" y="76" width="270" height="24" rx="6" class="caja" />
+  <text x="323" y="92" class="t t-s">Registro de tools</text>
+  <text x="577" y="92" class="t t-s t-b" text-anchor="end">MCP Gateway &amp; Reg.</text>
+  <rect x="315" y="104" width="270" height="24" rx="6" class="caja" />
+  <text x="323" y="120" class="t t-s">Puerta MCP</text>
+  <text x="577" y="120" class="t t-s t-b" text-anchor="end">ContextForge</text>
+  <rect x="315" y="132" width="270" height="24" rx="6" class="caja" />
+  <text x="323" y="148" class="t t-s">Autorización</text>
+  <text x="577" y="148" class="t t-s t-b" text-anchor="end">OPA</text>
+  <rect x="315" y="160" width="270" height="24" rx="6" class="caja" />
+  <text x="323" y="176" class="t t-s">Entorno de agentes</text>
+  <text x="577" y="176" class="t t-s t-b" text-anchor="end">LangGraph</text>
+  <rect x="315" y="188" width="270" height="24" rx="6" class="caja" />
+  <text x="323" y="204" class="t t-s">RAG</text>
+  <text x="577" y="204" class="t t-s t-b" text-anchor="end">RAGFlow</text>
+  <rect x="315" y="216" width="270" height="24" rx="6" class="caja" />
+  <text x="323" y="232" class="t t-s">Búsqueda y vectores</text>
+  <text x="577" y="232" class="t t-s t-b" text-anchor="end">OpenSearch/pgvector</text>
+  <rect x="315" y="244" width="270" height="24" rx="6" class="caja" />
+  <text x="323" y="260" class="t t-s">Memoria</text>
+  <text x="577" y="260" class="t t-s t-b" text-anchor="end">Mem0</text>
+  <rect x="600" y="10" width="290" height="270" rx="12" class="c-apl" />
+  <text x="614" y="34" class="t t-xs t-b k-apl">OPERACIÓN</text>
+  <rect x="610" y="48" width="270" height="24" rx="6" class="caja" />
+  <text x="618" y="64" class="t t-s">Base de datos</text>
+  <text x="872" y="64" class="t t-s t-b" text-anchor="end">PostgreSQL</text>
+  <rect x="610" y="76" width="270" height="24" rx="6" class="caja" />
+  <text x="618" y="92" class="t t-s">Caché</text>
+  <text x="872" y="92" class="t t-s t-b" text-anchor="end">Valkey</text>
+  <rect x="610" y="104" width="270" height="24" rx="6" class="caja" />
+  <text x="618" y="120" class="t t-s">GitOps</text>
+  <text x="872" y="120" class="t t-s t-b" text-anchor="end">Argo CD</text>
+  <rect x="610" y="132" width="270" height="24" rx="6" class="caja" />
+  <text x="618" y="148" class="t t-s">Infra como código</text>
+  <text x="872" y="148" class="t t-s t-b" text-anchor="end">OpenTofu</text>
+  <rect x="610" y="160" width="270" height="24" rx="6" class="caja" />
+  <text x="618" y="176" class="t t-s">Flujos durables</text>
+  <text x="872" y="176" class="t t-s t-b" text-anchor="end">Temporal</text>
+  <rect x="610" y="188" width="270" height="24" rx="6" class="caja" />
+  <text x="618" y="204" class="t t-s">Eventos</text>
+  <text x="872" y="204" class="t t-s t-b" text-anchor="end">NATS</text>
+  <rect x="610" y="216" width="270" height="24" rx="6" class="caja" />
+  <text x="618" y="232" class="t t-s">Banderas</text>
+  <text x="872" y="232" class="t t-s t-b" text-anchor="end">Unleash</text>
+  <rect x="10" y="300" width="290" height="270" rx="12" class="d-inet" />
+  <text x="24" y="324" class="t t-xs t-b k-inet">SEGURIDAD Y CALIDAD</text>
+  <rect x="20" y="338" width="270" height="24" rx="6" class="caja" />
+  <text x="28" y="354" class="t t-s">Datos personales</text>
+  <text x="282" y="354" class="t t-s t-b" text-anchor="end">Presidio</text>
+  <rect x="20" y="366" width="270" height="24" rx="6" class="caja" />
+  <text x="28" y="382" class="t t-s">Barandas</text>
+  <text x="282" y="382" class="t t-s t-b" text-anchor="end">NeMo Guardrails</text>
+  <rect x="20" y="394" width="270" height="24" rx="6" class="caja" />
+  <text x="28" y="410" class="t t-s">Secretos en código</text>
+  <text x="282" y="410" class="t t-s t-b" text-anchor="end">Gitleaks</text>
+  <rect x="20" y="422" width="270" height="24" rx="6" class="caja" />
+  <text x="28" y="438" class="t t-s">Vulnerabilidades</text>
+  <text x="282" y="438" class="t t-s t-b" text-anchor="end">Trivy · Syft</text>
+  <rect x="20" y="450" width="270" height="24" rx="6" class="caja" />
+  <text x="28" y="466" class="t t-s">Firma</text>
+  <text x="282" y="466" class="t t-s t-b" text-anchor="end">Sigstore · Cosign</text>
+  <rect x="20" y="478" width="270" height="24" rx="6" class="caja" />
+  <text x="28" y="494" class="t t-s">Aislamiento</text>
+  <text x="282" y="494" class="t t-s t-b" text-anchor="end">gVisor</text>
+  <rect x="20" y="506" width="270" height="24" rx="6" class="caja" />
+  <text x="28" y="522" class="t t-s">Monitoreo</text>
+  <text x="282" y="522" class="t t-s t-b" text-anchor="end">Wazuh</text>
+  <rect x="20" y="534" width="270" height="24" rx="6" class="caja" />
+  <text x="28" y="550" class="t t-s">Evaluaciones</text>
+  <text x="282" y="550" class="t t-s t-b" text-anchor="end">Promptfoo</text>
+  <rect x="305" y="300" width="290" height="270" rx="12" class="d-inet" />
+  <text x="319" y="324" class="t t-xs t-b k-inet">OBSERVABILIDAD Y COSTOS</text>
+  <rect x="315" y="338" width="270" height="24" rx="6" class="caja" />
+  <text x="323" y="354" class="t t-s">Trazas de LLM</text>
+  <text x="577" y="354" class="t t-s t-b" text-anchor="end">Langfuse</text>
+  <rect x="315" y="366" width="270" height="24" rx="6" class="caja" />
+  <text x="323" y="382" class="t t-s">Métricas</text>
+  <text x="577" y="382" class="t t-s t-b" text-anchor="end">Prometheus</text>
+  <rect x="315" y="394" width="270" height="24" rx="6" class="caja" />
+  <text x="323" y="410" class="t t-s">Paneles</text>
+  <text x="577" y="410" class="t t-s t-b" text-anchor="end">Grafana</text>
+  <rect x="315" y="422" width="270" height="24" rx="6" class="caja" />
+  <text x="323" y="438" class="t t-s">Costos</text>
+  <text x="577" y="438" class="t t-s t-b" text-anchor="end">OpenCost</text>
+  <text x="319" y="554" class="t t-s t-m">primero lo que la empresa ya tiene</text>
+  <rect x="600" y="300" width="290" height="270" rx="12" class="c-fis" />
+  <text x="614" y="324" class="t t-xs t-b k-fis">RECUPERACIÓN Y RED</text>
+  <rect x="610" y="338" width="270" height="24" rx="6" class="caja" />
+  <text x="618" y="354" class="t t-s">Respaldos</text>
+  <text x="872" y="354" class="t t-s t-b" text-anchor="end">Velero · Restic</text>
+  <rect x="610" y="366" width="270" height="24" rx="6" class="caja" />
+  <text x="618" y="382" class="t t-s">Red</text>
+  <text x="872" y="382" class="t t-s t-b" text-anchor="end">Cilium</text>
+  <text x="614" y="554" class="t t-s t-m">la restauración se prueba, no se supone</text>
+</svg></div><figcaption><b>El mapa de dominios.</b> Seis recuadros, uno por familia: acceso, capacidades, operación, seguridad y calidad, observabilidad y costos, y recuperación y red. En cada uno, los dominios con el candidato que el curso usa de ejemplo. Los colores solo distinguen las familias (verde, azul, rosa, gris, ámbar). Ninguna familia es una instalación obligatoria: cada fila entra solo cuando la fase de la hoja de ruta la necesita.</figcaption></figure><div class="prose"><p>Algo salta a la vista: esta lista tiene más de cuarenta nombres, y la plataforma no necesita todos a la vez. La primera fase del plan (capítulo 24) instala poco: un cliente (OpenCode), la puerta de modelos (LiteLLM) con su base de datos (PostgreSQL), los secretos y una observabilidad básica. El resto entra cuando una fase lo pide. Hay que repetirlo porque el error más común es el contrario: querer instalar el catálogo completo «para tenerlo listo».</p></div></section>
+<section><h2>Código abierto, <i>open core</i> y <i>source available</i>: qué revisar en cada licencia</h2><div class="prose"><p>«Código abierto» no es una sola cosa, y el tipo de licencia cambia lo que se puede hacer con una pieza. Este capítulo no es una asesoría legal (las decisiones de licenciamiento las revisa el área jurídica), pero toda persona que elige software para una plataforma debe reconocer las tres familias y saber qué preguntar.</p><p><b>Código abierto</b> (<i>open source</i>) es software cuya licencia cumple la Definición de Código Abierto de la OSI (<i>Open Source Initiative</i>): permite usarlo, modificarlo y redistribuirlo para cualquier fin. Dentro de esa familia hay matices:</p><div class="tbl"><table><thead><tr><th>Licencia</th><th>Tipo</th><th>Qué obliga</th><th>Ejemplos de este capítulo</th></tr></thead><tbody><tr><td>MIT, BSD</td><td>Permisiva</td><td>Conservar el aviso de derechos de autor y la licencia</td><td>OpenCode, LibreChat, Temporal, Presidio, Promptfoo, Gitleaks, Valkey</td></tr><tr><td>Apache 2.0</td><td>Permisiva, con concesión explícita de patentes</td><td>Conservar avisos e indicar los cambios</td><td>Keycloak, vLLM, OPA, Argo CD, Prometheus, OpenSearch</td></tr><tr><td>MPL 2.0</td><td><i>Copyleft</i> débil, por archivo</td><td>Si distribuyes tu versión modificada, publicas los cambios a esos archivos</td><td>OpenBao, OpenTofu</td></tr><tr><td>AGPL 3.0</td><td><i>Copyleft</i> fuerte, con cláusula de uso por red</td><td>Si modificas el programa y otras personas lo usan por la red, debes ofrecerles el código fuente modificado</td><td>Grafana</td></tr></tbody></table></div><p>El <b>copyleft</b> (<i>copyleft</i>) es la condición que obliga a que las versiones derivadas se publiquen con la misma licencia. Una licencia permisiva no lo exige; una débil lo exige solo para los archivos modificados; una fuerte, para el programa entero. Para una empresa que usa un programa internamente y sin modificarlo, casi nunca hay obligación de publicar nada; la pregunta cambia si lo modifica, lo redistribuye o lo ofrece a terceros.</p><p>Las otras dos familias son las que más sorprenden, porque el código se puede leer y aun así no es «abierto» en el sentido de la OSI:</p><ul><li><b>Núcleo abierto con funciones de pago</b> (<i>open core</i>): el proyecto tiene un núcleo con licencia abierta y, en el mismo repositorio, directorios con una licencia comercial que activa funciones adicionales con una clave. Dos candidatos del curso son así. <b>LiteLLM</b> es MIT fuera del directorio <code>enterprise/</code>, y según su documentación pública, el <b>inicio de sesión único</b> (<i>single sign-on</i>, SSO: entrar una sola vez con la identidad corporativa) es gratuito hasta 5 usuarios y requiere licencia empresarial más allá de eso, igual que los registros de auditoría, la autenticación con <b>JWT</b> (<i>JSON Web Token</i>, el token firmado del capítulo 4) y el control de acceso por roles; las claves virtuales, los presupuestos, los límites de tasa y el seguimiento de gasto sí están en la versión abierta. <b>Langfuse</b> es MIT fuera de los directorios <code>ee/</code>, que tienen su propia licencia comercial.</li><li><b>Código disponible</b> (<i>source available</i>): el código se publica, pero la licencia restringe algún uso. Ejemplos: <b>Nango</b>, bajo la <i>Elastic License 2.0</i>, que prohíbe ofrecerlo a terceros como servicio gestionado y eludir sus claves de licencia; <b>HashiCorp Vault</b>, bajo la <i>Business Source License</i> desde la versión 1.15, que permite el uso en producción salvo ofrecerlo de modo que compita con la oferta de pago del titular; <b>n8n</b>, bajo su <i>Sustainable Use License</i>, que limita el uso a fines internos del negocio; <b>Dify</b>, bajo una versión modificada de Apache 2.0 que exige autorización escrita para operar varios inquilinos y prohíbe quitar su logotipo en la interfaz; y <b>Open WebUI</b>, cuya licencia actual agrega una cláusula que protege su marca para despliegues con más de 50 usuarios.</li></ul></div><figure class="fig fig-comparacion" id="03-diagrama-2"><div class="lienzo"><svg viewBox="0 0 900 500" style="min-width:700px" role="img" aria-label="Comparación de tres familias de licencia, de la más libre a la más restringida. Código abierto: licencias permisivas como MIT y Apache y con copyleft como MPL y AGPL; se puede usar, modificar y redistribuir, con obligaciones que crecen con el copyleft; ejemplos OpenCode, Keycloak, OpenBao y Grafana; se revisa el tipo de copyleft. Open core: núcleo MIT y directorios comerciales dentro del repositorio, como enterprise y ee; las funciones de pago incluyen SSO con más de cinco usuarios, auditoría y roles en LiteLLM; ejemplos LiteLLM y Langfuse; se revisa qué funciones están en la parte de pago. Source available: el código se lee pero la licencia limita ofrecerlo como servicio, competir con el titular o quitar la marca; ejemplos Vault, Nango, n8n, Dify y Open WebUI; se revisa el uso previsto frente a la cláusula. Una flecha marca de más libre a más restringido y una nota recuerda que un proyecto puede cambiar de familia, como Vault hacia OpenBao.">
+  <defs><marker id="f2-m-s-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-red"/></marker></defs>
+<rect x="10" y="10" width="280" height="62" rx="12" class="c-enl" />
+  <text x="150.0" y="37.5" class="t t-b k-enl" text-anchor="middle">Código abierto</text>
+  <text x="150.0" y="53.5" class="t t-s" text-anchor="middle">MIT · Apache · MPL · AGPL</text>
+  <rect x="10" y="84" width="280" height="168" rx="10" class="caja" />
+  <text x="24" y="108" class="t t-s">Se puede usar, modificar</text>
+  <text x="24" y="129" class="t t-s">y redistribuir</text>
+  <text x="24" y="150" class="t t-s"></text>
+  <text x="24" y="171" class="t t-s">Obligaciones: avisos; con</text>
+  <text x="24" y="192" class="t t-s">copyleft, publicar cambios si</text>
+  <text x="24" y="213" class="t t-s">los distribuyes (AGPL: también</text>
+  <text x="24" y="234" class="t t-s">si otros lo usan por red)</text>
+  <rect x="10" y="264" width="280" height="76" rx="10" class="c-enl" />
+  <text x="24" y="284" class="t t-xs t-b k-enl">EJEMPLOS</text>
+  <text x="24" y="306" class="t t-s">OpenCode · Keycloak · OpenBao · Grafana</text>
+  <rect x="10" y="352" width="280" height="64" rx="10" class="caja" />
+  <text x="24" y="372" class="t t-xs t-b t-m">QUÉ REVISAR</text>
+  <text x="24" y="394" class="t t-s">el tipo de copyleft</text>
+  <rect x="310" y="10" width="280" height="62" rx="12" class="c-fis" />
+  <text x="450.0" y="37.5" class="t t-b k-fis" text-anchor="middle">Open core</text>
+  <text x="450.0" y="53.5" class="t t-s" text-anchor="middle">núcleo MIT + carpeta comercial</text>
+  <rect x="310" y="84" width="280" height="168" rx="10" class="caja" />
+  <text x="324" y="108" class="t t-s">El repositorio mezcla dos licencias:</text>
+  <text x="324" y="129" class="t t-s">enterprise/ o ee/ son de pago</text>
+  <text x="324" y="150" class="t t-s"></text>
+  <text x="324" y="171" class="t t-s">LiteLLM: SSO con más de 5</text>
+  <text x="324" y="192" class="t t-s">usuarios, auditoría, JWT y</text>
+  <text x="324" y="213" class="t t-s">roles requieren licencia</text>
+  <rect x="310" y="264" width="280" height="76" rx="10" class="c-fis" />
+  <text x="324" y="284" class="t t-xs t-b k-fis">EJEMPLOS</text>
+  <text x="324" y="306" class="t t-s">LiteLLM · Langfuse</text>
+  <rect x="310" y="352" width="280" height="64" rx="10" class="caja" />
+  <text x="324" y="372" class="t t-xs t-b t-m">QUÉ REVISAR</text>
+  <text x="324" y="394" class="t t-s">qué funciones están en la parte de pago</text>
+  <rect x="610" y="10" width="280" height="62" rx="12" class="d-sis" />
+  <text x="750.0" y="37.5" class="t t-b k-sis" text-anchor="middle">Source available</text>
+  <text x="750.0" y="53.5" class="t t-s" text-anchor="middle">código visible, uso restringido</text>
+  <rect x="610" y="84" width="280" height="168" rx="10" class="caja" />
+  <text x="624" y="108" class="t t-s">La licencia limita ofrecerlo como</text>
+  <text x="624" y="129" class="t t-s">servicio, competir con el titular,</text>
+  <text x="624" y="150" class="t t-s">operar varios inquilinos o</text>
+  <text x="624" y="171" class="t t-s">quitar la marca</text>
+  <text x="624" y="192" class="t t-s"></text>
+  <text x="624" y="213" class="t t-s">No es de la OSI</text>
+  <rect x="610" y="264" width="280" height="76" rx="10" class="d-sis" />
+  <text x="624" y="284" class="t t-xs t-b k-sis">EJEMPLOS</text>
+  <text x="624" y="306" class="t t-s">Vault · Nango · n8n · Dify · Open WebUI</text>
+  <rect x="610" y="352" width="280" height="64" rx="10" class="caja" />
+  <text x="624" y="372" class="t t-xs t-b t-m">QUÉ REVISAR</text>
+  <text x="624" y="394" class="t t-s">el uso previsto frente a la cláusula</text>
+  <line x1="30" y1="448" x2="870" y2="448" class="ln s-red" style="stroke-width:2.4" marker-end="url(#f2-m-s-red)"/>
+  <text x="30" y="440" class="t t-s t-b">más libre</text>
+  <text x="870" y="440" class="t t-s t-b" text-anchor="end">más restringido</text>
+  <text x="450" y="478" class="t t-s t-m" text-anchor="middle">Un proyecto puede cambiar de familia con una versión nueva: Vault pasó a BUSL y nació OpenBao (MPL 2.0).</text>
+</svg></div><figcaption><b>Tres familias de licencia.</b> Tres columnas, de la más libre a la más restringida. A la izquierda, código abierto: permisivo (MIT, Apache) y copyleft (MPL, AGPL); se puede usar, modificar y redistribuir, con obligaciones que crecen con el copyleft. En el centro, open core: núcleo MIT y directorios con licencia comercial dentro del mismo repositorio, con las funciones de pago señaladas. A la derecha, source available: el código se lee, pero la licencia limita ofrecerlo como servicio, competir con el titular o quitar la marca. Debajo de cada una, qué revisar antes de adoptar. La flecha inferior marca que los tres tipos existen dentro de un mismo catálogo y que un proyecto puede cambiar de familia con el tiempo.</figcaption></figure><div class="prose"><p>Esa última frase tiene casos concretos. En agosto de 2023, HashiCorp cambió la licencia de Terraform y de Vault, que eran de código abierto, a la <i>Business Source License</i>. La comunidad respondió con <b>bifurcaciones</b> (<i>forks</i>): copias del código anterior bajo licencias abiertas y gobierno compartido. OpenTofu continúa Terraform bajo MPL 2.0 y OpenBao continúa Vault, también bajo MPL 2.0, dentro de la Linux Foundation. Por eso el catálogo lista OpenBao y OpenTofu y no sus orígenes. La lección práctica es que <b>una licencia es una foto de hoy</b>: se revisa al elegir y se vuelve a revisar al actualizar versiones mayores.</p><p>Y una observación que simplifica mucho: la empresa ficticia usa estas piezas <b>internamente</b>, para sus propios 800 empleados. Casi todas las cláusulas de las licencias restringidas (ofrecerlo como servicio a terceros, competir con el titular, operar varios inquilinos) no la afectan. Lo que sí la afecta son las <b>funciones de pago</b>: si necesita SSO para cientos de personas o registros de auditoría y esas funciones requieren licencia, es una partida de presupuesto que debe aparecer antes de elegir, no después.</p><p>El laboratorio siguiente lo hace concreto. Elige una pieza y una forma de uso y mira qué obligaciones o funciones de pago aparecen.</p></div><div class="lab" id="03-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Revisor de licencias: qué cambia según el uso</h3></div><p class="hint">Elige una pieza del catálogo y una forma de usarla (uso interno, modificarla, ofrecerla como servicio, usar funciones avanzadas con cientos de usuarios o incluirla en un producto propio). Ves la licencia, su familia y el resultado: libre, para revisar con jurídico, con funciones de pago o no permitido. Es un ejercicio de lectura basado en los archivos de licencia públicos en diciembre de 2026, no una asesoría legal.</p><style>
+[id="03-lab-2"] .c3l2-rot{font:700 .7rem var(--f-display);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:6px}
+[id="03-lab-2"] .c3l2-card{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--card);display:grid;gap:6px}
+[id="03-lab-2"] .c3l2-card h4{margin:0;font:700 1rem var(--f-display)}
+[id="03-lab-2"] .c3l2-card .l{font:500 .8rem var(--f-mono);color:var(--muted);overflow-wrap:anywhere}
+[id="03-lab-2"] .c3l2-chip{display:inline-block;font:700 .66rem var(--f-display);letter-spacing:.05em;text-transform:uppercase;padding:2px 8px;border-radius:4px;color:var(--card);white-space:nowrap}
+[id="03-lab-2"] .c3l2-res{border-left:5px solid var(--line);padding:8px 12px;border-radius:0 8px 8px 0;background:var(--paper);display:grid;gap:4px;font:500 .9rem/1.45 var(--f-body)}
+</style>
+<span class="c3l2-rot">Pieza</span>
+<div class="btns" id="c3l2-pz" role="group" aria-label="Pieza"></div>
+<span class="c3l2-rot">Forma de uso</span>
+<div class="btns" id="c3l2-us" role="group" aria-label="Forma de uso"></div>
+<div class="c3l2-card" id="c3l2-card"></div>
+<div class="c3l2-res" id="c3l2-res" aria-live="polite"></div>
+<div class="readout texto" id="c3l2-out" aria-live="polite"></div></div><div class="prose"><p>La práctica que sigue hace la comprobación inicial de forma automática, con la API pública de GitHub: no sustituye la lectura de la licencia, pero muestra en segundos qué candidatos merecen una lectura cuidadosa.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Comparar licencia y salud de unos candidatos con la API de GitHub</h3></div><p>Vas a correr un script de Python que consulta, sin cuenta ni claves, diez repositorios del catálogo, y para cada uno muestra la licencia que declara GitHub, la señal de open core o source available que aparece al inicio de su archivo <code>LICENSE</code> y hace cuántos días recibió su último cambio. Necesita conexión a Internet y Python 3.10 o más reciente (solo usa la biblioteca estándar). GitHub permite unas 60 consultas por hora sin cuenta; el script usa diez.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>mkdir $HOME\plataforma</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>cd $HOME\plataforma</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python -m venv .venv</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>.venv\Scripts\activate</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>mkdir -p ~/plataforma</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>cd ~/plataforma</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python3 -m venv .venv</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>source .venv/bin/activate</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Guarda este programa como <code>licencias.py</code>:</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">"""Revisa la licencia y la salud de unos candidatos de la plataforma, con la API pública de GitHub.</span>
+<span class="ln"></span>
+<span class="ln">Para cada repositorio muestra: la licencia que declara GitHub, qué dice el inicio del archivo LICENSE</span>
+<span class="ln">(donde se ve si es de código abierto, open core o source available), si está archivado y hace cuántos</span>
+<span class="ln">días recibió su último cambio. No usa claves: GitHub deja unas 60 consultas por hora sin cuenta.</span>
+<span class="ln">Uso: python licencias.py</span>
+<span class="ln">"""</span>
+<span class="ln">import json</span>
+<span class="ln">import urllib.error</span>
+<span class="ln">import urllib.request</span>
+<span class="ln">from datetime import datetime, timezone</span>
+<span class="ln"></span>
+<span class="ln">CANDIDATOS = [</span>
+<span class="ln">    "BerriAI/litellm", "langfuse/langfuse", "anomalyco/opencode", "danny-avila/LibreChat",</span>
+<span class="ln">    "keycloak/keycloak", "openbao/openbao", "hashicorp/vault", "NangoHQ/nango",</span>
+<span class="ln">    "grafana/grafana", "n8n-io/n8n",</span>
+<span class="ln">]</span>
+<span class="ln">SENALES = [</span>
+<span class="ln">    ("Elastic License", "SOURCE AVAILABLE: Elastic License 2.0"),</span>
+<span class="ln">    ("Business Source License", "SOURCE AVAILABLE: Business Source License"),</span>
+<span class="ln">    ("Sustainable Use License", "SOURCE AVAILABLE: Sustainable Use License"),</span>
+<span class="ln">    ("modified version of the Apache License", "CONDICIONES EXTRA sobre Apache 2.0"),</span>
+<span class="ln">    ("Portions of this software are licensed", "OPEN CORE: parte del repositorio tiene otra licencia"),</span>
+<span class="ln">]</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def pedir(url):</span>
+<span class="ln">    req = urllib.request.Request(url, headers={"User-Agent": "curso-plataforma-agentica"})</span>
+<span class="ln">    with urllib.request.urlopen(req, timeout=20) as r:</span>
+<span class="ln">        return r.read().decode("utf-8", errors="replace")</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def inicio_de_licencia(repo):</span>
+<span class="ln">    for nombre in ("LICENSE", "LICENSE.md", "LICENSE.txt"):</span>
+<span class="ln">        try:</span>
+<span class="ln">            return pedir(f"https://raw.githubusercontent.com/{repo}/HEAD/{nombre}")[:4000]</span>
+<span class="ln">        except urllib.error.HTTPError:</span>
+<span class="ln">            continue</span>
+<span class="ln">    return ""</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">print(f"{'repositorio':26} {'GitHub dice':14} {'último cambio':&gt;13}  lo que dice el archivo LICENSE")</span>
+<span class="ln">for repo in CANDIDATOS:</span>
+<span class="ln">    try:</span>
+<span class="ln">        datos = json.loads(pedir(f"https://api.github.com/repos/{repo}"))</span>
+<span class="ln">    except urllib.error.HTTPError as e:</span>
+<span class="ln">        print(f"{repo:26} error {e.code}: ¿límite de consultas? Espera una hora o revisa tu red.")</span>
+<span class="ln">        continue</span>
+<span class="ln">    spdx = (datos.get("license") or {}).get("spdx_id") or "ninguna"</span>
+<span class="ln">    dias = (datetime.now(timezone.utc) - datetime.fromisoformat(datos["pushed_at"].replace("Z", "+00:00"))).days</span>
+<span class="ln">    texto = inicio_de_licencia(repo)</span>
+<span class="ln">    senal = next((msg for frase, msg in SENALES if frase.lower() in texto.lower()), "licencia única, sin señales de open core")</span>
+<span class="ln">    archivado = " [ARCHIVADO]" if datos.get("archived") else ""</span>
+<span class="ln">    print(f"{repo:26} {spdx:14} {dias:&gt;9} días  {senal}{archivado}")</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 54 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps" start="2" style="counter-reset:st 1"><li><span>Córrelo:</span></li></ol><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python licencias.py</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 licencias.py</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps" start="3" style="counter-reset:st 2"><li><span>Agrega a <code>CANDIDATOS</code> otros repositorios del catálogo (por ejemplo <code>open-policy-agent/opa</code> o <code>temporalio/temporal</code>) y vuelve a correrlo.</span></li></ol><p><b>Qué observar:</b> <code>NOASSERTION</code> en la columna de GitHub significa que GitHub no pudo asignar una licencia única, y es una alarma útil: aparece justo en los proyectos de open core (LiteLLM, Langfuse) y de código disponible (Vault, Nango, n8n), porque su archivo <code>LICENSE</code> mezcla varias. En los demás, la licencia es única. Fíjate también en que la licencia de LiteLLM aparece como MIT en el registro de paquetes de Python (PyPI) y, sin embargo, parte del repositorio es comercial: el metadato simplificado engaña. La columna de días no mide calidad, pero un candidato sin cambios hace años es una señal de alerta de mantenimiento, el criterio de mantenimiento de la sección siguiente. Esta práctica no revisa si las funciones que necesitas están en la parte gratuita: eso solo lo dice la documentación del proyecto.</p></div></section>
+<section><h2>Los criterios de adopción: SSO, control de acceso por roles (RBAC), auditoría, mantenimiento y compatibilidad</h2><div class="prose"><p>Comparar licencias es un filtro. Después hay que comparar lo que cada candidato <b>hace</b> frente a lo que la plataforma necesita. La plataforma usa seis criterios: los del diseño del curso (SSO y RBAC, auditoría, mantenimiento y compatibilidad), la licencia de la sección anterior y el costo de operarla, que cualquier ingeniero de guardia agrega por experiencia:</p><div class="tbl"><table><thead><tr><th>Criterio</th><th>Pregunta que se hace</th><th>Cómo se verifica</th><th>Señal de alerta</th></tr></thead><tbody><tr><td><b>SSO</b> y <b>RBAC</b> (<i>role-based access control</i>, control de acceso por roles)</td><td>¿Se conecta a la identidad corporativa y asigna permisos por grupo?</td><td>Documentación de autenticación; prueba con el proveedor de identidad</td><td>SSO o roles solo en la edición de pago, o cuentas locales sin integración</td></tr><tr><td><b>Auditoría</b></td><td>¿Registra quién hizo qué, con qué y con qué resultado, y se puede exportar?</td><td>Probar una acción y buscar su evento</td><td>Sin registro por usuario, o solo en la edición de pago</td></tr><tr><td><b>Licencia</b></td><td>¿Qué puedo hacer con él y qué funciones son de pago?</td><td>Archivo <code>LICENSE</code>, política de ediciones</td><td>Licencia que cambió hace poco, o que limita el uso previsto</td></tr><tr><td><b>Mantenimiento</b></td><td>¿Hay versiones recientes, varias personas que mantienen, respuesta a problemas de seguridad?</td><td>Historial de versiones, gobierno del proyecto, avisos de seguridad</td><td>Meses sin cambios, un solo mantenedor, sin proceso de reporte de vulnerabilidades</td></tr><tr><td><b>Compatibilidad</b></td><td>¿Habla los estándares que ya usamos (API compatible con OpenAI, MCP, OpenID Connect o OIDC, el estándar de inicio de sesión del capítulo 4, y OpenTelemetry, el estándar abierto de métricas, registros y trazas) o exige adaptadores propios?</td><td>Prueba de concepto con las versiones reales</td><td>Formato propietario sin salida; integraciones «próximamente»</td></tr><tr><td><b>Costo de operarlo</b></td><td>¿Cuántas piezas, bases de datos y servicios necesita, y quién lo actualiza?</td><td>Guía de instalación; prueba de actualización</td><td>Requiere varios servicios nuevos para una función menor</td></tr></tbody></table></div><p>Dos criterios merecen una nota. El primero, <b>mantenimiento</b>, es lo que protege a la empresa de adoptar una pieza que se abandona: un proyecto bajo una fundación (como la <i>Cloud Native Computing Foundation</i> o la Linux Foundation) o con varias empresas contribuyendo es menos frágil que uno sostenido por una sola persona, un riesgo que se conoce como <b>factor camión</b> (<i>bus factor</i>): cuántas personas tienen que desaparecer para que el proyecto se detenga. El segundo, <b>compatibilidad</b>, es el que más protege la libertad de cambiar después: una pieza que habla estándares abiertos se reemplaza sin tocar el resto; una que usa un formato propio se vuelve un candado. Por eso la plataforma insiste en contratos estables (capítulo 1): la API compatible con OpenAI, MCP, OpenID Connect y OpenTelemetry.</p></div><div class="analogia"><b>Imagínalo así</b><p>Elegir una pieza es como contratar a alguien para el equipo. La licencia es el tipo de contrato; el SSO y la auditoría, si cumple las políticas de la casa; el mantenimiento, su trayectoria y si va a seguir ahí en dos años; la compatibilidad, si habla el idioma del equipo; el costo de operarlo, cuánto trabajo extra le genera a todos los demás. Nadie contrata mirando solo un criterio, ni cambia de equipo cada seis meses porque apareció alguien más brillante.</p></div></section>
+<section><h2>Reutilizar lo que ya existe: identidad, bóveda de secretos, SIEM y repositorios corporativos</h2><div class="prose"><p>Antes de agregar una pieza, se pregunta si la empresa ya tiene una que cumpla. Una pieza existente ya tiene dueño, respaldos, personas que la conocen y, a menudo, una auditoría de cumplimiento aprobada. Reemplazarla por una «mejor» es trabajo y riesgo que la plataforma no necesita.</p><div class="tbl"><table><thead><tr><th>Necesidad</th><th>Si la empresa ya tiene…</th><th>Qué hace la plataforma</th></tr></thead><tbody><tr><td>Identidad</td><td>Un directorio corporativo o Entra ID</td><td>Se conecta a él. Un proveedor como Keycloak puede ir delante y <b>federar</b> (<i>federate</i>) el directorio, es decir, delegarle la verificación de contraseñas, para entregar tokens estándar a la plataforma</td></tr><tr><td>Secretos</td><td>Un gestor como Key Vault</td><td>Lo usa. Se introduce OpenBao solo si el existente no cumple (rotación, entrega de credenciales cortas, red)</td></tr><tr><td>Seguridad y eventos</td><td>Un SIEM</td><td>Le envía los eventos de auditoría y las alertas. No se instala otro</td></tr><tr><td>Código y revisión</td><td>Un GitHub o GitLab privado</td><td>Aloja el repositorio de la plataforma. Forgejo o Gitea solo si no hay una opción</td></tr><tr><td>Artefactos</td><td>Un registro de contenedores o paquetes</td><td>Se evalúa si sirve de registro de skills antes de instalar uno nuevo</td></tr><tr><td>Tickets e incidentes</td><td>El sistema corporativo</td><td>Se integra como herramienta de negocio; no se instala otro</td></tr></tbody></table></div><p>El ejemplo de la empresa ficticia lo ilustra. Tiene un directorio de empleados desde hace años, pero cada sistema lo usaba a su manera. En el reino <code>empresa</code> de Keycloak (<code>https://sso.empresa.ejemplo/realms/empresa</code>) concentra la identidad para la plataforma y delega la verificación de contraseñas en el directorio existente. Su repositorio privado vive en el GitHub corporativo que ya pagaba y su SIEM recibe los eventos de auditoría. También tiene Key Vault. Falta decidir si cumple la entrega de credenciales cortas por persona (el capítulo 6 la explica), y por eso la evaluación de OpenBao queda abierta (se retoma en la sección de ADR).</p><p>Hay una excepción legítima: si la pieza existente <b>no cumple</b> un criterio imprescindible (por ejemplo, no registra el usuario individual de cada acción), reutilizarla es un error con apariencia de ahorro. La excepción también se anota en un ADR.</p></div></section>
+<section><h2>Solapamientos: elegir una sola puerta principal</h2><div class="prose"><p>El catálogo tiene un problema que no se ve en las tablas: muchos proyectos hacen cosas que se solapan. Una <b>puerta de modelos</b> como LiteLLM, según su documentación, incluye también una puerta MCP; Bifrost se presenta como puerta de modelos, de MCP y de agentes a la vez; ContextForge se define como una puerta y registro delante de servidores MCP, de agentes (A2A, <i>Agent2Agent</i>, un protocolo para que agentes de distintos sistemas se hablen entre sí) y de APIs REST y gRPC. Un proyecto de registro de herramientas puede traer su propia puerta. Si se instalan todos, la plataforma tendrá dos o tres puertas que hacen lo mismo y nadie sabrá cuál manda.</p></div><figure class="fig fig-comparacion" id="03-diagrama-3"><div class="lienzo"><svg viewBox="0 0 900 440" style="min-width:700px" role="img" aria-label="Matriz de solapamientos entre cinco candidatos de puertas y cinco funciones. Un círculo lleno indica que la función aparece en la descripción pública del proyecto; uno vacío, que no aparece. LiteLLM: puerta de modelos, puerta MCP y barandas. Bifrost: puerta de modelos, puerta MCP y proxy de agentes. ContextForge: puerta MCP, registro de herramientas, proxy de agentes y barandas. MCP Gateway y Registry: puerta MCP y registro de herramientas. agentgateway: puerta MCP y proxy de agentes. La columna de la puerta MCP tiene cinco círculos llenos: es donde más se solapan.">
+  <rect x="210" y="10" width="126" height="52" rx="10" class="d-inet" />
+  <text x="273.0" y="32.5" class="t t-b k-inet" text-anchor="middle">Puerta de</text>
+  <text x="273.0" y="48.5" class="t t-s" text-anchor="middle">modelos</text>
+  <rect x="342" y="10" width="126" height="52" rx="10" class="c-tra" />
+  <text x="405.0" y="32.5" class="t t-b k-tra" text-anchor="middle">Puerta</text>
+  <text x="405.0" y="48.5" class="t t-xs k-tra" text-anchor="middle">MCP</text>
+  <rect x="474" y="10" width="126" height="52" rx="10" class="d-inet" />
+  <text x="537.0" y="32.5" class="t t-b k-inet" text-anchor="middle">Registro de</text>
+  <text x="537.0" y="48.5" class="t t-s" text-anchor="middle">herramientas</text>
+  <rect x="606" y="10" width="126" height="52" rx="10" class="d-inet" />
+  <text x="669.0" y="32.5" class="t t-b k-inet" text-anchor="middle">Proxy de</text>
+  <text x="669.0" y="48.5" class="t t-s" text-anchor="middle">agentes (A2A)</text>
+  <rect x="738" y="10" width="126" height="52" rx="10" class="d-inet" />
+  <text x="801.0" y="40.5" class="t t-b k-inet" text-anchor="middle">Barandas</text>
+  <rect x="10" y="72" width="190" height="48" rx="10" class="caja" />
+  <text x="105.0" y="100.5" class="t t-b " text-anchor="middle">LiteLLM</text>
+  <rect x="206" y="72" width="664" height="48" rx="8" class="caja" />
+  <circle cx="273" cy="96" r="9" class="k-tra"/>
+  <circle cx="405" cy="96" r="9" class="k-tra"/>
+  <circle cx="537" cy="96" r="9" class="caja"/>
+  <circle cx="669" cy="96" r="9" class="caja"/>
+  <circle cx="801" cy="96" r="9" class="k-tra"/>
+  <rect x="10" y="128" width="190" height="48" rx="10" class="caja" />
+  <text x="105.0" y="156.5" class="t t-b " text-anchor="middle">Bifrost</text>
+  <rect x="206" y="128" width="664" height="48" rx="8" class="caja" />
+  <circle cx="273" cy="152" r="9" class="k-tra"/>
+  <circle cx="405" cy="152" r="9" class="k-tra"/>
+  <circle cx="537" cy="152" r="9" class="caja"/>
+  <circle cx="669" cy="152" r="9" class="k-tra"/>
+  <circle cx="801" cy="152" r="9" class="caja"/>
+  <rect x="10" y="184" width="190" height="48" rx="10" class="caja" />
+  <text x="105.0" y="212.5" class="t t-b " text-anchor="middle">ContextForge</text>
+  <rect x="206" y="184" width="664" height="48" rx="8" class="caja" />
+  <circle cx="273" cy="208" r="9" class="caja"/>
+  <circle cx="405" cy="208" r="9" class="k-tra"/>
+  <circle cx="537" cy="208" r="9" class="k-tra"/>
+  <circle cx="669" cy="208" r="9" class="k-tra"/>
+  <circle cx="801" cy="208" r="9" class="k-tra"/>
+  <rect x="10" y="240" width="190" height="48" rx="10" class="caja" />
+  <text x="105.0" y="268.5" class="t t-b " text-anchor="middle">MCP Gateway &amp; Registry</text>
+  <rect x="206" y="240" width="664" height="48" rx="8" class="caja" />
+  <circle cx="273" cy="264" r="9" class="caja"/>
+  <circle cx="405" cy="264" r="9" class="k-tra"/>
+  <circle cx="537" cy="264" r="9" class="k-tra"/>
+  <circle cx="669" cy="264" r="9" class="caja"/>
+  <circle cx="801" cy="264" r="9" class="caja"/>
+  <rect x="10" y="296" width="190" height="48" rx="10" class="caja" />
+  <text x="105.0" y="324.5" class="t t-b " text-anchor="middle">agentgateway</text>
+  <rect x="206" y="296" width="664" height="48" rx="8" class="caja" />
+  <circle cx="273" cy="320" r="9" class="caja"/>
+  <circle cx="405" cy="320" r="9" class="k-tra"/>
+  <circle cx="537" cy="320" r="9" class="caja"/>
+  <circle cx="669" cy="320" r="9" class="k-tra"/>
+  <circle cx="801" cy="320" r="9" class="caja"/>
+  <rect x="340" y="68" width="130" height="288" rx="8" class="c-tra" style="fill:none;stroke-width:2.4"/>
+  <text x="450" y="384" class="t t-s t-b" text-anchor="middle">Cinco candidatos, una columna llena: la puerta de herramientas MCP es donde más se solapan.</text>
+  <text x="450" y="404" class="t t-s t-m" text-anchor="middle">Se lee de la descripción pública de cada proyecto en diciembre de 2026 y cambia con las versiones: se comprueba antes de decidir.</text>
+  <circle cx="30" cy="428" r="6" class="k-tra"/>
+  <text x="44" y="432" class="t t-s">aparece en su descripción</text>
+  <circle cx="250" cy="428" r="6" class="caja"/>
+  <text x="264" y="432" class="t t-s">no aparece (no quiere decir que sea imposible)</text>
+</svg></div><figcaption><b>Quién hace qué: los solapamientos de las puertas.</b> Una matriz con cinco candidatos en las filas (LiteLLM, Bifrost, ContextForge, MCP Gateway &amp; Registry y agentgateway) y cinco funciones en las columnas: puerta de modelos, puerta de herramientas MCP, registro de herramientas, proxy de agentes (A2A) y barandas. Un círculo lleno significa que la función aparece en la descripción pública del proyecto a la fecha de redacción; uno vacío, que no aparece (no que sea imposible). Se ve que la columna de la puerta MCP tiene cinco círculos: es donde más se solapan, y por eso hay que elegir una principal. Las celdas dependen de la versión: se comprueban antes de decidir.</figcaption></figure><div class="prose"><p>La regla de diseño es sencilla: <b>una puerta principal por tipo de recurso</b>. Para modelos, una; para herramientas, una; para conocimiento, una. Las demás se desactivan, se usan para un fin distinto o no se instalan, y la decisión queda escrita en un ADR. Eso evita tres problemas: reglas de autorización repartidas en lugares distintos que se contradicen, auditoría partida en dos registros y un cliente que, según el día, pasa por una puerta u otra.</p><p>El mismo cuidado vale fuera de las puertas:</p><ul><li><b>Dos clientes de chat</b> (LibreChat y otros) dan dos lugares donde configurar permisos. Se elige uno.</li><li><b>Registro de skills y registro de artefactos</b>: un registro de contenedores existente puede servir para ambos; no hace falta uno por cada tipo.</li><li><b>Un proxy de API general</b> (Apache APISIX o Kong) y una puerta MCP: el primero sirve para tráfico de aplicaciones; la segunda entiende el protocolo de herramientas y su autorización por llamada. Se pueden complementar, pero se define quién hace qué.</li><li><b>Búsqueda, vectores y memoria</b> se pueden cubrir con PostgreSQL y una extensión como pgvector antes de sumar una base vectorial independiente.</li></ul><p>La recomendación del diseño original es evaluar primero un grupo corto (LiteLLM, MCP Gateway &amp; Registry, SkillHub, ContextForge y LibreChat) y elegir una puerta principal. Esa evaluación se hace con una prueba de concepto contra las versiones reales, no leyendo un catálogo.</p></div></section>
+<section><h2>Registros de decisiones de arquitectura (<i>Architecture Decision Records</i>, ADR) y la matriz de decisión tecnológica</h2><div class="prose"><p>Una elección de tecnología que no se escribe se olvida, y a los seis meses nadie recuerda por qué se eligió esa pieza ni qué se descartó. El remedio es un <b>registro de decisión de arquitectura</b> (<i>Architecture Decision Record</i>, ADR): un documento corto, de una sola decisión, que explica el contexto, la elección, las alternativas y las consecuencias. El formato lo popularizó Michael Nygard en 2011 y es deliberadamente simple. Se guarda en el repositorio, junto al código, y se revisa como cualquier cambio (el capítulo 8 muestra dónde vive en el repositorio de la plataforma).</p><p>Este es el ADR que el equipo de la empresa ficticia escribió para la puerta de modelos (los datos son del ejemplo):</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln"># ADR-0003: LiteLLM como puerta de modelos principal</span>
+<span class="ln"></span>
+<span class="ln">- Estado: aceptado</span>
+<span class="ln">- Fecha: semana 1 del plan</span>
+<span class="ln">- Decisores: Valeria Quintero, Rubén Aldana, Irene Castaño</span>
+<span class="ln"></span>
+<span class="ln">## Contexto</span>
+<span class="ln">Los ocho desarrolladores del piloto necesitan modelos con identidad individual, presupuesto</span>
+<span class="ln">por persona y alias en lugar de nombres de proveedor. A 800 empleados hará falta SSO,</span>
+<span class="ln">auditoría y control por roles.</span>
+<span class="ln"></span>
+<span class="ln">## Decisión</span>
+<span class="ln">Usar LiteLLM como única puerta de modelos. Las demás puertas con función de modelos</span>
+<span class="ln">(Bifrost, agentgateway) no se instalan.</span>
+<span class="ln"></span>
+<span class="ln">## Alternativas consideradas</span>
+<span class="ln">Bifrost y agentgateway (licencia Apache 2.0): se dejan para reevaluar si cambia la necesidad;</span>
+<span class="ln">llamar a los proveedores directamente (descartado: sin control ni costo por persona).</span>
+<span class="ln"></span>
+<span class="ln">## Consecuencias</span>
+<span class="ln">+ Claves virtuales, presupuestos y alias desde el primer día; API compatible con OpenAI.</span>
+<span class="ln">- El piloto de 8 personas ya supera los 5 usuarios gratuitos de SSO, y la</span>
+<span class="ln">  auditoría y JWT requieren licencia empresarial. Se decide en el ADR-0006,</span>
+<span class="ln">  antes de la semana 2 del plan, qué licencia se compra o qué se cambia.</span>
+<span class="ln">- Plan de salida: los clientes usan alias y la API compatible con OpenAI, así que se puede</span>
+<span class="ln">  reemplazar la puerta sin tocar los clientes ni las políticas.</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 26 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Cada parte cumple una función. <b>Estado</b> distingue una decisión <i>propuesta</i>, <i>aceptada</i>, <i>reemplazada</i> o <i>rechazada</i>, y una decisión reemplazada no se borra: se enlaza a la que la sustituye. <b>Contexto</b> dice qué problema se resuelve. <b>Decisión</b> es una frase. <b>Alternativas</b> evita que dentro de un año alguien proponga lo mismo sin saber que ya se evaluó. <b>Consecuencias</b> incluye lo negativo, que es lo que más valor tiene: una decisión sin costos registrados probablemente no se pensó bien. El caso del ADR-0003 deja a propósito una consecuencia abierta, que se resuelve en otra decisión: un ADR no tiene que resolverlo todo.</p></div><figure class="fig fig-esquema" id="03-diagrama-4"><div class="lienzo"><svg viewBox="0 0 900 470" style="min-width:700px" role="img" aria-label="Anatomía de un registro de decisión de arquitectura. Una tarjeta con seis campos: título y número, estado, contexto, decisión, alternativas y consecuencias, cada uno con la pregunta que responde. A la derecha, el ciclo de vida del estado: propuesto, aceptado y después reemplazado por otro ADR con enlace; también puede ser rechazado. Debajo, una nota indica que el ADR se guarda en Git y se revisa como un cambio de código.">
+  <defs><marker id="f4-m-s-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-enl"/></marker><marker id="f4-m-s-inet" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-inet"/></marker><marker id="f4-m-s-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-warm"/></marker></defs>
+<rect x="10" y="10" width="530" height="440" rx="12" class="caja" />
+  <rect x="24" y="24" width="502" height="56" rx="8" class="c-red" />
+  <text x="40" y="48" class="t t-b k-red">ADR-0003: título</text>
+  <text x="40" y="67" class="t t-s">una decisión, un nombre claro</text>
+  <rect x="24" y="92" width="502" height="56" rx="8" class="c-fis" />
+  <text x="40" y="116" class="t t-b k-fis">Estado</text>
+  <text x="40" y="135" class="t t-s">¿propuesto, aceptado, reemplazado o rechazado?</text>
+  <rect x="24" y="160" width="502" height="56" rx="8" class="c-tra" />
+  <text x="40" y="184" class="t t-b k-tra">Contexto</text>
+  <text x="40" y="203" class="t t-s">¿qué problema y qué fuerzas hay?</text>
+  <rect x="24" y="228" width="502" height="56" rx="8" class="c-enl" />
+  <text x="40" y="252" class="t t-b k-enl">Decisión</text>
+  <text x="40" y="271" class="t t-s">una frase: qué se hará</text>
+  <rect x="24" y="296" width="502" height="56" rx="8" class="d-inet" />
+  <text x="40" y="320" class="t t-b k-inet">Alternativas</text>
+  <text x="40" y="339" class="t t-s">¿qué se evaluó y por qué no se eligió?</text>
+  <rect x="24" y="364" width="502" height="56" rx="8" class="d-sis" />
+  <text x="40" y="388" class="t t-b k-sis">Consecuencias</text>
+  <text x="40" y="407" class="t t-s">lo bueno, lo malo y el plan de salida</text>
+  <text x="580" y="36" class="t t-xs t-b t-m">CICLO DE VIDA DEL ESTADO</text>
+  <rect x="590" y="56" width="140" height="50" rx="10" class="c-fis" />
+  <text x="660.0" y="85.5" class="t t-b k-fis" text-anchor="middle">Propuesto</text>
+  <rect x="590" y="146" width="140" height="50" rx="10" class="c-enl" />
+  <text x="660.0" y="175.5" class="t t-b k-enl" text-anchor="middle">Aceptado</text>
+  <rect x="590" y="236" width="140" height="50" rx="10" class="d-inet" />
+  <text x="660.0" y="257.5" class="t t-b k-inet" text-anchor="middle">Reemplazado</text>
+  <text x="660.0" y="273.5" class="t t-s" text-anchor="middle">por ADR-0007</text>
+  <rect x="760" y="56" width="130" height="50" rx="10" class="d-sis" />
+  <text x="825.0" y="85.5" class="t t-b k-sis" text-anchor="middle">Rechazado</text>
+  <line x1="660" y1="106" x2="660" y2="144" class="ln s-enl" style="stroke-width:2" marker-end="url(#f4-m-s-enl)"/>
+  <line x1="660" y1="196" x2="660" y2="234" class="ln" style="stroke-width:2" marker-end="url(#f4-m-s-inet)"/>
+  <line x1="730" y1="81" x2="758" y2="81" class="ln s-warm" style="stroke-width:2" marker-end="url(#f4-m-s-warm)"/>
+  <text x="590" y="330" class="t t-s">Un ADR reemplazado no se borra:</text>
+  <text x="590" y="346" class="t t-s">se enlaza al que lo sustituye.</text>
+  <rect x="570" y="372" width="320" height="78" rx="10" class="caja" />
+  <text x="730.0" y="407.5" class="t t-b " text-anchor="middle">Vive en Git, junto al código</text>
+  <text x="730.0" y="423.5" class="t t-s" text-anchor="middle">se revisa como un cambio de código</text>
+</svg></div><figcaption><b>Anatomía de un ADR.</b> Una tarjeta con sus seis campos: título y número, estado, contexto, decisión, alternativas y consecuencias, cada uno con la pregunta que responde. A la derecha, el ciclo de vida del estado: propuesto, aceptado y, más tarde, reemplazado por otro ADR (con enlace), o rechazado. Debajo, un recuadro recuerda que un ADR se guarda en Git y se revisa como un cambio de código.</figcaption></figure><div class="prose"><p>Para comparar candidatos con criterios y pesos se usa una <b>matriz de decisión</b> (<i>decision matrix</i>): una tabla donde cada candidato recibe un puntaje de 1 a 5 en cada criterio, cada criterio tiene un peso según su importancia para la empresa, y el total ponderado ordena las opciones. La matriz no decide por sí sola: sirve para <b>hacer visibles los supuestos</b>. Dos equipos con pesos distintos llegan a ganadores distintos, y ver el porqué es más útil que el resultado. El puntaje es un juicio, no una medición, por eso se acompaña de una prueba de concepto que lo respalde.</p></div><figure class="fig fig-flujo" id="03-diagrama-5"><div class="lienzo"><svg viewBox="0 0 900 520" style="min-width:700px" role="img" aria-label="Diagrama de flujo del camino de una decisión tecnológica. En la fila superior, de izquierda a derecha: una necesidad demostrada; la pregunta de si algo que ya existe la resuelve, con la salida de usarlo y anotarlo; dos o tres candidatos; la matriz de decisión. Luego baja a la segunda fila, que corre de derecha a izquierda: la prueba de concepto con versiones reales; la pregunta de si pasa, y si no pasa vuelve a los candidatos; el ADR aceptado; el piloto. Abajo, la revisión periódica que pregunta si la necesidad sigue siendo real.">
+  <defs><marker id="f5-m-s-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-red"/></marker><marker id="f5-m-s-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-enl"/></marker><marker id="f5-m-s-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-warm"/></marker><marker id="f5-m-s-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="k-fis"/></marker></defs>
+<rect x="10" y="30" width="180" height="80" rx="10" class="c-fis" />
+  <text x="100.0" y="58.5" class="t t-b k-fis" text-anchor="middle">Necesidad</text>
+  <text x="100.0" y="74.5" class="t t-s" text-anchor="middle">demostrada: un problema</text>
+  <text x="100.0" y="90.5" class="t t-s" text-anchor="middle">medido y un dueño</text>
+  <rect x="240" y="30" width="180" height="80" rx="10" class="c-red" />
+  <text x="330.0" y="66.5" class="t t-b k-red" text-anchor="middle">¿Algo existente</text>
+  <text x="330.0" y="82.5" class="t t-s" text-anchor="middle">la resuelve?</text>
+  <rect x="470" y="30" width="180" height="80" rx="10" class="c-tra" />
+  <text x="560.0" y="66.5" class="t t-b k-tra" text-anchor="middle">2 o 3 candidatos</text>
+  <text x="560.0" y="82.5" class="t t-s" text-anchor="middle">de código abierto</text>
+  <rect x="700" y="30" width="190" height="80" rx="10" class="c-tra" />
+  <text x="795.0" y="66.5" class="t t-b k-tra" text-anchor="middle">Matriz de decisión</text>
+  <text x="795.0" y="82.5" class="t t-s" text-anchor="middle">criterios y pesos</text>
+  <line x1="190" y1="70" x2="238" y2="70" class="ln s-red" style="stroke-width:2" marker-end="url(#f5-m-s-red)"/>
+  <line x1="420" y1="70" x2="468" y2="70" class="ln s-red" style="stroke-width:2" marker-end="url(#f5-m-s-red)"/>
+  <line x1="650" y1="70" x2="698" y2="70" class="ln s-red" style="stroke-width:2" marker-end="url(#f5-m-s-red)"/>
+  <rect x="240" y="160" width="180" height="56" rx="10" class="c-enl" />
+  <text x="330.0" y="184.5" class="t t-b k-enl" text-anchor="middle">Sí: usarlo</text>
+  <text x="330.0" y="200.5" class="t t-s" text-anchor="middle">y anotarlo en un ADR</text>
+  <line x1="330" y1="110" x2="330" y2="158" class="ln s-enl" style="stroke-width:2" marker-end="url(#f5-m-s-enl)"/>
+  <text x="340" y="140" class="t t-s t-b">sí</text>
+  <text x="430" y="62" class="t t-s t-b">no</text>
+  <rect x="700" y="230" width="190" height="80" rx="10" class="c-apl" />
+  <text x="795.0" y="266.5" class="t t-b k-apl" text-anchor="middle">Prueba de concepto</text>
+  <text x="795.0" y="282.5" class="t t-s" text-anchor="middle">con las versiones reales</text>
+  <line x1="795" y1="110" x2="795" y2="228" class="ln s-red" style="stroke-width:2" marker-end="url(#f5-m-s-red)"/>
+  <rect x="470" y="230" width="180" height="80" rx="10" class="c-red" />
+  <text x="560.0" y="258.5" class="t t-b k-red" text-anchor="middle">¿Pasa?</text>
+  <text x="560.0" y="274.5" class="t t-s" text-anchor="middle">SSO, auditoría,</text>
+  <text x="560.0" y="290.5" class="t t-s" text-anchor="middle">licencia, compatibilidad</text>
+  <line x1="698" y1="270" x2="652" y2="270" class="ln s-red" style="stroke-width:2" marker-end="url(#f5-m-s-red)"/>
+  <path d="M560 230 V112" class="ln s-warm ln-d" style="stroke-width:2" marker-end="url(#f5-m-s-warm)" fill="none"/>
+  <text x="570" y="170" class="t t-s t-b k-warm">no: siguiente</text>
+  <text x="570" y="184" class="t t-s t-b k-warm">candidato</text>
+  <rect x="240" y="230" width="180" height="80" rx="10" class="c-enl" />
+  <text x="330.0" y="258.5" class="t t-b k-enl" text-anchor="middle">ADR aceptado</text>
+  <text x="330.0" y="274.5" class="t t-s" text-anchor="middle">decisión, alternativas</text>
+  <text x="330.0" y="290.5" class="t t-s" text-anchor="middle">y consecuencias</text>
+  <line x1="468" y1="270" x2="422" y2="270" class="ln s-enl" style="stroke-width:2" marker-end="url(#f5-m-s-enl)"/>
+  <text x="436" y="262" class="t t-s t-b">sí</text>
+  <rect x="10" y="230" width="180" height="80" rx="10" class="c-enl" />
+  <text x="100.0" y="266.5" class="t t-b k-enl" text-anchor="middle">Piloto</text>
+  <text x="100.0" y="282.5" class="t t-s" text-anchor="middle">con el grupo piloto</text>
+  <line x1="238" y1="270" x2="192" y2="270" class="ln s-enl" style="stroke-width:2" marker-end="url(#f5-m-s-enl)"/>
+  <rect x="10" y="380" width="380" height="80" rx="10" class="c-fis" />
+  <text x="200.0" y="408.5" class="t t-b k-fis" text-anchor="middle">Revisión periódica</text>
+  <text x="200.0" y="424.5" class="t t-s" text-anchor="middle">¿la necesidad sigue siendo real?</text>
+  <text x="200.0" y="440.5" class="t t-s" text-anchor="middle">¿cambió la licencia o el mantenimiento?</text>
+  <line x1="100" y1="310" x2="100" y2="378" class="ln s-fis" style="stroke-width:2" marker-end="url(#f5-m-s-fis)"/>
+  <text x="420" y="430" class="t t-s t-m">Cada paso deja constancia en el ADR: nada se decide solo en una conversación.</text>
+</svg></div><figcaption><b>El camino de una decisión.</b> De izquierda a derecha y de arriba abajo: una necesidad demostrada abre el camino. Primera pregunta: ¿ya existe algo en la empresa que la resuelva? Si es sí, se usa y se anota. Si no, se eligen dos o tres candidatos y se puntúan en la matriz. El mejor se somete a una prueba de concepto con las versiones reales. Si la prueba pasa, se escribe el ADR como aceptado y se despliega en el piloto; si no pasa, vuelve a la matriz con el siguiente candidato. Al final hay una revisión: ¿la necesidad sigue siendo real?</figcaption></figure><div class="prose"><p>El laboratorio muestra por qué los supuestos son lo importante. Cambia los pesos de los seis criterios y mira cómo cambia el ganador en cada dominio.</p></div><div class="lab" id="03-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Matriz de decisión: pondera los criterios y mira quién gana</h3></div><p class="hint">Elige un dominio y mueve el peso de cada criterio (0 es «no me importa» y 5, «es decisivo»). Se recalcula el total ponderado de tres candidatos. Activa «Exigir licencia abierta» para ver la diferencia entre un criterio eliminatorio y uno ponderado. Los puntajes son inventados para el ejercicio: no evalúan a los proyectos reales.</p><style>
+[id="03-lab-1"] .c3l1-rot{font:700 .7rem var(--f-display);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:6px}
+[id="03-lab-1"] .c3l1-barras{display:grid;gap:8px}
+[id="03-lab-1"] .c3l1-b{display:grid;grid-template-columns:minmax(0,11.5em) minmax(0,1fr) 3.4em;gap:8px;align-items:center;font:600 .84rem var(--f-display)}
+[id="03-lab-1"] .c3l1-b .pista{height:22px;border-radius:6px;background:var(--paper);border:1px solid var(--line);overflow:hidden}
+[id="03-lab-1"] .c3l1-b .rel{display:block;height:100%;background:var(--accent);opacity:.55;transition:width .15s}
+[id="03-lab-1"] .c3l1-b.gana .rel{opacity:1;background:var(--good)}
+[id="03-lab-1"] .c3l1-b.fuera .rel{background:var(--muted);opacity:.25}
+[id="03-lab-1"] .c3l1-b.fuera{opacity:.6;text-decoration:line-through}
+[id="03-lab-1"] .c3l1-b b{font-family:var(--f-mono);text-align:right;font-variant-numeric:tabular-nums}
+[id="03-lab-1"] .c3l1-tbl{overflow-x:auto;border:1px solid var(--line);border-radius:8px}
+[id="03-lab-1"] .c3l1-tbl table{width:100%;border-collapse:collapse;font-size:.8rem}
+[id="03-lab-1"] .c3l1-tbl th,[id="03-lab-1"] .c3l1-tbl td{padding:5px 8px;border-bottom:1px solid var(--line);text-align:center}
+[id="03-lab-1"] .c3l1-tbl th:first-child,[id="03-lab-1"] .c3l1-tbl td:first-child{text-align:left}
+[id="03-lab-1"] .c3l1-tbl td.baja{color:var(--warm);font-weight:700}
+[id="03-lab-1"] .c3l1-tbl td.alta{color:var(--good);font-weight:700}
+</style>
+<span class="c3l1-rot">Dominio</span>
+<div class="btns" id="c3l1-dom" role="group" aria-label="Dominio"></div>
+<span class="c3l1-rot">Peso de cada criterio (0 = no importa, 5 = decisivo)</span>
+<div class="ctls" id="c3l1-ctl"></div>
+<div class="btns"><button type="button" id="c3l1-lic" aria-pressed="false">Exigir licencia abierta (puntaje 4 o más)</button><button type="button" id="c3l1-rst">Pesos en 3</button></div>
+<div class="c3l1-barras" id="c3l1-bar" aria-live="polite"></div>
+<div class="c3l1-tbl"><table><thead id="c3l1-th"></thead><tbody id="c3l1-tb"></tbody></table></div>
+<div class="readout texto" id="c3l1-out" aria-live="polite"></div></div><div class="ml"><b>En la práctica</b><p><b>Los primeros ADR de la empresa ficticia.</b> En la semana 1 del plan, Valeria pidió dejar por escrito las primeras decisiones antes de instalar nada. Salieron cinco: usar el repositorio privado que la empresa ya pagaba (ADR-0001), tomar Keycloak delante del directorio existente como identidad de la plataforma (ADR-0002), LiteLLM como única puerta de modelos (ADR-0003), una bóveda de secretos para credenciales cortas, con OpenBao propuesto y Key Vault como alternativa (ADR-0004, aún en estado «propuesto»), y Docker Compose en el piloto, sin Kubernetes (ADR-0005). Irene objetó la cuarta decisión: preguntó cuánto costaba operar una bóveda propia frente a usar la existente. Rubén tomó la pregunta como tarea. La decisión no se cerró en la reunión y eso estuvo bien: el ADR dejó constancia de que estaba pendiente y de qué la resolvería.</p></div></section>
+<section><h2>Lo que no se introduce sin necesidad demostrada: Kubernetes, inferencia propia, multiagentes, ajuste fino y portal propio</h2><div class="prose"><p>El catálogo también incluye piezas que entusiasman y que, en el arranque, casi nunca hacen falta. El diseño las deja fuera por defecto y las admite solo con <b>necesidad demostrada</b>: un problema medido, una alternativa más simple ya intentada, un dueño y un criterio de éxito. La regla protege contra el error contrario al de las licencias: no una pieza elegida mal, sino una pieza que no debió elegirse todavía.</p><div class="tbl"><table><thead><tr><th>Pieza</th><th>Por qué tienta</th><th>Cuándo sí (señal medible)</th><th>Qué se usa mientras tanto</th></tr></thead><tbody><tr><td><b>Kubernetes</b> (<i>Kubernetes</i>, orquestador de contenedores)</td><td>Es el estándar para escalar</td><td>Muchos servicios con necesidades de escalado o disponibilidad que un SLO (<i>Service Level Objective</i>, la meta de confiabilidad de un servicio) exige y la forma simple ya no cubre</td><td>Un host o pocos con Docker Compose en el piloto, y respaldos probados</td></tr><tr><td><b>Inferencia propia</b> (<i>self-hosting</i>, alojar los modelos) con vLLM</td><td>Control de datos y costo por token</td><td>Datos que no pueden salir de la empresa, o un volumen de tokens que supera el costo de GPU (la tarjeta gráfica que acelera los modelos) más operación (capítulo 5)</td><td>Modelos externos aprobados detrás de alias</td></tr><tr><td><b>Multiagentes</b></td><td>Se parece a un equipo humano</td><td>Una evaluación muestra que un agente con buenos skills no cubre la tarea y varios sí, con más calidad por el mismo costo</td><td>Un agente con skills y herramientas bien definidos</td></tr><tr><td><b>Ajuste fino</b> (<i>fine-tuning</i>, reentrenar un modelo con datos propios)</td><td>Promete «un modelo que sabe de nosotros»</td><td>Los skills, el contexto y el conocimiento ya se agotaron y las evaluaciones siguen mostrando una brecha</td><td>Skills, recuperación de conocimiento y mejores evaluaciones</td></tr><tr><td><b>Portal propio</b></td><td>Una puerta de entrada de marca propia</td><td>Los empleados no encuentran lo que necesitan con el CLI (<i>command-line interface</i>, la herramienta de línea de comandos <code>empresa-ai</code>) y el catálogo existentes</td><td>El CLI corporativo, un portal existente como Backstage y una página de ayuda</td></tr><tr><td><b>Memoria persistente y base vectorial independiente</b></td><td>Agentes que «recuerdan»</td><td>Casos reales donde la ausencia de memoria causa fallos medibles, y alcance, dueño y borrado definidos</td><td>PostgreSQL con una extensión de vectores, y memoria solo por sesión</td></tr></tbody></table></div><p>Fíjate en que todas las filas tienen el mismo molde: una pieza costosa de operar, una alternativa simple que ya existe y una señal medible para pasar de la una a la otra. Esa señal es la que convierte una opinión («creo que necesitamos Kubernetes») en una decisión revisable («cuando pasemos de doce servicios, o cuando el SLO exija recuperación automática»). Y el disparador no es un número mágico: se escribe en el ADR y se revisa en cada fase de la hoja de ruta (capítulo 24).</p></div><div class="caso"><b>Un caso real</b><p><b>Patrón ilustrativo, no un caso documentado.</b> Es frecuente ver equipos pequeños que montan un clúster de Kubernetes antes de tener su segundo servicio: pasan semanas en la red, el almacenamiento y las actualizaciones, y la primera versión útil llega meses después de lo que habría tardado en un solo servidor. Años más tarde, algunos de esos mismos equipos vuelven a hosts sencillos porque el costo de operar la orquestación superó el beneficio que nunca necesitaron. No es un argumento contra Kubernetes, que resuelve problemas reales de escala; es un argumento a favor de dejar escrita la señal que lo justifica.</p></div><div class="prose"><p>El catálogo, entonces, funciona como un menú del que se pide poco y con razones. El siguiente capítulo parte de la primera pieza transversal del plano de trabajo: la identidad, con la que cada empleado entra a todo lo demás.</p></div></section>
+<section><h2>El principio</h2><div class="prose"><p><b>Cada pieza nueva entra por una decisión escrita y una necesidad demostrada.</b></p><p>El catálogo ofrece más opciones de las que la plataforma necesita, y casi todas se solapan o cambian de licencia con el tiempo. Elegir bien es reutilizar lo que ya existe, comparar con criterios visibles, probar contra las versiones reales y dejar el porqué en un ADR. Lo que no tiene una necesidad medida, todavía no se instala.</p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>¿En qué se diferencian el código abierto, el <i>open core</i> y el <i>source available</i>?</summary><p>En el abierto, la licencia cumple la definición de la OSI (uso, modificación y redistribución con obligaciones según el tipo); el open core tiene un núcleo abierto y directorios con licencia comercial que activan funciones de pago; el source available publica el código pero la licencia limita algún uso, como ofrecerlo como servicio o competir con el titular.</p></details><details><summary>¿Por qué un metadato de licencia «MIT» no basta para adoptar LiteLLM o Langfuse?</summary><p>Porque son open core: el núcleo es MIT, pero hay directorios (<code>enterprise/</code>, <code>ee/</code>) bajo licencia comercial. Hay que revisar si las funciones necesarias, como SSO para cientos de personas, auditoría o roles, están en la parte abierta.</p></details><details><summary>La empresa ficticia usa todo internamente. ¿Qué cláusulas de las licencias restringidas dejan de ser un problema y cuáles no?</summary><p>Dejan de serlo las que prohíben ofrecer la pieza como servicio a terceros o competir con el titular. Siguen siendo un problema las funciones de pago (SSO, auditoría, roles) y las obligaciones del copyleft si se modifica y se redistribuye.</p></details><details><summary>¿Qué se gana con una matriz de decisión y qué no se gana?</summary><p>Se hacen visibles los criterios y los supuestos: pesos distintos dan ganadores distintos y se ve por qué. No se gana una verdad objetiva: los puntajes son juicios, y deben respaldarse con una prueba de concepto.</p></details><details><summary>¿Por qué se elige una puerta principal por tipo de recurso?</summary><p>Porque varias piezas del catálogo hacen funciones que se solapan (modelos, MCP, registro). Con dos puertas hacia lo mismo habría reglas repartidas y contradictorias, auditoría partida y clientes que pasan por una u otra según el día.</p></details><details><summary>¿Qué debe tener una pieza como Kubernetes para entrar a la plataforma?</summary><p>Una necesidad demostrada: un problema medido que la alternativa simple ya no resuelve, un dueño y un criterio de éxito, anotados en un ADR con la señal que dispara el cambio.</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Por qué algunas empresas prohíben por política el software AGPL aunque solo lo usen internamente, y qué razones jurídicas dan?<small>Pista: busca «AGPL company policy internal use legal».</small></li><li>¿Qué es SPDX y para qué sirve el identificador de licencia que aparece como <code>MIT</code> o <code>Apache-2.0</code>?<small>Pista: busca «SPDX license identifier».</small></li><li>¿Qué otros proyectos cambiaron de licencia en los últimos años (Elasticsearch, Redis) y qué bifurcaciones surgieron, como OpenSearch y Valkey, que están en este catálogo?<small>Pista: busca «Elasticsearch Redis license change fork OpenSearch Valkey».</small></li><li>¿Cómo se estima el factor camión de un proyecto a partir de su historial de cambios, y qué limitaciones tiene esa medida?<small>Pista: busca «bus factor estimate git history open source».</small></li><li>¿Qué es un acuerdo de licencia de colaborador (CLA) y por qué algunos proyectos de código abierto lo piden?<small>Pista: busca «contributor license agreement CLA open source».</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://adr.github.io/" target="_blank" rel="noopener">Architecture Decision Records <small>plantillas y ejemplos del formato, en inglés</small></a><a class="vid" href="https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions" target="_blank" rel="noopener">Documenting Architecture Decisions <small>el artículo original de Michael Nygard (2011), en inglés</small></a><a class="vid" href="https://choosealicense.com/" target="_blank" rel="noopener">Choose a License <small>guía sencilla para entender las licencias abiertas más usadas, en inglés</small></a><a class="vid" href="https://opensource.org/licenses" target="_blank" rel="noopener">Open Source Initiative: licencias <small>la lista de licencias aprobadas por la OSI, en inglés</small></a><a class="vid" href="https://docs.litellm.ai/docs/enterprise" target="_blank" rel="noopener">LiteLLM: funciones empresariales <small>qué incluye la versión abierta y qué requiere licencia, en inglés</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const $=s=>document.querySelector(s);
+  const U=['Uso interno, sin modificar','Modificarlo y usarlo internamente','Ofrecerlo como servicio a otras empresas','Usar funciones avanzadas (SSO, auditoría, roles) con cientos de usuarios','Incluirlo en un producto propio que se entrega a clientes'];
+  const NV={ok:['libre','--good'],rev:['revisar con jurídico','--c-fis'],pago:['función de pago','--accent'],no:['no permitido','--warm']};
+  const T={
+    perm:[['ok','Permitido sin restricciones relevantes. Conserva el aviso de derechos de autor y el texto de la licencia.'],['ok','Permitido. Puedes modificarlo y no estás obligado a publicar tus cambios.'],['ok','Permitido, también comercialmente. Respeta los avisos de licencia.'],['ok','El repositorio no separa una edición de pago. Comprueba igualmente que las funciones que necesitas existan en la versión abierta.'],['ok','Permitido. Incluye los avisos de licencia (y, con Apache 2.0, indica los cambios que hayas hecho).']],
+    mpl:[['ok','Permitido sin restricciones relevantes. Conserva los avisos de licencia.'],['rev','Permitido. Si distribuyes tu versión modificada, debes publicar los cambios a los archivos cubiertos por MPL. Con uso solo interno no hay obligación.'],['ok','Permitido. Ofrecerlo como servicio no es distribuirlo: la obligación de publicar cambios a los archivos MPL aplica si entregas copias.'],['ok','No se declara una edición de pago en el repositorio. Comprueba las funciones que necesitas.'],['rev','Permitido. Los archivos con MPL que modifiques siguen bajo MPL y se publican si distribuyes el producto; tu código propio puede tener otra licencia.']],
+    agpl:[['ok','Permitido. Sin modificarlo no hay obligación de publicar nada.'],['rev','Si lo modificas y otras personas lo usan por la red, la AGPL exige ofrecerles el código fuente modificado. Consulta a jurídico si esas personas son empleados.'],['rev','Ofrecerlo como servicio a terceros activa la cláusula de red: debes publicar tus modificaciones, o conseguir una licencia comercial.'],['pago','Grafana tiene una edición Enterprise de pago con funciones adicionales: revisa qué necesitas antes de asumir que está en la versión abierta.'],['rev','Incluirlo en un producto que entregas a clientes puede obligar a publicar el producto completo bajo AGPL. Consulta a jurídico.']],
+    opencore:[['ok','Permitido: el núcleo es MIT. No uses el directorio de licencia comercial sin una licencia.'],['rev','Puedes modificar el núcleo MIT. El código de enterprise/ o ee/ tiene otra licencia: no lo modifiques ni lo copies sin licencia comercial.'],['rev','El núcleo MIT lo permite; las partes bajo licencia comercial no se pueden ofrecer sin un acuerdo con el titular.'],['pago','Hay funciones bajo licencia comercial.'],['rev','El núcleo MIT se puede incluir con su aviso. El código de la licencia comercial no se puede redistribuir.']],
+    elv2:[['ok','Permitido para uso interno. Conserva los avisos de licencia.'],['ok','Permitido modificarlo para uso propio, sin eludir las funciones protegidas por clave de licencia ni quitar los avisos.'],['no','No permitido: la licencia prohíbe ofrecerlo a terceros como servicio gestionado que dé acceso a una parte sustancial de sus funciones.'],['rev','Las funciones con clave de licencia no se pueden eludir: confirma en el plan comercial del proyecto qué incluye cada nivel.'],['rev','Puedes distribuirlo con sus avisos, pero sin convertirlo en un servicio gestionado para terceros. Consulta a jurídico.']],
+    busl:[['ok','Permitido: el uso en producción para tus propias operaciones entra en la concesión adicional de la licencia.'],['ok','Permitido para uso propio. La licencia define una fecha de cambio tras la cual cada versión pasa a otra licencia: revisa los términos de la versión que usas.'],['no','No permitido si compite con la oferta de pago del titular: ofrecerlo a terceros, alojado o integrado, como producto que se solape con la edición comercial.'],['pago','Hay funciones de una edición empresarial de pago. Revisa cuáles necesitas.'],['no','Integrarlo en un producto para terceros que compita con la oferta de pago del titular no está permitido.']],
+    sus:[['ok','Permitido para los fines internos de tu negocio.'],['ok','Permitido modificarlo para uso interno.'],['no','No permitido: no puedes venderlo ni ofrecerlo como servicio a terceros.'],['pago','Los archivos marcados «.ee.» requieren una licencia empresarial de n8n.'],['no','No permitido distribuirlo con fines comerciales sin un acuerdo con el titular.']],
+    dify:[['ok','Permitido bajo Apache 2.0 con condiciones extra, con un solo espacio de trabajo (inquilino).'],['rev','Permitido, pero no quites ni cambies el logotipo ni los derechos de autor de la interfaz (carpeta web/).'],['no','Operar un entorno multi-inquilino (un espacio de trabajo por cliente) requiere autorización escrita del titular.'],['rev','Las funciones de una edición empresarial de pago hay que revisarlas en su documentación; la licencia además limita el multi-inquilino.'],['rev','Mantén el logotipo y los derechos de autor del frontend; sin autorización no puedes operar varios inquilinos.']],
+    ow:[['ok','Permitido. Con más de 50 usuarios en 30 días no puedes quitar la marca «Open WebUI».'],['rev','Puedes modificarlo, pero no alterar, quitar ni reemplazar la marca «Open WebUI», salvo con 50 usuarios o menos, permiso escrito o licencia empresarial.'],['rev','La marca debe conservarse en cualquier despliegue o distribución salvo las tres excepciones de la licencia.'],['rev','Con cientos de usuarios, la marca debe conservarse (o hace falta licencia empresarial para cambiarla).'],['rev','La condición de marca viaja con cualquier distribución: conserva la marca salvo permiso o licencia empresarial.']]
+  };
+  const P=[
+    {n:'LiteLLM',lic:'MIT, salvo el directorio enterprise/ (licencia comercial)',fam:'Open core',t:'opencore',o:{3:['pago','El SSO es gratuito hasta 5 usuarios; con más usuarios, los registros de auditoría, la autenticación con JWT y el control de acceso por roles requieren licencia empresarial, según su documentación pública.']}},
+    {n:'Langfuse',lic:'MIT, salvo los directorios ee/ (licencia comercial)',fam:'Open core',t:'opencore',o:{3:['pago','Las funciones de los directorios ee/ requieren licencia comercial. Revisa en su documentación cuáles necesitas.']}},
+    {n:'OpenCode',lic:'MIT',fam:'Código abierto',t:'perm'},
+    {n:'Keycloak',lic:'Apache 2.0',fam:'Código abierto',t:'perm'},
+    {n:'OpenBao',lic:'MPL 2.0 (bifurcación de Vault)',fam:'Código abierto',t:'mpl'},
+    {n:'HashiCorp Vault',lic:'Business Source License 1.1 (desde la versión 1.15)',fam:'Source available',t:'busl'},
+    {n:'Nango',lic:'Elastic License 2.0',fam:'Source available',t:'elv2'},
+    {n:'Phoenix (Arize)',lic:'Elastic License 2.0',fam:'Source available',t:'elv2'},
+    {n:'Grafana',lic:'AGPL 3.0',fam:'Código abierto',t:'agpl'},
+    {n:'n8n',lic:'Sustainable Use License (archivos .ee. aparte)',fam:'Source available',t:'sus'},
+    {n:'Dify',lic:'Apache 2.0 modificada, con condiciones extra',fam:'Source available',t:'dify'},
+    {n:'Open WebUI',lic:'Licencia propia basada en BSD, con cláusula de marca',fam:'Source available',t:'ow'}
+  ];
+  let p=0,u=0;
+  const bp=$('#c3l2-pz'),bu=$('#c3l2-us');
+  P.forEach((x,i)=>{const b=document.createElement('button');b.type='button';b.textContent=x.n;b.addEventListener('click',()=>{p=i;pintar();});bp.appendChild(b);});
+  U.forEach((x,i)=>{const b=document.createElement('button');b.type='button';b.textContent=x;b.addEventListener('click',()=>{u=i;pintar();});bu.appendChild(b);});
+  function pintar(){
+    [...bp.children].forEach((b,i)=>b.setAttribute('aria-pressed',i===p?'true':'false'));
+    [...bu.children].forEach((b,i)=>b.setAttribute('aria-pressed',i===u?'true':'false'));
+    const x=P[p],r=(x.o&&x.o[u])||T[x.t][u],nv=NV[r[0]];
+    const fc={'Código abierto':'--good','Open core':'--c-fis','Source available':'--warm'}[x.fam];
+    $('#c3l2-card').innerHTML=`<h4>${x.n}</h4><span class="l">${x.lic}</span><span><span class="c3l2-chip" style="background:var(${fc})">${x.fam}</span></span>`;
+    $('#c3l2-res').style.borderLeftColor='var('+nv[1]+')';
+    $('#c3l2-res').innerHTML=`<span><span class="c3l2-chip" style="background:var(${nv[1]})">${nv[0]}</span> &nbsp;<b>${U[u]}</b></span><span>${r[1]}</span>`;
+    let o='<span>Lectura basada en los archivos de licencia públicos de cada proyecto en diciembre de 2026. Una licencia puede cambiar con una versión nueva: se revisa al elegir y al actualizar. No es asesoría legal.</span>';
+    if(r[0]==='pago')o='<span class="warn">Aquí hay una partida de presupuesto: hay que contarla antes de elegir la pieza, no después de instalarla.</span>'+o;
+    else if(r[0]==='no')o='<span class="warn">Este uso no es compatible con la licencia. La alternativa es otra pieza o un acuerdo comercial con el titular.</span>'+o;
+    else if(x.fam==='Source available'&&u<2)o='<span>Para el uso interno de la empresa ficticia la restricción casi no pesa. Prueba «Ofrecerlo como servicio» para ver dónde sí pesa.</span>'+o;
+    $('#c3l2-out').innerHTML=o;
+  }
+  pintar();
+})();
+</script>
+<script>
+(function(){
+  const $=s=>document.querySelector(s);
+  const CR=['SSO y RBAC','Auditoría','Licencia abierta','Mantenimiento','Compatibilidad','Costo de operarlo'];
+  const D=[
+    {n:'Puerta de modelos',c:[['LiteLLM',[3,3,3,5,5,4]],['Bifrost',[3,3,5,4,3,4]],['agentgateway',[3,3,5,3,3,3]]]},
+    {n:'Puerta de herramientas (MCP)',c:[['ContextForge',[4,4,5,3,4,3]],['MCP Gateway & Registry',[4,3,5,3,3,3]],['LiteLLM (su puerta MCP)',[3,3,3,5,4,4]]]},
+    {n:'Chat empresarial',c:[['LibreChat',[4,3,5,4,4,3]],['Open WebUI',[3,3,2,5,4,3]],['Chat de un proveedor ya contratado',[5,4,1,5,2,5]]]},
+    {n:'Bóveda de secretos',c:[['OpenBao',[4,5,5,3,4,3]],['Key Vault existente',[5,5,1,5,3,4]],['HashiCorp Vault',[4,5,2,5,4,3]]]}
+  ];
+  const w=CR.map(()=>3);let d=0,exig=false;
+  const bd=$('#c3l1-dom');
+  D.forEach((x,i)=>{const b=document.createElement('button');b.type='button';b.textContent=x.n;b.setAttribute('aria-pressed',i===0?'true':'false');b.addEventListener('click',()=>{d=i;pintar();});bd.appendChild(b);});
+  const ct=$('#c3l1-ctl');
+  CR.forEach((n,i)=>{const l=document.createElement('label');l.className='ctl';l.innerHTML=`${n} <output id="c3l1-o${i}">3</output><input type="range" id="c3l1-r${i}" min="0" max="5" step="1" value="3">`;ct.appendChild(l);l.querySelector('input').addEventListener('input',e=>{w[i]=+e.target.value;pintar();});});
+  $('#c3l1-lic').addEventListener('click',()=>{exig=!exig;pintar();});
+  $('#c3l1-rst').addEventListener('click',()=>{w.fill(3);CR.forEach((_,i)=>$('#c3l1-r'+i).value=3);pintar();});
+  function total(pts,pesos){const sw=pesos.reduce((a,b)=>a+b,0);return sw?pts.reduce((a,p,i)=>a+p*pesos[i],0)/(5*sw)*100:0;}
+  function pintar(){
+    [...bd.children].forEach((b,i)=>b.setAttribute('aria-pressed',i===d?'true':'false'));
+    $('#c3l1-lic').setAttribute('aria-pressed',exig?'true':'false');
+    CR.forEach((_,i)=>$('#c3l1-o'+i).textContent=w[i]);
+    const C=D[d].c;
+    const R=C.map(([n,p])=>({n,p,t:total(p,w),fuera:exig&&p[2]<4}));
+    const vivos=R.filter(r=>!r.fuera);
+    const gan=vivos.length&&w.some(x=>x>0)?vivos.reduce((a,b)=>b.t>a.t?b:a):null;
+    const base=C.map(([n,p])=>({n,t:total(p,CR.map(()=>3))})).reduce((a,b)=>b.t>a.t?b:a);
+    $('#c3l1-bar').innerHTML=R.map(r=>`<div class="c3l1-b ${r.fuera?'fuera':''} ${gan&&r===gan?'gana':''}"><span>${r.n}</span><span class="pista"><span class="rel" style="display:block;width:${r.t.toFixed(1)}%"></span></span><b>${r.t.toFixed(0)}</b></div>`).join('');
+    $('#c3l1-th').innerHTML='<tr><th>Puntajes (1 a 5)</th>'+CR.map(c=>`<th>${c}</th>`).join('')+'</tr>';
+    $('#c3l1-tb').innerHTML=R.map(r=>`<tr><td>${r.n}</td>`+r.p.map(v=>`<td class="${v<=2?'baja':(v>=5?'alta':'')}">${v}</td>`).join('')+'</tr>').join('');
+    let o;
+    if(!w.some(x=>x>0))o='<span class="warn">Todos los pesos están en 0: la matriz no tiene criterio para decidir.</span>';
+    else if(!gan)o='<span class="warn">Ningún candidato cumple la licencia abierta exigida: el criterio eliminatorio dejó la lista vacía. Hay que relajarlo o buscar otro candidato.</span>';
+    else{
+      o=`<span class="big">Gana: ${gan.n} (${gan.t.toFixed(0)} de 100)</span>`;
+      if(gan.n!==base.n)o+=`<span>Con todos los pesos en 3 ganaría ${base.n}. Tus pesos cambiaron el resultado: lo que importa es qué criterios pesan más.</span>`;
+      else o+='<span>Es el mismo que ganaría con todos los pesos en 3. Prueba subir un criterio donde otro candidato saque 5.</span>';
+      if(exig&&R.some(r=>r.fuera))o+=`<span>Excluidos por licencia: ${R.filter(r=>r.fuera).map(r=>r.n).join(', ')}. Un criterio eliminatorio no se compensa con puntos en otros.</span>`;
+      o+='<span>Los puntajes son inventados para el ejercicio. En una decisión real se respaldan con una prueba de concepto.</span>';
+    }
+    $('#c3l1-out').innerHTML=o;
+  }
+  pintar();
+})();
+</script>
+</body>
+</html>

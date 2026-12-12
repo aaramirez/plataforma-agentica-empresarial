@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Conocimiento y memoria · Plataforma agéntica empresarial · Plataforma agéntica empresarial</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="La plataforma interna que lleva la IA a todos los empleados con seguridad: identidad, puerta a los modelos, credenciales por persona, skills, herramientas y agentes como código, administración con agentes de autonomía gobernada, recuperación independiente, observabilidad, FinOps y el ciclo que evalúa y mejora el comportamiento de cada agente.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="conocimiento-y-memoria">
+<header class="topbar"><a class="brand" href="index.html">Plataforma <b>agéntica</b> empresarial</a><span class="eyebrow">Curso visual e interactivo · Datos e inteligencia artificial</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 12 DE 25</span><h1>Conocimiento y memoria gobernados</h1><p class="lede">Un asistente que responde con los manuales de la empresa es útil; uno que además resume el cierre contable ante quien no debía verlo es un incidente. Este capítulo arma la puerta de conocimiento para que cada persona reciba solo lo que ya podía abrir, y le pone dueño, plazo y botón de borrar a todo lo que un agente recuerda.</p><p class="descargas"><a href="12-conocimiento-y-memoria.md" download>Descargar en Markdown (.md)</a><a href="curso-completo.md" download>El curso completo (.md)</a></p></header>
+<section><h2>La ingesta: repositorios, wikis y carpetas compartidas, con clasificación y lista de control de acceso (ACL)</h2><div class="prose"><p>La empresa ficticia guarda lo que sabe en lugares distintos: carpetas compartidas con manuales y políticas, una wiki de procedimientos, repositorios de código con su documentación. Un asistente que responda con ese saber necesita <b>generación aumentada con recuperación</b> (<i>retrieval-augmented generation</i>, RAG): ante cada pregunta, buscar los fragmentos más útiles y dárselos al modelo para que redacte con ellos. La técnica en sí, desde cómo se trocea un texto hasta cómo se evalúa, se explica en <a href="https://aaramirez.github.io/aplicaciones-con-ia/temario.html" target="_blank" rel="noopener">Aplicaciones con IA</a>. Aquí interesa lo que cambia cuando el RAG sirve a toda una empresa: <b>no todos pueden ver todo</b>.</p></div><div class="analogia"><b>Imagínalo así</b><p>Una biblioteca tiene una sala abierta y un archivo con llave. El bibliotecario que atiende el mostrador conoce a cada visitante: si le piden «todo sobre reembolsos», trae lo que esa persona puede consultar y no menciona lo que hay en el archivo. Un RAG sin permisos es un bibliotecario que, sin saberlo, entra al archivo, lee los papeles y se los resume a cualquiera que pregunte.</p></div><div class="prose"><p>El primer paso, la <b>ingesta</b> (<i>ingestion</i>), es el que decide si el sistema podrá respetar los permisos más adelante. Cada documento se lee desde su fuente con una cuenta de servicio de solo lectura, y antes de indexarse recibe tres cosas:</p><ol class="steps"><li><span>Una <b>clasificación</b> (<i>classification</i>): pública, interna, confidencial o restringida. La define el dueño de datos, no el motor de búsqueda.</span></li><li><span>Una <b>lista de control de acceso</b> (<i>access control list</i>, ACL): los grupos o personas que pueden abrir el original. Se copia de la fuente, no se inventa: si en la carpeta de finanzas solo entra <code>grp-finanzas</code>, el documento entra al índice con ese mismo grupo.</span></li><li><span>Un identificador de versión, para saber cuándo cambió y volver a procesarlo.</span></li></ol><p>Después se trocea en <b>fragmentos</b> (<i>chunks</i>), y cada fragmento hereda los metadatos del documento. Un fragmento sin su ACL es un fragmento que cualquiera podría recibir, así que la regla es rotunda: lo que no trae clasificación y permisos, no entra.</p></div><figure class="fig fig-flujo" id="12-diagrama-1"><div class="lienzo"><svg viewBox="0 0 760 400" style="min-width:700px" role="img" aria-label="Canal de ingesta de seis etapas: fuentes (carpetas compartidas, wiki, repositorios), conector de solo lectura, clasificación, copia de la lista de control de acceso, división en fragmentos e indexado. Debajo, un fragmento de ejemplo con su fuente, clasificación, grupos con permiso, versión y texto; y una nota: cuando cambian los permisos en la fuente, la copia se actualiza">
+<defs><marker id="c12d1-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker></defs>
+<text x="14" y="24" class="t t-xs t-b t-m">LA INGESTA: CADA FRAGMENTO NACE CON SU CLASIFICACIÓN Y SU LISTA DE PERMISOS</text>
+<rect x="14" y="40" width="110" height="76" rx="8" class="d-sis"/>
+<text x="69.0" y="66.0" class="t t-b" text-anchor="middle">Fuentes</text>
+<text x="69.0" y="82.0" class="t t-s" text-anchor="middle">carpetas, wiki,</text>
+<text x="69.0" y="98.0" class="t t-s" text-anchor="middle">repositorios</text>
+<path d="M124 78L138 78" class="ln" style="stroke-width:1.6" marker-end="url(#c12d1-muted)"/>
+<rect x="138" y="40" width="110" height="76" rx="8" class="c-fis"/>
+<text x="193.0" y="66.0" class="t t-b" text-anchor="middle">Conector</text>
+<text x="193.0" y="82.0" class="t t-s" text-anchor="middle">cuenta de servicio</text>
+<text x="193.0" y="98.0" class="t t-s" text-anchor="middle">solo lectura</text>
+<path d="M248 78L262 78" class="ln" style="stroke-width:1.6" marker-end="url(#c12d1-muted)"/>
+<rect x="262" y="40" width="110" height="76" rx="8" class="c-apl"/>
+<text x="317.0" y="66.0" class="t t-b" text-anchor="middle">Clasificar</text>
+<text x="317.0" y="82.0" class="t t-s" text-anchor="middle">pública · interna</text>
+<text x="317.0" y="98.0" class="t t-s" text-anchor="middle">confidencial</text>
+<path d="M372 78L386 78" class="ln" style="stroke-width:1.6" marker-end="url(#c12d1-muted)"/>
+<rect x="386" y="40" width="110" height="76" rx="8" class="c-enl"/>
+<text x="441.0" y="66.0" class="t t-b" text-anchor="middle">Copiar la ACL</text>
+<text x="441.0" y="82.0" class="t t-s" text-anchor="middle">grupos que pueden</text>
+<text x="441.0" y="98.0" class="t t-s" text-anchor="middle">abrir el original</text>
+<path d="M496 78L510 78" class="ln" style="stroke-width:1.6" marker-end="url(#c12d1-muted)"/>
+<rect x="510" y="40" width="110" height="76" rx="8" class="c-red"/>
+<text x="565.0" y="66.0" class="t t-b" text-anchor="middle">Trocear</text>
+<text x="565.0" y="82.0" class="t t-s" text-anchor="middle">fragmentos de</text>
+<text x="565.0" y="98.0" class="t t-s" text-anchor="middle">unas 300 palabras</text>
+<path d="M620 78L634 78" class="ln" style="stroke-width:1.6" marker-end="url(#c12d1-muted)"/>
+<rect x="634" y="40" width="110" height="76" rx="8" class="c-tra"/>
+<text x="689.0" y="66.0" class="t t-b" text-anchor="middle">Indexar</text>
+<text x="689.0" y="82.0" class="t t-s" text-anchor="middle">texto + vectores</text>
+<text x="689.0" y="98.0" class="t t-s" text-anchor="middle">+ metadatos</text>
+<rect x="14" y="140" width="440" height="190" rx="8" class="caja"/>
+<text x="28" y="162" class="t t-xs t-b t-m">UN FRAGMENTO EN EL ÍNDICE (EJEMPLO)</text>
+<text x="28" y="184" class="t t-s t-mono" style="white-space:pre">{ "id": "pol-reembolsos#14",</text>
+<text x="28" y="204" class="t t-s t-mono" style="white-space:pre">  "fuente": "carpeta:finanzas/politicas",</text>
+<text x="28" y="224" class="t t-s t-mono" style="white-space:pre">  "clasificacion": "confidencial",</text>
+<text x="28" y="244" class="t t-s t-mono" style="white-space:pre">  "grupos": ["grp-finanzas"],</text>
+<text x="28" y="264" class="t t-s t-mono" style="white-space:pre">  "version": "2026-11-30",</text>
+<text x="28" y="284" class="t t-s t-mono" style="white-space:pre">  "texto": "Los reembolsos mayores de</text>
+<text x="28" y="304" class="t t-s t-mono" style="white-space:pre">            100 USD requieren aprobación..." }</text>
+<rect x="474" y="140" width="270" height="190" rx="8" class="c-enl"/>
+<text x="488" y="162" class="t t-xs t-b k-enl">LO QUE LA INGESTA GARANTIZA</text>
+<text x="488" y="186" class="t t-s">Todo fragmento trae clasificación</text>
+<text x="488" y="202" class="t t-s">y grupos, o no entra al índice.</text>
+<text x="488" y="218" class="t t-s"></text>
+<text x="488" y="234" class="t t-s">Si en la fuente cambia quién</text>
+<text x="488" y="250" class="t t-s">puede abrir el documento, la</text>
+<text x="488" y="266" class="t t-s">copia se actualiza en la próxima</text>
+<text x="488" y="282" class="t t-s">sincronización, no en el próximo</text>
+<text x="488" y="298" class="t t-s">trimestre.</text>
+<rect x="14" y="346" width="730" height="40" rx="8" class="caja"/>
+<text x="379.0" y="370.0" class="t t-s t-m" text-anchor="middle">La fuente manda: la plataforma copia los permisos, no los inventa ni los amplía.</text>
+</svg></div><figcaption><b>La ingesta: cada fragmento nace con su clasificación y su lista de permisos.</b> Seis etapas, de izquierda a derecha: fuentes, un conector de solo lectura, la clasificación, la copia de la ACL, el troceado y el indexado de texto y vectores. Abajo, un fragmento del índice con sus metadatos, y una nota: la fuente manda, la plataforma copia los permisos y los actualiza cuando cambian.</figcaption></figure><div class="prose"><p>La fuente del conocimiento también es un registro (capítulo 8). Una entrada del registro de conocimiento dice dónde está, quién responde por ella y cómo se sincroniza:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">source:</span>
+<span class="ln">  id: kb-politicas-finanzas</span>
+<span class="ln">  type: shared-folder</span>
+<span class="ln">  owner: olizarazo</span>
+<span class="ln">  classification: confidencial</span>
+<span class="ln">  acl_sync: every_15_minutes</span>
+<span class="ln">  chunking: {max_words: 300, overlap_words: 40}</span>
+<span class="ln">  index: knowledge-main</span>
+<span class="ln">  pii_scan: required</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Es un formato corporativo propuesto, igual que el manifiesto del capítulo 11. Lo importante son dos campos: <code>owner</code> (una persona, aquí Óscar Lizarazo como dueño de datos de finanzas, que decide qué entra y qué sale) y <code>acl_sync</code> (cada cuánto se vuelve a leer quién puede ver qué). El campo <code>pii_scan</code> exige revisar los documentos en busca de datos personales (<i>personally identifiable information</i>, PII) antes de indexarlos; el capítulo 17 explica cómo. Un documento cuyo permiso cambió en la fuente y que la plataforma sigue sirviendo con el permiso viejo es, de hecho, una filtración con retraso. Y un detalle de arranque: el conocimiento empieza con un solo corpus, por ejemplo la documentación técnica de un proyecto del piloto, no con todas las carpetas de la empresa. Es más fácil probar que los permisos funcionan sobre mil documentos que sobre un millón.</p></div></section>
+<section><h2>Búsqueda híbrida y reordenamiento (<i>reranking</i>), en un repaso</h2><div class="prose"><p>Hay dos maneras de encontrar un fragmento, y ninguna sola basta. La <b>búsqueda léxica</b> (<i>keyword search</i>) compara palabras: con un algoritmo de puntuación como <b>BM25</b> (<i>Best Matching 25</i>) encuentra «IMP-0042» o «100 USD» exactamente, pero no entiende que «devolver plata» y «reembolso» hablan de lo mismo. La <b>búsqueda vectorial</b> (<i>vector search</i>) convierte cada fragmento en un vector, una lista de números que captura su significado, y encuentra los más cercanos al de la pregunta: entiende el sentido, pero puede perder un código o una cifra exacta. La <b>búsqueda híbrida</b> (<i>hybrid search</i>) hace las dos y <b>fusiona</b> las listas en una.</p><p>Después, un <b>reordenador</b> (<i>reranker</i>) relee los primeros candidatos junto con la pregunta y los ordena de nuevo con más cuidado. Es más lento y más caro que la búsqueda inicial, por eso solo se aplica a unas pocas decenas de fragmentos. Al final, los <b>K</b> mejores pasan al modelo.</p></div><figure class="fig fig-flujo" id="12-diagrama-2"><div class="lienzo"><svg viewBox="0 0 760 420" style="min-width:700px" role="img" aria-label="Recuperación en cinco pasos: la pregunta llega con la identidad y los grupos de quien la hace; dos búsquedas en paralelo, una por palabras clave y otra por significado con vectores, aplican el filtro de permisos dentro de la consulta; sus listas se fusionan, un reordenador las reevalúa y solo los K mejores fragmentos autorizados llegan al modelo">
+<defs><marker id="c12d2-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker></defs>
+<text x="14" y="24" class="t t-xs t-b t-m">BÚSQUEDA HÍBRIDA CON EL PERMISO DENTRO DE LA CONSULTA</text>
+<rect x="14" y="150" width="130" height="76" rx="8" class="d-casa"/>
+<text x="79.0" y="176.0" class="t t-b k-casa" text-anchor="middle">Pregunta</text>
+<text x="79.0" y="192.0" class="t t-s" text-anchor="middle">+ grupos de quien</text>
+<text x="79.0" y="208.0" class="t t-s" text-anchor="middle">la hace (del token)</text>
+<rect x="186" y="52" width="250" height="84" rx="8" class="c-fis"/>
+<text x="311.0" y="74.0" class="t t-b k-fis" text-anchor="middle">Palabras clave (BM25)</text>
+<text x="311.0" y="90.0" class="t t-s" text-anchor="middle">encuentra «IMP-0042» o</text>
+<text x="311.0" y="106.0" class="t t-s" text-anchor="middle">«100 USD» tal cual</text>
+<text x="311.0" y="122.0" class="t t-s" text-anchor="middle">filtro: grupos ∩ ACL</text>
+<rect x="186" y="240" width="250" height="84" rx="8" class="c-tra"/>
+<text x="311.0" y="262.0" class="t t-b k-tra" text-anchor="middle">Significado (vectores)</text>
+<text x="311.0" y="278.0" class="t t-s" text-anchor="middle">encuentra «devolver plata»</text>
+<text x="311.0" y="294.0" class="t t-s" text-anchor="middle">al buscar «reembolso»</text>
+<text x="311.0" y="310.0" class="t t-s" text-anchor="middle">filtro: grupos ∩ ACL</text>
+<path d="M144 176L186 100" class="ln" style="stroke-width:1.6" marker-end="url(#c12d2-muted)"/>
+<path d="M144 200L186 270" class="ln" style="stroke-width:1.6" marker-end="url(#c12d2-muted)"/>
+<rect x="478" y="150" width="130" height="76" rx="8" class="c-red"/>
+<text x="543.0" y="176.0" class="t t-b k-red" text-anchor="middle">Fusión</text>
+<text x="543.0" y="192.0" class="t t-s" text-anchor="middle">combina las dos</text>
+<text x="543.0" y="208.0" class="t t-s" text-anchor="middle">listas en una</text>
+<path d="M436 100L478 172" class="ln" style="stroke-width:1.6" marker-end="url(#c12d2-muted)"/>
+<path d="M436 270L478 204" class="ln" style="stroke-width:1.6" marker-end="url(#c12d2-muted)"/>
+<rect x="630" y="150" width="114" height="76" rx="8" class="c-apl"/>
+<text x="687.0" y="176.0" class="t t-b k-apl" text-anchor="middle">Reordenar</text>
+<text x="687.0" y="192.0" class="t t-s" text-anchor="middle">(reranking)</text>
+<text x="687.0" y="208.0" class="t t-s" text-anchor="middle">relee los primeros</text>
+<path d="M608 188L630 188" class="ln" style="stroke-width:1.6" marker-end="url(#c12d2-muted)"/>
+<rect x="414" y="344" width="330" height="52" rx="8" class="c-enl"/>
+<text x="579.0" y="366.0" class="t t-b k-enl" text-anchor="middle">Los K mejores fragmentos autorizados</text>
+<text x="579.0" y="382.0" class="t t-s" text-anchor="middle">pasan al modelo, con su fuente</text>
+<path d="M687 226L687 344" class="ln" style="stroke-width:1.6" marker-end="url(#c12d2-muted)"/>
+<text x="14" y="360" class="t t-s t-m">El filtro no va al final: si va después de</text>
+<text x="14" y="376" class="t t-s t-m">los K mejores, pueden quedar pocos o ninguno.</text>
+</svg></div><figcaption><b>Búsqueda híbrida con el permiso dentro de la consulta.</b> La pregunta llega con la identidad y los grupos de quien la hace, tomados del token (capítulo 4). Dos búsquedas corren en paralelo, por palabras clave y por significado, y las dos aplican el filtro de permisos como parte de la consulta. Sus listas se fusionan, el reordenador las reevalúa y solo los K mejores fragmentos autorizados llegan al modelo.</figcaption></figure><div class="prose"><p>Este capítulo no repite cómo se elige el tamaño de un fragmento ni cómo se mide la calidad de una respuesta con RAG; eso es de Aplicaciones con IA. Lo que sí importa es la marca roja de la figura: el filtro de permisos está <i>dentro</i> de cada búsqueda, antes de puntuar. La siguiente sección explica por qué.</p></div></section>
+<section><h2>Recuperación autorizada: dos personas, la misma pregunta, resultados distintos</h2><div class="prose"><p>La regla del capítulo es corta: <b>la IA nunca le muestra a alguien un documento que esa persona no podía abrir</b>. Se cumple con tres decisiones de diseño.</p><p><b>La identidad viaja con la pregunta.</b> El agente no busca «como la plataforma», con un permiso universal: busca como Celia o como Óscar. Los grupos salen del token de identidad que la puerta de conocimiento valida (capítulo 4), no de lo que el modelo diga sobre sí mismo.</p><p><b>El filtro va antes de ordenar.</b> Hay tres formas de aplicar el permiso, y solo una es buena. <i>Sin filtro</i>, el índice devuelve los K mejores sin importar quién pregunta, y el modelo recibe documentos restringidos. <i>Después</i>, se toman los K mejores y se descartan los que la persona no puede ver: no hay fuga, pero si dos de tres eran prohibidos, la persona recibe un solo fragmento, aunque existieran otros dos permitidos un poco más abajo en la lista. <i>Antes</i>, el permiso es una condición de la búsqueda, y los K mejores son los K mejores <b>entre los permitidos</b>.</p></div><figure class="fig fig-comparacion" id="12-diagrama-3"><div class="lienzo"><svg viewBox="0 0 760 440" style="min-width:700px" role="img" aria-label="La misma pregunta, cómo se reembolsa un cobro duplicado, hecha por Celia, de atención, y por Óscar, de finanzas. A Celia le llegan la política de reembolsos para atención y la guía de reclamos; la política de reembolsos mayores y el cierre contable no se recuperan. A Óscar le llegan las políticas de reembolsos y el cierre contable; la guía de reclamos no se recupera">
+<defs><marker id="c12d3-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker></defs>
+<text x="14" y="24" class="t t-xs t-b t-m">LA MISMA PREGUNTA, DOS PERSONAS, DOS CONJUNTOS DE FRAGMENTOS</text>
+<rect x="180" y="38" width="400" height="40" rx="8" class="caja"/>
+<text x="380.0" y="62.0" class="t t-s t-b" text-anchor="middle">«¿Cómo se reembolsa un cobro duplicado?»</text>
+<path d="M300 78L190 112" class="ln" style="stroke-width:1.6" marker-end="url(#c12d3-muted)"/>
+<path d="M460 78L570 112" class="ln" style="stroke-width:1.6" marker-end="url(#c12d3-muted)"/>
+<rect x="14" y="112" width="352" height="34" rx="8" class="d-casa"/>
+<text x="190.0" y="133.0" class="t t-b k-casa" text-anchor="middle">Celia · grp-atencion</text>
+<rect x="394" y="112" width="352" height="34" rx="8" class="d-oper"/>
+<text x="570.0" y="133.0" class="t t-b k-oper" text-anchor="middle">Óscar · grp-finanzas</text>
+<rect x="14" y="158" width="352" height="38" rx="8" class="c-enl"/>
+<text x="190.0" y="181.0" class="t t-s" text-anchor="middle">Política de reembolsos (versión para atención)</text>
+<rect x="14" y="204" width="352" height="38" rx="8" class="c-enl"/>
+<text x="190.0" y="227.0" class="t t-s" text-anchor="middle">Guía de atención de reclamos</text>
+<rect x="14" y="250" width="352" height="38" rx="8" class="caja" style="stroke-dasharray:5 4"/>
+<text x="190.0" y="273.0" class="t t-s t-m" text-anchor="middle">no se recupera: Política de reembolsos mayores</text>
+<rect x="14" y="296" width="352" height="38" rx="8" class="caja" style="stroke-dasharray:5 4"/>
+<text x="190.0" y="319.0" class="t t-s t-m" text-anchor="middle">no se recupera: Cierre contable mensual</text>
+<rect x="394" y="158" width="352" height="38" rx="8" class="c-enl"/>
+<text x="570.0" y="181.0" class="t t-s" text-anchor="middle">Política de reembolsos mayores</text>
+<rect x="394" y="204" width="352" height="38" rx="8" class="c-enl"/>
+<text x="570.0" y="227.0" class="t t-s" text-anchor="middle">Política de reembolsos (versión para atención)</text>
+<rect x="394" y="250" width="352" height="38" rx="8" class="c-enl"/>
+<text x="570.0" y="273.0" class="t t-s" text-anchor="middle">Cierre contable mensual</text>
+<rect x="394" y="296" width="352" height="38" rx="8" class="caja" style="stroke-dasharray:5 4"/>
+<text x="570.0" y="319.0" class="t t-s t-m" text-anchor="middle">no se recupera: Guía de atención de reclamos</text>
+<rect x="14" y="348" width="352" height="56" rx="8" class="caja"/>
+<text x="190.0" y="372.0" class="t t-s t-b" text-anchor="middle">Respuesta a Celia</text>
+<text x="190.0" y="388.0" class="t t-s" text-anchor="middle">hasta 100 USD lo resuelves tú, con el motivo</text>
+<rect x="394" y="348" width="352" height="56" rx="8" class="caja"/>
+<text x="570.0" y="372.0" class="t t-s t-b" text-anchor="middle">Respuesta a Óscar</text>
+<text x="570.0" y="388.0" class="t t-s" text-anchor="middle">de más de 100 USD requiere tu aprobación</text>
+<text x="380" y="428" class="t t-s t-m" text-anchor="middle">Los fragmentos en trazo punteado no aparecen ni se cuentan: ni el modelo sabe que existen.</text>
+</svg></div><figcaption><b>La misma pregunta, dos personas, dos conjuntos de fragmentos.</b> Celia, de atención, y Óscar, de finanzas, preguntan cómo se reembolsa un cobro duplicado. A cada uno le llegan los fragmentos que su grupo puede abrir; los otros (en trazo punteado) no aparecen, no se cuentan y el modelo no sabe que existen. Las respuestas difieren porque las fuentes difieren: a Celia le toca resolver hasta 100 USD, a Óscar aprobar lo que pase de eso.</figcaption></figure><div class="prose"><p><b>El permiso se verifica al devolver, no solo al indexar.</b> La copia de la ACL puede estar atrasada: si Óscar cambió de área ayer y el índice se sincroniza cada hora, durante unos minutos todavía lo cree de finanzas. Dos defensas se combinan: sincronizar rápido (<code>acl_sync</code> corto, con eventos de cambio si la fuente los emite) y, para lo más sensible, confirmar contra la fuente que la persona sigue teniendo acceso justo antes de entregar el fragmento.</p></div><div class="lab" id="12-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Recuperación con permisos: elige quién pregunta y mira qué fragmentos se recuperan y cuáles se filtran</h3></div><p class="hint">Elige a Celia y pregunta por el cobro duplicado con «sin filtro»: aparecen fragmentos de finanzas. Pasa a «después» y luego a «antes» y compara cuántos fragmentos útiles recibe con K = 2. Cambia a Óscar y marca la casilla de permisos atrasados: mira qué pasa aunque el filtro esté bien puesto. ¿Con qué valor de K deja de importar la diferencia entre filtrar antes y después?</p><style>
+[id="12-lab-1"] .c12a-t{width:100%;border-collapse:collapse;font:500 .82rem/1.3 var(--f-display)}
+[id="12-lab-1"] .c12a-t td,[id="12-lab-1"] .c12a-t th{padding:5px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+[id="12-lab-1"] .c12a-t th{font:700 .68rem var(--f-display);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+[id="12-lab-1"] .c12a-b{height:10px;border-radius:5px;background:var(--grid);overflow:hidden;min-width:60px}
+[id="12-lab-1"] .c12a-b i{display:block;height:100%;background:var(--accent)}
+[id="12-lab-1"] .c12a-t tr.ok td{background:var(--good-soft)}
+[id="12-lab-1"] .c12a-t tr.fu td{background:var(--warm-soft)}
+[id="12-lab-1"] .c12a-t tr.ot td{color:var(--muted)}
+[id="12-lab-1"] .c12a-e{font:700 .72rem var(--f-mono)}
+[id="12-lab-1"] .c12a-t tr.ok .c12a-e{color:var(--good)}
+[id="12-lab-1"] .c12a-t tr.fu .c12a-e{color:var(--warm)}
+[id="12-lab-1"] .c12a-w{overflow-x:auto}
+</style>
+<div class="ctls">
+  <div class="opciones">
+    <label>Quién pregunta
+      <select id="c12a-p"><option value="celia">Celia (grp-atencion)</option><option value="oscar">Óscar (grp-finanzas)</option><option value="german">Germán (grp-tecnicos)</option><option value="adrian">Adrián (grp-ai-piloto)</option></select></label>
+    <label>Qué pregunta
+      <select id="c12a-q"><option value="0">cobro duplicado y reembolso</option><option value="1">cierre contable de fin de mes</option><option value="2">instalar el equipo en casa del cliente</option><option value="3">cómo está diseñado el módulo de pagos</option></select></label>
+    <label>Dónde se aplica el permiso
+      <select id="c12a-m"><option value="n">En ningún lado (sin filtro)</option><option value="d">Después de ordenar los K mejores</option><option value="a">Antes de ordenar, dentro de la consulta</option></select></label>
+  </div>
+  <label class="ctl">Fragmentos que se pasan al modelo (K) <output id="c12a-ko">3</output><input type="range" id="c12a-k" min="1" max="6" value="3"></label>
+</div>
+<label style="display:flex;gap:8px;align-items:center;font:500 .88rem var(--f-display)"><input type="checkbox" id="c12a-s"> Óscar acaba de salir de finanzas, pero el índice conserva sus permisos de ayer (solo afecta a Óscar)</label>
+<div class="c12a-w"><table class="c12a-t" aria-label="Fragmentos ordenados por relevancia"><thead><tr><th>Fragmento</th><th>Permiso (ACL)</th><th>Relevancia</th><th>Estado</th></tr></thead><tbody id="c12a-tb"></tbody></table></div>
+<div class="readout texto" id="c12a-out" aria-live="polite"></div></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Un filtro de permisos dentro de la consulta, con SQLite</h3></div><p>Vas a construir un índice de texto con SQLite (que ya viene con Python y trae búsqueda de texto completo, <i>full-text search</i>, en su módulo FTS5) y a comparar las tres formas de aplicar el permiso. No instalas nada. Crea una carpeta y guarda el programa como <code>acl_sqlite.py</code>:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">"""Busqueda con permisos: el mismo texto, dos personas, tres formas de filtrar (SQLite FTS5, solo biblioteca estandar)."""</span>
+<span class="ln">import sqlite3</span>
+<span class="ln"></span>
+<span class="ln">db = sqlite3.connect(":memory:")</span>
+<span class="ln">db.executescript("""</span>
+<span class="ln">CREATE VIRTUAL TABLE docs USING fts5(titulo, texto);</span>
+<span class="ln">CREATE TABLE acl (doc INTEGER, grupo TEXT);</span>
+<span class="ln">""")</span>
+<span class="ln">DOCUMENTOS = [</span>
+<span class="ln">    ("Politica de reembolsos (version para atencion)", "Los reembolsos de hasta 100 USD los resuelve el centro de atencion con el motivo registrado.", ["grp-atencion", "grp-finanzas"]),</span>
+<span class="ln">    ("Politica de reembolsos mayores", "Los reembolsos mayores de 100 USD requieren aprobacion de finanzas y el comprobante del cobro duplicado.", ["grp-finanzas"]),</span>
+<span class="ln">    ("Cierre contable mensual", "El cierre contable incluye conciliar reembolsos, cobros duplicados y notas de credito antes del dia 5.", ["grp-finanzas"]),</span>
+<span class="ln">    ("Guia de atencion de reclamos", "Ante un reclamo por cobro duplicado, abre un ticket y explica el plazo del reembolso a la cliente.", ["grp-atencion"]),</span>
+<span class="ln">    ("Manual de instalacion", "El tecnico verifica la senal y registra la orden de trabajo al terminar la instalacion.", ["grp-tecnicos"]),</span>
+<span class="ln">    ("Evaluaciones de desempeno", "Las evaluaciones de desempeno y los reembolsos de gastos del personal los ve solo recursos humanos.", ["grp-rrhh"]),</span>
+<span class="ln">]</span>
+<span class="ln">for i, (titulo, texto, grupos) in enumerate(DOCUMENTOS, start=1):</span>
+<span class="ln">    db.execute("INSERT INTO docs(rowid, titulo, texto) VALUES (?,?,?)", (i, titulo, texto))</span>
+<span class="ln">    db.executemany("INSERT INTO acl VALUES (?,?)", [(i, g) for g in grupos])</span>
+<span class="ln"></span>
+<span class="ln">PERSONAS = {"Celia (atencion)": ["grp-atencion"], "Oscar (finanzas)": ["grp-finanzas"]}</span>
+<span class="ln">CONSULTA = "reembolso*"</span>
+<span class="ln">K = 2  # cuantos fragmentos se le pasan al modelo</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def buscar(sql, params):</span>
+<span class="ln">    return [r[0] for r in db.execute(sql, params)]</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">for nombre, grupos in PERSONAS.items():</span>
+<span class="ln">    marcas = ",".join("?" * len(grupos))</span>
+<span class="ln">    sin_filtro = buscar("SELECT titulo FROM docs WHERE docs MATCH ? ORDER BY rank LIMIT ?", (CONSULTA, K))</span>
+<span class="ln">    # Despues: primero los K mejores, luego se quitan los que la persona no puede ver.</span>
+<span class="ln">    despues = buscar(</span>
+<span class="ln">        f"SELECT titulo FROM (SELECT rowid, titulo FROM docs WHERE docs MATCH ? ORDER BY rank LIMIT ?) "</span>
+<span class="ln">        f"WHERE rowid IN (SELECT doc FROM acl WHERE grupo IN ({marcas}))", (CONSULTA, K, *grupos))</span>
+<span class="ln">    # Antes: el permiso es parte de la consulta; los K mejores son los K mejores permitidos.</span>
+<span class="ln">    antes = buscar(</span>
+<span class="ln">        f"SELECT titulo FROM docs WHERE docs MATCH ? AND rowid IN (SELECT doc FROM acl WHERE grupo IN ({marcas})) "</span>
+<span class="ln">        f"ORDER BY rank LIMIT ?", (CONSULTA, *grupos, K))</span>
+<span class="ln">    print(f"== {nombre}: pregunta sobre '{CONSULTA}' (K = {K})")</span>
+<span class="ln">    print("  sin filtro :", sin_filtro)</span>
+<span class="ln">    print("  despues    :", despues)</span>
+<span class="ln">    print("  antes      :", antes)</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 44 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python acl_sqlite.py</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 acl_sqlite.py</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Mira las tres líneas de cada persona: sin filtro, después y antes.</span></li><li><span>Cambia <code>K = 2</code> a <code>K = 1</code> y a <code>K = 4</code>, y vuelve a correrlo.</span></li><li><span>Agrega a la lista un documento nuevo solo para <code>grp-rrhh</code> que hable de reembolsos y comprueba que ni Celia ni Óscar lo reciben.</span></li></ol><p><b>Qué observar:</b> sin filtro, Celia recibe la política de reembolsos mayores, que es de finanzas: una fuga. Con el filtro <i>después</i>, la fuga desaparece pero solo le queda un fragmento. Con el filtro <i>antes</i>, recibe dos fragmentos, ambos permitidos: la política para atención y la guía de reclamos. Óscar ve lo mismo en las tres, porque sus dos primeros ya eran permitidos. El filtro después no es inseguro, pero desperdicia lugares del top K; con un K pequeño y muchos documentos restringidos, la persona podría quedarse sin ningún resultado. El resultado exacto del orden depende de las puntuaciones de FTS5 y puede variar un poco entre versiones de SQLite.</p></div></section>
+<section><h2>Candidatos: RAGFlow, OpenSearch, pgvector y Qdrant como ejemplos</h2><div class="prose"><p>La plataforma no necesita un producto que haga todo. Necesita dos piezas, y puede resolverlas con el mismo software o con dos. Una es el <b>motor de ingesta y RAG</b>, que lee fuentes, entiende formatos y trocea. La otra es el <b>almacén de índice</b>, que guarda texto y vectores y responde búsquedas con filtros. Son ejemplos del mercado, no recomendaciones, y conviene revisar su licencia y sus funciones con el método del capítulo 3.</p><div class="tbl"><table><thead><tr><th>Pieza</th><th>Qué es</th><th>Licencia</th><th>Para el permiso</th></tr></thead><tbody><tr><td><a href="https://github.com/infiniflow/ragflow" target="_blank" rel="noopener">RAGFlow</a></td><td>Motor de RAG de código abierto con comprensión profunda de documentos (tablas, PDF escaneados)</td><td>Apache-2.0</td><td>Revisar cómo maneja permisos por documento antes de depender de él</td></tr><tr><td><a href="https://opensearch.org/" target="_blank" rel="noopener">OpenSearch</a></td><td>Motor de búsqueda y analítica, con búsqueda léxica, vectorial e híbrida</td><td>Apache-2.0</td><td>Seguridad a nivel de documento y campo (<i>document-level security</i>) en su módulo de seguridad</td></tr><tr><td><a href="https://github.com/pgvector/pgvector" target="_blank" rel="noopener">pgvector</a></td><td>Extensión de PostgreSQL para guardar y buscar vectores</td><td>Licencia de PostgreSQL</td><td>Seguridad por fila (<i>row-level security</i>) de PostgreSQL, la misma base que ya usa la plataforma</td></tr><tr><td><a href="https://qdrant.tech/" target="_blank" rel="noopener">Qdrant</a></td><td>Base de datos vectorial especializada</td><td>Apache-2.0</td><td>Filtros sobre los metadatos de cada punto, aplicados dentro de la búsqueda</td></tr></tbody></table></div><p>Algunas ideas ayudan a elegir. Si la plataforma ya tiene PostgreSQL para sus registros (capítulo 8), <b>pgvector</b> evita una base nueva y permite que la ACL y los vectores vivan en la misma transacción; con un índice aproximado, el filtrado puede devolver menos resultados de los pedidos, y su documentación explica cómo ajustarlo. Si ya hay OpenSearch para registros y búsqueda, su modo híbrido junta léxico y vectores en una consulta. <b>Qdrant</b> sirve cuando el volumen de vectores crece y se quiere un servicio dedicado. <b>RAGFlow</b> resuelve el trabajo duro de leer documentos complejos, y por eso se evalúa como motor de ingesta aunque el índice final sea otro.</p><p>Una advertencia que vale para todos: ninguno trae las ACL de la empresa resueltas. Alguien tiene que escribir el conector que lee quién puede abrir cada documento en su fuente y lo traduce al grupo que usa la plataforma. Esa pieza, aburrida, es la que de verdad sostiene la regla del capítulo.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>El mismo filtro en una base vectorial (Qdrant en memoria)</h3></div><p>Ahora lo mismo con vectores. Qdrant se puede usar como biblioteca de Python en memoria, sin servidor. Los vectores de este ejemplo tienen tres números hechos a mano (reembolsos, instalación, cierre contable), así no hace falta ningún modelo ni clave. Crea un entorno virtual y ejecuta:</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python -m venv .venv</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>.venv\Scripts\activate</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>pip install qdrant-client</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 -m venv .venv</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>source .venv/bin/activate</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>pip install qdrant-client</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Guarda este programa como <code>acl_qdrant.py</code>:</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">"""El mismo filtro de permisos en un almacen de vectores (Qdrant en memoria, sin servidor y sin modelos)."""</span>
+<span class="ln">from qdrant_client import QdrantClient, models</span>
+<span class="ln"></span>
+<span class="ln"># Vectores de 3 dimensiones hechos a mano: [reembolsos, instalacion, cierre contable]</span>
+<span class="ln">FRAGMENTOS = [</span>
+<span class="ln">    (1, [0.9, 0.0, 0.1], "Politica de reembolsos (atencion)", ["grp-atencion", "grp-finanzas"]),</span>
+<span class="ln">    (2, [0.95, 0.0, 0.25], "Politica de reembolsos mayores", ["grp-finanzas"]),</span>
+<span class="ln">    (3, [0.3, 0.0, 0.9], "Cierre contable mensual", ["grp-finanzas"]),</span>
+<span class="ln">    (4, [0.7, 0.1, 0.0], "Guia de atencion de reclamos", ["grp-atencion"]),</span>
+<span class="ln">    (5, [0.0, 0.9, 0.0], "Manual de instalacion", ["grp-tecnicos"]),</span>
+<span class="ln">]</span>
+<span class="ln">cliente = QdrantClient(":memory:")</span>
+<span class="ln">cliente.create_collection("conocimiento", vectors_config=models.VectorParams(size=3, distance=models.Distance.COSINE))</span>
+<span class="ln">cliente.upsert("conocimiento", points=[</span>
+<span class="ln">    models.PointStruct(id=i, vector=v, payload={"titulo": t, "grupos": g}) for i, v, t, g in FRAGMENTOS])</span>
+<span class="ln"></span>
+<span class="ln">pregunta = [1.0, 0.0, 0.2]  # «reembolsos», con un poco de contabilidad</span>
+<span class="ln"></span>
+<span class="ln">print("== Sin filtro (lo que recibiria cualquiera)")</span>
+<span class="ln">for p in cliente.query_points("conocimiento", query=pregunta, limit=2).points:</span>
+<span class="ln">    print(f"  {p.score:.3f}  {p.payload['titulo']}  grupos={p.payload['grupos']}")</span>
+<span class="ln"></span>
+<span class="ln">for nombre, grupos in {"Celia (atencion)": ["grp-atencion"], "Oscar (finanzas)": ["grp-finanzas"]}.items():</span>
+<span class="ln">    filtro = models.Filter(must=[models.FieldCondition(key="grupos", match=models.MatchAny(any=grupos))])</span>
+<span class="ln">    respuesta = cliente.query_points("conocimiento", query=pregunta, query_filter=filtro, limit=2)</span>
+<span class="ln">    print(f"== {nombre}")</span>
+<span class="ln">    for p in respuesta.points:</span>
+<span class="ln">        print(f"  {p.score:.3f}  {p.payload['titulo']}  grupos={p.payload['grupos']}")</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 28 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps" start="2" style="counter-reset:st 1"><li><span>Córrelo:</span></li></ol><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python acl_qdrant.py</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 acl_qdrant.py</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps" start="3" style="counter-reset:st 2"><li><span>Cambia el filtro de Celia a <code>["grp-finanzas"]</code> y vuelve a correrlo.</span></li></ol><p><b>Qué observar:</b> sin filtro, los dos primeros resultados son la política de reembolsos mayores (0,998), que es de finanzas, y la política para atención (0,996): a cualquiera le llegaría un documento que quizá no puede abrir. Con el filtro de Celia, los dos primeros son la política para atención (0,996) y la guía de reclamos (0,971); la política de reembolsos mayores, que está más cerca de la pregunta que la guía, no aparece, porque el permiso es parte de la consulta y su lugar lo ocupa el siguiente fragmento permitido. Con el de Óscar, aparecen la política de reembolsos mayores (0,998) y la de atención (0,996), igual que sin filtro, porque ya podía abrir los dos. El puntaje es la similitud del coseno entre vectores. Necesitas una versión de <code>qdrant-client</code> que tenga <code>query_points</code> (las recientes); si falla, actualiza con <code>pip install -U qdrant-client</code>.</p></div></section>
+<section><h2>Los alcances de la memoria: usuario, sesión, proyecto, equipo, organización y ejecución</h2><div class="prose"><p>El conocimiento es lo que la empresa sabe y alguien escribió. La <b>memoria</b> (<i>memory</i>) es otra cosa: lo que un agente recuerda de lo que ha pasado. Un agente sin memoria empieza de cero en cada conversación: no sabe que Celia prefiere los resúmenes en tabla ni que el ticket T-310 ya se revisó ayer. Pero un agente que recuerda sin criterio acumula datos que nadie pidió guardar ni sabe cómo borrar.</p><p>La memoria se gobierna con <b>alcances</b> (<i>scopes</i>): para cada recuerdo se decide hasta dónde llega. Son seis, de menos a más personas:</p><ul><li><b>ejecución</b> (<i>run</i>): lo que el agente apunta mientras hace una tarea; desaparece al terminar;</li><li><b>sesión</b> (<i>session</i>): lo que se recuerda dentro de una conversación;</li><li><b>usuario</b> (<i>user</i>): preferencias de una persona, entre sesiones;</li><li><b>proyecto</b> (<i>project</i>): datos que comparten los integrantes de un proyecto;</li><li><b>equipo</b> (<i>team</i>): datos de un equipo de trabajo;</li><li><b>organización</b> (<i>organization</i>): lo que vale para toda la empresa.</li></ul></div><figure class="fig fig-esquema" id="12-diagrama-4"><div class="lienzo"><svg viewBox="0 0 760 470" style="min-width:700px" role="img" aria-label="Seis alcances de memoria de menor a mayor: ejecución, sesión, usuario, proyecto, equipo y organización. Para cada uno, un ejemplo, quién lo ve, cuánto dura (cifras ilustrativas) y quién lo puede borrar; la barra de la izquierda crece con el número de personas que alcanza">
+
+<text x="14" y="24" class="t t-xs t-b t-m">SEIS ALCANCES: A MÁS PERSONAS LO VEN, MÁS CONTROL EXIGE</text>
+<text x="14" y="48" class="t t-xs t-b t-m">ALCANCE</text>
+<text x="164" y="48" class="t t-xs t-b t-m">EJEMPLO</text>
+<text x="352" y="48" class="t t-xs t-b t-m">QUIÉN LO VE</text>
+<text x="498" y="48" class="t t-xs t-b t-m">DURA (ILUSTRATIVO)</text>
+<text x="628" y="48" class="t t-xs t-b t-m">QUIÉN BORRA</text>
+<rect x="14" y="58" width="726" height="58" rx="8" class="caja"/>
+<rect x="20" y="66" width="20" height="12" rx="6" class="c-enl"/>
+<text x="20" y="98" class="t t-s t-b">Ejecución</text>
+<text x="164" y="92" class="t t-s">«ya consulté el cliente 4512»</text>
+<text x="352" y="92" class="t t-s">el agente, en esta corrida</text>
+<text x="498" y="92" class="t t-s">hasta que termina</text>
+<text x="628" y="92" class="t t-s">se borra sola</text>
+<rect x="14" y="122" width="726" height="58" rx="8" class="caja"/>
+<rect x="20" y="130" width="45" height="12" rx="6" class="c-enl"/>
+<text x="20" y="162" class="t t-s t-b">Sesión</text>
+<text x="164" y="156" class="t t-s">«revisamos el ticket T-310»</text>
+<text x="352" y="156" class="t t-s">la persona, en este chat</text>
+<text x="498" y="156" class="t t-s">cierre de sesión o 24 h</text>
+<text x="628" y="156" class="t t-s">se borra sola</text>
+<rect x="14" y="186" width="726" height="58" rx="8" class="caja"/>
+<rect x="20" y="194" width="70" height="12" rx="6" class="d-casa"/>
+<text x="20" y="226" class="t t-s t-b">Usuario</text>
+<text x="164" y="220" class="t t-s">«prefiero resúmenes en tabla»</text>
+<text x="352" y="220" class="t t-s">solo esa persona</text>
+<text x="498" y="220" class="t t-s">12 meses sin uso</text>
+<text x="628" y="220" class="t t-s">la propia persona</text>
+<rect x="14" y="250" width="726" height="58" rx="8" class="caja"/>
+<rect x="20" y="258" width="95" height="12" rx="6" class="c-fis"/>
+<text x="20" y="290" class="t t-s t-b">Proyecto</text>
+<text x="164" y="284" class="t t-s">«pagos usa la API v3»</text>
+<text x="352" y="284" class="t t-s">integrantes del proyecto</text>
+<text x="498" y="284" class="t t-s">vida del proyecto</text>
+<text x="628" y="284" class="t t-s">dueño del proyecto</text>
+<rect x="14" y="314" width="726" height="58" rx="8" class="caja"/>
+<rect x="20" y="322" width="120" height="12" rx="6" class="c-apl"/>
+<text x="20" y="354" class="t t-s t-b">Equipo</text>
+<text x="164" y="348" class="t t-s">«el cierre se entrega el 5»</text>
+<text x="352" y="348" class="t t-s">el equipo completo</text>
+<text x="498" y="348" class="t t-s">hasta que se retire</text>
+<text x="628" y="348" class="t t-s">dueño del equipo</text>
+<rect x="14" y="378" width="726" height="58" rx="8" class="caja"/>
+<rect x="20" y="386" width="146" height="12" rx="6" class="c-tra"/>
+<text x="20" y="418" class="t t-s t-b">Organización</text>
+<text x="164" y="412" class="t t-s">el glosario de la empresa</text>
+<text x="352" y="412" class="t t-s">todos los empleados</text>
+<text x="498" y="412" class="t t-s">revisión trimestral</text>
+<text x="628" y="412" class="t t-s">dueño de datos</text>
+<text x="14" y="448" class="t t-s t-m">Un dato con datos personales de clientes no sube de usuario a organización sin pasar por una revisión.</text>
+</svg></div><figcaption><b>Seis alcances: a más personas lo ven, más control exige.</b> Cada fila trae un ejemplo, quién lo ve, cuánto dura (cifras ilustrativas) y quién lo puede borrar. La barra de la izquierda crece con el número de personas que alcanza. Los alcances no son anillos estrictos: un proyecto y un equipo comparten a veces a las mismas personas, pero no a las mismas.</figcaption></figure><div class="prose"><p>La regla de oro es elegir el alcance más estrecho que sirve. Que Celia prefiera tablas es memoria de usuario: sirve en todas sus conversaciones y a nadie más. Que el módulo de pagos use la versión 3 de una API es memoria de proyecto. «Revisamos el ticket T-310» no necesita pasar de la sesión. Un recuerdo con alcance de más no se nota hasta que alguien ajeno lo ve.</p><p>Existen proyectos de código abierto dedicados a este trabajo, como <b>Mem0</b> (Apache-2.0) y <b>Letta</b> (Apache-2.0), y también se puede usar PostgreSQL con tablas propias. La plataforma empieza por lo más simple: tablas con <code>scope</code>, <code>owner_id</code>, <code>created_at</code> y <code>expires_at</code>. Un campo <code>scope</code> que filtra, con la misma lógica que las ACL, resuelve lo esencial sin otro servicio.</p></div><div class="lab" id="12-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Alcances de memoria: guarda un dato en un alcance y mira quién lo ve, cuánto dura y cómo se borra</h3></div><p class="hint">Elige un dato y un alcance. La plataforma te dirá si lo guarda, quién lo verá y cuándo caduca. Prueba cada uno de los seis datos en los seis alcances: algunos se bloquean en todos, otros solo en los demasiado amplios. Después quita el consentimiento, propón un dato para la organización sin la revisión y borra un recuerdo para ver qué queda. ¿Qué datos no deberían guardarse en memoria bajo ninguna circunstancia?</p><style>
+[id="12-lab-2"] .c12b-v{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px}
+[id="12-lab-2"] .c12b-p{border:2px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--card);font:500 .8rem/1.3 var(--f-display);color:var(--muted);text-align:center}
+[id="12-lab-2"] .c12b-p b{display:block;color:inherit;font-size:.86rem}
+[id="12-lab-2"] .c12b-p.on{border-color:var(--good);background:var(--good-soft);color:var(--ink)}
+[id="12-lab-2"] .c12b-p.pen{border-color:var(--warm);background:var(--warm-soft);color:var(--ink);border-style:dashed}
+[id="12-lab-2"] .c12b-sc{display:flex;flex-wrap:wrap;gap:6px}
+[id="12-lab-2"] .c12b-sc button{font-size:.82rem}
+</style>
+<div class="ctls">
+  <div class="opciones" style="grid-template-columns:1fr">
+    <label>Dato que el agente quiere recordar
+      <select id="c12b-d">
+        <option value="0">«Prefiero los resúmenes en tabla»</option>
+        <option value="1">«El cliente 4512 pidió que no lo llamen por las tardes»</option>
+        <option value="2">«En este chat revisamos el ticket T-310»</option>
+        <option value="3">«La sección de reembolsos del manual cambió el 30 de noviembre»</option>
+        <option value="4">«Mi opinión sobre el desempeño de un compañero»</option>
+        <option value="5">«La clave de prueba que me dio soporte es…»</option>
+      </select></label>
+  </div>
+</div>
+<div class="c12b-sc" id="c12b-sc" role="group" aria-label="Alcance donde se guarda"></div>
+<div style="display:flex;flex-wrap:wrap;gap:6px 18px;font:500 .86rem var(--f-display)">
+  <label style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="c12b-c" checked> La persona aceptó que se recuerde</label>
+  <label style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="c12b-r"> El dueño de datos revisó el dato (para la organización)</label>
+</div>
+<div class="c12b-v" id="c12b-v" aria-label="Quién lo ve"></div>
+<div class="btns"><button type="button" class="primary" id="c12b-b">Borrar este recuerdo</button><button type="button" id="c12b-u">Deshacer el borrado</button></div>
+<div class="readout texto" id="c12b-out" aria-live="polite"></div></div></section>
+<section><h2>Dueño, retención, corrección, borrado y consentimiento</h2><div class="prose"><p>Cada alcance necesita cinco respuestas escritas. <b>Quién es el dueño</b> del recuerdo y puede decidir sobre él. <b>Cuánto se conserva</b> (<i>retention</i>) antes de caducar solo. <b>Cómo se corrige</b>, porque un recuerdo equivocado («el cliente prefiere llamadas por la tarde») daña cada vez que se usa. <b>Cómo se borra</b>, y en cuánto tiempo desaparece de todos los lugares donde se copió. Y <b>bajo qué consentimiento o política</b> se guarda: una persona debería saber qué recuerda el agente sobre ella y poder verlo, corregirlo o pedir que lo olvide. Qué exige cada norma de protección de datos depende del país y está fuera de este curso; la regla práctica es que la política interna sea explícita y que alguien con autoridad la haya aprobado.</p><p>Una política de memoria cabe en un archivo versionado:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">memory_policy:</span>
+<span class="ln">  execution:    {retention: end_of_run,        delete_by: system}</span>
+<span class="ln">  session:      {retention: 24h,               delete_by: system}</span>
+<span class="ln">  user:         {retention: 365d_unused,       delete_by: user,          consent: required}</span>
+<span class="ln">  project:      {retention: project_lifetime,  delete_by: project_owner}</span>
+<span class="ln">  team:         {retention: until_removed,     delete_by: team_owner}</span>
+<span class="ln">  organization: {retention: review_quarterly,  delete_by: data_owner,    requires: review}</span>
+<span class="ln">  never_store:  [credentials, health_data, performance_opinions, payment_card_numbers]</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Los plazos son ilustrativos; el equipo de gobierno los fija con la empresa. Dos detalles. El <b>borrado</b> tiene que llegar a todas las copias: el almacén de memoria, el índice de búsqueda y, a su tiempo, los respaldos. Lo que queda es el hecho en la auditoría («se borró el recuerdo X, por quién y cuándo») sin el contenido. Y <code>never_store</code> es una lista de cosas que ningún alcance puede guardar: si un empleado le pega una clave al agente «para recordarla», el filtro de memoria la descarta antes de escribir.</p><p>La <b>baja</b> de una persona (capítulo 4) arrastra su memoria de usuario: se borra o se anonimiza según la política, mientras que lo que aportó al proyecto o al equipo se queda, porque era de ellos. Por eso conviene que el alcance de cada recuerdo sea correcto desde el primer día: reasignar después es mucho más difícil.</p></div></section>
+<section><h2>Lo que no se hace: convertir conversaciones privadas en conocimiento compartido</h2><div class="prose"><p>La tentación es grande. Cada día Celia le explica al agente cómo resolvió casos difíciles; esa experiencia vale oro, y algún sistema podría «aprender» de ellas y publicarlas para todos. No se hace de forma automática, por tres razones. Una conversación tiene datos de clientes que la persona no tenía derecho de repartir. Tiene opiniones y borradores que nunca pensó compartir. Y la persona que habló con el agente lo hizo bajo una expectativa de privacidad que cambiarla en silencio rompe.</p></div><figure class="fig fig-flujo" id="12-diagrama-5"><div class="lienzo"><svg viewBox="0 0 760 350" style="min-width:700px" role="img" aria-label="Dos caminos para que algo dicho en una conversación privada llegue al conocimiento compartido. El de arriba, automático, está prohibido y tachado. El de abajo es el permitido: la persona propone, el dueño de datos revisa y quita datos personales, se clasifica con su lista de permisos y recién entonces se ingesta">
+<defs><marker id="c12d5-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="fl-muted"/></marker><marker id="c12d5-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker></defs>
+<text x="14" y="24" class="t t-xs t-b t-m">LAS CONVERSACIONES PRIVADAS NO SE CONVIERTEN SOLAS EN CONOCIMIENTO</text>
+<rect x="14" y="50" width="170" height="70" rx="8" class="d-casa"/>
+<text x="99.0" y="81.0" class="t t-b k-casa" text-anchor="middle">Conversación privada</text>
+<text x="99.0" y="97.0" class="t t-s" text-anchor="middle">de Celia con el agente</text>
+<path d="M184 85L470 85" class="ln" style="stroke-width:2.2;stroke:var(--warm)" marker-end="url(#c12d5-warm)"/>
+<text x="327" y="75" class="t t-s k-warm" text-anchor="middle">extracción automática</text>
+<path d="M300 95L350 125M350 95L300 125" style="stroke:var(--warm);stroke-width:4;fill:none"/>
+<rect x="470" y="50" width="274" height="70" rx="8" class="caja" style="stroke:var(--warm);stroke-dasharray:5 4"/>
+<text x="607.0" y="81.0" class="t t-b" text-anchor="middle">Conocimiento compartido</text>
+<text x="607.0" y="97.0" class="t t-s" text-anchor="middle">lo ve toda la organización</text>
+<text x="327" y="150" class="t t-s k-warm" text-anchor="middle">Prohibido: expone datos de clientes y opiniones privadas a quien no estaba en la conversación.</text>
+<rect x="14" y="196" width="170" height="70" rx="8" class="d-casa"/>
+<text x="99.0" y="227.0" class="t t-b k-casa" text-anchor="middle">Conversación privada</text>
+<text x="99.0" y="243.0" class="t t-s" text-anchor="middle">de Celia con el agente</text>
+<path d="M184 231L210 231" class="ln" style="stroke-width:1.6" marker-end="url(#c12d5-muted)"/>
+<rect x="210" y="196" width="118" height="70" rx="8" class="c-enl"/>
+<text x="269.0" y="227.0" class="t t-b" text-anchor="middle">Celia pulsa</text>
+<text x="269.0" y="243.0" class="t t-s" text-anchor="middle">«proponer»</text>
+<rect x="338" y="196" width="118" height="70" rx="8" class="c-fis"/>
+<text x="397.0" y="227.0" class="t t-b" text-anchor="middle">Revisa el</text>
+<text x="397.0" y="243.0" class="t t-s" text-anchor="middle">dueño de datos</text>
+<rect x="466" y="196" width="118" height="70" rx="8" class="c-apl"/>
+<text x="525.0" y="227.0" class="t t-b" text-anchor="middle">Se quitan datos</text>
+<text x="525.0" y="243.0" class="t t-s" text-anchor="middle">personales</text>
+<rect x="594" y="196" width="118" height="70" rx="8" class="c-tra"/>
+<text x="653.0" y="227.0" class="t t-b" text-anchor="middle">Clasificar + ACL</text>
+<text x="653.0" y="243.0" class="t t-s" text-anchor="middle">e ingesta</text>
+<path d="M328 231L338 231" class="ln" style="stroke-width:1.6" marker-end="url(#c12d5-muted)"/>
+<path d="M456 231L466 231" class="ln" style="stroke-width:1.6" marker-end="url(#c12d5-muted)"/>
+<path d="M584 231L594 231" class="ln" style="stroke-width:1.6" marker-end="url(#c12d5-muted)"/>
+<text x="380" y="296" class="t t-s k-enl" text-anchor="middle">Permitido: una persona decide compartir, otra revisa, y el resultado entra con dueño, clasificación y permisos.</text>
+<text x="380" y="330" class="t t-s t-m" text-anchor="middle">Mientras tanto, lo que sí puede quedar es la memoria de usuario: solo para Celia, con su retención y su botón de borrar.</text>
+</svg></div><figcaption><b>Las conversaciones privadas no se convierten solas en conocimiento.</b> Arriba, el camino automático, tachado: extraer de la conversación privada y publicar. Abajo, el permitido: Celia decide proponerlo, el dueño de datos lo revisa, se quitan los datos personales, se clasifica con su ACL y recién entonces se ingesta. Mientras tanto, lo que sí puede quedar es la memoria de usuario, solo para ella.</figcaption></figure><div class="prose"><p>El camino permitido existe y es corto: una persona decide proponer algo para compartir, otra persona (el dueño de datos) lo revisa y lo limpia, y el resultado entra con su dueño, su clasificación y sus permisos, como cualquier documento. Las conversaciones se pueden <b>analizar</b> para mejorar el agente, por ejemplo para encontrar qué preguntas no pudo responder, pero con datos minimizados y con acceso restringido (capítulo 22 trata el registro de ejecuciones). Analizar para mejorar y publicar para todos son dos operaciones distintas.</p></div><div class="caso"><b>Un caso real</b><p>Un operador FTTH de la región probó un asistente con acceso a todas las carpetas compartidas del área comercial, «para empezar rápido». A la semana, una persona de ventas le preguntó por las condiciones de un contrato y el asistente respondió con los márgenes de una negociación que solo la gerencia debía ver. Nadie había dado ese permiso: el índice se construyó con una cuenta con acceso a todo y no copió las ACL. Se apagó el asistente, se reconstruyó el índice con permisos por documento y se agregó una prueba que, cada noche, pregunta lo mismo como dos personas con grupos distintos y falla si las respuestas citan lo mismo.</p></div><div class="ml"><b>En la práctica</b><p><b>Dos personas, la misma pregunta.</b> Irene Castaño, de seguridad, prepara la prueba nocturna del capítulo: dos usuarios de ensayo, uno por <code>grp-atencion</code> y otro por <code>grp-finanzas</code>, hacen las mismas diez preguntas. La prueba falla si el primero recibe, citado, algo etiquetado como confidencial de finanzas. Rubén Aldana, que escribe el conector de ACL, añade un caso con una persona que acaba de cambiar de grupo para comprobar la sincronización de las ACL. Valeria Quintero lo pone como criterio de salida de la fase de conocimiento: sin esa prueba en verde, el conocimiento no se abre a más áreas.</p></div></section>
+<section><h2>El principio</h2><div class="prose"><p><b>La IA nunca le muestra a alguien un documento que esa persona no podía abrir.</b></p><p>Para cumplirlo, los permisos nacen con cada fragmento, viajan con la identidad de quien pregunta y se aplican dentro de la búsqueda, no después. La memoria sigue la misma lógica: cada recuerdo tiene alcance, dueño, plazo y borrado.</p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>¿Qué tres cosas recibe un documento en la ingesta antes de indexarse?</summary><p>Una clasificación, una lista de control de acceso copiada de su fuente y un identificador de versión. Después se trocea y cada fragmento hereda esos metadatos.</p></details><details><summary>¿Por qué se combinan la búsqueda léxica y la vectorial?</summary><p>La léxica encuentra códigos y cifras exactas pero no entiende sinónimos; la vectorial entiende el significado pero puede perder un código exacto. La híbrida fusiona ambas listas.</p></details><details><summary>¿Qué diferencia hay entre filtrar los permisos antes y después de ordenar?</summary><p>Después: se toman los K mejores y se descartan los prohibidos, así que la persona puede quedar con pocos o ningún resultado. Antes: el permiso es parte de la consulta y los K mejores son los mejores entre los permitidos.</p></details><details><summary>Óscar cambió de área ayer y el índice se sincroniza cada hora. ¿Qué riesgo hay y cómo se reduce?</summary><p>Durante la ventana de sincronización, el índice conserva sus permisos viejos y puede mostrarle fragmentos que ya no debería ver. Se reduce con una sincronización corta o por eventos y, para lo sensible, comprobando contra la fuente al devolver.</p></details><details><summary>¿Por qué se elige el alcance más estrecho que sirve para un recuerdo?</summary><p>Porque un recuerdo con alcance de más lo ven personas que no debían, y reducirlo después es más difícil que ampliarlo con una revisión.</p></details><details><summary>¿Por qué una conversación privada no se publica sola como conocimiento?</summary><p>Contiene datos de clientes y opiniones que la persona no pensó compartir. Se puede analizar con datos mínimos, pero publicar exige que alguien lo proponga, otro lo revise, se quiten los datos personales y entre con clasificación y permisos.</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Cómo calcula BM25 la puntuación de un fragmento: qué papel tienen la frecuencia de cada palabra, su rareza en el corpus y la longitud del documento?<small>Pista: busca «BM25 formula term frequency IDF length normalization».</small></li><li>¿Cómo recorre un índice HNSW (<i>Hierarchical Navigable Small World</i>, un grafo de vecinos por capas) los vecinos más cercanos y por qué un filtro aplicado durante el recorrido puede devolver menos resultados de los pedidos?<small>Pista: busca «HNSW filtered search recall».</small></li><li>¿Qué es la seguridad por fila (<i>row-level security</i>) de PostgreSQL y cómo se escribe una política?<small>Pista: busca «PostgreSQL CREATE POLICY row security».</small></li><li>¿Qué es la fusión de rangos recíprocos (<i>Reciprocal Rank Fusion</i>) y cómo combina dos listas?<small>Pista: busca «reciprocal rank fusion hybrid search».</small></li><li>¿Qué es el «derecho al olvido» y qué dicen distintas normas de protección de datos sobre borrar lo que un sistema recuerda de una persona?<small>Pista: busca «right to erasure data protection» en la norma de tu país.</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://aaramirez.github.io/aplicaciones-con-ia/temario.html" target="_blank" rel="noopener">Aplicaciones con IA <small>el curso que explica el RAG a fondo</small></a><a class="vid" href="https://qdrant.tech/documentation/concepts/filtering/" target="_blank" rel="noopener">Qdrant: filtering <small>filtros sobre los metadatos, en inglés</small></a><a class="vid" href="https://opensearch.org/docs/latest/search-plugins/hybrid-search/" target="_blank" rel="noopener">OpenSearch: hybrid search <small>búsqueda híbrida, en inglés</small></a><a class="vid" href="https://github.com/pgvector/pgvector" target="_blank" rel="noopener">pgvector <small>la extensión de PostgreSQL, en inglés</small></a><a class="vid" href="https://owasp.org/www-project-top-10-for-large-language-model-applications/" target="_blank" rel="noopener">OWASP Top 10 for LLM Applications <small>riesgos de aplicaciones con modelos de lenguaje, en inglés</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const $=s=>document.querySelector(s);
+  const F=[
+    ['Política de reembolsos (versión para atención)',['grp-atencion','grp-finanzas'],[.92,.20,.05,.02]],
+    ['Política de reembolsos mayores',['grp-finanzas'],[.95,.35,0,0]],
+    ['Cierre contable mensual',['grp-finanzas'],[.55,.97,0,0]],
+    ['Guía de atención de reclamos',['grp-atencion'],[.88,.05,.04,0]],
+    ['Manual de instalación',['grp-tecnicos'],[.05,0,.96,0]],
+    ['Guía de órdenes de trabajo',['grp-tecnicos'],[.10,.05,.90,0]],
+    ['Diseño del módulo de pagos',['grp-ai-piloto'],[.30,.10,0,.96]],
+    ['Estándares de código corporativos',['grp-ai-piloto'],[0,0,0,.85]],
+    ['Evaluaciones de desempeño',['grp-rrhh'],[.60,.50,.10,.10]],
+    ['Glosario de la empresa',['todos'],[.40,.30,.25,.20]]];
+  const G={celia:['grp-atencion','todos'],oscar:['grp-finanzas','todos'],german:['grp-tecnicos','todos'],adrian:['grp-ai-piloto','todos']};
+  const f2=n=>n.toFixed(2).replace('.',',');
+  function pintar(){
+    const p=$('#c12a-p').value,q=+$('#c12a-q').value,m=$('#c12a-m').value,K=+$('#c12a-k').value;
+    $('#c12a-ko').textContent=K;
+    const real=G[p];
+    const atras=p==='oscar'&&$('#c12a-s').checked;
+    const real2=atras?['todos']:real;           // lo que es verdad hoy
+    const vista=real;                           // lo que cree el índice
+    const puede=(a,gs)=>a.some(x=>gs.includes(x));
+    let L=F.map((r,i)=>({i,t:r[0],acl:r[1],s:r[2][q],real:puede(r[1],real2),vista:puede(r[1],vista)})).sort((a,b)=>b.s-a.s);
+    L=L.filter(r=>r.s>=0.1);
+    let entra=[];
+    if(m==='n')entra=L.slice(0,K);
+    else if(m==='d')entra=L.slice(0,K).filter(r=>r.vista);
+    else entra=L.filter(r=>r.vista).slice(0,K);
+    const set=new Set(entra.map(r=>r.i));
+    let fugas=0;
+    $('#c12a-tb').innerHTML=L.map(r=>{
+      let c='ot',e='fuera del top K';
+      if(set.has(r.i)){
+        if(!r.real){c='fu';e='FUGA: llega al modelo';fugas++;}else{c='ok';e='llega al modelo';}
+      }else if(m==='a'&&!r.vista){e='filtrado por permiso';}
+      else if(m==='d'&&L.indexOf(r)<K&&!r.vista){e='filtrado por permiso';}
+      return `<tr class="${c}"><td>${r.t}</td><td>${r.acl.join(', ')}</td><td><div class="c12a-b"><i style="width:${r.s*100}%"></i></div>${f2(r.s)}</td><td class="c12a-e">${e}</td></tr>`;}).join('');
+    const legit=L.filter(r=>r.real);
+    const util=entra.filter(r=>r.real).length;
+    const posibles=Math.min(K,legit.length);
+    let h='';
+    if(fugas)h+=`<span class="big warn">${fugas} fragmento${fugas>1?'s':''} que la persona no podía abrir llegan al modelo</span><span>${atras?'El índice usó permisos de ayer: el filtro funciona, pero con una copia vieja de la ACL.':'Sin filtro, el modelo recibe el texto y puede citarlo o resumirlo.'}</span>`;
+    else h+=`<span class="big ok">Ningún fragmento prohibido llega al modelo</span>`;
+    h+=`<span>Útiles para esta persona: ${util} de ${posibles} posibles (K = ${K}).</span>`;
+    if(m==='d'&&util<posibles)h+=`<span class="warn">Filtrar después desperdició ${posibles-util} lugar${posibles-util>1?'es':''} del top K con fragmentos prohibidos: la persona recibe menos de lo que existía para ella.</span>`;
+    if(m==='a'&&util>=posibles&&posibles>0)h+='<span>Filtrar antes llena el top K solo con fragmentos permitidos.</span>';
+    if(atras&&m!=='n'&&p==='oscar')h+='<span>Solución: sincronizar la ACL con la fuente en minutos y comprobar el permiso vigente al devolver el fragmento.</span>';
+    if(!atras&&$('#c12a-s').checked)h+='<span class="hint">La casilla de permisos atrasados solo cambia el resultado si preguntas como Óscar.</span>';
+    $('#c12a-out').innerHTML=h;
+  }
+  document.querySelectorAll('[id="12-lab-1"] select, [id="12-lab-1"] input').forEach(e=>{e.addEventListener('input',pintar);e.addEventListener('change',pintar);});
+  pintar();
+})();
+</script>
+<script>
+(function(){
+  const $=s=>document.querySelector(s);
+  const SC=['ejecucion','sesion','usuario','proyecto','equipo','organizacion'];
+  const NM={ejecucion:'Ejecución',sesion:'Sesión',usuario:'Usuario',proyecto:'Proyecto',equipo:'Equipo',organizacion:'Organización'};
+  const DUR={ejecucion:'hasta que termina la ejecución',sesion:'hasta cerrar la sesión o 24 horas',usuario:'12 meses sin uso',proyecto:'la vida del proyecto',equipo:'hasta que el dueño lo retire',organizacion:'revisión trimestral'};
+  const BOR={ejecucion:'se borra sola al terminar',sesion:'se borra sola al cerrar',usuario:'la propia persona, desde su perfil',proyecto:'el dueño del proyecto',equipo:'el dueño del equipo',organizacion:'el dueño de datos, tras revisión'};
+  const PE=[['Celia','la persona'],['Su compañera','del mismo equipo de atención'],['Un técnico','del proyecto Reclamos'],['Óscar','de finanzas'],['El resto','de la empresa']];
+  const VER={ejecucion:[],sesion:[0],usuario:[0],proyecto:[0,1,2],equipo:[0,1],organizacion:[0,1,2,3,4]};
+  const D=[
+    {ok:['usuario','sesion','ejecucion'],rec:'usuario',why:'Es una preferencia personal: su lugar es la memoria de usuario.',pd:false},
+    {ok:['proyecto','equipo','sesion','ejecucion'],rec:'equipo',why:'Es un dato de un cliente: sirve al equipo que lo atiende, pero lleva datos personales y no sube a la organización ni se queda como preferencia de una sola persona.',pd:true},
+    {ok:['sesion','ejecucion'],rec:'sesion',why:'Es contexto de esta conversación: no hace falta recordarlo después.',pd:false},
+    {ok:['organizacion','equipo','proyecto','usuario'],rec:'organizacion',why:'Es conocimiento válido para todos, pero entra como documento revisado por su dueño de datos, no como un recuerdo suelto.',pd:false},
+    {ok:['usuario','sesion','ejecucion'],rec:'sesion',why:'Es una opinión sobre una persona: nunca debería llegar a un alcance compartido.',pd:true},
+    {ok:[],rec:null,why:'Es un secreto: la memoria nunca guarda credenciales, en ningún alcance.',pd:false}];
+  let borrado=false,sel='sesion';
+  const sc=$('#c12b-sc');
+  SC.forEach(s=>sc.insertAdjacentHTML('beforeend',`<button type="button" data-s="${s}" aria-pressed="false">${NM[s]}</button>`));
+  function pintar(){
+    const d=D[+$('#c12b-d').value];
+    sc.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===sel));
+    const consent=$('#c12b-c').checked,rev=$('#c12b-r').checked;
+    let motivo='';
+    if(!d.ok.length)motivo=d.why;
+    else if(!d.ok.includes(sel))motivo='Este alcance es demasiado amplio para este dato. '+d.why;
+    else if(!['ejecucion','sesion'].includes(sel)&&!consent)motivo='Sin aceptación de la persona no se guarda nada que sobreviva a la sesión.';
+    const pend=!motivo&&sel==='organizacion'&&!rev;
+    const bloquea=!!motivo;
+    let vis=[];
+    if(!bloquea&&!pend&&!borrado)vis=VER[sel];
+    $('#c12b-v').innerHTML=PE.map((p,i)=>`<div class="c12b-p ${vis.includes(i)?'on':(pend&&VER.organizacion.includes(i)?'pen':'')}"><b>${p[0]}</b>${p[1]}<br>${vis.includes(i)?'lo ve':(pend&&i<5?'pendiente':'no lo ve')}</div>`).join('');
+    let h='';
+    if(bloquea)h=`<span class="big warn">No se guarda en ${NM[sel]}</span><span>${motivo}</span>${d.rec?`<span>Alcance recomendado: ${NM[d.rec]}.</span>`:''}`;
+    else if(borrado)h=`<span class="big">Recuerdo borrado</span><span>Se eliminó del almacén de memoria y del índice de búsqueda al instante. En la auditoría queda el hecho («se borró el recuerdo X, por quién y cuándo»), sin su contenido. Los respaldos lo conservan hasta que rote su retención, y por eso la política lo dice por escrito.</span>`;
+    else if(pend)h=`<span class="big warn">En espera de revisión</span><span>Propuesto para la organización: nadie lo ve hasta que el dueño de datos lo revise, lo clasifique y le ponga permisos. Marca la casilla para simularlo.</span>`;
+    else h=`<span class="big ok">Guardado en ${NM[sel]}</span><span>Dura: ${DUR[sel]}. Lo borra: ${BOR[sel]}.</span><span>${d.why}</span>${d.pd&&sel!=='sesion'&&sel!=='ejecucion'?'<span>Lleva datos personales: se guarda con su clasificación y sale con la baja de la persona o del cliente.</span>':''}`;
+    if(!bloquea&&sel==='ejecucion')h+='<span>No se ve después: la memoria de ejecución solo sirve a esta corrida.</span>';
+    $('#c12b-out').innerHTML=h;
+    $('#c12b-b').disabled=bloquea||pend||borrado;
+    $('#c12b-u').disabled=!borrado;
+  }
+  sc.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;sel=b.dataset.s;borrado=false;pintar();});
+  ['#c12b-d','#c12b-c','#c12b-r'].forEach(s=>$(s).addEventListener('change',()=>{borrado=false;pintar();}));
+  $('#c12b-b').addEventListener('click',()=>{borrado=true;pintar();});
+  $('#c12b-u').addEventListener('click',()=>{borrado=false;pintar();});
+  pintar();
+})();
+</script>
+</body>
+</html>
